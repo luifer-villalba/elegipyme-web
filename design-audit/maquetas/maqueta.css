@@ -1,0 +1,54 @@
+/*
+ * Base compartida de la maqueta de alta de pymes (2026-12-16).
+ * Copia de los tokens de src/styles/tokens.css: en valores manda el código.
+ * Es una maqueta: no se importa desde src/.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap");
+
+:root {
+  --papel: #F5F3EE; --superficie: #FFFFFF; --gris: #ECE9E2; --beige: #F1ECE2;
+  --texto: #1C1F23; --secundario: #4A4F55; --meta: #61666C;
+  --sobre-oscuro-suave: #C9C3B8;
+  --borde: #DDD8CE; --borde-control: #8A8377;
+  --accion: #BB4826; --accion-hover: #9E3C1F;
+  --whatsapp: #1E6B47; --whatsapp-hover: #175538;
+  --marca: #E30613; --sello: #B0040E;
+  --resaltado: #FFE58A; --oliva: #5C6B4E;
+  --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
+  --control: 2.75rem;
+  --control-grande: 3.5rem; /* 56 px: formulario para gente mayor */
+}
+* { box-sizing: border-box; }
+html { font-family: "Manrope", system-ui, sans-serif; color: var(--texto); background: var(--papel); }
+body { margin: 0; line-height: 1.55; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
+
+.contenedor { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: var(--control); padding: 0 1.25rem; border-radius: var(--r-md);
+  font: 700 1rem/1 "Manrope", sans-serif; border: 2px solid transparent; cursor: pointer; text-decoration: none; }
+.boton-principal { background: var(--accion); color: var(--superficie); }
+.boton-principal:hover { background: var(--accion-hover); }
+.boton-whatsapp { background: var(--whatsapp); color: var(--superficie); }
+.boton-whatsapp:hover { background: var(--whatsapp-hover); }
+.boton-secundario { background: var(--superficie); color: var(--texto); border-color: var(--borde-control); }
+.boton-grande { min-height: var(--control-grande); font-size: 1.125rem; padding: 0 1.5rem; }
+.campo { width: 100%; min-height: var(--control); padding: .5rem .75rem; font: 400 1rem "Manrope", sans-serif;
+  border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); color: var(--texto); }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-lg); }
+.chip { display: inline-flex; align-items: center; min-height: var(--control); padding: 0 .875rem;
+  border: 1px solid var(--borde-control); border-radius: 9999px; background: var(--superficie); font-weight: 600; }
+.volanta { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accion); }
+.banda-oscura { background: var(--texto); color: var(--superficie); }
+.banda-oscura .suave { color: var(--sobre-oscuro-suave); }
+.meta { color: var(--meta); font-size: .875rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Barra de navegación entre pantallas de la maqueta (no es parte del producto) */
+.nav-maqueta { position: sticky; top: 0; z-index: 50; background: var(--texto); color: var(--superficie);
+  display: flex; gap: .25rem; flex-wrap: wrap; padding: .375rem .75rem; font-size: .875rem; }
+.nav-maqueta a { padding: .375rem .625rem; border-radius: var(--r-sm); text-decoration: none; color: var(--sobre-oscuro-suave); font-weight: 600; }
+.nav-maqueta a[aria-current="page"] { background: var(--accion); color: var(--superficie); }
+.nav-maqueta .marca-maqueta { font-weight: 800; color: var(--superficie); margin-right: .5rem; padding: .375rem 0; }

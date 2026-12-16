@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panificados Doña Rosa, Luque | Elegí Pyme (maqueta)</title>
+<meta name="claude:search" content="Maqueta de la ficha pública de una panadería en un directorio de pymes: armado de pedido por WhatsApp, fotos de trabajos, sección pyme a pyme con lo que busca, horarios, mapa y cartel con QR. Datos de ejemplo.">
+<link rel="stylesheet" href="maqueta.css">
+<style>
+  /* Solo variables de maqueta.css. Ningún hex nuevo. */
+  .f-papel{fill:var(--papel)} .f-sup{fill:var(--superficie)} .f-gris{fill:var(--gris)} .f-beige{fill:var(--beige)}
+  .f-txt{fill:var(--texto)} .f-acc{fill:var(--accion)} .f-oliva{fill:var(--oliva)} .f-res{fill:var(--resaltado)} .f-borde{fill:var(--borde)} .f-sec{fill:var(--secundario)}
+  .s-txt{stroke:var(--texto);fill:none} .s-sup{stroke:var(--superficie);fill:none} .s-borde{stroke:var(--borde-control);fill:none}
+  .pagina{padding-bottom:6rem}
+  h1,h2,h3,p{margin:0}
+  h2{font-size:1.375rem;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:1rem;font-weight:800}
+  section{padding:1.5rem 0;border-top:1px solid var(--borde)}
+  section:first-child{border-top:0}
+  .sec-cab{display:flex;flex-direction:column;gap:.25rem;margin-bottom:1rem}
+  .sec-cab p{color:var(--secundario)}
+
+  /* Cabecera */
+  .portada{display:block;width:100%;height:11rem;object-fit:cover}
+  .cab{background:var(--superficie);border-bottom:1px solid var(--borde)}
+  .cab-fila{display:flex;gap:1rem;align-items:flex-end;margin-top:-3rem;position:relative}
+  .logo{flex:none;width:6.5rem;height:6.5rem;border-radius:var(--r-lg);border:4px solid var(--superficie);background:var(--superficie)}
+  .cab-datos{padding:1rem 0 1.25rem}
+  .cab h1{font-size:1.75rem;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .frase{font-size:1.125rem;color:var(--secundario);margin-top:.5rem}
+  .marcas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
+  .marca-pill{display:inline-flex;align-items:center;gap:.375rem;min-height:2rem;padding:0 .75rem;border-radius:var(--r-sm);font-size:.8125rem;font-weight:700;background:var(--superficie)}
+  .sello{border:2px solid var(--sello);color:var(--sello);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+  .verif{border:1px solid var(--borde-control);color:var(--texto)}
+  .datos-fila{display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin-top:.875rem;color:var(--secundario);font-size:.9375rem}
+  .datos-fila b{color:var(--texto)}
+
+  /* Layout */
+  .cuerpo{display:grid;gap:0;padding-top:.5rem}
+  .lateral{display:none}
+  @media(min-width:60rem){
+    .portada{height:16rem}
+    .cab-fila{margin-top:-4rem}.logo{width:8.5rem;height:8.5rem}
+    .cab h1{font-size:2.25rem}
+    .cuerpo{grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem;align-items:start}
+    .lateral{display:block;position:sticky;top:3.5rem;margin-top:1.5rem}
+    .barra-movil{display:none!important}
+    .pagina{padding-bottom:3rem}
+  }
+
+  /* Estado vivo */
+  .estado{display:grid;gap:1rem}
+  @media(min-width:40rem){.estado{grid-template-columns:1fr 1fr}}
+  .caja{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-lg);padding:1rem}
+  .abierto{display:flex;align-items:center;gap:.625rem;font-size:1.125rem;font-weight:800}
+  .punto{flex:none;width:.875rem;height:.875rem;border-radius:50%;background:var(--whatsapp)}
+  .punto.cerrado{background:var(--secundario)}
+  .resp{margin-top:.75rem;padding:.75rem;border-radius:var(--r-md);background:var(--beige);font-weight:600;min-height:3rem}
+  label.et{display:block;font-weight:700;margin-bottom:.375rem}
+
+  /* WhatsApp */
+  .pedido{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+  .item{display:flex;align-items:center;gap:.75rem;min-height:3.25rem;padding:.5rem .75rem;border:1px solid var(--borde-control);border-radius:var(--r-md);background:var(--superficie);cursor:pointer}
+  .item:has(input:checked){border:2px solid var(--whatsapp);background:var(--beige)}
+  .item input{flex:none;width:1.5rem;height:1.5rem;accent-color:var(--whatsapp)}
+  .item .nom{flex:1;font-weight:600}
+  .item .pre{font-weight:800;white-space:nowrap}
+  .item .pre small{font-weight:600;color:var(--meta)}
+  .mensaje{margin-top:1rem;padding:.875rem;border-radius:var(--r-md);background:var(--gris);font-size:.9375rem;white-space:pre-wrap;overflow-wrap:anywhere}
+  .mensaje-cab{margin-top:1rem;font-weight:700;font-size:.875rem;color:var(--secundario)}
+  .boton{width:100%}
+  @media(min-width:40rem){.boton.auto{width:auto}}
+
+  /* Galería */
+  .galeria{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0;padding:0;list-style:none}
+  .galeria figure{margin:0}
+  .galeria svg{width:100%;height:auto;display:block;border-radius:var(--r-md);border:1px solid var(--borde)}
+  .galeria figcaption{font-size:.875rem;color:var(--secundario);margin-top:.375rem}
+  @media(min-width:40rem){.galeria{grid-template-columns:repeat(3,1fr)}}
+
+  /* Pyme a pyme */
+  .p2p{background:var(--texto);color:var(--superficie);border-radius:var(--r-lg);padding:1.25rem}
+  .p2p .volanta{color:var(--resaltado)}
+  .p2p h2{margin:.25rem 0 1rem}
+  .p2p .suave{color:var(--sobre-oscuro-suave)}
+  .hechos{display:grid;gap:.75rem;margin:0 0 1.25rem;padding:0;list-style:none}
+  @media(min-width:40rem){.hechos{grid-template-columns:1fr 1fr}}
+  .hechos li{padding:.75rem;border:1px solid var(--secundario);border-radius:var(--r-md)}
+  .hechos b{display:block;font-size:.8125rem;color:var(--sobre-oscuro-suave);font-weight:700;margin-bottom:.125rem}
+  .busca{background:var(--superficie);color:var(--texto);border-radius:var(--r-md);padding:1rem}
+  .busca h3{font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--secundario)}
+  .busca .item{margin-top:.5rem}
+  .busca .item:has(input:checked){border-color:var(--accion)}
+  .busca .item input{accent-color:var(--accion)}
+  .p2p .nota{margin-top:.75rem;font-size:.875rem}
+  .franja{margin-top:1.5rem}
+  .franja h3{font-size:1.125rem;margin-bottom:.75rem}
+  .minis{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
+  @media(min-width:40rem){.minis{grid-template-columns:repeat(3,1fr)}}
+  .mini{display:flex;gap:.75rem;align-items:center;padding:.75rem;min-height:var(--control)}
+  .mini svg{flex:none;width:3rem;height:3rem;border-radius:var(--r-md)}
+  .mini b{display:block;line-height:1.2}
+  .mini span{font-size:.875rem;color:var(--secundario)}
+  .mini a{text-decoration:none;display:flex;gap:.75rem;align-items:center;width:100%}
+
+  /* Cómo comprar */
+  .datos{display:grid;gap:.75rem;margin:0}
+  @media(min-width:40rem){.datos{grid-template-columns:1fr 1fr}}
+  .datos div{padding:.75rem;background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-md)}
+  .datos dt{font-size:.8125rem;font-weight:700;color:var(--secundario)}
+  .datos dd{margin:.125rem 0 0;font-weight:600}
+  .pasos{counter-reset:p;list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.625rem}
+  .pasos li{counter-increment:p;display:flex;gap:.75rem;align-items:flex-start}
+  .pasos li::before{content:counter(p);flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--texto);color:var(--superficie);font-weight:800;display:grid;place-items:center}
+
+  /* Horarios y mapa */
+  .dos{display:grid;gap:1rem}
+  @media(min-width:40rem){.dos{grid-template-columns:1fr 1fr}}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:.625rem .75rem;border-bottom:1px solid var(--borde)}
+  th{font-weight:600}
+  tr.hoy{background:var(--resaltado);font-weight:800}
+  tr.hoy th{font-weight:800}
+  .mapa{display:block;width:100%;height:auto;border-radius:var(--r-md);border:1px solid var(--borde)}
+
+  /* Confianza */
+  details{background:var(--superficie);border:1px solid var(--borde);border-radius:var(--r-md);margin-top:.5rem}
+  summary{min-height:var(--control);padding:.625rem .875rem;font-weight:700;cursor:pointer;display:flex;align-items:center}
+  details p{padding:0 .875rem .875rem;color:var(--secundario)}
+  .quien{display:flex;gap:1rem;align-items:center}
+  .quien svg{flex:none;width:4.5rem;height:4.5rem;border-radius:50%}
+
+  /* Compartir */
+  .kit{display:grid;gap:1rem}
+  @media(min-width:40rem){.kit{grid-template-columns:1.2fr 1fr}}
+  .kit figure{margin:0}
+  .kit svg{width:100%;height:auto;display:block;border:1px solid var(--borde);border-radius:var(--r-md)}
+  .kit figcaption{font-size:.875rem;color:var(--secundario);margin-top:.375rem}
+  .acciones-fila{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+  .acciones-fila .boton{width:auto;flex:1 1 12rem}
+
+  /* Lateral y barra móvil */
+  .lateral .caja{display:grid;gap:.875rem}
+  .lateral .abierto{font-size:1rem}
+  .barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--superficie);border-top:1px solid var(--borde);padding:.625rem 1rem}
+  .pie{padding:1.5rem 0;text-align:center;color:var(--meta);font-size:.875rem;border-top:1px solid var(--borde)}
+</style>
+</head>
+<body>
+<nav class="nav-maqueta" aria-label="Pantallas de la maqueta">
+  <span class="marca-maqueta">Maqueta Elegí Pyme</span>
+  <a href="index.html">Inicio</a>
+  <a href="ficha.html" aria-current="page">La ficha</a>
+  <a href="cargar.html">Cargar mi pyme</a>
+  <a href="admin.html">Panel del dueño</a>
+</nav>
+
+<div class="pagina">
+<header class="cab">
+  <svg class="portada" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración de portada: estante de panadería con panes y una torta">
+    <rect width="1200" height="260" class="f-beige"/>
+    <rect y="190" width="1200" height="70" class="f-oliva"/>
+    <rect x="60" y="60" width="520" height="12" class="f-txt"/><rect x="60" y="130" width="520" height="12" class="f-txt"/>
+    <g class="f-acc"><ellipse cx="120" cy="45" rx="48" ry="16"/><ellipse cx="230" cy="45" rx="48" ry="16"/><ellipse cx="340" cy="45" rx="48" ry="16"/><ellipse cx="450" cy="45" rx="48" ry="16"/></g>
+    <g class="f-res"><circle cx="130" cy="108" r="22"/><circle cx="200" cy="108" r="22"/><circle cx="270" cy="108" r="22"/><circle cx="340" cy="108" r="22"/><circle cx="410" cy="108" r="22"/><circle cx="480" cy="108" r="22"/></g>
+    <rect x="620" y="110" width="220" height="80" rx="6" class="f-sup"/><rect x="620" y="86" width="220" height="30" rx="6" class="f-acc"/><circle cx="730" cy="74" r="12" class="f-txt"/>
+    <rect x="900" y="40" width="240" height="150" rx="6" class="f-gris"/><rect x="920" y="60" width="200" height="110" rx="4" class="f-sup"/>
+    <path d="M940 150 q40-70 80 0 q40-70 80 0" class="s-txt" stroke-width="6"/>
+  </svg>
+  <div class="contenedor">
+    <div class="cab-fila">
+      <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Logo de Panificados Doña Rosa">
+        <rect width="100" height="100" class="f-acc"/><circle cx="50" cy="50" r="34" class="f-sup"/>
+        <path d="M30 56 q20-34 40 0 z" class="f-res"/><path d="M30 56 h40" class="s-txt" stroke-width="4"/><path d="M38 44 l6 8 M50 38 v14 M62 44 l-6 8" class="s-txt" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="cab-datos">
+      <p class="volanta">Panadería y confitería</p>
+      <h1>Panificados Doña Rosa</h1>
+      <p class="frase">Pan de horno de barro, tortas y bocaditos para tu casa y para tu empresa.</p>
+      <div class="marcas">
+        <span class="marca-pill sello">Socia de Asomipymes</span>
+        <span class="marca-pill verif">Verificada</span>
+      </div>
+      <p class="datos-fila"><span><b>Desde 2009</b></span><span>Luque, Central</span></p>
+    </div>
+  </div>
+</header>
+
+<div class="contenedor cuerpo">
+<main>
+
+<section aria-labelledby="t-vivo">
+  <div class="sec-cab"><h2 id="t-vivo">Ahora mismo</h2></div>
+  <div class="estado">
+    <div class="caja">
+      <p class="abierto" aria-live="polite"><span class="punto" id="punto"></span><span id="estado-texto">Calculando horario</span></p>
+      <p class="meta" style="margin-top:.5rem">Según el horario de la semana (abajo).</p>
+    </div>
+    <div class="caja">
+      <label class="et" for="ciudad">Hace envíos a tu ciudad</label>
+      <select class="campo" id="ciudad">
+        <option value="">Elegí tu ciudad</option>
+        <option>Asunción</option><option>Luque</option><option>San Lorenzo</option><option>Lambaré</option>
+        <option>Fernando de la Mora</option><option>Capiatá</option><option>Ñemby</option><option>Limpio</option>
+        <option>Encarnación</option><option>Ciudad del Este</option><option>Concepción</option>
+      </select>
+      <p class="resp" id="resp-ciudad" aria-live="polite">Elegí tu ciudad y te decimos si llega.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-pedido">
+  <div class="sec-cab"><h2 id="t-pedido">Armá tu pedido</h2><p>Marcá lo que te interesa y te escribimos el mensaje. Los precios son desde.</p></div>
+  <ul class="pedido" id="lista-pedido">
+    <li><label class="item"><input type="checkbox" value="Pan de horno de barro (docena)"><span class="nom">Pan de horno de barro, docena</span><span class="pre"><small>desde</small> Gs. 18.000</span></label></li>
+    <li><label class="item"><input type="checkbox" value="Torta de cumpleaños"><span class="nom">Torta de cumpleaños</span><span class="pre"><small>desde</small> Gs. 120.000</span></label></li>
+    <li><label class="item"><input type="checkbox" value="Bocaditos para eventos (ciento)"><span class="nom">Bocaditos para eventos, ciento</span><span class="pre"><small>desde</small> Gs. 95.000</span></label></li>
+    <li><label class="item"><input type="checkbox" value="Pan para restaurantes (por mayor)"><span class="nom">Pan para restaurantes, por mayor</span><span class="pre"><small>desde</small> Gs. 2.500 c/u</span></label></li>
+    <li><label class="item"><input type="checkbox" value="Sopa paraguaya y chipa (bandeja)"><span class="nom">Sopa paraguaya y chipa, bandeja</span><span class="pre"><small>desde</small> Gs. 45.000</span></label></li>
+  </ul>
+  <p class="mensaje-cab">Tu mensaje</p>
+  <p class="mensaje" id="mensaje" aria-live="polite"></p>
+  <div class="acciones-fila"><a class="boton boton-whatsapp boton-grande" id="wa-pedido" href="#" target="_blank" rel="noopener">Escribile por WhatsApp</a></div>
+  <p class="meta" style="margin-top:.5rem">Se abre WhatsApp con el mensaje listo. Podés cambiarlo antes de enviar.</p>
+</section>
+
+<section aria-labelledby="t-galeria">
+  <div class="sec-cab"><h2 id="t-galeria">Trabajos</h2><p>Lo que sale del horno todos los días.</p></div>
+  <ul class="galeria">
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de una torta de dos pisos"><rect width="300" height="220" class="f-beige"/><rect x="70" y="120" width="160" height="60" rx="4" class="f-sup"/><rect x="100" y="80" width="100" height="44" rx="4" class="f-acc"/><circle cx="150" cy="66" r="9" class="f-txt"/><rect x="40" y="180" width="220" height="10" class="f-oliva"/></svg>
+      <figcaption>Torta de dos pisos para 40 personas.</figcaption></figure></li>
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de una bandeja de bocaditos"><rect width="300" height="220" class="f-gris"/><ellipse cx="150" cy="120" rx="120" ry="60" class="f-sup"/><g class="f-res"><circle cx="100" cy="110" r="14"/><circle cx="140" cy="100" r="14"/><circle cx="180" cy="110" r="14"/><circle cx="120" cy="136" r="14"/><circle cx="165" cy="138" r="14"/></g></svg>
+      <figcaption>Bandeja de bocaditos para evento corporativo.</figcaption></figure></li>
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de una canasta de panes"><rect width="300" height="220" class="f-oliva"/><path d="M60 110 h180 l-20 80 h-140 z" class="f-sup"/><g class="f-acc"><ellipse cx="110" cy="100" rx="34" ry="16"/><ellipse cx="170" cy="92" rx="34" ry="16"/><ellipse cx="205" cy="104" rx="26" ry="14"/></g></svg>
+      <figcaption>Pan del día, listo desde las 6:00.</figcaption></figure></li>
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de sopa paraguaya en bandeja"><rect width="300" height="220" class="f-beige"/><rect x="50" y="70" width="200" height="90" rx="6" class="f-txt"/><rect x="58" y="78" width="184" height="74" rx="4" class="f-res"/><path d="M58 115 h184 M150 78 v74" class="s-txt" stroke-width="3"/></svg>
+      <figcaption>Sopa paraguaya, bandeja de 12 porciones.</figcaption></figure></li>
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de cajas de pan para restaurante"><rect width="300" height="220" class="f-gris"/><rect x="50" y="110" width="90" height="70" class="f-acc"/><rect x="160" y="110" width="90" height="70" class="f-acc"/><rect x="105" y="50" width="90" height="70" class="f-txt"/></svg>
+      <figcaption>Entrega semanal de pan a un restaurante de Luque.</figcaption></figure></li>
+    <li><figure>
+      <svg viewBox="0 0 300 220" role="img" aria-label="Ilustración de alfajores"><rect width="300" height="220" class="f-sup"/><g class="f-acc"><circle cx="100" cy="110" r="40"/><circle cx="200" cy="110" r="40"/></g><g class="f-res"><circle cx="100" cy="110" r="22"/><circle cx="200" cy="110" r="22"/></g></svg>
+      <figcaption>Alfajores de dulce de leche, caja de 12.</figcaption></figure></li>
+  </ul>
+</section>
+
+<section aria-labelledby="t-p2p" style="border-top:0">
+  <div class="p2p">
+    <p class="volanta">Pyme a pyme</p>
+    <h2 id="t-p2p">Doña Rosa vende y también compra</h2>
+    <ul class="hechos">
+      <li><b>Le vende a</b>Consumidores, empresas, por mayor</li>
+      <li><b>Factura</b>Emite factura legal</li>
+      <li><b>Pedido mínimo para empresas</b>50 unidades</li>
+      <li><b>Capacidad</b>De 6 a 20 personas en el obrador</li>
+    </ul>
+    <div class="busca">
+      <h3>Lo que busca</h3>
+      <p class="meta" style="margin-top:.25rem">Marcá lo que vendés vos.</p>
+      <label class="item"><input type="checkbox" value="cajas para tortas"><span class="nom">Cajas para tortas</span></label>
+      <label class="item"><input type="checkbox" value="harina por bolsa"><span class="nom">Harina por bolsa</span></label>
+      <label class="item"><input type="checkbox" value="diseño de etiquetas"><span class="nom">Diseño de etiquetas</span></label>
+      <label class="item"><input type="checkbox" value="servicio de reparto en moto"><span class="nom">Reparto en moto para pedidos chicos</span></label>
+      <p class="mensaje-cab">Tu mensaje</p>
+      <p class="mensaje" id="mensaje-p2p" aria-live="polite"></p>
+      <div class="acciones-fila"><a class="boton boton-principal boton-grande" id="wa-p2p" href="#" target="_blank" rel="noopener">¿Vendés esto? Ofrecéselo por WhatsApp</a></div>
+    </div>
+    <div class="franja">
+      <h3>Pymes que venden lo que Doña Rosa busca</h3>
+      <ul class="minis">
+        <li><div class="tarjeta mini" style="color:var(--texto)"><a href="#" aria-label="Ver la ficha de Cartonería El Pino, cajas">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" class="f-oliva"/><rect x="12" y="18" width="24" height="18" class="f-sup"/><path d="M12 18 l12-8 l12 8" class="s-txt" stroke-width="3"/></svg>
+          <span><b>Cartonería El Pino</b><span>Cajas y embalajes · Capiatá</span></span></a></div></li>
+        <li><div class="tarjeta mini" style="color:var(--texto)"><a href="#" aria-label="Ver la ficha de Molino Santa Clara, harinas">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" class="f-acc"/><circle cx="24" cy="24" r="11" class="f-sup"/><path d="M24 13 v22 M13 24 h22" class="s-txt" stroke-width="3"/></svg>
+          <span><b>Molino Santa Clara</b><span>Harinas por bolsa · San Lorenzo</span></span></a></div></li>
+        <li><div class="tarjeta mini" style="color:var(--texto)"><a href="#" aria-label="Ver la ficha de Estudio Tape, diseño">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" class="f-txt"/><rect x="12" y="12" width="24" height="24" class="f-res"/><circle cx="24" cy="24" r="6" class="f-txt"/></svg>
+          <span><b>Estudio Tape</b><span>Diseño de etiquetas · Asunción</span></span></a></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-comprar">
+  <div class="sec-cab"><h2 id="t-comprar">Cómo comprar</h2></div>
+  <dl class="datos">
+    <div><dt>Cómo atienden</dt><dd>Local a la calle y envíos a domicilio</dd></div>
+    <div><dt>Cobertura</dt><dd>Gran Asunción</dd></div>
+    <div><dt>Envío</dt><dd>Delivery propio y retiro en el local</dd></div>
+    <div><dt>Medios de pago</dt><dd>Efectivo, transferencia, tarjeta, Tigo Money</dd></div>
+    <div><dt>Tiempo de entrega</dt><dd>Pan del día: en el día. Tortas: con 48 horas de aviso.</dd></div>
+  </dl>
+  <h3 style="margin-top:1.25rem">Cómo pedir</h3>
+  <ol class="pasos">
+    <li><span>Marcá lo que querés y escribinos por WhatsApp.</span></li>
+    <li><span>Te confirmamos precio, fecha y si llegamos a tu zona.</span></li>
+    <li><span>Pagás al recibir o por transferencia, y listo.</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="t-donde">
+  <div class="sec-cab"><h2 id="t-donde">Horarios y dónde estamos</h2></div>
+  <div class="dos">
+    <table id="tabla-horarios">
+      <caption class="solo-lectores">Horarios por día</caption>
+      <tbody>
+        <tr data-d="1"><th scope="row">Lunes</th><td>6:00 a 19:00</td></tr>
+        <tr data-d="2"><th scope="row">Martes</th><td>6:00 a 19:00</td></tr>
+        <tr data-d="3"><th scope="row">Miércoles</th><td>6:00 a 19:00</td></tr>
+        <tr data-d="4"><th scope="row">Jueves</th><td>6:00 a 19:00</td></tr>
+        <tr data-d="5"><th scope="row">Viernes</th><td>6:00 a 19:00</td></tr>
+        <tr data-d="6"><th scope="row">Sábado</th><td>6:00 a 13:00</td></tr>
+        <tr data-d="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <svg class="mapa" viewBox="0 0 400 260" role="img" aria-label="Mapa ilustrado con el local marcado">
+        <rect width="400" height="260" class="f-beige"/>
+        <rect x="0" y="110" width="400" height="36" class="f-sup"/><rect x="170" y="0" width="34" height="260" class="f-sup"/>
+        <rect x="20" y="20" width="130" height="70" class="f-gris"/><rect x="224" y="20" width="150" height="70" class="f-gris"/>
+        <rect x="20" y="166" width="130" height="70" class="f-oliva"/><rect x="224" y="166" width="150" height="70" class="f-gris"/>
+        <path d="M187 128 m-14 -30 a28 28 0 1 1 28 0 l-14 26 z" class="f-acc"/><circle cx="187" cy="86" r="8" class="f-sup"/>
+      </svg>
+      <p style="margin-top:.75rem"><b>Av. Mariscal Estigarribia 1240, Luque</b></p>
+      <p class="meta">Referencia: a media cuadra de la plaza, frente a la farmacia.</p>
+      <a class="boton boton-secundario" style="margin-top:.75rem" href="#">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-confianza">
+  <div class="sec-cab"><h2 id="t-confianza">Quién está detrás</h2></div>
+  <div class="quien">
+    <svg viewBox="0 0 72 72" role="img" aria-label="Ilustración de retrato"><rect width="72" height="72" class="f-gris"/><circle cx="36" cy="28" r="12" class="f-oliva"/><path d="M12 72 q24-34 48 0 z" class="f-oliva"/></svg>
+    <p><b>Rosa</b> empezó en 2009 con el horno de barro de su casa. Hoy atiende con su familia y un equipo de 8 personas.</p>
+  </div>
+  <h3 style="margin-top:1.25rem">Preguntas frecuentes</h3>
+  <details><summary>¿Hacen tortas sin gluten?</summary><p>Sí, con 72 horas de aviso. Consultanos por WhatsApp.</p></details>
+  <details><summary>¿Cuál es el pedido mínimo para empresas?</summary><p>50 unidades por producto. Para menos, pasá por el local.</p></details>
+  <details><summary>¿Dan factura?</summary><p>Sí, factura legal. Pedila al hacer el pedido.</p></details>
+  <p class="meta" style="margin-top:1rem">Registro sanitario: SENAVE/INAN en trámite de renovación (dato de ejemplo).</p>
+</section>
+
+<section aria-labelledby="t-compartir">
+  <div class="sec-cab"><h2 id="t-compartir">Pasá el dato</h2><p>Si conocés a alguien que necesita esto, mandáselo.</p></div>
+  <div class="kit">
+    <figure>
+      <svg viewBox="0 0 300 400" role="img" aria-label="Vista previa del cartel con código QR">
+        <rect width="300" height="400" class="f-sup"/><rect x="10" y="10" width="280" height="380" class="s-txt" stroke-width="3"/>
+        <text x="150" y="60" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="22" class="f-txt">Panificados Doña Rosa</text>
+        <text x="150" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" class="f-sec">Escaneá y escribinos</text>
+        <rect x="75" y="110" width="150" height="150" class="f-txt"/>
+        <g class="f-sup"><rect x="85" y="120" width="40" height="40"/><rect x="175" y="120" width="40" height="40"/><rect x="85" y="210" width="40" height="40"/><rect x="140" y="170" width="20" height="20"/><rect x="170" y="200" width="40" height="10"/><rect x="140" y="220" width="20" height="30"/></g>
+        <g class="f-txt"><rect x="95" y="130" width="20" height="20"/><rect x="185" y="130" width="20" height="20"/><rect x="95" y="220" width="20" height="20"/></g>
+        <text x="150" y="300" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="16" class="f-txt">elegipyme.org/panificados-dona-rosa</text>
+        <rect x="95" y="335" width="110" height="34" rx="3" fill="none" style="stroke:var(--sello);stroke-width:2"/>
+        <text x="150" y="357" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="12" style="fill:var(--sello)">ELEGÍ PYME</text>
+      </svg>
+      <figcaption>Cartel para imprimir y pegar en el local.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 180 320" role="img" aria-label="Vista previa de la imagen para estado de WhatsApp">
+        <rect width="180" height="320" class="f-oliva"/><rect x="20" y="40" width="140" height="140" rx="6" class="f-sup"/><rect x="50" y="70" width="80" height="80" class="f-acc"/><circle cx="90" cy="110" r="22" class="f-sup"/>
+        <text x="90" y="215" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" class="f-sup">Panificados Doña Rosa</text>
+        <text x="90" y="237" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" class="f-sup">Luque · desde 2009</text>
+        <rect x="35" y="262" width="110" height="30" rx="3" class="f-sup"/><text x="90" y="282" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11" class="f-txt">Pedí por WhatsApp</text>
+      </svg>
+      <figcaption>Imagen para tu estado.</figcaption>
+    </figure>
+  </div>
+  <div class="acciones-fila">
+    <button class="boton boton-secundario" type="button" id="copiar">Copiar el link</button>
+    <a class="boton boton-secundario" href="#">Bajar el cartel</a>
+    <a class="boton boton-secundario" href="#">Bajar imagen para estado</a>
+  </div>
+  <p class="meta" id="copiado" aria-live="polite" style="margin-top:.5rem"></p>
+</section>
+
+</main>
+
+<aside class="lateral" aria-label="Acciones rápidas">
+  <div class="caja">
+    <p class="abierto"><span class="punto" id="punto2"></span><span id="estado-texto2"></span></p>
+    <p class="meta" id="resp-lat">Hace envíos a Gran Asunción.</p>
+    <a class="boton boton-whatsapp boton-grande" id="wa-lat" href="#" target="_blank" rel="noopener">Escribile por WhatsApp</a>
+    <a class="boton boton-secundario" href="#t-donde">Cómo llegar</a>
+    <a class="boton boton-secundario" href="#t-compartir">Pasá el dato</a>
+    <p class="meta">Los pedidos y precios los acordás directo con la pyme.</p>
+  </div>
+</aside>
+</div>
+</div>
+
+<div class="barra-movil"><a class="boton boton-whatsapp boton-grande" id="wa-movil" href="#" target="_blank" rel="noopener">Escribile por WhatsApp</a></div>
+
+<footer class="pie">Datos de ejemplo. Esta es una maqueta de diseño, no una pyme real.</footer>
+
+<script>
+(function(){
+  var NUM="595981000000", NOMBRE="Panificados Doña Rosa";
+  var HOR={0:null,1:[6,19],2:[6,19],3:[6,19],4:[6,19],5:[6,19],6:[6,13]};
+  var DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var CUBRE=["Asunción","Luque","San Lorenzo","Lambaré","Fernando de la Mora","Capiatá","Ñemby","Limpio"];
+  function $(id){return document.getElementById(id);}
+  function hh(h){return h+":00";}
+
+  function estado(now){
+    var d=now.getDay(), h=now.getHours()+now.getMinutes()/60, t=HOR[d];
+    if(t && h>=t[0] && h<t[1]) return {abierto:true,txt:"Abierto ahora · cierra a las "+hh(t[1])};
+    if(t && h<t[0]) return {abierto:false,txt:"Cerrado · abre hoy a las "+hh(t[0])};
+    for(var i=1;i<=7;i++){
+      var n=(d+i)%7;
+      if(HOR[n]) return {abierto:false,txt:"Cerrado · abre "+(i===1?"mañana":"el "+DIAS[n])+" a las "+hh(HOR[n][0])};
+    }
+    return {abierto:false,txt:"Cerrado"};
+  }
+  var now=new Date(), e=estado(now);
+  ["","2"].forEach(function(s){
+    $("estado-texto"+s).textContent=e.txt;
+    $("punto"+s).className="punto"+(e.abierto?"":" cerrado");
+  });
+  var fila=document.querySelector('#tabla-horarios tr[data-d="'+now.getDay()+'"]');
+  if(fila){fila.className="hoy";fila.querySelector("th").textContent+=" (hoy)";}
+
+  $("ciudad").addEventListener("change",function(){
+    var c=this.value, r=$("resp-ciudad"), l=$("resp-lat");
+    if(!c){r.textContent="Elegí tu ciudad y te decimos si llega.";return;}
+    var si=CUBRE.indexOf(c)>-1;
+    r.textContent=si?"Sí, llega a "+c+" por delivery propio.":"No llega a "+c+"; podés retirar en el local.";
+    l.textContent=r.textContent;
+  });
+
+  function marcados(sel){
+    return Array.prototype.map.call(document.querySelectorAll(sel+" input:checked"),function(i){return i.value;});
+  }
+  function lista(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
+  function pedido(){
+    var m=marcados("#lista-pedido"), txt;
+    if(m.length) txt="Hola, te encontré en Elegí Pyme. Quiero consultar por: "+m.join("; ")+".";
+    else txt="Hola, te encontré en Elegí Pyme. Quiero consultar por sus productos.";
+    $("mensaje").textContent=txt;
+    var href="https://wa.me/"+NUM+"?text="+encodeURIComponent(txt);
+    ["wa-pedido","wa-lat","wa-movil"].forEach(function(id){$(id).href=href;});
+  }
+  function p2p(){
+    var m=marcados(".busca"), txt;
+    if(m.length) txt="Hola Doña Rosa, te encontré en Elegí Pyme. Vi que buscás "+lista(m)+" y yo te lo puedo vender. ¿Hablamos?";
+    else txt="Hola Doña Rosa, te encontré en Elegí Pyme. Vi lo que buscás y te quiero ofrecer lo mío. ¿Hablamos?";
+    $("mensaje-p2p").textContent=txt;
+    $("wa-p2p").href="https://wa.me/"+NUM+"?text="+encodeURIComponent(txt);
+  }
+  document.getElementById("lista-pedido").addEventListener("change",pedido);
+  document.querySelector(".busca").addEventListener("change",p2p);
+  pedido();p2p();
+
+  $("copiar").addEventListener("click",function(){
+    var u="https://elegipyme.org/panificados-dona-rosa";
+    if(navigator.clipboard) navigator.clipboard.writeText(u).catch(function(){});
+    $("copiado").textContent="Link copiado. Pegalo donde quieras.";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Decisiones del dueño
+
+Lo que decidió el dueño y no se vuelve a discutir sin él. Una por línea de tabla, con fecha. Si una decisión cambia, no se borra: se marca "Reemplazada por D-0XX" y se agrega la nueva.
+
+## 2026-12-16 · Alta de pymes y ficha nueva
+
+Spec: `docs/superpowers/specs/2026-12-16-alta-de-pymes-design.md`.
+
+| # | Decisión | Por qué |
+|---|---|---|
+| D-001 | Puede cargarse **cualquier pyme paraguaya**, no solo socias de Asomipymes. Las socias llevan sello. | Más alcance; el objetivo es que crezca y llegue a la prensa. |
+| D-002 | El ángulo es **pyme a pyme primero, después el público general**. La ficha suma "Le vendo a", "Lo que busco" y factura. Reemplaza el ángulo "Directo a la pyme" de `REBRAND.md` como eje del producto (el copy actual sigue valiendo para el consumidor). | "Que nos ayudemos entre todos": que las pymes se compren entre ellas. |
+| D-003 | **Logo obligatorio**. Sin logo no se envía la ficha. | "Hasta con IA se puede hacer"; una ficha sin logo parece abandonada. |
+| D-004 | **Se arranca de cero**: no se migra el CSV de socios. Todas las fichas entran por el formulario. | Datos limpios y una sola fuente. |
+| D-005 | **Sin edición propia** al principio. El dueño edita cualquier ficha desde el panel desde el día uno. | Lanzar antes; la edición por link llega después. |
+| D-006 | Fotos de trabajos **recomendadas, no obligatorias** (mín. 2 para "Completa"). | Logo + fotos obligatorias suben mucho el abandono. |
+| D-007 | **Sin "logo con iniciales"** automático. El formulario ayuda con Canva, texto para IA y foto del cartel. | Vaciaría de sentido el logo obligatorio. |
+| D-008 | Se acepta **RUC o cédula**. | Que entre también quien recién empieza. |
+| D-009 | A igual relevancia en el buscador, **primero la ficha más completa**. Solo desempate. | Motiva a completar sin ranking público. |
+| D-010 | **No se promete plazo de revisión**: "La revisamos y te avisamos por WhatsApp". | El dueño aprueba solo y las altas van a llegar en olas. |
+| D-011 | **Dos marcas separadas**: "Socia de Asomipymes" (es socia) y "Verificada" (el dueño confirmó RUC/cédula y que existe; para cualquier pyme). | Que el sello de socia no prometa calidad. |
+| D-012 | **Todo en Cloudflare** (Pages, Functions, D1, R2, Turnstile, Access) + Resend para emails. Aprobación con panel propio y avisos. | Un solo proveedor, gratis, aguanta un pico de lanzamiento. |
+| D-013 | **Siembra silenciosa** antes del lanzamiento: formulario por invitación (socias primero) hasta ~200 fichas aprobadas. Recién ahí prensa. | Lanzar con pocas fichas mata la nota. |

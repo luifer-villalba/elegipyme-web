@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel del dueño · Elegí Pyme (maqueta)</title>
+<meta name="claude:search" content="Maqueta del panel privado donde el dueño revisa y aprueba las fichas que cargan las pymes: cola de solicitudes, chequeos de logo y celular, pedir corrección, aprobar con sello y avisos por email. Datos ficticios.">
+<link rel="stylesheet" href="maqueta.css">
+<style>
+  body { padding-bottom: 6rem; }
+  .cab { padding: 1.25rem 0 .5rem; }
+  .cab h1 { margin: .25rem 0 .25rem; font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+  .contadores { display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin: .75rem 0; padding: 0; list-style: none; }
+  .contadores li { padding: .625rem .75rem; }
+  .contadores .n { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+  .contadores .t { font-size: .875rem; color: var(--secundario); font-weight: 600; }
+  .pestanas { display: flex; gap: .25rem; border-bottom: 2px solid var(--borde); margin: .5rem 0 1rem; }
+  .pestana { min-height: var(--control); padding: 0 1rem; background: none; border: 0; border-bottom: 4px solid transparent;
+    margin-bottom: -2px; font: 700 1rem "Manrope", sans-serif; color: var(--secundario); cursor: pointer; }
+  .pestana[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--accion); }
+  .filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; border: 0; }
+  .filtros legend { padding: 0; }
+  .chip[aria-pressed="true"] { background: var(--texto); color: var(--superficie); border-color: var(--texto); }
+  button.chip { font: 600 1rem "Manrope", sans-serif; cursor: pointer; }
+  .cola { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .fila { display: grid; grid-template-columns: 3rem 1fr; gap: .25rem .75rem; align-items: start; width: 100%; text-align: left;
+    padding: .75rem; min-height: 4.5rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-lg);
+    font: inherit; color: inherit; cursor: pointer; }
+  .fila:hover { border-color: var(--borde-control); }
+  .fila.vieja { border: 2px solid var(--accion); }
+  .logo { width: 3rem; height: 3rem; border-radius: var(--r-md); display: grid; place-items: center; font-weight: 800; font-size: 1.25rem;
+    color: var(--superficie); flex: none; }
+  .l0 { background: var(--texto); } .l1 { background: var(--oliva); } .l2 { background: var(--accion-hover); }
+  .l3 { background: var(--whatsapp); } .l4 { background: var(--secundario); }
+  .fila .nombre { font-weight: 800; font-size: 1.0625rem; line-height: 1.25; }
+  .fila .sub { font-size: .875rem; color: var(--secundario); }
+  .hace { font-weight: 700; font-size: .875rem; color: var(--secundario); }
+  .vieja .hace { color: var(--accion); background: var(--resaltado); padding: 0 .375rem; border-radius: var(--r-sm); color: var(--texto); }
+  .chequeos { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .375rem; }
+  .ck { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .5rem; border-radius: var(--r-sm); font-size: .75rem;
+    font-weight: 700; border: 1px solid var(--borde-control); background: var(--superficie); color: var(--secundario); }
+  .ck.alerta { border: 2px solid var(--accion); color: var(--accion-hover); }
+  .estado { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0 .5rem; border-radius: var(--r-sm); font-size: .75rem;
+    font-weight: 800; background: var(--gris); color: var(--texto); }
+  .estado.pend { background: var(--texto); color: var(--superficie); }
+  .estado.pub { background: var(--whatsapp); color: var(--superficie); }
+  .nivel { font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--meta); }
+  .vacio { padding: 1.5rem; text-align: center; color: var(--secundario); }
+  .volver { margin-bottom: 1rem; }
+  .revision { display: grid; gap: 1rem; }
+  .ficha, .privado { padding: 1rem; }
+  .privado { background: var(--beige); border: 1px solid var(--borde); border-radius: var(--r-lg); }
+  .privado h2, .ficha h2 { margin: 0 0 .5rem; font-size: 1.125rem; font-weight: 800; }
+  .ficha .portada { height: 6rem; border-radius: var(--r-md); background: var(--texto); margin-bottom: .75rem; display: flex; align-items: flex-end; padding: .75rem; }
+  .ficha .portada .logo { width: 3.5rem; height: 3.5rem; border: 2px solid var(--superficie); }
+  .ficha h3 { margin: 0; font-size: 1.375rem; line-height: 1.2; font-weight: 800; }
+  .sellos { display: flex; gap: .375rem; flex-wrap: wrap; margin: .5rem 0; min-height: 1.5rem; }
+  .sello-socia, .sello-verif { font-size: .75rem; font-weight: 800; padding: .125rem .5rem; border-radius: var(--r-sm); }
+  .sello-socia { background: var(--sello); color: var(--superficie); }
+  .sello-verif { background: var(--oliva); color: var(--superficie); }
+  dl.datos { margin: 0; display: grid; gap: .625rem; }
+  dl.datos dt { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--meta); }
+  dl.datos dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .det { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+  .det li { padding: .625rem .75rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-md); font-size: .9375rem; }
+  .det li.alerta { border: 2px solid var(--accion); }
+  .det b { display: block; }
+  .acciones { display: grid; gap: .625rem; margin-top: 1rem; }
+  .acciones .boton { width: 100%; min-height: var(--control-grande); font-size: 1.0625rem; }
+  .verif { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem; background: var(--superficie); border: 1px solid var(--borde-control); border-radius: var(--r-md); }
+  .verif input, .motivos input { width: 1.5rem; height: 1.5rem; flex: none; margin-top: .125rem; accent-color: var(--accion); }
+  .verif label { font-weight: 700; }
+  .verif .ayuda { display: block; font-weight: 400; font-size: .875rem; color: var(--secundario); }
+  .peligro { color: var(--sello); border-color: var(--sello); }
+  .panel-extra { margin-top: 1rem; padding: 1rem; background: var(--superficie); border: 2px solid var(--borde-control); border-radius: var(--r-lg); }
+  .panel-extra h3 { margin: 0 0 .5rem; font-size: 1.0625rem; }
+  .motivos { border: 0; padding: 0; margin: 0 0 .75rem; display: grid; gap: .25rem; }
+  .motivos label { display: flex; gap: .75rem; align-items: center; min-height: var(--control); font-weight: 600; }
+  .vista-msg { white-space: pre-wrap; background: var(--gris); padding: .75rem; border-radius: var(--r-md); font-size: .9375rem; margin: .5rem 0 .75rem; }
+  .fila-botones { display: grid; gap: .5rem; }
+  .estado-pub { margin-top: 1rem; padding: .75rem; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); }
+  .toasts { position: fixed; left: .75rem; right: .75rem; bottom: .75rem; z-index: 60; display: grid; gap: .5rem; pointer-events: none; }
+  .toast { pointer-events: auto; background: var(--texto); color: var(--superficie); padding: .875rem 1rem; border-radius: var(--r-md); font-weight: 700; max-width: 36rem; }
+  .socias { margin-top: 2rem; padding: 1rem; }
+  .socias h2 { margin: 0 0 .25rem; font-size: 1.125rem; }
+  .socias ul { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .375rem; }
+  .socias li { padding: .5rem 0; border-bottom: 1px solid var(--borde); }
+  .correos { display: grid; gap: 1.25rem; }
+  .correo { background: var(--superficie); border: 1px solid var(--borde-control); border-radius: var(--r-lg); overflow: hidden; }
+  .correo header { padding: .75rem 1rem; background: var(--gris); font-size: .875rem; border-bottom: 1px solid var(--borde); }
+  .correo header b { font-weight: 800; }
+  .correo .cuerpo { padding: 1rem; max-width: 36rem; }
+  .correo .cuerpo p { margin: 0 0 .75rem; }
+  .correo .cuerpo ul { margin: 0 0 .75rem; padding-left: 1.25rem; }
+  .correo .cuerpo .btn-correo { display: inline-flex; align-items: center; min-height: var(--control); padding: 0 1rem; background: var(--accion); color: var(--superficie); font-weight: 700; border-radius: var(--r-md); text-decoration: none; }
+  .tipo { display: inline-block; margin-bottom: .5rem; }
+  .oculto { display: none !important; }
+  @media (min-width: 48rem) {
+    .contadores { grid-template-columns: repeat(4, 1fr); }
+    .fila { grid-template-columns: 3rem 1fr auto; }
+    .fila .lado { text-align: right; display: grid; gap: .25rem; justify-items: end; }
+    .revision { grid-template-columns: 1fr 1fr; align-items: start; }
+    .acciones.dos { grid-template-columns: 1fr 1fr; }
+    .correos { grid-template-columns: 1fr 1fr; align-items: start; }
+    .toasts { left: auto; right: 1rem; bottom: 1rem; }
+  }
+  @media (max-width: 47.99rem) { .fila .lado { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; grid-column: 2; } }
+</style>
+</head>
+<body>
+<nav class="nav-maqueta" aria-label="Pantallas de la maqueta">
+  <span class="marca-maqueta">Maqueta Elegí Pyme</span>
+  <a href="index.html">Inicio</a>
+  <a href="ficha.html">La ficha</a>
+  <a href="cargar.html">Cargar mi pyme</a>
+  <a href="admin.html" aria-current="page">Panel del dueño</a>
+</nav>
+
+<main class="contenedor">
+  <header class="cab">
+    <p class="volanta">Privado · /admin</p>
+    <h1>Panel del dueño</h1>
+    <p class="meta">Solo entrás vos (Cloudflare Access). Datos ficticios de la maqueta.</p>
+    <ul class="contadores" id="contadores" aria-label="Resumen de la cola"></ul>
+  </header>
+
+  <div class="pestanas" role="tablist" aria-label="Secciones del panel">
+    <button class="pestana" role="tab" id="t-cola" aria-controls="p-cola" aria-selected="true">Cola</button>
+    <button class="pestana" role="tab" id="t-avisos" aria-controls="p-avisos" aria-selected="false" tabindex="-1">Avisos</button>
+  </div>
+
+  <section id="p-cola" role="tabpanel" aria-labelledby="t-cola">
+    <div id="vista-lista">
+      <fieldset class="filtros" id="filtros"><legend class="solo-lectores">Filtrar por estado</legend></fieldset>
+      <ul class="cola" id="cola"></ul>
+      <section class="tarjeta socias" aria-labelledby="h-socias">
+        <h2 id="h-socias">Quieren ser socias</h2>
+        <p class="meta">Marcaron "quiero serlo". Mandáselas a Asomipymes para que las contacten.</p>
+        <ul id="lista-socias"></ul>
+        <button class="boton boton-secundario" id="exportar" type="button">Exportar para Asomipymes (CSV)</button>
+      </section>
+    </div>
+    <div id="vista-revision" class="oculto" tabindex="-1"></div>
+  </section>
+
+  <section id="p-avisos" role="tabpanel" aria-labelledby="t-avisos" class="oculto">
+    <p class="meta" style="margin-top:0">Los 4 emails que salen solos (Resend). Ninguno promete un plazo de revisión.</p>
+    <div class="correos" id="correos"></div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function () {
+  var ESTADOS = { recibida: 'Recibida', correccion: 'Pedí corrección', aprobada: 'Aprobada', pendiente: 'Pendiente de publicar', publicando: 'Publicando…', publicada: 'Publicada', rechazada: 'Rechazada' };
+  var MOTIVOS = ['El logo está borroso', 'La descripción es muy corta', 'Falta la ciudad', 'Las fotos no son propias', 'El WhatsApp no responde', 'Falta el rubro o está mal'];
+  var P = [
+    { id: 1, nombre: 'Panadería Doña Luisa', rubro: 'Panadería', ciudad: 'Luque', dias: 6, nivel: 'Lista', estado: 'recibida', ini: 'D', l: 0,
+      desc: 'Pan casero, chipa y mbejú todas las mañanas, con horno de barro. Pedidos para eventos.', quien: 'Luisa Benítez', cargo: 'Dueña', wa: '595981234567', ruc: '3.456.789-1', socia: 'si', via: 'Un grupo de WhatsApp',
+      ck: { dup: null, cel: true, logo: 'ok', socia: 'coincide' } },
+    { id: 2, nombre: 'Taller Mecánico Ramírez', rubro: 'Mecánica', ciudad: 'Encarnación', dias: 4, nivel: 'Completa', estado: 'recibida', ini: 'T', l: 4,
+      desc: 'Frenos, suspensión y diagnóstico por computadora. Atendemos autos y camionetas, con garantía escrita.', quien: 'Hugo Ramírez', cargo: 'Socio', wa: '595971998877', ruc: '80045123-4', socia: 'no', via: 'Facebook',
+      ck: { dup: null, cel: true, logo: 'chico', socia: null } },
+    { id: 3, nombre: 'Dulces Mirta Express', rubro: 'Dulces y repostería', ciudad: 'Asunción', dias: 3, nivel: 'Lista', estado: 'recibida', ini: 'M', l: 2,
+      desc: 'Tortas, alfajores y dulce de leche artesanal para cumpleaños y regalos de empresa.', quien: 'Carlos Giménez', cargo: 'Administrador', wa: '595982556677', ruc: '4.123.456-7', socia: 'quiero', via: 'Un cliente me contó',
+      ck: { dup: 'Mismo WhatsApp que "Dulces Mirta" (publicada)', cel: true, logo: 'ok', socia: 'revisar' } },
+    { id: 4, nombre: 'Librería y Papelería Guaraní', rubro: 'Librería', ciudad: 'Ciudad del Este', dias: 2, nivel: 'Destacable', estado: 'recibida', ini: 'G', l: 1,
+      desc: 'Útiles escolares, impresiones y encuadernados. Descuentos a colegios y envío a todo el Alto Paraná.', quien: 'Rosa Cabrera', cargo: 'Dueña', wa: '595985112233', ruc: '80098765-0', socia: 'si', via: 'Asomipymes',
+      ck: { dup: null, cel: true, logo: 'ok', socia: 'no coincide' } },
+    { id: 5, nombre: 'Ferretería El Tornillo', rubro: 'Ferretería', ciudad: 'Villarrica', dias: 1, nivel: 'Completa', estado: 'recibida', ini: 'E', l: 3,
+      desc: 'Herramientas, materiales de obra y pinturas. Entregamos en la ciudad sin costo desde Gs. 300.000.', quien: 'Néstor Villalba', cargo: 'Dueño', wa: '59521', ruc: '2.987.654-3', socia: 'quiero', via: 'Instagram',
+      ck: { dup: null, cel: false, logo: 'ok', socia: 'revisar' } },
+    { id: 6, nombre: 'Estudio Contable Acosta', rubro: 'Contabilidad', ciudad: 'San Lorenzo', dias: 5, nivel: 'Completa', estado: 'correccion', ini: 'A', l: 0,
+      desc: 'Liquidación de IVA e IRE, inscripción de empresas y asesoría para pymes que recién empiezan.', quien: 'Marta Acosta', cargo: 'Contadora', wa: '595991445566', ruc: '3.222.111-8', socia: 'no', via: 'Un grupo de WhatsApp',
+      ck: { dup: null, cel: true, logo: 'ok', socia: null } },
+    { id: 7, nombre: 'Artesanías Ñandutí Pilar', rubro: 'Artesanía', ciudad: 'Pilar', dias: 7, nivel: 'Destacable', estado: 'pendiente', ini: 'Ñ', l: 1,
+      desc: 'Ñandutí y ao po\'i hechos a mano por 12 artesanas. Vendemos por mayor y menor, con envío a todo el país.', quien: 'Elena Duarte', cargo: 'Presidenta', wa: '595986778899', ruc: '80011222-5', socia: 'si', via: 'La radio',
+      ck: { dup: null, cel: true, logo: 'ok', socia: 'coincide' } }
+  ];
+  P.forEach(function (p) { p.sello = false; p.verif = false; });
+  var filtro = 'todas', actual = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var NIVEL_TXT = { 'Lista': 'Nivel: Lista', 'Completa': 'Nivel: Completa', 'Destacable': 'Nivel: Destacable' };
+
+  function hace(d) { return d === 1 ? 'hace 1 día' : 'hace ' + d + ' días'; }
+  function waLink(tel, msg) { return 'https://wa.me/' + tel + '?text=' + encodeURIComponent(msg); }
+  function porId(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+
+  function toast(msg, ms) {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    $('toasts').appendChild(t);
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, ms || 5000);
+  }
+
+  function checks(p) {
+    var c = p.ck, out = [];
+    if (c.dup) out.push({ t: 'Duplicado posible', a: true });
+    out.push(c.cel ? { t: 'Celular válido' } : { t: 'Celular no válido', a: true });
+    out.push(c.logo === 'ok' ? { t: 'Logo nítido' } : { t: 'Logo chico', a: true });
+    if (c.socia) out.push({ t: 'Socia: ' + c.socia, a: c.socia !== 'coincide' });
+    return out;
+  }
+
+  function contadores() {
+    var n = function (e) { return P.filter(function (p) { return p.estado === e; }).length; };
+    var data = [['Recibidas', n('recibida')], ['Pedí corrección', n('correccion')], ['Aprobadas', n('aprobada') + n('publicada') + n('publicando')], ['Pendiente de publicar', n('pendiente')]];
+    $('contadores').innerHTML = data.map(function (d) { return '<li class="tarjeta"><span class="n">' + d[1] + '</span><span class="t">' + d[0] + '</span></li>'; }).join('');
+  }
+
+  function filtros() {
+    var op = [['todas', 'Todas'], ['recibida', 'Recibidas'], ['correccion', 'Pedí corrección'], ['aprobada', 'Aprobadas'], ['pendiente', 'Pendiente de publicar'], ['rechazada', 'Rechazadas']];
+    var f = $('filtros');
+    f.innerHTML = '<legend class="solo-lectores">Filtrar por estado</legend>' + op.map(function (o) {
+      return '<button type="button" class="chip" data-f="' + o[0] + '" aria-pressed="' + (filtro === o[0]) + '">' + o[1] + '</button>';
+    }).join('');
+  }
+
+  function coincide(p) {
+    if (filtro === 'todas') return true;
+    if (filtro === 'aprobada') return p.estado === 'aprobada' || p.estado === 'publicada' || p.estado === 'publicando';
+    return p.estado === filtro;
+  }
+
+  function cola() {
+    var lista = P.filter(coincide).sort(function (a, b) { return b.dias - a.dias; });
+    if (!lista.length) { $('cola').innerHTML = '<li class="tarjeta vacio">No hay solicitudes en este filtro.</li>'; return; }
+    $('cola').innerHTML = lista.map(function (p) {
+      var vieja = p.dias >= 4 && (p.estado === 'recibida' || p.estado === 'pendiente');
+      var cls = p.estado === 'publicada' ? 'estado pub' : (p.estado === 'pendiente' || p.estado === 'publicando') ? 'estado pend' : 'estado';
+      return '<li><button type="button" class="fila' + (vieja ? ' vieja' : '') + '" data-id="' + p.id + '" aria-label="Revisar ' + p.nombre + ', ' + hace(p.dias) + '">' +
+        '<span class="logo l' + p.l + '" aria-hidden="true">' + p.ini + '</span>' +
+        '<span><span class="nombre">' + p.nombre + '</span><br><span class="sub">' + p.rubro + ' · ' + p.ciudad + '</span>' +
+        '<span class="chequeos">' + checks(p).map(function (c) { return '<span class="ck' + (c.a ? ' alerta' : '') + '">' + c.t + '</span>'; }).join('') + '</span></span>' +
+        '<span class="lado"><span class="hace">' + hace(p.dias) + '</span><span class="nivel">' + NIVEL_TXT[p.nivel] + '</span><span class="' + cls + '">' + ESTADOS[p.estado] + '</span></span>' +
+        '</button></li>';
+    }).join('');
+  }
+
+  function socias() {
+    var s = P.filter(function (p) { return p.socia === 'quiero'; });
+    $('lista-socias').innerHTML = s.map(function (p) { return '<li><b>' + p.nombre + '</b><br><span class="meta">' + p.ciudad + ' · ' + p.quien + ' · +' + p.wa + '</span></li>'; }).join('');
+  }
+
+  function refrescar() { contadores(); filtros(); cola(); socias(); }
+
+  function sociaTxt(s) { return s === 'si' ? 'Sí, dice ser socia' : s === 'quiero' ? 'Quiere serlo' : 'No'; }
+
+  function revision(id) {
+    var p = porId(id); actual = p;
+    var det = '';
+    if (p.ck.dup) det += '<li class="alerta"><b>Duplicado posible</b>' + p.ck.dup + '. <a href="#" data-ver="dulces">Ver la ficha publicada</a></li>';
+    else det += '<li><b>Sin duplicados</b>No hay otra ficha con el mismo WhatsApp, RUC o un nombre parecido.</li>';
+    det += p.ck.cel ? '<li><b>Celular válido</b>+' + p.wa + ' tiene formato de celular paraguayo.</li>' : '<li class="alerta"><b>Celular no válido</b>+' + p.wa + ' no parece un celular (faltan dígitos).</li>';
+    det += p.ck.logo === 'ok' ? '<li><b>Logo nítido</b>800 × 800 px, se ve bien en pantalla y en el cartel.</li>' : '<li class="alerta"><b>Logo chico</b>180 × 180 px: puede verse pixelado en el cartel QR.</li>';
+    if (p.ck.socia) det += '<li' + (p.ck.socia !== 'coincide' ? ' class="alerta"' : '') + '><b>Padrón de Asomipymes: ' + p.ck.socia + '</b>' +
+      (p.ck.socia === 'coincide' ? 'El RUC/cédula figura en el padrón.' : p.ck.socia === 'no coincide' ? 'Dice ser socia, pero su RUC/cédula no figura. Preguntale antes de dar el sello.' : 'Hay un nombre parecido en el padrón; confirmalo a mano.') + '</li>';
+    var msgHola = 'Hola, soy de Elegí Pyme, recibimos la ficha de ' + p.nombre + '. ';
+    $('vista-revision').innerHTML =
+      '<button type="button" class="boton boton-secundario volver" id="volver">Volver a la cola</button>' +
+      '<div class="revision">' +
+      '<article class="tarjeta ficha" aria-labelledby="rv-t"><h2 id="rv-t">Así quedaría la ficha</h2>' +
+        '<div class="portada"><span class="logo l' + p.l + '" aria-hidden="true">' + p.ini + '</span></div>' +
+        '<h3>' + p.nombre + '</h3><div class="sellos" id="sellos" aria-live="polite"></div>' +
+        '<p class="meta" style="margin:.25rem 0">' + p.rubro + ' · ' + p.ciudad + ' · ' + NIVEL_TXT[p.nivel] + '</p>' +
+        '<p style="margin:.5rem 0 1rem">' + p.desc + '</p>' +
+        '<span class="boton boton-whatsapp" aria-hidden="true" style="pointer-events:none">Escribir por WhatsApp</span></article>' +
+      '<div><section class="privado" aria-labelledby="pv-t"><h2 id="pv-t">Privado: no se publica</h2>' +
+        '<dl class="datos"><div><dt>Quién cargó</dt><dd>' + p.quien + '</dd></div><div><dt>Cargo</dt><dd>' + p.cargo + '</dd></div>' +
+        '<div><dt>WhatsApp de contacto</dt><dd>+' + p.wa + '</dd></div><div><dt>RUC / cédula</dt><dd>' + p.ruc + '</dd></div>' +
+        '<div><dt>Socia de Asomipymes</dt><dd>' + sociaTxt(p.socia) + '</dd></div><div><dt>Cómo se enteró</dt><dd>' + p.via + '</dd></div></dl>' +
+        '<h3 style="margin:1rem 0 0;font-size:1rem">Chequeos</h3><ul class="det">' + det + '</ul></section>' +
+      '<div class="verif" style="margin-top:1rem"><input type="checkbox" id="verif"><label for="verif">Marcar como Verificada<span class="ayuda">Confirmaste el RUC o la cédula y que el negocio existe.</span></label></div>' +
+      '<div class="acciones">' +
+        '<button type="button" class="boton boton-principal" id="ap">Aprobar</button>' +
+        '<button type="button" class="boton boton-secundario" id="ap-socia">Aprobar con sello de socia</button>' +
+        '<div class="acciones dos" style="margin:0">' +
+          '<button type="button" class="boton boton-secundario" id="pc" aria-expanded="false" aria-controls="panel-pc">Pedir corrección</button>' +
+          '<button type="button" class="boton boton-secundario peligro" id="rz" aria-expanded="false" aria-controls="panel-rz">Rechazar</button></div>' +
+        '<div class="acciones dos" style="margin:0">' +
+          '<a class="boton boton-whatsapp" id="esc" target="_blank" rel="noopener" href="' + waLink(p.wa, msgHola) + '">Escribirle</a>' +
+          '<button type="button" class="boton boton-secundario" id="ed">Editar ficha</button></div>' +
+      '</div>' +
+      '<div id="panel-pc" class="panel-extra oculto"></div><div id="panel-rz" class="panel-extra oculto"></div>' +
+      '<div id="est-pub" class="estado-pub oculto" aria-live="polite"></div></div></div>';
+    $('vista-lista').classList.add('oculto');
+    $('vista-revision').classList.remove('oculto');
+    pintarSellos(); pintarEstadoPub();
+    $('vista-revision').focus(); window.scrollTo(0, 0);
+  }
+
+  function pintarSellos() {
+    var p = actual, h = '';
+    if (p.sello) h += '<span class="sello-socia">Socia de Asomipymes</span>';
+    if (p.verif) h += '<span class="sello-verif">Verificada</span>';
+    $('sellos').innerHTML = h;
+  }
+
+  function pintarEstadoPub() {
+    var p = actual, e = $('est-pub'), c = ['aprobada', 'publicando', 'pendiente', 'publicada', 'correccion', 'rechazada'].indexOf(p.estado) > -1;
+    $('ap').disabled = $('ap-socia').disabled = ['publicando', 'publicada'].indexOf(p.estado) > -1;
+    if (!c) { e.classList.add('oculto'); return; }
+    e.classList.remove('oculto');
+    if (p.estado === 'publicando') e.innerHTML = '<b>Publicando…</b> unos 2 minutos.';
+    else if (p.estado === 'publicada') e.innerHTML = '<b>Publicada.</b> Ya está en el sitio y se le avisó a la pyme.';
+    else if (p.estado === 'pendiente') e.innerHTML = '<b>Pendiente de publicar.</b> Quedó aprobada, pero el sitio no se actualizó (falló el aviso al servidor).<br><br><button type="button" class="boton boton-principal" id="reint">Reintentar</button>';
+    else if (p.estado === 'correccion') e.innerHTML = '<b>Pedí corrección.</b> Esperando que la pyme la mande de nuevo.';
+    else if (p.estado === 'rechazada') e.innerHTML = '<b>Rechazada.</b> No se publica.';
+    else e.innerHTML = '<b>Aprobada.</b>';
+  }
+
+  function publicar(p, conSello) {
+    p.verif = $('verif') ? $('verif').checked : p.verif;
+    if (conSello) p.sello = true;
+    p.estado = 'publicando'; refrescar(); if (actual === p) { pintarSellos(); pintarEstadoPub(); }
+    toast('Aprobada. Publicando… (unos 2 minutos)');
+    setTimeout(function () {
+      p.estado = 'publicada'; refrescar(); if (actual === p) pintarEstadoPub();
+      toast(p.nombre + ': Publicada.');
+    }, 2500);
+  }
+
+  function pedirCorreccion() {
+    var p = actual, d = $('panel-pc');
+    d.innerHTML = '<h3>Pedir corrección</h3><fieldset class="motivos"><legend class="meta" style="margin-bottom:.25rem">Motivos</legend>' +
+      MOTIVOS.map(function (m, i) { return '<label><input type="checkbox" class="mot" value="' + m + '"> ' + m + '</label>'; }).join('') + '</fieldset>' +
+      '<label for="nota" style="font-weight:700">Nota para la pyme (opcional)</label>' +
+      '<textarea class="campo" id="nota" rows="3" style="margin:.25rem 0 .75rem"></textarea>' +
+      '<p class="meta" style="margin:0">Así le llega:</p><div class="vista-msg" id="vmsg"></div>' +
+      '<div class="fila-botones"><button type="button" class="boton boton-principal" id="enviar-pc">Mandar por email</button>' +
+      '<a class="boton boton-whatsapp" id="pc-wa" target="_blank" rel="noopener" href="#">Mandar también por WhatsApp</a></div>';
+    function armar() {
+      var ms = Array.prototype.map.call(d.querySelectorAll('.mot:checked'), function (i) { return '- ' + i.value; });
+      var nota = $('nota').value.trim();
+      var m = 'Hola ' + p.quien.split(' ')[0] + ', gracias por cargar ' + p.nombre + ' en Elegí Pyme. Para publicarla necesitamos que ajustes:\n' +
+        (ms.length ? ms.join('\n') : '- (elegí al menos un motivo)') + (nota ? '\n\n' + nota : '') + '\n\nCuando lo tengas, volvé a mandarla desde el mismo link.';
+      $('vmsg').textContent = m; $('pc-wa').href = waLink(p.wa, m); return ms.length;
+    }
+    d.addEventListener('input', armar); d.addEventListener('change', armar); armar();
+    $('enviar-pc').addEventListener('click', function () {
+      if (!armar()) { toast('Elegí al menos un motivo.'); return; }
+      p.estado = 'correccion'; refrescar(); pintarEstadoPub(); d.classList.add('oculto'); $('pc').setAttribute('aria-expanded', 'false');
+      toast('Corrección enviada por email a ' + p.nombre + '.');
+    });
+  }
+
+  function rechazar() {
+    var p = actual, d = $('panel-rz');
+    d.innerHTML = '<h3>¿Rechazar ' + p.nombre + '?</h3><p style="margin:0 0 .75rem">No se publica y se le avisa a la pyme. Podés cambiarlo después.</p>' +
+      '<div class="fila-botones"><button type="button" class="boton boton-secundario peligro" id="rz-si">Sí, rechazar</button>' +
+      '<button type="button" class="boton boton-secundario" id="rz-no">No, volver</button></div>';
+    $('rz-si').addEventListener('click', function () { p.estado = 'rechazada'; refrescar(); pintarEstadoPub(); d.classList.add('oculto'); $('rz').setAttribute('aria-expanded', 'false'); toast('Rechazada.'); });
+    $('rz-no').addEventListener('click', function () { d.classList.add('oculto'); $('rz').setAttribute('aria-expanded', 'false'); $('rz').focus(); });
+  }
+
+  function alternar(idBtn, idPanel, fn) {
+    var b = $(idBtn), d = $(idPanel), abre = d.classList.contains('oculto');
+    ['panel-pc', 'panel-rz'].forEach(function (x) { $(x).classList.add('oculto'); });
+    $('pc').setAttribute('aria-expanded', 'false'); $('rz').setAttribute('aria-expanded', 'false');
+    if (abre) { fn(); d.classList.remove('oculto'); b.setAttribute('aria-expanded', 'true'); var f = d.querySelector('input,button'); if (f) f.focus(); }
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var chip = t.closest && t.closest('[data-f]'); if (chip) { filtro = chip.getAttribute('data-f'); refrescar(); var n = document.querySelector('[data-f="' + filtro + '"]'); if (n) n.focus(); return; }
+    var fila = t.closest && t.closest('.fila'); if (fila) { revision(+fila.getAttribute('data-id')); return; }
+    var id = t.id;
+    if (id === 'volver') { $('vista-revision').classList.add('oculto'); $('vista-lista').classList.remove('oculto'); actual = null; refrescar(); window.scrollTo(0, 0); }
+    else if (id === 'ap') publicar(actual, false);
+    else if (id === 'ap-socia') publicar(actual, true);
+    else if (id === 'pc') alternar('pc', 'panel-pc', pedirCorreccion);
+    else if (id === 'rz') alternar('rz', 'panel-rz', rechazar);
+    else if (id === 'ed') toast('Acá se abriría el editor de la ficha (no está en esta maqueta).');
+    else if (id === 'reint') { toast('Reintentando…'); publicar(actual, false); }
+    else if (id === 'exportar') exportar();
+    else if (t.getAttribute && t.getAttribute('data-ver')) { e.preventDefault(); toast('Se abriría la ficha publicada de Dulces Mirta.'); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'verif' && actual) { actual.verif = e.target.checked; pintarSellos(); }
+  });
+
+  function exportar() {
+    var s = P.filter(function (p) { return p.socia === 'quiero'; });
+    var rows = [['Pyme', 'Ciudad', 'Contacto', 'WhatsApp', 'RUC o cédula']].concat(s.map(function (p) { return [p.nombre, p.ciudad, p.quien, '+' + p.wa, p.ruc]; }));
+    var csv = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'quieren-ser-socias.csv'; document.body.appendChild(a); a.click(); a.remove();
+    toast('Exportadas ' + s.length + ' pymes en CSV.');
+  }
+
+  /* Pestañas */
+  function pestana(cual) {
+    var cola = cual === 'cola';
+    $('t-cola').setAttribute('aria-selected', cola); $('t-avisos').setAttribute('aria-selected', !cola);
+    $('t-cola').tabIndex = cola ? 0 : -1; $('t-avisos').tabIndex = cola ? -1 : 0;
+    $('p-cola').classList.toggle('oculto', !cola); $('p-avisos').classList.toggle('oculto', cola);
+  }
+  $('t-cola').addEventListener('click', function () { pestana('cola'); });
+  $('t-avisos').addEventListener('click', function () { pestana('avisos'); });
+  document.querySelector('[role=tablist]').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var c = e.key === 'ArrowLeft' ? 'cola' : 'avisos'; pestana(c); $('t-' + c).focus(); }
+  });
+
+  /* Avisos */
+  function avisos() {
+    var p = P[0];
+    var c = function (tipo, de, para, asu, cuerpo) {
+      return '<article class="correo"><header><span class="estado tipo">' + tipo + '</span><br><b>De:</b> ' + de + '<br><b>Para:</b> ' + para + '<br><b>Asunto:</b> ' + asu + '</header><div class="cuerpo">' + cuerpo + '</div></article>';
+    };
+    var de = 'Elegí Pyme &lt;avisos@elegipyme.example&gt;';
+    $('correos').innerHTML =
+      c('Solicitud nueva · al dueño', de, 'vos', 'Nueva pyme para revisar: Taller Mecánico Ramírez',
+        '<p><b>Taller Mecánico Ramírez</b><br>Mecánica · Encarnación · Nivel: Completa</p><ul><li>Duplicado: sin coincidencias</li><li>Celular válido</li><li>Logo chico</li><li>Socia: sin dato</li></ul><a class="btn-correo" href="#">Revisar la solicitud</a>') +
+      c('Recibida · a la pyme', de, 'hugo@ejemplo.com.py', 'Recibimos la ficha de Taller Mecánico Ramírez',
+        '<p>Hola Hugo, recibimos la ficha de Taller Mecánico Ramírez. Gracias por sumarte.</p><p>Esto fue lo que mandaste:</p><ul><li>Rubro: Mecánica</li><li>Ciudad: Encarnación</li><li>WhatsApp: +595 971 998 877</li></ul><p><b>Qué sigue:</b> la revisamos a mano y te escribimos por este medio. No hace falta que hagas nada más.</p><p class="meta">Si algo está mal, respondé este email.</p>') +
+      c('Corrección · a la pyme', de, 'marta@ejemplo.com.py', 'Ajustes para publicar Estudio Contable Acosta',
+        '<p>Hola Marta, para publicar Estudio Contable Acosta necesitamos que ajustes:</p><ul><li>La descripción es muy corta</li><li>El logo está borroso</li></ul><p>Cuando lo tengas, volvé a mandarla desde el mismo link.</p><a class="btn-correo" href="#">Corregir mi ficha</a><p class="meta" style="margin-top:.75rem">El email que te llega a vos trae además el link de WhatsApp ya armado.</p>') +
+      c('Aprobada · a la pyme', de, 'luisa@ejemplo.com.py', 'Ya está publicada Panadería Doña Luisa',
+        '<p>Hola Luisa, tu ficha ya está en Elegí Pyme.</p><p><a href="#">elegipyme.example/panaderia-dona-luisa</a></p><p><b>Tu kit para compartir:</b></p><ul><li><a href="#">Cartel con QR (PDF para imprimir)</a></li><li><a href="#">Imagen para estado de WhatsApp e Instagram</a></li></ul><p><b>Te faltó:</b> fotos y horarios. Con eso tu ficha se ve más completa.</p><a class="btn-correo" href="#">Ver mi ficha</a>');
+  }
+
+  avisos(); refrescar();
+})();
+</script>
+</body>
+</html>

@@ -30,6 +30,13 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **QR impresos**: no cambies cómo se arma un slug sin pensar en los carteles ya impresos. Si un slug tiene que cambiar, usá la columna Slug o `src/data/redirecciones.json`.
 - **Colores nuevos**: primero en `tokens.css` (y en `colores.ts` si lo usa Satori o el QR), después en el código. Para un rubro nuevo, ver README.
 
+## Rumbo y decisiones
+
+- `ROADMAP.md`: fases y tickets `EP-`. Se actualiza al cerrar cada ticket.
+- `docs/decisiones.md`: decisiones del dueño (D-0XX), con fecha. No se contradicen sin él; si cambian, se marca "Reemplazada por".
+- `docs/superpowers/specs/` y `plans/`: diseño y planes. Nada se implementa sin plan aprobado.
+- `design-audit/maquetas/`: maquetas navegables (no se importan desde `src/`).
+
 ## Dónde está cada cosa
 
 - `src/config.ts`: variables de entorno (se leen solo ahí) y constantes.

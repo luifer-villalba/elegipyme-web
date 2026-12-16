@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta · Elegí Pyme: la red de pymes</title>
+<meta name="claude:search" content="Maqueta navegable de un directorio de pymes paraguayas que se compran entre ellas. Portada con el recorrido: la ficha de una empresa, el formulario para cargarla y el panel donde el dueño aprueba. Diseño sobrio en papel claro con acentos terracota.">
+<link rel="stylesheet" href="maqueta.css">
+<style>
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.05; font-weight: 800; margin: .75rem 0 1rem; letter-spacing: -.02em; max-width: 18ch; }
+  .hero p { font-size: 1.125rem; max-width: 40rem; margin: 0 0 1.5rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  section { padding: 3rem 0; }
+  h2 { font-size: 1.875rem; line-height: 1.15; font-weight: 800; margin: .5rem 0 1rem; letter-spacing: -.01em; }
+  .grilla { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .pantalla { padding: 1.5rem; display: flex; flex-direction: column; gap: .75rem; text-decoration: none; }
+  .pantalla:hover { border-color: var(--borde-control); }
+  .pantalla h3 { margin: 0; font-size: 1.25rem; font-weight: 800; }
+  .pantalla p { margin: 0; color: var(--secundario); }
+  .pantalla .ir { margin-top: auto; font-weight: 700; color: var(--accion); }
+  .numero { font-size: 2.25rem; font-weight: 800; color: var(--accion); line-height: 1; }
+  .flujo { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); counter-reset: paso; }
+  .flujo li { list-style: none; padding: 1.25rem; }
+  .flujo li::before { counter-increment: paso; content: counter(paso); display: inline-flex; width: 2rem; height: 2rem; align-items: center; justify-content: center;
+    border-radius: 9999px; background: var(--texto); color: var(--superficie); font-weight: 800; margin-bottom: .5rem; }
+  .flujo strong { display: block; font-size: 1.0625rem; }
+  .flujo span { color: var(--secundario); }
+  .decis { display: grid; gap: .5rem; padding: 0; }
+  .decis li { list-style: none; padding: .75rem 1rem; display: flex; gap: .75rem; align-items: baseline; }
+  .decis b { color: var(--accion); font-size: .875rem; min-width: 3.5rem; }
+  .fases { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); padding: 0; }
+  .fases li { list-style: none; padding: 1rem; }
+  .fases .n { font-weight: 800; color: var(--meta); font-size: .875rem; }
+  .fases strong { display: block; margin: .25rem 0; }
+  .fases span { color: var(--secundario); font-size: .875rem; }
+  .fases .lanz { background: var(--texto); color: var(--superficie); border-color: var(--texto); }
+  .fases .lanz span, .fases .lanz .n { color: var(--sobre-oscuro-suave); }
+  footer { padding: 2rem 0 3rem; }
+</style>
+</head>
+<body>
+<nav class="nav-maqueta" aria-label="Pantallas de la maqueta">
+  <span class="marca-maqueta">Maqueta Elegí Pyme</span>
+  <a href="index.html" aria-current="page">Inicio</a>
+  <a href="ficha.html">La ficha</a>
+  <a href="cargar.html">Cargar mi pyme</a>
+  <a href="admin.html">Panel del dueño</a>
+</nav>
+
+<header class="banda-oscura hero">
+  <div class="contenedor">
+    <span class="volanta">Maqueta · 16 de diciembre de 2026</span>
+    <h1>Las pymes de Paraguay, comprándose entre ellas.</h1>
+    <p class="suave">Elegí Pyme deja de ser una lista de socios y pasa a ser la red donde una pyme encuentra a su proveedor, a su cliente y a su aliado. Cualquier pyme se carga sola; nada se publica sin aprobación.</p>
+    <div class="acciones">
+      <a class="boton boton-principal boton-grande" href="ficha.html">Ver la ficha nueva</a>
+      <a class="boton boton-secundario boton-grande" href="cargar.html">Probar el alta</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="contenedor">
+      <span class="volanta">Las tres pantallas</span>
+      <h2>Recorrela en este orden</h2>
+      <div class="grilla">
+        <a class="tarjeta pantalla" href="ficha.html">
+          <span class="numero">1</span>
+          <h3>La ficha genial</h3>
+          <p>A dónde llega cada pyme: abierto ahora, llega a tu ciudad, el pedido ya escrito para WhatsApp y el bloque pyme a pyme con lo que vende y lo que busca.</p>
+          <span class="ir">Abrir la ficha</span>
+        </a>
+        <a class="tarjeta pantalla" href="cargar.html">
+          <span class="numero">2</span>
+          <h3>Cargar mi pyme</h3>
+          <p>Seis pasos para alguien de 70 años con computadora. La ficha se arma al lado mientras escribe. Taller de logo incluido: sin logo no se entra.</p>
+          <span class="ir">Probar el formulario</span>
+        </a>
+        <a class="tarjeta pantalla" href="admin.html">
+          <span class="numero">3</span>
+          <h3>Panel del dueño</h3>
+          <p>La cola con chequeos automáticos, la ficha tal como va a quedar y aprobar en un toque desde el celular. Los avisos por email, también.</p>
+          <span class="ir">Abrir el panel</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--superficie); border-block: 1px solid var(--borde);">
+    <div class="contenedor">
+      <span class="volanta">Cómo funciona</span>
+      <h2>De la pyme a la red, en cuatro pasos</h2>
+      <ol class="flujo" style="padding:0">
+        <li class="tarjeta"><strong>La pyme se carga</strong><span>Formulario con captcha invisible, logo obligatorio y borrador que se guarda solo.</span></li>
+        <li class="tarjeta"><strong>Chequeos automáticos</strong><span>Duplicados, celular válido, logo nítido, cruce con el padrón de socias.</span></li>
+        <li class="tarjeta"><strong>Aprobás vos</strong><span>Con la ficha a la vista. Aprobar, pedir corrección o rechazar, desde el celular.</span></li>
+        <li class="tarjeta"><strong>Publicada y con kit</strong><span>En unos minutos está en línea, con cartel QR e imagen para compartir.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <span class="volanta">Lo que decidiste hoy</span>
+      <h2>Decisiones que guían la maqueta</h2>
+      <ul class="decis">
+        <li class="tarjeta"><b>D-001</b><span>Entra cualquier pyme paraguaya; las socias llevan sello.</span></li>
+        <li class="tarjeta"><b>D-002</b><span>Pyme a pyme primero, después el público general.</span></li>
+        <li class="tarjeta"><b>D-003</b><span>Logo obligatorio, sin logo automático de iniciales.</span></li>
+        <li class="tarjeta"><b>D-004</b><span>Se arranca de cero, sin migrar el CSV.</span></li>
+        <li class="tarjeta"><b>D-010</b><span>No se promete plazo de revisión.</span></li>
+        <li class="tarjeta"><b>D-011</b><span>Dos marcas: "Socia de Asomipymes" y "Verificada".</span></li>
+      </ul>
+      <p class="meta">Todas, con el porqué, en <code>docs/decisiones.md</code>.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="contenedor">
+      <span class="volanta">El camino</span>
+      <h2>Fases hasta la prensa</h2>
+      <ol class="fases">
+        <li class="tarjeta"><span class="n">Fase 0</span><strong>Cimientos</strong><span>Base de datos, imágenes, esquema único.</span></li>
+        <li class="tarjeta"><span class="n">Fase 1</span><strong>Alta y panel</strong><span>Entran las primeras fichas reales.</span></li>
+        <li class="tarjeta"><span class="n">Fase 2</span><strong>La ficha genial</strong><span>Una ficha que den ganas de compartir.</span></li>
+        <li class="tarjeta"><span class="n">Fase 3</span><strong>Siembra silenciosa</strong><span>Por invitación, hasta ~200 fichas.</span></li>
+        <li class="tarjeta"><span class="n">Fase 4</span><strong>Red pyme a pyme</strong><span>Quién vende lo que otra busca.</span></li>
+        <li class="tarjeta lanz"><span class="n">Fase 5</span><strong>Lanzamiento</strong><span>Contador real, página de prensa, campaña.</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenedor meta">Maqueta de diseño con datos de ejemplo. Ninguna pyme ni persona que aparece acá es real.</div>
+</footer>
+</body>
+</html>
