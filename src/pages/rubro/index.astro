@@ -1,5 +1,7 @@
 ---
-import Icono from '../../components/Icono.astro'
+import Encabezado from '../../components/Encabezado.astro'
+import Migas from '../../components/Migas.astro'
+import TileRubro from '../../components/TileRubro.astro'
 import Base from '../../layouts/Base.astro'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
 
@@ -7,18 +9,14 @@ const rubros = rubrosConSocios(await todosLosSocios())
 ---
 
 <Base titulo="Rubros" descripcion="Todos los rubros de las pymes socias de Asomipymes. Elegí uno y escribile directo a la que te sirve.">
-  <div class="contenedor mt-8">
-    <h1 class="text-3xl font-extrabold tracking-tight md:text-4xl">Todos los rubros</h1>
-    <p class="mt-2 text-secundario">Elegí uno y mirá qué pymes lo hacen.</p>
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="contenedor seccion pb-0">
+    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Rubros' }]} />
+    <Encabezado nivel="h1" clase="mt-3" titulo="Todos" fuerte="los rubros." bajada="Elegí uno y mirá qué pymes lo hacen." />
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
       {
         rubros.map((r) => (
           <li>
-            <a href={`/rubro/${r.slug}`} class="tarjeta flex min-h-16 items-center gap-3 p-4 hover:bg-beige">
-              <Icono paths={r.icono} tamano={28} clase="text-accion" />
-              <span class="flex-1 font-bold leading-tight">{r.nombre}</span>
-              <span class="text-sm text-meta">{r.cantidad === 1 ? '1 pyme' : `${r.cantidad} pymes`}</span>
-            </a>
+            <TileRubro rubro={r} nombre={r.nombre} detalle={r.cantidad === 1 ? '1 pyme' : `${r.cantidad} pymes`} />
           </li>
         ))
       }

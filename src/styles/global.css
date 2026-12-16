@@ -253,7 +253,8 @@
     background: var(--color-texto);
     color: var(--color-sobre-color);
   }
-  .banda-oscura :focus-visible {
+  .banda-oscura :focus-visible,
+  .sobre-rubro :focus-visible {
     outline-color: var(--color-sobre-color);
   }
   .banda-oscura .suave {

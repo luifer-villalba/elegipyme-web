@@ -1,0 +1,31 @@
+# Lo que el sitio puede afirmar
+
+Si un texto, una franja o un JSON-LD dice algo que no está acá, no se publica.
+Para sumar un hecho, primero va acá con su fuente.
+
+## Confirmados
+
+| Hecho | Dónde se ve | Fuente |
+|---|---|---|
+| Los socios son empresas socias de Asomipymes | Sello, volanta del inicio, franja de hechos | La planilla de socios de Asomipymes |
+| Se le escribe a la pyme directo por WhatsApp, sin intermediarios | Hero, pasos, franja de hechos | El botón abre `wa.me/<número del socio>` |
+| No hace falta registrarse | Pasos, franja de hechos | El sitio no tiene cuentas |
+| El mensaje llega con "Hola, te encontré en Elegí Pyme" | `/sumate` | `MENSAJE_WHATSAPP` en `src/config.ts` |
+| La ficha es gratis para los socios | Llamado a socios, `/sumate` | Texto original del sitio |
+| Link corto, QR y cartel A5 para imprimir | `/sumate`, ficha | `/[slug]`, `/[slug]/qr.*`, `/[slug]/cartel` |
+| El buscador entiende sinónimos y sugiere si le errás a una letra | Pasos, `/sumate` | `src/lib/busqueda/motor.ts`, `sinonimos.json` |
+| Cantidad de socios y de pymes por rubro | Volanta del inicio, rubros | Se cuenta en el build |
+
+## A confirmar (no se publica)
+
+- Plazo entre el formulario y la ficha publicada.
+- Dónde se publica un pedido y quién lo ve.
+- Qué verifica Asomipymes de un socio (RUC al día, local real, etc.).
+- Mensajes recibidos vía Elegí Pyme o testimonios de socios.
+- Los términos más buscados (hoy "Probá con" es una lista fija).
+
+## No usar
+
+- "Verificado", "garantizado", "confiable" o "recomendado": nada lo respalda.
+- "Lo más buscado" mientras la lista no salga de la analítica.
+- "Sin comisión": no está confirmado cómo trabaja cada socio.
