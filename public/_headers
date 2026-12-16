@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/*/contacto.vcf
+  Content-Type: text/vcard; charset=utf-8
+
+/portadas/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/indice-busqueda.json
+  Cache-Control: public, max-age=600

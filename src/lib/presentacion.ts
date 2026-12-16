@@ -1,0 +1,52 @@
+/** Cómo se muestra un socio: textos derivados, links y rutas. Sin relleno: si no hay dato, undefined. */
+import { SITE_HOST, SITE_URL } from '../config'
+import { rubroPorSlug } from '../data/rubros'
+import type { Socio } from './socio'
+
+/** "Actividad" de la portada y de las tarjetas: especialidad, o el primer servicio. */
+export function actividad(s: Socio): string | undefined {
+  return s.especialidad ?? s.servicios[0]
+}
+
+/** "Rubro · Ciudad", sin separadores sueltos si falta uno. */
+export function rubroYCiudad(s: Pick<Socio, 'rubro' | 'ciudad'>): string {
+  return [rubroPorSlug(s.rubro).nombre, s.ciudad].filter(Boolean).join(' · ')
+}
+
+/** "Ciudad · Barrio", o undefined. */
+export function ubicacion(s: Socio): string | undefined {
+  const partes = [s.ciudad, s.barrio].filter(Boolean)
+  return partes.length > 0 ? partes.join(' · ') : undefined
+}
+
+export function urlMaps(s: Socio): string | undefined {
+  if (!s.ciudad) return undefined
+  const q = [s.nombre, s.barrio, s.ciudad, 'Paraguay'].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+}
+
+export const rutaFicha = (slug: string) => `/${slug}`
+export const urlFicha = (slug: string) => `${SITE_URL}/${slug}`
+/** Link corto tal como se muestra y se copia: elegipyme.org/slug */
+export const linkCorto = (slug: string) => `${SITE_HOST}/${slug}`
+
+/** Los avatares de iniciales alternan terracota, oliva y gris, de forma estable por slug. */
+export function claseAvatar(slug: string): string {
+  let h = 0
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return ['bg-accion text-sobre-color', 'bg-oliva text-sobre-color', 'bg-gris text-texto'][h % 3]
+}
+
+export function aniosTexto(n: number | undefined): string | undefined {
+  if (!n) return undefined
+  return n === 1 ? '1 año de trayectoria' : `${n} años de trayectoria`
+}
+
+/** Dominio legible de una URL: "www.equipa.com.py/" → "equipa.com.py". */
+export function dominio(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
+  }
+}

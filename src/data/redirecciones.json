@@ -1,0 +1,4 @@
+{
+  "_ayuda": "Slug viejo → slug nuevo. Cuando un socio cambia de nombre (y de slug), agregá acá el viejo para que su QR impreso siga funcionando. Si te olvidás, el build redirige el viejo a una búsqueda con su nombre y lo avisa.",
+  "redirecciones": {}
+}

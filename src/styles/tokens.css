@@ -1,0 +1,72 @@
+/*
+ * Tokens de Elegí Pyme. Único lugar del CSS donde se escribe un color.
+ * La paleta de Tailwind está anulada: solo existe lo que se declara acá.
+ * Los pares texto/fondo los controla scripts/check-contrast.mjs (AA).
+ */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Superficies */
+  --color-papel: #F5F3EE;
+  --color-superficie: #FFFFFF;
+  --color-gris: #ECE9E2;
+  --color-beige: #F1ECE2;
+
+  /* Texto */
+  --color-texto: #1C1F23;
+  --color-secundario: #4A4F55;
+  --color-meta: #61666C;
+
+  /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, blanco y gris. */
+  --color-borde: #DDD8CE;
+  --color-borde-control: #8A8377;
+
+  /* Acción principal: terracota con texto blanco */
+  --color-accion: #BB4826;
+  --color-accion-hover: #9E3C1F;
+  --color-sobre-color: var(--color-superficie);
+
+  /* WhatsApp */
+  --color-whatsapp: #1E6B47;
+  --color-whatsapp-hover: #175538;
+
+  /* Rojo de marca: SOLO el logo de Elegí Pyme y el borde del sello "Socio Asomipymes" */
+  --color-marca: #E30613;
+  --color-sello: #B0040E;
+
+  /* Resaltado de búsqueda */
+  --color-resaltado: #FFE58A;
+
+  /* Avatares de iniciales: terracota, oliva y gris (con texto oscuro) */
+  --color-oliva: #5C6B4E;
+
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Escala tipográfica: nada por debajo de 12 px */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 1.12;
+
+  /* Alto mínimo de un control táctil */
+  --spacing-control: 2.75rem;
+}

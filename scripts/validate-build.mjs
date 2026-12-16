@@ -1,0 +1,163 @@
+// Validación del sitio ya compilado (dist/). Corre en CI y conviene correrla
+// también en el deploy de Cloudflare: si falla, queda publicado el sitio anterior.
+//
+// Controla:
+// - Links internos: todo href/src que empieza con / existe en dist/ o en _redirects.
+// - Fichas sin campos vacíos visibles: nada de "—", "Sin datos", "undefined",
+//   elementos vacíos ni links a medio armar.
+// - Slugs únicos y ninguno reservado.
+// - Un solo canonical por página, JSON-LD válido y LocalBusiness completo en
+//   cada ficha, og:image que existe.
+// - /build-info.json con commit y fecha.
+//
+// Uso: node scripts/validate-build.mjs
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+if (!existsSync(dist)) {
+  console.error('No existe dist/: corré pnpm build antes.')
+  process.exit(1)
+}
+
+const errores = []
+const error = (msg) => errores.push(msg)
+
+function html(dir) {
+  return readdirSync(dir).flatMap((nombre) => {
+    const ruta = join(dir, nombre)
+    if (statSync(ruta).isDirectory()) return html(ruta)
+    return nombre.endsWith('.html') ? [ruta] : []
+  })
+}
+
+const paginas = html(dist)
+const rel = (ruta) => `/${relative(dist, ruta).split('\\').join('/')}`
+
+// ---------- Slugs ----------
+const socios = JSON.parse(readFileSync(join(dist, 'slugs.json'), 'utf8'))
+const slugs = socios.map((s) => s.slug)
+const repetidos = slugs.filter((s, i) => slugs.indexOf(s) !== i)
+if (repetidos.length > 0) error(`Slugs repetidos: ${[...new Set(repetidos)].join(', ')}`)
+const config = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8')
+const reservados = [...(config.match(/SLUGS_RESERVADOS = \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(
+  (m) => m[1]
+)
+if (reservados.length === 0) error('No se pudo leer SLUGS_RESERVADOS de src/config.ts')
+for (const s of slugs) if (reservados.includes(s)) error(`El slug "${s}" está reservado`)
+for (const s of slugs) if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)) error(`Slug inválido: "${s}"`)
+
+// ---------- Redirecciones ----------
+const redirects = existsSync(join(dist, '_redirects'))
+  ? readFileSync(join(dist, '_redirects'), 'utf8')
+      .split('\n')
+      .filter((l) => l.trim() && !l.startsWith('#'))
+      .map((l) => l.trim().split(/\s+/))
+  : []
+const origenesRedirigidos = new Set(redirects.map(([de]) => de))
+
+function existe(ruta) {
+  const limpia = decodeURI(ruta.split(/[?#]/)[0]).replace(/\/+$/, '') || '/'
+  if (origenesRedirigidos.has(limpia)) return true
+  const base = join(dist, limpia)
+  return (
+    (existsSync(base) && statSync(base).isFile()) || existsSync(join(base, 'index.html')) || existsSync(`${base}.html`)
+  )
+}
+
+for (const [de, a] of redirects) {
+  if (de.includes('*')) continue
+  if (!existe(a)) error(`_redirects: ${de} apunta a ${a}, que no existe`)
+}
+
+// ---------- Páginas ----------
+const visibleVacio = [
+  [/>\s*—\s*</, 'un "—" solo'],
+  [/\bSin datos\b/i, '"Sin datos"'],
+  [/\bundefined\b/, '"undefined"'],
+  [/>\s*null\s*</, '"null"'],
+  [/\bNaN\b/, '"NaN"'],
+  [/<(p|dd|dt|h1|h2|h3|li|span|strong)\b[^>]*>\s*<\/\1>/, 'un elemento vacío'],
+  [/href="(?:|#|undefined|null)"/, 'un link vacío'],
+  [/(?:wa\.me\/|tel:|mailto:)(?:"|undefined|null|\?)/, 'un link de contacto sin número o correo'],
+  [/<a\b[^>]*>\s*<\/a>/, 'un link sin texto'],
+  [/(?!\u00A9|\u00AE|\u2122)\p{Extended_Pictographic}/u, 'un emoji']
+]
+
+// Los avisos (role="status", aria-live) arrancan vacíos a propósito: se llenan con JS.
+function sinScripts(t) {
+  return t
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<template\b[\s\S]*?<\/template>/gi, '')
+    .replace(/<(\w+)\b[^>]*(?:role="status"|aria-live=)[^>]*>\s*<\/\1>/g, '')
+}
+
+function jsonLd(t, ruta) {
+  return [...t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => {
+    try {
+      return [JSON.parse(m[1])]
+    } catch (e) {
+      error(`${ruta}: JSON-LD inválido (${e.message})`)
+      return []
+    }
+  })
+}
+
+let fichas = 0
+for (const archivo of paginas) {
+  const ruta = rel(archivo)
+  const t = readFileSync(archivo, 'utf8')
+  const visible = sinScripts(t)
+
+  // Links internos (href y src), sin los externos ni los protocolos.
+  for (const m of t.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
+    if (!existe(m[1])) error(`${ruta}: link roto → ${m[1]}`)
+  }
+
+  const canonicas = t.match(/<link rel="canonical"/g) ?? []
+  if (!ruta.endsWith('/cartel/index.html') && ruta !== '/404.html' && canonicas.length !== 1) {
+    error(`${ruta}: tiene ${canonicas.length} canonical (tiene que ser 1)`)
+  }
+
+  const og = t.match(/<meta property="og:image" content="([^"]+)"/)?.[1]
+  if (og) {
+    const camino = new URL(og).pathname
+    if (!existe(camino)) error(`${ruta}: og:image no existe → ${camino}`)
+  }
+
+  const slug = ruta.match(/^\/([^/]+)\/index\.html$/)?.[1]
+  if (slug && slugs.includes(slug)) {
+    fichas++
+    for (const [re, que] of visibleVacio) {
+      const m = visible.match(re)
+      if (m) error(`${ruta}: ${que} → ${m[0].slice(0, 80)}`)
+    }
+    const negocio = jsonLd(t, ruta).find((d) => d['@type'] === 'LocalBusiness')
+    if (!negocio) error(`${ruta}: falta el JSON-LD LocalBusiness`)
+    else for (const campo of ['name', 'url', 'image']) if (!negocio[campo]) error(`${ruta}: LocalBusiness sin ${campo}`)
+    if (!og) error(`${ruta}: falta og:image`)
+    for (const privado of ['RUC', 'Notas:', 'Fuente:']) {
+      if (visible.includes(privado)) error(`${ruta}: aparece "${privado}", que nunca se muestra`)
+    }
+  } else {
+    jsonLd(t, ruta)
+  }
+}
+
+if (fichas !== slugs.length) error(`Hay ${slugs.length} socios y ${fichas} fichas`)
+
+// ---------- build-info ----------
+try {
+  const info = JSON.parse(readFileSync(join(dist, 'build-info.json'), 'utf8'))
+  if (!info.commit || !info.fecha) error('build-info.json sin commit o fecha')
+} catch (e) {
+  error(`build-info.json: ${e.message}`)
+}
+
+if (errores.length > 0) {
+  console.error(`validate:build encontró ${errores.length} problema(s):\n${errores.slice(0, 100).join('\n')}`)
+  if (errores.length > 100) console.error(`… y ${errores.length - 100} más.`)
+  process.exit(1)
+}
+console.log(`validate:build OK: ${paginas.length} páginas, ${fichas} fichas, ${redirects.length} redirecciones.`)

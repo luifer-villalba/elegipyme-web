@@ -1,0 +1,42 @@
+# Recompila el sitio todos los días para traer los cambios de la planilla.
+# Llama al deploy hook de Cloudflare Pages (secreto CF_DEPLOY_HOOK_URL).
+# Si se disparan dos seguidos, gana el último.
+name: Deploy diario
+
+on:
+  schedule:
+    # 06:17 UTC = 03:17 en Paraguay. Minuto suelto para no caer en la hora en punto.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar al deploy hook
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK_URL" ]; then
+            echo "::error::Falta el secreto CF_DEPLOY_HOOK_URL (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          curl --fail --silent --show-error --retry 3 --retry-delay 10 -X POST "$CF_DEPLOY_HOOK_URL"
+
+      # Opcional: aviso al celular si falla. Creá un tema en ntfy.sh y guardalo
+      # en el secreto NTFY_TOPIC. Sin el secreto, este paso no hace nada.
+      - name: Avisar si falló
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -n "$NTFY_TOPIC" ]; then
+            curl --silent -H "Title: Elegí Pyme: falló el deploy diario" \
+              -d "Revisá ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              "https://ntfy.sh/$NTFY_TOPIC"
+          fi

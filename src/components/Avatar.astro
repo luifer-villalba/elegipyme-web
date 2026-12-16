@@ -1,0 +1,36 @@
+---
+import { claseAvatar } from '../lib/presentacion'
+import { iniciales } from '../lib/texto'
+
+/**
+ * Logo del socio o sus iniciales. Siempre cuadrado y del mismo tamaño: no
+ * mueve el layout. Si el logo no carga, queda a la vista el de iniciales que
+ * está debajo (nunca un ícono roto).
+ */
+interface Props {
+  slug: string
+  nombre: string
+  logo?: string
+  tamano?: number
+}
+const { slug, nombre, logo, tamano = 56 } = Astro.props
+const estilo = `width:${tamano}px;height:${tamano}px;font-size:${Math.round(tamano * 0.36)}px`
+---
+
+<span class={`relative inline-flex shrink-0 items-center justify-center rounded-md font-extrabold ${claseAvatar(slug)}`} style={estilo}>
+  <span aria-hidden="true">{iniciales(nombre)}</span>
+  {
+    logo && (
+      <img
+        src={logo}
+        alt={`Logo de ${nombre}`}
+        width={tamano}
+        height={tamano}
+        loading="lazy"
+        decoding="async"
+        class="absolute inset-0 h-full w-full rounded-md border border-borde bg-superficie object-contain"
+        onerror="this.remove()"
+      />
+    )
+  }
+</span>

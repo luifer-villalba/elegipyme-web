@@ -1,0 +1,64 @@
+---
+import Buscador from '../components/Buscador.astro'
+import Icono from '../components/Icono.astro'
+import { ICONOS } from '../components/iconos'
+import LlamadoPedido from '../components/LlamadoPedido.astro'
+import { MENSAJE_WHATSAPP } from '../config'
+import Base from '../layouts/Base.astro'
+---
+
+<Base titulo="Buscar" descripcion="Buscá entre las empresas socias de Asomipymes por lo que venden.">
+  <div class="contenedor mt-6" data-busqueda data-mensaje={MENSAJE_WHATSAPP}>
+    <h1 class="solo-lectores">Buscar socios</h1>
+    <div class="max-w-2xl">
+      <Buscador id="q-buscar" />
+    </div>
+
+    <noscript>
+      <p class="mt-4">El buscador necesita JavaScript. Podés ver los socios por <a class="enlace" href="/rubro">rubro</a>.</p>
+    </noscript>
+
+    <div class="mt-4 grid max-w-2xl grid-cols-2 gap-3" data-filtros hidden>
+      <div>
+        <label for="filtro-rubro" class="text-sm font-bold text-secundario">Rubro</label>
+        <select id="filtro-rubro" class="campo mt-1" data-filtro="rubro"></select>
+      </div>
+      <div>
+        <label for="filtro-ciudad" class="text-sm font-bold text-secundario">Ciudad</label>
+        <select id="filtro-ciudad" class="campo mt-1" data-filtro="ciudad"></select>
+      </div>
+    </div>
+
+    <p class="mt-4 min-h-6 font-bold" role="status" aria-live="polite" data-estado></p>
+    <p class="mt-1 text-secundario" data-aviso hidden></p>
+
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-resultados></ul>
+
+    <section class="mt-10" aria-labelledby="titulo-relacionados" data-relacionados hidden>
+      <h2 id="titulo-relacionados" class="titulo-seccion">También te puede servir</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lista-relacionados></ul>
+    </section>
+
+    <div class="mt-6 flex flex-col gap-6" data-sin-resultados hidden>
+      <div data-sugerencias hidden>
+        <p class="font-bold">¿Quisiste decir…?</p>
+        <ul class="mt-2 flex flex-wrap gap-2" data-lista-sugerencias></ul>
+      </div>
+      <p>
+        Probá con otra palabra o mirá los socios por <a class="enlace" href="/rubro">rubro</a>.
+      </p>
+    </div>
+
+    <div class="mt-10" data-pedido hidden>
+      <LlamadoPedido />
+    </div>
+
+    <template data-icono-wa><Icono paths={ICONOS.whatsapp} /></template>
+  </div>
+</Base>
+
+<script>
+  import { iniciarBusqueda } from '../islands/buscador'
+  const raiz = document.querySelector<HTMLElement>('[data-busqueda]')
+  if (raiz) iniciarBusqueda(raiz)
+</script>

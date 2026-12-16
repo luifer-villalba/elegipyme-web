@@ -1,0 +1,26 @@
+---
+import Icono from '../../components/Icono.astro'
+import Base from '../../layouts/Base.astro'
+import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
+
+const rubros = rubrosConSocios(await todosLosSocios())
+---
+
+<Base titulo="Rubros" descripcion="Todos los rubros de las empresas socias de Asomipymes.">
+  <div class="contenedor mt-8">
+    <h1 class="text-3xl font-extrabold">Rubros</h1>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        rubros.map((r) => (
+          <li>
+            <a href={`/rubro/${r.slug}`} class="tarjeta flex min-h-16 items-center gap-3 p-4 hover:bg-beige">
+              <Icono paths={r.icono} tamano={28} />
+              <span class="flex-1 font-bold leading-tight">{r.nombre}</span>
+              <span class="text-sm text-meta">{r.cantidad === 1 ? '1 socio' : `${r.cantidad} socios`}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

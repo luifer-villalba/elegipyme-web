@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro'
+import Buscador from '../components/Buscador.astro'
+import Icono from '../components/Icono.astro'
+import { ICONOS } from '../components/iconos'
+import LlamadoPedido from '../components/LlamadoPedido.astro'
+import LlamadoSumate from '../components/LlamadoSumate.astro'
+import TarjetaSocio from '../components/TarjetaSocio.astro'
+import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
+import { rubroPorSlug } from '../data/rubros'
+import { rubrosConSocios, todosLosSocios } from '../lib/datos'
+import { claseAvatar, rubroYCiudad } from '../lib/presentacion'
+import { iniciales } from '../lib/texto'
+import { jsonEnHtml } from '../lib/json'
+
+const socios = await todosLosSocios()
+const conSocios = new Set(rubrosConSocios(socios).map((r) => r.slug))
+const rubrosInicio = RUBROS_INICIO.filter((s) => conSocios.has(s)).map(rubroPorSlug)
+
+// Las 4 del HTML (para buscadores y sin JavaScript): fichas completas, en un orden estable.
+const orden = (slug: string) => [...slug].reduce((h, c) => (h * 33 + c.charCodeAt(0)) >>> 0, 5381)
+const base = [...socios]
+  .sort((a, b) => Number(b.fichaCompleta) - Number(a.fichaCompleta) || orden(a.slug) - orden(b.slug))
+  .slice(0, SOCIOS_AL_AZAR)
+
+const datosAzar = {
+  cuantos: SOCIOS_AL_AZAR,
+  mensaje: MENSAJE_WHATSAPP,
+  socios: socios.map((s) => ({
+    s: s.slug,
+    n: s.nombre,
+    r: rubroYCiudad(s),
+    d: s.descripcion,
+    w: s.telefono?.whatsapp,
+    l: s.logo,
+    i: iniciales(s.nombre),
+    a: claseAvatar(s.slug),
+    p: s.fichaCompleta ? PESO_FICHA_COMPLETA : 1
+  }))
+}
+---
+
+<Base>
+  <section class="bg-gris py-10 md:py-14" aria-labelledby="titulo-inicio">
+    <div class="contenedor max-w-3xl">
+      <h1 id="titulo-inicio" class="text-3xl font-extrabold md:text-4xl">¿Qué necesitás hoy?</h1>
+      <p class="mt-2 text-secundario">Encontrá entre {socios.length} empresas socias de Asomipymes y escribiles directo por WhatsApp.</p>
+      <div class="mt-5">
+        <Buscador grande id="q-inicio" />
+      </div>
+      <div class="mt-5">
+        <h2 class="text-sm font-bold text-secundario">Lo más buscado</h2>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {
+            LO_MAS_BUSCADO.map((t) => (
+              <li>
+                <a class="chip" href={`/buscar?q=${encodeURIComponent(t)}`}>
+                  {t}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor mt-10 flex flex-col gap-12">
+    <section aria-labelledby="titulo-rubros">
+      <div class="flex items-end justify-between gap-4">
+        <h2 id="titulo-rubros" class="titulo-seccion">Buscá por rubro</h2>
+        <a href="/rubro" class="enlace inline-flex min-h-11 items-center text-sm">Ver todos los rubros</a>
+      </div>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {
+          rubrosInicio.map((r) => (
+            <li>
+              <a href={`/rubro/${r.slug}`} class="tarjeta flex h-full min-h-24 flex-col items-start gap-2 p-4 font-bold hover:bg-beige">
+                <Icono paths={r.icono} tamano={28} />
+                <span class="leading-tight">{r.corto}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-socios" data-socios-azar>
+      <div class="flex items-end justify-between gap-4">
+        <h2 id="titulo-socios" class="titulo-seccion">Conocé a nuestros socios</h2>
+        <button type="button" class="boton boton-secundario shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
+          <Icono paths={ICONOS.mezclar} />
+          Ver otros
+        </button>
+      </div>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2" data-lista aria-live="polite">
+        {
+          base.map((s) => (
+            <li class="h-full">
+              <TarjetaSocio socio={s} origen="inicio" />
+            </li>
+          ))
+        }
+      </ul>
+      <template><Icono paths={ICONOS.whatsapp} /></template>
+      <script type="application/json" set:html={jsonEnHtml(datosAzar)} />
+    </section>
+
+    <LlamadoPedido />
+    <LlamadoSumate />
+  </div>
+</Base>
+
+<style>
+  [data-lista] > li {
+    min-height: 14rem;
+  }
+</style>
+
+<script>
+  import { iniciar } from '../islands/socios-azar'
+  const raiz = document.querySelector<HTMLElement>('[data-socios-azar]')
+  if (raiz) iniciar(raiz)
+</script>

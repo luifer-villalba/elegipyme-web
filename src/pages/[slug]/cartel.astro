@@ -1,0 +1,75 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Logo from '../../components/Logo.astro'
+import Sello from '../../components/Sello.astro'
+import { rubroPorSlug } from '../../data/rubros'
+import Base from '../../layouts/Base.astro'
+import { qrSvg } from '../../lib/compartir'
+import { todosLosSocios } from '../../lib/datos'
+import { linkCorto } from '../../lib/presentacion'
+import type { Socio } from '../../lib/socio'
+
+export const getStaticPaths = (async () =>
+  (await todosLosSocios()).map((socio) => ({ params: { slug: socio.slug }, props: { socio } }))) satisfies GetStaticPaths
+
+const { socio } = Astro.props as { socio: Socio }
+const qr = await qrSvg(socio.slug)
+---
+
+<Base titulo={`Cartel de ${socio.nombre}`} noindex desnudo>
+  <div class="no-imprimir contenedor flex flex-wrap items-center justify-between gap-3 py-4">
+    <a href={`/${socio.slug}`} class="enlace inline-flex min-h-11 items-center">Volver a la ficha</a>
+    <button type="button" class="boton boton-principal" onclick="window.print()">Imprimir</button>
+  </div>
+  <div class="cartel mx-auto flex flex-col items-center justify-between bg-superficie text-center">
+    <div class="flex flex-col items-center gap-3">
+      <Sello />
+      <p class="text-sm font-bold text-secundario">{rubroPorSlug(socio.rubro).nombre}</p>
+    </div>
+    <div class="flex flex-col items-center gap-5">
+      <p class="text-4xl font-extrabold">{socio.telefono?.whatsapp ? 'Escaneá y pedí por WhatsApp' : 'Escaneá y conocé lo que ofrecemos'}</p>
+      <div class="qr" set:html={qr} role="img" aria-label={`Código QR de ${linkCorto(socio.slug)}`} />
+      <p class="text-3xl font-extrabold break-words">{socio.nombre}</p>
+      <p class="text-xl font-bold">{linkCorto(socio.slug)}</p>
+    </div>
+    <Logo />
+  </div>
+</Base>
+
+<style>
+  .cartel {
+    width: 148mm;
+    min-height: 210mm;
+    padding: 14mm 12mm;
+    border: 1px solid var(--color-borde);
+  }
+  .qr {
+    width: 90mm;
+  }
+  @page {
+    size: A5 portrait;
+    margin: 0;
+  }
+  @media print {
+    .no-imprimir {
+      display: none;
+    }
+    body {
+      background: var(--color-superficie);
+    }
+    .cartel {
+      border: 0;
+      height: 210mm;
+    }
+  }
+  @media screen and (max-width: 600px) {
+    .cartel {
+      width: 100%;
+      min-height: auto;
+      gap: 2rem;
+    }
+    .qr {
+      width: 70vw;
+    }
+  }
+</style>

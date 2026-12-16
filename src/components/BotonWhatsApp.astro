@@ -1,0 +1,28 @@
+---
+import { urlWhatsApp } from '../lib/socio'
+import Icono from './Icono.astro'
+import { ICONOS } from './iconos'
+
+/** Botón de WhatsApp con el mensaje de Elegí Pyme. Registra el clic como evento. */
+interface Props {
+  numero: string
+  slug: string
+  origen: string
+  texto?: string
+  clase?: string
+}
+const { numero, slug, origen, texto = 'WhatsApp', clase = '' } = Astro.props
+---
+
+<a
+  href={urlWhatsApp(numero)}
+  class={`boton boton-whatsapp ${clase}`}
+  target="_blank"
+  rel="noopener"
+  data-evento="whatsapp"
+  data-socio={slug}
+  data-origen={origen}
+>
+  <Icono paths={ICONOS.whatsapp} />
+  <span>{texto}</span>
+</a>

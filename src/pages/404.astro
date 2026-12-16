@@ -1,0 +1,13 @@
+---
+import Buscador from '../components/Buscador.astro'
+import Base from '../layouts/Base.astro'
+---
+
+<Base titulo="No encontramos esta página" noindex>
+  <div class="contenedor mt-10 max-w-2xl">
+    <h1 class="text-3xl font-extrabold">No encontramos esta página</h1>
+    <p class="mt-2 text-secundario">Puede que el link esté mal escrito. Buscá lo que necesitás:</p>
+    <div class="mt-5"><Buscador id="q-404" /></div>
+    <a href="/" class="enlace mt-6 inline-flex min-h-11 items-center">Ir al inicio</a>
+  </div>
+</Base>
