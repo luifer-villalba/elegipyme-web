@@ -28,14 +28,14 @@ const { rubro, socios } = Astro.props as {
 }
 ---
 
-<Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: empresas socias de Asomipymes. Escribiles directo por WhatsApp.`}>
+<Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: ${socios.length === 1 ? '1 pyme socia' : `${socios.length} pymes socias`} de Asomipymes. Elegí una y escribile directo por WhatsApp.`}>
   <div class="contenedor mt-8">
     <a href="/rubro" class="enlace inline-flex min-h-11 items-center text-sm">Todos los rubros</a>
-    <h1 class="mt-1 flex items-center gap-3 text-3xl font-extrabold">
-      <Icono paths={rubro.icono} tamano={32} />
+    <h1 class="mt-1 flex items-center gap-3 text-3xl font-extrabold tracking-tight md:text-4xl">
+      <Icono paths={rubro.icono} tamano={32} clase="shrink-0 text-accion" />
       {rubro.nombre}
     </h1>
-    <p class="mt-1 text-secundario">{socios.length === 1 ? '1 socio' : `${socios.length} socios`}</p>
+    <p class="mt-1 text-secundario">{socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.</p>
     <div class="mt-5 max-w-2xl">
       <Buscador id="q-rubro" />
     </div>

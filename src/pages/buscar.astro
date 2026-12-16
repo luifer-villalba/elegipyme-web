@@ -7,15 +7,15 @@ import { MENSAJE_WHATSAPP } from '../config'
 import Base from '../layouts/Base.astro'
 ---
 
-<Base titulo="Buscar" descripcion="Buscá entre las empresas socias de Asomipymes por lo que venden.">
+<Base titulo="Buscar" descripcion="Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp.">
   <div class="contenedor mt-6" data-busqueda data-mensaje={MENSAJE_WHATSAPP}>
-    <h1 class="solo-lectores">Buscar socios</h1>
+    <h1 class="solo-lectores">Buscá la pyme que lo tiene</h1>
     <div class="max-w-2xl">
       <Buscador id="q-buscar" />
     </div>
 
     <noscript>
-      <p class="mt-4">El buscador necesita JavaScript. Podés ver los socios por <a class="enlace" href="/rubro">rubro</a>.</p>
+      <p class="mt-4">El buscador necesita JavaScript. Podés recorrer las pymes por <a class="enlace" href="/rubro">rubro</a>.</p>
     </noscript>
 
     <div class="mt-4 grid max-w-2xl grid-cols-2 gap-3" data-filtros hidden>
@@ -45,7 +45,7 @@ import Base from '../layouts/Base.astro'
         <ul class="mt-2 flex flex-wrap gap-2" data-lista-sugerencias></ul>
       </div>
       <p>
-        Probá con otra palabra o mirá los socios por <a class="enlace" href="/rubro">rubro</a>.
+        Probá con una palabra más corta o más general, o recorré los <a class="enlace" href="/rubro">rubros</a>.
       </p>
     </div>
 
