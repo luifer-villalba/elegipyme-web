@@ -229,6 +229,18 @@
     background: var(--color-accion-sobre-oscuro);
   }
 
+  .pie-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-control);
+    font-weight: 700;
+    color: var(--color-sobre-color);
+    text-decoration: none;
+  }
+  .pie-link:hover {
+    text-decoration: underline;
+  }
+
   /* Cabecera de sección: volanta → titular → bajada, siempre igual. */
   .encabezado {
     display: flex;

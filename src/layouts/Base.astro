@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css'
 import { CF_ANALYTICS_TOKEN, PEDIDO_FORM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config'
+import FranjaHechos from '../components/FranjaHechos.astro'
 import Logo from '../components/Logo.astro'
 import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
@@ -87,21 +88,33 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
     </main>
     {
       !desnudo && (
-        <footer class="mt-12 border-t border-borde bg-superficie py-8 text-sm text-secundario">
-          <div class="contenedor flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-            <div class="max-w-md">
-              <Logo />
-              <p class="mt-2">Las pymes socias de Asomipymes, a un WhatsApp de distancia.</p>
+        <footer class="banda-oscura mt-12">
+          <div class="contenedor pt-12 pb-8 md:pt-16">
+            <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+              <div class="max-w-xl">
+                <Logo sobreOscuro />
+                <p class="h2 mt-6">
+                  Elegí pyme. <b>Escribile directo.</b>
+                </p>
+                <span class="filete mt-5" aria-hidden="true" />
+                <p class="suave mt-5 text-sm">Las pymes socias de Asomipymes, a un WhatsApp de distancia.</p>
+              </div>
+              <nav aria-label="Pie" class="flex flex-col items-start lg:items-end">
+                <a href="/rubro" class="pie-link">Todos los rubros</a>
+                <a href="/buscar" class="pie-link">Buscar</a>
+                <a href="/sumate" class="pie-link">¿Sos socio? Tu ficha es gratis</a>
+                {PEDIDO_FORM_URL && (
+                  <a href={PEDIDO_FORM_URL} class="pie-link" target="_blank" rel="noopener" data-evento="pedido">
+                    Publicá tu pedido
+                  </a>
+                )}
+              </nav>
             </div>
-            <nav aria-label="Pie" class="flex flex-col">
-              <a href="/rubro" class="inline-flex min-h-11 items-center font-bold hover:underline">Todos los rubros</a>
-              <a href="/sumate" class="inline-flex min-h-11 items-center font-bold hover:underline">¿Sos socio? Tu ficha es gratis</a>
-              {PEDIDO_FORM_URL && (
-                <a href={PEDIDO_FORM_URL} class="inline-flex min-h-11 items-center font-bold hover:underline" target="_blank" rel="noopener" data-evento="pedido">
-                  Publicá tu pedido
-                </a>
-              )}
-            </nav>
+          </div>
+          <div class="border-t border-linea-oscura">
+            <div class="contenedor py-4">
+              <FranjaHechos clase="suave text-xs" />
+            </div>
           </div>
         </footer>
       )

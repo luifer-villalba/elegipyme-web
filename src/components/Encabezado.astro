@@ -1,0 +1,38 @@
+---
+/**
+ * Cabecera de sección: volanta → titular → filete → bajada, siempre igual.
+ * El titular se lee como una frase: "{titulo} {fuerte}". La parte fuerte va
+ * en <b> (800 terracota); el resto en 300.
+ */
+interface Props {
+  volanta?: string
+  titulo: string
+  fuerte?: string
+  bajada?: string
+  nivel?: 'h1' | 'h2'
+  /** titular: el del inicio y las portadas de página; h1 y h2: el resto. */
+  tamano?: 'titular' | 'h1' | 'h2'
+  filete?: boolean
+  id?: string
+  clase?: string
+}
+const { volanta, titulo, fuerte, bajada, nivel = 'h2', tamano = nivel === 'h1' ? 'h1' : 'h2', filete = false, id, clase = '' } =
+  Astro.props
+const Titulo = nivel
+---
+
+<div class={`encabezado ${clase}`}>
+  {volanta && <p class="volanta">{volanta}</p>}
+  <Titulo id={id} class={tamano}>
+    {titulo}
+    {fuerte && (
+      <>
+        {' '}
+        <b>{fuerte}</b>
+      </>
+    )}
+  </Titulo>
+  {filete && <span class="filete mt-1" aria-hidden="true" />}
+  {bajada && <p class="bajada">{bajada}</p>}
+  <slot />
+</div>
