@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro'
 import { qrSvg } from '../../lib/compartir'
 import { todosLosSocios } from '../../lib/datos'
 import { linkCorto } from '../../lib/presentacion'
-import type { Socio } from '../../lib/socio'
+import type { Socio } from '../../lib/ficha/vista'
 
 export const getStaticPaths = (async () =>
   (await todosLosSocios()).map((socio) => ({ params: { slug: socio.slug }, props: { socio } }))) satisfies GetStaticPaths

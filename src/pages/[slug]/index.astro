@@ -13,7 +13,7 @@ import { todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
 import { aniosTexto, dominio, linkCorto, ubicacion, urlFicha, urlMaps } from '../../lib/presentacion'
 import { datosEstructurados } from '../../lib/schema'
-import type { Socio } from '../../lib/socio'
+import type { Socio } from '../../lib/ficha/vista'
 
 export const getStaticPaths = (async () =>
   (await todosLosSocios()).map((socio) => ({ params: { slug: socio.slug }, props: { socio } }))) satisfies GetStaticPaths
@@ -28,7 +28,7 @@ const anios = aniosTexto(socio.anios)
 const qr = await qrSvg(socio.slug)
 const tel = socio.telefono
 const puedeGuardar = Boolean(tel || socio.email)
-const ofrece = Boolean(socio.web || socio.catalogo || socio.descripcionLarga || socio.servicios.length > 0)
+const ofrece = Boolean(socio.web || socio.catalogo || socio.servicios.length > 0)
 const hayContacto = Boolean(lugar || tel || socio.email || socio.web || socio.redes.length > 0)
 const descripcion =
   socio.descripcion ??
@@ -109,24 +109,11 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
       }
 
       {
-        socio.beneficio && (
-          <section class="mt-8 rounded-lg border border-borde bg-beige p-5" aria-labelledby="beneficio">
-            <h2 id="beneficio" class="flex items-center gap-2 text-lg font-extrabold">
-              <Icono paths={ICONOS.regalo} />
-              Beneficio para socios
-            </h2>
-            <p class="mt-2">{socio.beneficio}</p>
-          </section>
-        )
-      }
-
-      {
         ofrece && (
           <section class="mt-10" aria-labelledby="ofrece">
             <h2 id="ofrece" class="titulo-seccion">
               Lo que ofrece
             </h2>
-            {socio.descripcionLarga && <p class="mt-3 whitespace-pre-line text-secundario">{socio.descripcionLarga}</p>}
             {socio.servicios.length > 0 && (
               <ul class="mt-4 flex flex-wrap gap-2" aria-label="Servicios">
                 {socio.servicios.map((s) => (
@@ -254,15 +241,6 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
         </div>
       </section>
 
-      {
-        socio.fichaAsomipymes && (
-          <p class="mt-8 text-sm">
-            <a href={socio.fichaAsomipymes} class="inline-flex min-h-11 items-center text-secundario underline" target="_blank" rel="noopener">
-              Ver en Asomipymes
-            </a>
-          </p>
-        )
-      }
     </div>
   </article>
 </Base>

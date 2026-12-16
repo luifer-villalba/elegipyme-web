@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro'
 import { todosLosSocios } from '../../lib/datos'
 import { archivoPortada, rutaPortada, type TipoPortada } from '../../lib/portadas/portadas'
-import type { Socio } from '../../lib/socio'
+import type { Socio } from '../../lib/ficha/vista'
 
 export const getStaticPaths = (async () => {
   const socios = await todosLosSocios()

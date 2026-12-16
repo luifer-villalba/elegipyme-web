@@ -1,16 +1,15 @@
 import { defineCollection } from 'astro:content'
 import type { Loader } from 'astro/loaders'
 import { cargarSocios } from './lib/cargar'
-import { socioSchema } from './lib/socio'
+import { socioSchema } from './lib/ficha/vista'
 
-/** Loader del Content Layer: la planilla (o el CSV de ejemplo) validada con Zod. */
+/** Loader del Content Layer: las fichas armadas para las páginas, validadas con Zod. */
 function loaderSocios(): Loader {
   return {
-    name: 'socios-csv',
+    name: 'socios-fichas',
     load: async ({ store, logger, parseData }) => {
-      const { socios, avisos, fuente } = await cargarSocios()
-      logger.info(`${socios.length} socios desde ${fuente === 'planilla' ? 'la planilla' : 'el CSV de ejemplo'}.`)
-      for (const aviso of avisos) logger.warn(aviso)
+      const { socios } = await cargarSocios()
+      logger.info(`${socios.length} fichas de ejemplo.`)
       store.clear()
       for (const socio of socios) {
         const data = await parseData({ id: socio.slug, data: socio })

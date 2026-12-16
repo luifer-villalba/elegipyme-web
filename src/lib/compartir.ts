@@ -3,7 +3,7 @@ import QRCode from 'qrcode'
 import { COLOR_BLANCO, COLOR_TEXTO } from '../styles/colores'
 import { rubroPorSlug } from '../data/rubros'
 import { urlFicha } from './presentacion'
-import type { Socio } from './socio'
+import type { Socio } from './ficha/vista'
 
 const opcionesQr = {
   errorCorrectionLevel: 'M' as const,

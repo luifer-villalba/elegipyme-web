@@ -21,7 +21,7 @@ import sharp from 'sharp'
 import { tramas, rubroPorSlug } from '../../data/rubros'
 import { COLOR_BLANCO } from '../../styles/colores'
 import { actividad } from '../presentacion'
-import type { Socio } from '../socio'
+import type { Socio } from '../ficha/vista'
 
 const VERSION = 1
 export const TAMANOS = { og: { ancho: 1200, alto: 630 }, ficha: { ancho: 1200, alto: 480 } } as const

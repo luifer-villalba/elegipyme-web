@@ -1,13 +1,12 @@
-import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import sinonimos from '../src/data/sinonimos.json'
 import { aDocumento } from '../src/lib/busqueda/documento'
 import { crearMotor, resaltar } from '../src/lib/busqueda/motor'
-import { CSV_EJEMPLO } from '../src/lib/cargar'
-import { parsearCsv } from '../src/lib/csv'
-import { cargarFilas } from '../src/lib/socio'
+import fichas from '../src/data/fichas-ejemplo.json'
+import type { FichaGuardada } from '../src/lib/ficha/esquema'
+import { aVista } from '../src/lib/ficha/vista'
 
-const { socios } = cargarFilas(parsearCsv(readFileSync(CSV_EJEMPLO, 'utf8')))
+const socios = (fichas as FichaGuardada[]).map((f) => aVista(f, 2026))
 const motor = crearMotor(socios.map(aDocumento), sinonimos)
 
 const nombres = (q: string) => motor.buscar(q).resultados.map((h) => motor.documento(h.id)?.nombre)

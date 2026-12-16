@@ -1,7 +1,7 @@
 /** Cómo se muestra un socio: textos derivados, links y rutas. Sin relleno: si no hay dato, undefined. */
 import { SITE_HOST, SITE_URL } from '../config'
 import { rubroPorSlug } from '../data/rubros'
-import type { Socio } from './socio'
+import type { Socio } from './ficha/vista'
 
 /** "Actividad" de la portada y de las tarjetas: especialidad, o el primer servicio. */
 export function actividad(s: Socio): string | undefined {

@@ -5,7 +5,6 @@ export interface DocBusqueda {
   servicios: string
   especialidad: string
   descripcion: string
-  descripcionLarga: string
   rubro: string
   rubroSlug: string
   ciudad: string
@@ -21,7 +20,6 @@ export const PESOS = {
   servicios: 8,
   especialidad: 4,
   descripcion: 1,
-  descripcionLarga: 1,
   rubro: 1
 } as const
 

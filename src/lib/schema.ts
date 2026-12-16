@@ -2,7 +2,7 @@
 import { SITE_URL } from '../config'
 import { rubroPorSlug } from '../data/rubros'
 import { urlFicha } from './presentacion'
-import type { Socio } from './socio'
+import type { Socio } from './ficha/vista'
 
 export function datosEstructurados(s: Socio, portada: string): Record<string, unknown> {
   const datos: Record<string, unknown> = {
