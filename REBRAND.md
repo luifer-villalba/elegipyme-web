@@ -74,3 +74,30 @@ Lo que lo diferencia (y está en el código): buscás por lo que necesitás, no 
 4. **Qué garantiza el sello "Socio Asomipymes"**: si Asomipymes verifica algo (RUC al día, local real), es una prueba fuerte para el ángulo de confianza. Hoy no se dice.
 5. **Prueba de que funciona**: mensajes recibidos vía Elegí Pyme (el texto "te encontré en Elegí Pyme" permite contarlos) o testimonios de socios. Irían en `/sumate`.
 6. **`SIGNUP_FORM_URL` en producción**: sin esa variable, `/sumate` queda sin botón para sumarse.
+
+---
+
+# Segunda vuelta: lo que se tomó de mamiru-web
+
+mamiru-web no se ve genérico por cómo está armado, no por su paleta. Se tomó el método y no la marca: ni el teal, ni Inter, ni el dorado, ni los mosaicos de fotos.
+
+| En Mamiru | En Elegí Pyme |
+|---|---|
+| Titular en dos pesos (300 + bold teal-deep) | `.titular`, `.h1`, `.h2`: Manrope 300 con la parte que importa en `<b>` 800 terracota (aclarado sobre tinta) |
+| Escala de display fluida con `clamp()` y tracking negativo por rol | Tokens `--text-titular`, `--text-h1`, `--text-h2`, `--text-bajada` y `--tracking-*` |
+| Cabecera de sección siempre igual (eyebrow → título → bajada) | `Encabezado.astro`: volanta → titular → filete → bajada |
+| Filete dorado bajo el titular: el único adorno | `.filete` terracota de 40 × 2 px |
+| Las secciones se separan por superficie, no por líneas | Tinta → blanco → papel → gris → tinta en el inicio; `.seccion` para el ritmo vertical |
+| Gutter que crece con la pantalla | `--gutter` 16 → 24 → 40 px y contenedor de 76rem |
+| Pie corto en tinta con frase de marca | "Elegí pyme. Escribile directo." con filete, links y franja de hechos |
+| Franja de confianza solo con claims confirmados | `FranjaHechos.astro` + `docs/claims.md` |
+| Tiles de categoría con foto | `TileRubro.astro`: el color y la trama de cada rubro, los mismos de las portadas. Es la identidad visual propia del sitio |
+| Cabecera de página con migas | `Migas.astro`; la página de rubro abre en su color con la trama, como una portada |
+| Reglas de copy en CLAUDE.md (CTAs canónicos, prohibidas) | Sección "Copy y diseño" en `CLAUDE.md` |
+
+Otros cambios:
+- El terracota pasó de `#BB4826` a `#B3431F` para llegar a AA también sobre gris y beige (volanta y palabra fuerte).
+- Tokens nuevos: `--color-accion-sobre-oscuro` y `--color-linea-oscura`; los controles de contraste suman sus pares.
+- El filete es un `<div>` decorativo: `validate:build` no acepta `<span>` vacíos y ese control no se tocó.
+
+No se tomó: scroll reveal ni islas Preact (el sitio pide JS mínimo), radios de píldora (la regla es de 4 a 8 px), fotos de producto (los socios no tienen).
