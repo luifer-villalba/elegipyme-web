@@ -1,3 +1,4 @@
+@import "@fontsource/manrope/300.css";
 @import "@fontsource/manrope/400.css";
 @import "@fontsource/manrope/600.css";
 @import "@fontsource/manrope/700.css";
@@ -6,6 +7,23 @@
 @import "./tokens.css";
 
 @layer base {
+  :root {
+    --gutter: 1rem;
+    --seccion-y: 2.5rem;
+  }
+  @media (min-width: 40rem) {
+    :root {
+      --gutter: 1.5rem;
+      --seccion-y: 3.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --gutter: 2.5rem;
+      --seccion-y: 4.5rem;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 1rem;
@@ -44,11 +62,18 @@
 }
 
 @layer components {
+  /* Contenedor único. El gutter crece con la pantalla (16 → 24 → 40): con
+     16 px fijos en 1280 el sitio se ve apretado aunque las tarjetas respiren. */
   .contenedor {
     width: 100%;
-    max-width: 68rem;
+    max-width: 76rem;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: var(--gutter);
+  }
+
+  /* Ritmo vertical: el mismo aire entre secciones en todas las páginas. */
+  .seccion {
+    padding-block: var(--seccion-y);
   }
 
   /* Botones: 44 px de alto mínimo, radio de 6 px, sin sombras. */
@@ -142,11 +167,73 @@
     color: var(--color-accion-hover);
   }
 
+  /* Rótulo funcional (Contacto, Lo que ofrece): bold y chico. Los titulares
+     editoriales usan .titular, .h1 o .h2 en dos pesos. */
   .titulo-seccion {
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
+  }
+
+  /* Titulares en dos pesos: el resto en 300 y la parte que importa en <b>
+     800 terracota. Es la firma tipográfica de Elegí Pyme. */
+  .titular,
+  .h1,
+  .h2 {
+    font-weight: 300;
+    text-wrap: balance;
+  }
+  .titular {
+    font-size: var(--text-titular);
+    line-height: var(--text-titular--line-height);
+    letter-spacing: var(--tracking-titular);
+    max-width: 18ch;
+  }
+  .h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-h1);
+  }
+  .h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--tracking-h2);
+  }
+  :is(.titular, .h1, .h2) b {
+    font-weight: 800;
+    color: var(--color-accion);
+  }
+  .banda-oscura :is(.titular, .h1, .h2) b {
+    color: var(--color-accion-sobre-oscuro);
+  }
+
+  .bajada {
+    font-size: var(--text-bajada);
+    line-height: var(--text-bajada--line-height);
+    color: var(--color-secundario);
+    max-width: 46ch;
+  }
+  .banda-oscura .bajada {
+    color: var(--color-sobre-oscuro-suave);
+  }
+
+  /* Filete: 40 × 2 px bajo un titular. El único adorno del sitio. */
+  .filete {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--color-accion);
+  }
+  .banda-oscura .filete {
+    background: var(--color-accion-sobre-oscuro);
+  }
+
+  /* Cabecera de sección: volanta → titular → bajada, siempre igual. */
+  .encabezado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   /* Banda oscura: el hero y el llamado a socios. Tinta plena, texto blanco. */
@@ -163,11 +250,15 @@
 
   /* Volanta: la línea chica arriba de un título. */
   .volanta {
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
     font-weight: 800;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-volanta);
     text-transform: uppercase;
+    color: var(--color-accion);
+  }
+  .banda-oscura .volanta {
+    color: var(--color-sobre-oscuro-suave);
   }
 
   /* Número grande de los pasos de "Así de directo". */

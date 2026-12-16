@@ -19,15 +19,19 @@
   --color-secundario: #4A4F55;
   --color-meta: #61666C;
 
-  /* Bandas oscuras (hero y llamado a socios): fondo --color-texto, texto blanco y este secundario */
+  /* Bandas oscuras (hero, llamados y pie): fondo --color-texto, texto blanco y estos */
   --color-sobre-oscuro-suave: #C9C3B8;
+  /* La palabra fuerte del titular sobre tinta (terracota aclarada, AA sobre --color-texto) */
+  --color-accion-sobre-oscuro: #E8835C;
+  /* Filete y separadores sobre tinta: adorno, no texto */
+  --color-linea-oscura: #3B3F45;
 
   /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, blanco y gris. */
   --color-borde: #DDD8CE;
   --color-borde-control: #8A8377;
 
   /* Acción principal: terracota con texto blanco */
-  --color-accion: #BB4826;
+  --color-accion: #B3431F;
   --color-accion-hover: #9E3C1F;
   --color-sobre-color: var(--color-superficie);
 
@@ -71,6 +75,23 @@
   --text-4xl--line-height: 1.12;
   --text-5xl: 3rem;
   --text-5xl--line-height: 1.04;
+
+  /* Roles de display, fluidos (360 → 1280 px). Un valor por rol: no se arma
+     el titular con text-4xl md:text-5xl a mano. */
+  --text-titular: clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
+  --text-titular--line-height: 1.04;
+  --text-h1: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h2--line-height: 1.15;
+  --text-bajada: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+  --text-bajada--line-height: 1.55;
+
+  /* Tracking por rol: Manrope a 0 en 56 px se ve suelta. */
+  --tracking-titular: -0.032em;
+  --tracking-h1: -0.026em;
+  --tracking-h2: -0.02em;
+  --tracking-volanta: 0.12em;
 
   /* Alto mínimo de un control táctil */
   --spacing-control: 2.75rem;
