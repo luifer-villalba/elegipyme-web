@@ -1,0 +1,10 @@
+# Cloudflare Pages + D1. Ver docs/cloudflare-alta.md.
+name = "elegipyme"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "elegipyme"
+# Lo completa el dueño (docs/cloudflare-alta.md).
+database_id = ""
+migrations_dir = "migrations"

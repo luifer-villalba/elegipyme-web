@@ -7,3 +7,6 @@ dist
 
 # Espacio de trabajo de superpowers (avance de planes)
 .superpowers/
+
+# Base D1 local de wrangler
+.wrangler/
