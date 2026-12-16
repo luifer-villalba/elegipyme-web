@@ -30,7 +30,9 @@ const tel = socio.telefono
 const puedeGuardar = Boolean(tel || socio.email)
 const ofrece = Boolean(socio.web || socio.catalogo || socio.descripcionLarga || socio.servicios.length > 0)
 const hayContacto = Boolean(lugar || tel || socio.email || socio.web || socio.redes.length > 0)
-const descripcion = socio.descripcion ?? `${rubro.nombre}${socio.ciudad ? ` en ${socio.ciudad}` : ''}. Socio de Asomipymes.`
+const descripcion =
+  socio.descripcion ??
+  `${rubro.nombre}${socio.ciudad ? ` en ${socio.ciudad}` : ''}. Pyme socia de Asomipymes${tel?.whatsapp ? ': escribile directo por WhatsApp' : ''}.`
 const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono ?? ICONOS.web
 ---
 
@@ -64,14 +66,14 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
           {rubro.nombre}
         </a>
       </div>
-      <h1 class="mt-2 text-3xl font-extrabold break-words md:text-4xl">{socio.nombre}</h1>
+      <h1 class="mt-2 text-3xl font-extrabold tracking-tight break-words md:text-4xl">{socio.nombre}</h1>
       {lugar && <p class="mt-1 text-secundario">{lugar}</p>}
       {anios && <p class="mt-1 text-sm text-meta">{anios}</p>}
       {socio.descripcion && <p class="mt-4 text-lg">{socio.descripcion}</p>}
 
       {
         tel?.whatsapp && (
-          <BotonWhatsApp numero={tel.whatsapp} slug={socio.slug} origen="ficha" texto="Escribir por WhatsApp" clase="mt-6 w-full text-lg" />
+          <BotonWhatsApp numero={tel.whatsapp} slug={socio.slug} origen="ficha" texto="Escribile por WhatsApp" clase="mt-6 w-full text-lg" />
         )
       }
 
@@ -122,7 +124,7 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
         ofrece && (
           <section class="mt-10" aria-labelledby="ofrece">
             <h2 id="ofrece" class="titulo-seccion">
-              Conocé lo que ofrecemos
+              Lo que ofrece
             </h2>
             {socio.descripcionLarga && <p class="mt-3 whitespace-pre-line text-secundario">{socio.descripcionLarga}</p>}
             {socio.servicios.length > 0 && (
@@ -218,7 +220,8 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
       }
 
       <section class="mt-10" aria-labelledby="compartir" data-compartir>
-        <h2 id="compartir" class="titulo-seccion">Compartí esta ficha</h2>
+        <h2 id="compartir" class="titulo-seccion">Pasá el dato</h2>
+        <p class="mt-1 text-secundario">¿Conocés a alguien que lo necesita? Mandale el link.</p>
         <div class="tarjeta mt-3 flex flex-col gap-5 p-4 sm:flex-row sm:items-start">
           <div class="flex-1">
             <p class="text-sm font-bold text-meta">Link corto</p>
