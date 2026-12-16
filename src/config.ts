@@ -30,7 +30,7 @@ export const SITE_URL = (url('PUBLIC_SITE_URL', env.PUBLIC_SITE_URL) ?? 'https:/
 export const SITE_HOST = SITE_URL.replace(/^https:\/\//, '')
 export const SITE_NAME = 'Elegí Pyme'
 export const SITE_DESCRIPTION =
-  'Directorio de las empresas socias de Asomipymes: encontrá quién vende lo que necesitás y escribile por WhatsApp.'
+  'Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp, sin intermediarios.'
 
 export const SHEET_CSV_URL = url('SHEET_CSV_URL', env.SHEET_CSV_URL)
 export const PEDIDO_FORM_URL = url('PEDIDO_FORM_URL', env.PEDIDO_FORM_URL)
