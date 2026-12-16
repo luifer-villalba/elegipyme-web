@@ -14,7 +14,7 @@ pnpm install
 pnpm dev
 ```
 
-Abrí http://localhost:4321. Sin `SHEET_CSV_URL` usa `src/data/socios-ejemplo.csv`.
+Abrí http://localhost:4321. Sin las variables de D1 usa las fichas de ejemplo (`src/data/fichas-ejemplo.json`).
 
 Controles (los mismos que corre el CI):
 
@@ -29,48 +29,33 @@ pnpm build && pnpm validate:build
 - `lint`: Biome.
 - `lint:tokens`: ningún color fuera de los tokens y todos los pares de texto/fondo con contraste AA.
 - `check`: tipos de Astro y TypeScript.
-- `test`: buscador, carga de la planilla y socios al azar.
+- `test`: buscador, esquema de la ficha, carga desde D1, migraciones y socios al azar.
 - `validate:build`: sobre `dist/`, sin links internos rotos, sin fichas con campos vacíos, slugs únicos, og:image y JSON-LD correctos.
 
-## Conectar la planilla
+## De dónde salen las fichas
 
-1. En Google Sheets: **Archivo → Compartir → Publicar en la Web**, elegí la pestaña de socios y el formato **CSV**. Copiá la URL.
-2. Copiá `.env.example` a `.env` y pegala en `SHEET_CSV_URL`.
+Las pymes se cargan por el formulario de alta (fase 1) y quedan en la base D1 de Cloudflare. El build lee **solo las fichas aprobadas** con un token de solo lectura y nunca lee la tabla de datos privados.
 
-Columnas que lee (el orden no importa, los nombres sí):
+- Sin `CF_ACCOUNT_ID`, `D1_DATABASE_ID` ni `D1_TOKEN_LECTURA`, el build usa `src/data/fichas-ejemplo.json` (200 fichas de prueba).
+- Con las tres, lee D1. Con algunas sí y otras no, **el build falla** y dice cuál falta.
+- Si D1 no responde, devuelve un error o una ficha no pasa el esquema, **el build falla** y queda publicado el sitio anterior. Nunca se publican las fichas de ejemplo en su lugar.
 
-| Columna | Uso |
-|---|---|
-| Nombre | Obligatoria. De acá sale el slug. |
-| Rubro | Rubro del sitio de Asomipymes. Se usa si falta "Rubro Elegí Pyme". |
-| Rubro Elegí Pyme | Rubro del directorio (nombre o slug de `src/data/rubros.ts`). |
-| Especialidad, Descripción, Descripción larga, Servicios | Servicios separados por coma. Pesan en el buscador. |
-| Ciudad, Barrio | |
-| Teléfono / WhatsApp | Acepta 0981…, 595981…, con espacios o guiones, dos números juntos. |
-| Email, Web, Instagram, Facebook, TikTok | Las redes aceptan el link o el @usuario. |
-| Años, Destacada | Destacada: "Sí" o "x". |
-| Logo, Foto (URL) | Links https. Con foto, la foto es la portada; si no, se genera una. |
-| Catalogo, Beneficio socios | Opcionales. |
-| Ficha en el sitio | Link a la ficha en asomipymes.org.py ("Ver en Asomipymes"). |
-| Estado | Se publica todo menos "Rechazado". Para publicar solo "Aprobado", cambiá `SOLO_APROBADAS` en `src/config.ts`. |
-| Slug | Opcional. Fija el link corto (ver abajo). |
+Cómo crear la base y el token: [`docs/cloudflare-alta.md`](docs/cloudflare-alta.md). La forma de la ficha está en `src/lib/ficha/esquema.ts`.
 
-**Nunca se muestran**: RUC, Contacto, Notas ni Fuente. Pueden estar en la planilla; el sitio no las lee.
+Para probar la base en tu compu: `pnpm d1:migrar:local` (queda en `.wrangler/`, que no se sube).
 
-Si la planilla no responde o devuelve otra cosa que un CSV, **el build falla** y queda publicado el sitio anterior. Nunca se publica el CSV de ejemplo en su lugar.
-
-Los avisos de datos (teléfono que no se entiende, rubro no reconocido, red social mal cargada) salen en el log del build como `[WARN]`.
+**Nunca se publican** los datos de contacto, RUC, cédula ni razón social: viven en la tabla `privados`, que el build no lee, y `validate:build` frena si alguna de esas claves aparece en `dist/`.
 
 ## Links cortos y QR impresos
 
 El link de cada socio es `elegipyme.org/<slug>`, y el QR del cartel apunta ahí. Para que un QR impreso no se rompa nunca:
 
 - El slug sale del nombre. Si dos socios se llaman igual, el segundo lleva la ciudad (`-nemby`) o un número.
-- Si le cambiás el nombre a un socio que ya tiene cartel impreso, cargá el slug viejo en la columna **Slug**: el link no cambia.
+- El slug se fija al aprobar la ficha y no cambia aunque cambie el nombre.
 - Si un slug cambia igual, agregá la redirección en `src/data/redirecciones.json` (`"viejo": "nuevo"`).
 - Como red de seguridad, en cada deploy se compara con los slugs publicados: si falta alguno sin redirección, manda a la búsqueda por el nombre y avisa en el log.
 
-Los slugs que chocan con rutas del sitio (`buscar`, `rubro`, `sumate`, `pedido`, `api`…) están en `SLUGS_RESERVADOS` de `src/config.ts`. Si un socio genera uno, el build falla: cargale un slug en la columna Slug.
+Los slugs que chocan con rutas del sitio (`buscar`, `rubro`, `sumate`, `pedido`, `api`…) están en `SLUGS_RESERVADOS` de `src/config.ts`. Si una ficha tiene uno, el build falla: cambiale el slug en la base.
 
 ## Publicar en Cloudflare Pages
 
@@ -79,12 +64,12 @@ Los slugs que chocan con rutas del sitio (`buscar`, `rubro`, `sumate`, `pedido`,
    - Framework preset: **Astro**
    - Build command: `pnpm build && pnpm validate:build`
    - Build output directory: `dist`
-3. Variables de entorno (Production): `PUBLIC_SITE_URL`, `SHEET_CSV_URL`, `PEDIDO_FORM_URL`, `SIGNUP_FORM_URL`, `PUBLIC_CF_ANALYTICS_TOKEN` y `NODE_VERSION=22`.
+3. Variables de entorno (Production): `PUBLIC_SITE_URL`, `CF_ACCOUNT_ID`, `D1_DATABASE_ID`, `D1_TOKEN_LECTURA`, `PEDIDO_FORM_URL`, `SIGNUP_FORM_URL`, `PUBLIC_CF_ANALYTICS_TOKEN` y `NODE_VERSION=22`.
 4. Dominio: **Custom domains** → `elegipyme.org`.
 
 ### Deploy diario
 
-La planilla cambia sin que cambie el código, así que un GitHub Action recompila el sitio todos los días (`.github/workflows/deploy-diario.yml`).
+Las fichas aprobadas cambian sin que cambie el código, así que un GitHub Action recompila el sitio todos los días (`.github/workflows/deploy-diario.yml`).
 
 1. En Cloudflare Pages: **Settings → Builds → Deploy hooks**, creá uno para la rama de producción y copiá la URL.
 2. En GitHub: **Settings → Secrets and variables → Actions**, creá el secreto `CF_DEPLOY_HOOK_URL` con esa URL.
@@ -136,12 +121,14 @@ Están en `src/data/redes.ts`. Para sumar una (por ejemplo YouTube): agregá la 
 ```
 src/
   config.ts         variables de entorno y constantes
-  content.config.ts loader de la planilla (Content Layer + Zod)
-  data/             rubros, sinónimos, redes, CSV de ejemplo, redirecciones
-  lib/              lectura del CSV, socio, buscador, portadas, QR, vCard
+  content.config.ts loader de las fichas (Content Layer + Zod)
+  data/             rubros, sinónimos, redes, fichas de ejemplo, redirecciones
+  lib/ficha/        esquema de la ficha, limpieza, lectura de D1 y vista
+  lib/              buscador, portadas, QR, vCard
   islands/          el poco JS que corre en el navegador
   components/ layouts/ pages/
   styles/           tokens.css (únicos colores del sitio) y global.css
+migrations/         tablas de D1 (fichas, privados, eventos)
 scripts/            controles de tokens, contraste, redirecciones y build
 tests/              Vitest
 ```

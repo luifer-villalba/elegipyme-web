@@ -1,17 +1,19 @@
 import { defineCollection } from 'astro:content'
 import type { Loader } from 'astro/loaders'
-import { cargarSocios } from './lib/cargar'
-import { socioSchema } from './lib/ficha/vista'
+import { cargarFichas } from './lib/ficha/cargar'
+import { aVista, socioSchema } from './lib/ficha/vista'
 
-/** Loader del Content Layer: las fichas armadas para las páginas, validadas con Zod. */
-function loaderSocios(): Loader {
+/** Loader del Content Layer: las fichas aprobadas (o las de ejemplo) armadas para las páginas. */
+function loaderFichas(): Loader {
   return {
-    name: 'socios-fichas',
+    name: 'fichas-d1',
     load: async ({ store, logger, parseData }) => {
-      const { socios } = await cargarSocios()
-      logger.info(`${socios.length} fichas de ejemplo.`)
+      const { fichas, fuente } = await cargarFichas()
+      logger.info(`${fichas.length} fichas desde ${fuente === 'd1' ? 'D1' : 'el ejemplo'}.`)
+      const anio = new Date().getFullYear()
       store.clear()
-      for (const socio of socios) {
+      for (const ficha of fichas) {
+        const socio = aVista(ficha, anio)
         const data = await parseData({ id: socio.slug, data: socio })
         store.set({ id: socio.slug, data })
       }
@@ -20,5 +22,5 @@ function loaderSocios(): Loader {
 }
 
 export const collections = {
-  socios: defineCollection({ loader: loaderSocios(), schema: socioSchema })
+  socios: defineCollection({ loader: loaderFichas(), schema: socioSchema })
 }

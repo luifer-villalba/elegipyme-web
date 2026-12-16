@@ -32,13 +32,17 @@ export const SITE_NAME = 'Elegí Pyme'
 export const SITE_DESCRIPTION =
   'Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp, sin intermediarios.'
 
-export const SHEET_CSV_URL = url('SHEET_CSV_URL', env.SHEET_CSV_URL)
 export const PEDIDO_FORM_URL = url('PEDIDO_FORM_URL', env.PEDIDO_FORM_URL)
 export const SIGNUP_FORM_URL = url('SIGNUP_FORM_URL', env.SIGNUP_FORM_URL)
 export const CF_ANALYTICS_TOKEN = leer(env.PUBLIC_CF_ANALYTICS_TOKEN)
 
-/** true: se publican solo los socios con Estado = Aprobado. false: todos salvo Rechazado. */
-export const SOLO_APROBADAS = false
+/**
+ * D1: las tres o ninguna (sin ninguna, el build usa las fichas de ejemplo).
+ * El token es de solo lectura y nunca llega al navegador: solo lo usa el build.
+ */
+export const CF_ACCOUNT_ID = leer(env.CF_ACCOUNT_ID)
+export const D1_DATABASE_ID = leer(env.D1_DATABASE_ID)
+export const D1_TOKEN_LECTURA = leer(env.D1_TOKEN_LECTURA)
 
 /** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
 export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'
