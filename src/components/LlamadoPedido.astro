@@ -1,0 +1,25 @@
+---
+import { PEDIDO_FORM_URL } from '../config'
+
+/** "¿No encontrás lo que buscás? Publicá tu pedido". Sin formulario configurado, no se muestra. */
+interface Props {
+  titulo?: string
+}
+const { titulo = '¿No encontrás lo que buscás?' } = Astro.props
+---
+
+{
+  PEDIDO_FORM_URL && (
+    <section class="rounded-lg bg-beige p-5 md:p-6" aria-labelledby="llamado-pedido">
+      <h2 id="llamado-pedido" class="titulo-seccion">
+        {titulo}
+      </h2>
+      <p class="mt-2 max-w-prose text-secundario">
+        Contanos qué necesitás en un formulario corto y publicamos tu pedido.
+      </p>
+      <a href={PEDIDO_FORM_URL} class="boton boton-principal mt-4" target="_blank" rel="noopener" data-evento="pedido">
+        Publicá tu pedido
+      </a>
+    </section>
+  )
+}

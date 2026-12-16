@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Buscador from '../../components/Buscador.astro'
+import Icono from '../../components/Icono.astro'
+import LlamadoPedido from '../../components/LlamadoPedido.astro'
+import TarjetaSocio from '../../components/TarjetaSocio.astro'
+import Base from '../../layouts/Base.astro'
+import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
+import type { Socio } from '../../lib/socio'
+
+export const getStaticPaths = (async () => {
+  const socios = await todosLosSocios()
+  return rubrosConSocios(socios).map((rubro) => ({
+    params: { rubro: rubro.slug },
+    props: {
+      rubro,
+      // Primero las fichas completas: son las que más ayudan a quien busca.
+      socios: socios
+        .filter((s) => s.rubro === rubro.slug)
+        .sort((a, b) => Number(b.fichaCompleta) - Number(a.fichaCompleta) || a.nombre.localeCompare(b.nombre, 'es'))
+    }
+  }))
+}) satisfies GetStaticPaths
+
+const { rubro, socios } = Astro.props as {
+  rubro: Awaited<ReturnType<typeof rubrosConSocios>>[number]
+  socios: Socio[]
+}
+---
+
+<Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: empresas socias de Asomipymes. Escribiles directo por WhatsApp.`}>
+  <div class="contenedor mt-8">
+    <a href="/rubro" class="enlace inline-flex min-h-11 items-center text-sm">Todos los rubros</a>
+    <h1 class="mt-1 flex items-center gap-3 text-3xl font-extrabold">
+      <Icono paths={rubro.icono} tamano={32} />
+      {rubro.nombre}
+    </h1>
+    <p class="mt-1 text-secundario">{socios.length === 1 ? '1 socio' : `${socios.length} socios`}</p>
+    <div class="mt-5 max-w-2xl">
+      <Buscador id="q-rubro" />
+    </div>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        socios.map((s) => (
+          <li>
+            <TarjetaSocio socio={s} origen="rubro" titulo="h2" />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-10">
+      <LlamadoPedido />
+    </div>
+  </div>
+</Base>

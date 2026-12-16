@@ -1,0 +1,31 @@
+---
+import Icono from './Icono.astro'
+import { ICONOS } from './iconos'
+
+/** Formulario de búsqueda. Sin JavaScript manda a /buscar?q=…; en /buscar lo toma la isla. */
+interface Props {
+  valor?: string
+  grande?: boolean
+  id?: string
+}
+const { valor = '', grande = false, id = 'q' } = Astro.props
+---
+
+<form action="/buscar" method="get" role="search" class="flex w-full gap-2" data-buscador>
+  <label for={id} class="solo-lectores">Qué estás buscando</label>
+  <input
+    id={id}
+    name="q"
+    type="search"
+    value={valor}
+    class={`campo ${grande ? 'text-lg' : ''}`}
+    style={grande ? 'min-height:3.25rem' : undefined}
+    placeholder="Ej.: panadería, abogado"
+    autocomplete="off"
+    enterkeyhint="search"
+  />
+  <button type="submit" class="boton boton-principal shrink-0" style={grande ? 'min-height:3.25rem' : undefined}>
+    <Icono paths={ICONOS.buscar} />
+    <span>Buscar</span>
+  </button>
+</form>

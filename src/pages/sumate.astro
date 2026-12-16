@@ -1,0 +1,36 @@
+---
+import Sello from '../components/Sello.astro'
+import { SIGNUP_FORM_URL, SITE_HOST } from '../config'
+import Base from '../layouts/Base.astro'
+---
+
+<Base titulo="Sumá tu ficha gratis" descripcion="Si tu empresa es socia de Asomipymes, tu ficha en Elegí Pyme es gratis.">
+  <div class="contenedor mt-8 max-w-2xl">
+    <Sello />
+    <h1 class="mt-3 text-3xl font-extrabold md:text-4xl">¿Sos socio? Tu ficha es gratis</h1>
+    <p class="mt-3 text-lg text-secundario">
+      Elegí Pyme reúne a las empresas socias de Asomipymes para que la gente las encuentre por lo que venden y les escriba
+      directo.
+    </p>
+
+    <h2 class="titulo-seccion mt-8">Qué trae tu ficha</h2>
+    <ul class="mt-3 flex flex-col gap-3">
+      <li class="tarjeta p-4"><strong>Link corto</strong> para compartir: {SITE_HOST}/tu-empresa.</li>
+      <li class="tarjeta p-4"><strong>Botón de WhatsApp</strong> con un mensaje que dice que te encontraron en Elegí Pyme.</li>
+      <li class="tarjeta p-4"><strong>Código QR</strong> y un cartel A5 listo para imprimir y pegar en tu local.</li>
+      <li class="tarjeta p-4"><strong>Aparecés en el buscador</strong> cuando alguien busca lo que vendés.</li>
+    </ul>
+
+    <h2 class="titulo-seccion mt-8">Cómo sumarte</h2>
+    <p class="mt-2 text-secundario">
+      Completá el formulario con los datos de tu empresa y con eso armamos tu ficha.
+    </p>
+    {
+      SIGNUP_FORM_URL && (
+        <a href={SIGNUP_FORM_URL} class="boton boton-principal mt-5 w-full sm:w-auto" target="_blank" rel="noopener" data-evento="sumate">
+          Completar el formulario
+        </a>
+      )
+    }
+  </div>
+</Base>

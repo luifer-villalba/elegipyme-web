@@ -1,0 +1,84 @@
+/**
+ * Configuración del sitio en un solo lugar.
+ *
+ * Las variables de entorno se leen acá una vez, se normalizan y se validan
+ * durante el build: un string vacío cuenta como ausente y una URL mal escrita
+ * frena el build en vez de llegar a producción.
+ *
+ * Solo se importa desde el frontmatter de .astro y desde src/lib (build). Las
+ * islas reciben lo que necesitan por atributos data-*.
+ */
+
+function leer(valor: string | undefined): string | undefined {
+  const limpio = valor?.trim()
+  return limpio ? limpio : undefined
+}
+
+function url(nombre: string, valor: string | undefined): string | undefined {
+  const v = leer(valor)
+  if (!v) return undefined
+  if (!/^https:\/\/[^\s]+$/.test(v)) {
+    throw new Error(`${nombre} tiene que ser una URL https completa, sin espacios. Llegó: "${v}"`)
+  }
+  return v
+}
+
+const env = { ...process.env, ...import.meta.env } as Record<string, string | undefined>
+
+export const SITE_URL = (url('PUBLIC_SITE_URL', env.PUBLIC_SITE_URL) ?? 'https://elegipyme.org').replace(/\/+$/, '')
+/** El dominio tal como se muestra en el link corto: elegipyme.org/slug */
+export const SITE_HOST = SITE_URL.replace(/^https:\/\//, '')
+export const SITE_NAME = 'Elegí Pyme'
+export const SITE_DESCRIPTION =
+  'Directorio de las empresas socias de Asomipymes: encontrá quién vende lo que necesitás y escribile por WhatsApp.'
+
+export const SHEET_CSV_URL = url('SHEET_CSV_URL', env.SHEET_CSV_URL)
+export const PEDIDO_FORM_URL = url('PEDIDO_FORM_URL', env.PEDIDO_FORM_URL)
+export const SIGNUP_FORM_URL = url('SIGNUP_FORM_URL', env.SIGNUP_FORM_URL)
+export const CF_ANALYTICS_TOKEN = leer(env.PUBLIC_CF_ANALYTICS_TOKEN)
+
+/** true: se publican solo los socios con Estado = Aprobado. false: todos salvo Rechazado. */
+export const SOLO_APROBADAS = false
+
+/** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
+export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'
+
+/** Chips de "Lo más buscado" en el inicio. Cada uno lleva a /buscar?q=… */
+export const LO_MAS_BUSCADO = ['Panadería', 'Ropa', 'Imprenta', 'Abogado', 'Contador', 'Muebles', 'Fumigación', 'Joyas']
+
+/** Los 6 rubros del bloque "Buscá por rubro" del inicio (slugs de src/data/rubros.ts). */
+export const RUBROS_INICIO = ['alimentos', 'gastronomia', 'ropa', 'construccion', 'belleza', 'automotor']
+
+/** Cuántos socios muestra "Conocé a nuestros socios" y cuánto pesa una ficha completa al sortear. */
+export const SOCIOS_AL_AZAR = 4
+export const PESO_FICHA_COMPLETA = 3
+
+/**
+ * Slugs que no puede usar un socio porque chocan con rutas del sitio. Si un
+ * nombre genera uno de estos, el build falla y hay que fijar otro en la
+ * columna Slug.
+ */
+export const SLUGS_RESERVADOS = [
+  'buscar',
+  'rubro',
+  'rubros',
+  'sumate',
+  'pedido',
+  'pedidos',
+  'api',
+  'portadas',
+  'qr',
+  'build-info',
+  'indice-busqueda',
+  'socios-azar',
+  'slugs',
+  'sitemap',
+  'robots',
+  'favicon',
+  'fonts',
+  'cartel',
+  'contacto',
+  'admin',
+  '404',
+  '_astro'
+]

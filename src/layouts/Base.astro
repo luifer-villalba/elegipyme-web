@@ -1,0 +1,119 @@
+---
+import '../styles/global.css'
+import { CF_ANALYTICS_TOKEN, PEDIDO_FORM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../config'
+import Logo from '../components/Logo.astro'
+import Icono from '../components/Icono.astro'
+import { ICONOS } from '../components/iconos'
+import { COLOR_PAPEL } from '../styles/colores'
+import { jsonEnHtml } from '../lib/json'
+
+interface Props {
+  titulo?: string
+  descripcion?: string
+  /** og:image: ruta absoluta del sitio (/portadas/…) */
+  imagen?: string
+  imagenAlt?: string
+  tipo?: 'website' | 'profile'
+  jsonLd?: Record<string, unknown>
+  noindex?: boolean
+  /** Sin encabezado ni pie: el cartel imprimible. */
+  desnudo?: boolean
+}
+
+const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'website', jsonLd, noindex = false, desnudo = false } =
+  Astro.props
+const tituloCompleto = titulo ? `${titulo} · ${SITE_NAME}` : `${SITE_NAME}: socios de Asomipymes`
+const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL).href
+const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
+---
+
+<!doctype html>
+<html lang="es-PY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={COLOR_PAPEL} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="es_PY" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo ?? SITE_NAME} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    {imagenAbsoluta && <meta property="og:image" content={imagenAbsoluta} />}
+    {imagenAbsoluta && <meta property="og:image:width" content="1200" />}
+    {imagenAbsoluta && <meta property="og:image:height" content="630" />}
+    {imagenAbsoluta && imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
+    <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
+    {jsonLd && <script type="application/ld+json" set:html={jsonEnHtml(jsonLd)} />}
+    {
+      CF_ANALYTICS_TOKEN && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}
+        />
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    {
+      !desnudo && (
+        <header class="border-b border-borde bg-superficie">
+          <div class="contenedor flex min-h-16 items-center justify-between gap-3">
+            <a href="/" class="inline-flex min-h-11 items-center" aria-label="Elegí Pyme, inicio">
+              <Logo />
+            </a>
+            <nav aria-label="Principal" class="flex items-center gap-1">
+              <a href="/rubro" class="inline-flex min-h-11 items-center px-3 text-sm font-bold hover:underline">
+                Rubros
+              </a>
+              <a href="/buscar" class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-3 text-sm font-bold hover:underline">
+                <Icono paths={ICONOS.buscar} />
+                <span class="hidden sm:inline">Buscar</span>
+                <span class="solo-lectores sm:hidden">Buscar</span>
+              </a>
+            </nav>
+          </div>
+        </header>
+      )
+    }
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    {
+      !desnudo && (
+        <footer class="mt-12 border-t border-borde bg-superficie py-8 text-sm text-secundario">
+          <div class="contenedor flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div class="max-w-md">
+              <Logo />
+              <p class="mt-2">Directorio de las empresas socias de Asomipymes.</p>
+            </div>
+            <nav aria-label="Pie" class="flex flex-col">
+              <a href="/rubro" class="inline-flex min-h-11 items-center font-bold hover:underline">Todos los rubros</a>
+              <a href="/sumate" class="inline-flex min-h-11 items-center font-bold hover:underline">¿Sos socio? Sumá tu ficha</a>
+              {PEDIDO_FORM_URL && (
+                <a href={PEDIDO_FORM_URL} class="inline-flex min-h-11 items-center font-bold hover:underline" target="_blank" rel="noopener" data-evento="pedido">
+                  Publicá tu pedido
+                </a>
+              )}
+            </nav>
+          </div>
+        </footer>
+      )
+    }
+    <script>
+      // Eventos para Cloudflare Zaraz: clics a WhatsApp (y a pedidos). Sin Zaraz no hace nada.
+      import { registrarEvento } from '../lib/analitica'
+      document.addEventListener('click', (e) => {
+        const el = (e.target as Element | null)?.closest<HTMLElement>('[data-evento]')
+        if (!el?.dataset.evento) return
+        registrarEvento(el.dataset.evento, { socio: el.dataset.socio, origen: el.dataset.origen })
+      })
+    </script>
+  </body>
+</html>

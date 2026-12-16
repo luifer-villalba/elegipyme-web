@@ -1,0 +1,32 @@
+---
+import { rubroYCiudad, rutaFicha } from '../lib/presentacion'
+import type { Socio } from '../lib/socio'
+import Avatar from './Avatar.astro'
+import BotonWhatsApp from './BotonWhatsApp.astro'
+
+/** Tarjeta de socio para listados. Lo que no existe no se muestra. */
+interface Props {
+  socio: Socio
+  origen: string
+  titulo?: 'h2' | 'h3'
+}
+const { socio, origen, titulo = 'h3' } = Astro.props
+const Titulo = titulo
+---
+
+<article class="tarjeta flex h-full flex-col gap-3 p-4" data-tarjeta-socio>
+  <div class="flex items-start gap-3">
+    <Avatar slug={socio.slug} nombre={socio.nombre} logo={socio.logo} />
+    <div class="min-w-0">
+      <Titulo class="text-lg leading-tight font-extrabold break-words">
+        <a href={rutaFicha(socio.slug)} class="hover:underline">{socio.nombre}</a>
+      </Titulo>
+      <p class="mt-1 text-sm text-meta">{rubroYCiudad(socio)}</p>
+    </div>
+  </div>
+  {socio.descripcion && <p class="recorte-2 text-sm text-secundario">{socio.descripcion}</p>}
+  <div class="mt-auto flex flex-wrap gap-2 pt-1">
+    {socio.telefono?.whatsapp && <BotonWhatsApp numero={socio.telefono.whatsapp} slug={socio.slug} origen={origen} clase="flex-1" />}
+    <a href={rutaFicha(socio.slug)} class="boton boton-secundario flex-1">Ver ficha</a>
+  </div>
+</article>

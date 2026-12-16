@@ -1,0 +1,35 @@
+{
+  "_ayuda": "sinonimos: grupos de palabras equivalentes (buscar cualquiera encuentra todas). alias: palabra que la gente escribe → palabra que usan los socios (una sola vía). relacionados: sinónimos débiles, que aparecen en 'También te puede servir'. Se puede escribir con o sin tildes. Una frase (\"asesoría legal\") exige todas sus palabras.",
+  "sinonimos": {
+    "joyas": ["joya", "joyería", "bijouterie", "bisutería", "aros", "collares", "pulseras", "anillos"],
+    "imprenta": ["gráfica", "impresión", "offset", "serigrafía"],
+    "plomero": ["sanitarista", "plomería"],
+    "poda": ["jardinería"],
+    "ropa": ["prendas", "indumentaria", "remeras"],
+    "pan": ["panadería", "panificados", "confitería"],
+    "abogado": ["asesoría legal", "jurídico"],
+    "contador": ["contabilidad", "contable"]
+  },
+  "alias": {
+    "aritos": "aros",
+    "zapatos": "calzados",
+    "zapatillas": "calzados",
+    "lomito": "lomitería",
+    "computadora": "informática",
+    "notebook": "informática",
+    "plagas": "fumigación",
+    "cucarachas": "fumigación",
+    "abogados": "abogado",
+    "estudio jurídico": "jurídico"
+  },
+  "relacionados": {
+    "joyas": ["regalos", "artesanía", "accesorios"],
+    "ropa": ["uniformes", "calzados", "confección"],
+    "imprenta": ["publicidad", "diseño", "grabado"],
+    "pan": ["catering", "pastelería", "chipa"],
+    "abogado": ["consultoría", "notarial"],
+    "contador": ["consultoría", "auditoría"],
+    "poda": ["vivero", "riego"],
+    "plomero": ["electricidad", "mantenimiento"]
+  }
+}

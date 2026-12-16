@@ -1,0 +1,24 @@
+---
+/** Ícono de trazo de 24×24. `paths` es SVG de confianza (de src/data o de ICONOS). */
+interface Props {
+  paths: string
+  clase?: string
+  tamano?: number
+}
+const { paths, clase = '', tamano = 20 } = Astro.props
+---
+
+<svg
+  class={clase}
+  width={tamano}
+  height={tamano}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={paths}
+/>
