@@ -25,15 +25,15 @@ Actualizado: 2026-12-16.
 
 En producción: directorio estático de ~200 socias de Asomipymes desde un CSV, con buscador, rubros, fichas con WhatsApp, QR y portadas. Rebrand "Directo a la pyme" mergeado (#2).
 
-Diseño del alta de pymes aprobado en conversación. Spec escrito, decisiones registradas y maqueta navegable en `design-audit/maquetas/`. **Falta que el dueño revise el spec escrito** antes de escribir el plan de implementación.
+En la rama `alta-de-pymes` (sin mergear): **fase 0 terminada**. El CSV se fue: el build lee las fichas aprobadas de D1 y, sin D1, usa `src/data/fichas-ejemplo.json`. Esquema único en `src/lib/ficha/`, migraciones de D1 y `validate:build` frena datos privados. Nada visible cambió salvo que se fueron los bloques de beneficio y de ficha en Asomipymes.
 
 ---
 
 ## Siguiente sesión
 
-1. Revisión del spec y la maqueta por el dueño. Ajustes.
-2. Plan de implementación de la fase 0 y la 1 con `superpowers:writing-plans`, en `docs/superpowers/plans/`.
-3. Crear en Cloudflare: base D1, bucket R2, sitio de Turnstile, aplicación de Access para `/admin`. Cuenta de Resend con dominio verificado. (Lo hace el dueño o se le pasan los pasos.)
+1. El dueño revisa la rama `alta-de-pymes` y decide si se mergea (ojo: con D1 configurado y sin fichas aprobadas el build falla a propósito; mientras tanto, sin variables de D1, publica las de ejemplo).
+2. Plan de la fase 1 (formulario y panel) con `superpowers:writing-plans`.
+3. El dueño crea la base D1 siguiendo `docs/cloudflare-alta.md`. R2, Turnstile, Access, Deploy Hook y Resend se suman a esa guía en la fase 1.
 
 ---
 
@@ -41,12 +41,12 @@ Diseño del alta de pymes aprobado en conversación. Spec escrito, decisiones re
 
 Nada visible todavía.
 
-- [ ] EP-001 · Spec y decisiones del alta de pymes (hecho el 2026-12-16, falta revisión)
-- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md`
-- [ ] EP-003 · Esquema único de la ficha en `src/lib/ficha/` (público + privado + limpieza), reemplaza `src/lib/socio.ts`
-- [ ] EP-004 · Migraciones D1: `fichas`, `privados`, `eventos`
-- [ ] EP-005 · El build lee de D1 solo fichas publicadas; si D1 no responde, el build falla. Se va el CSV
-- [ ] EP-006 · `validate:build`: ningún campo privado en `dist/`
+- [x] EP-001 · Spec y decisiones del alta de pymes (aprobado el 2026-12-16)
+- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md` (parcial, 2026-12-16: guía de D1 y `wrangler.toml` hechos; falta que el dueño la cree; el resto, en la fase 1)
+- [x] EP-003 · Esquema único de la ficha en `src/lib/ficha/` (público + privado + limpieza), reemplaza `src/lib/socio.ts` (hecho el 2026-12-16)
+- [x] EP-004 · Migraciones D1: `fichas`, `privados`, `eventos` (hecho el 2026-12-16)
+- [x] EP-005 · El build lee de D1 solo fichas publicadas; si D1 no responde, el build falla. Se va el CSV (hecho el 2026-12-16)
+- [x] EP-006 · `validate:build`: ningún campo privado en `dist/` (hecho el 2026-12-16)
 
 ## Fase 1 · Formulario y panel
 

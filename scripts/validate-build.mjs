@@ -9,6 +9,8 @@
 // - Un solo canonical por página, JSON-LD válido y LocalBusiness completo en
 //   cada ficha, og:image que existe.
 // - /build-info.json con commit y fecha.
+// - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
+//   aparece en el HTML, JSON, XML, vCard ni texto de dist/.
 //
 // Uso: node scripts/validate-build.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -24,13 +26,14 @@ if (!existsSync(dist)) {
 const errores = []
 const error = (msg) => errores.push(msg)
 
-function html(dir) {
+function archivos(dir, extensiones) {
   return readdirSync(dir).flatMap((nombre) => {
     const ruta = join(dir, nombre)
-    if (statSync(ruta).isDirectory()) return html(ruta)
-    return nombre.endsWith('.html') ? [ruta] : []
+    if (statSync(ruta).isDirectory()) return archivos(ruta, extensiones)
+    return extensiones.some((ext) => nombre.endsWith(ext)) ? [ruta] : []
   })
 }
+const html = (dir) => archivos(dir, ['.html'])
 
 const paginas = html(dist)
 const rel = (ruta) => `/${relative(dist, ruta).split('\\').join('/')}`
@@ -146,6 +149,19 @@ for (const archivo of paginas) {
 }
 
 if (fichas !== slugs.length) error(`Hay ${slugs.length} socios y ${fichas} fichas`)
+
+// ---------- datos privados ----------
+const camposPrivados = JSON.parse(
+  readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')
+)
+for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt'])) {
+  const t = readFileSync(ruta, 'utf8')
+  for (const clave of camposPrivados) {
+    if (t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
+      error(`${rel(ruta)}: aparece el dato privado "${clave}"`)
+    }
+  }
+}
 
 // ---------- build-info ----------
 try {
