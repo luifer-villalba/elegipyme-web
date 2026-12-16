@@ -56,7 +56,7 @@ export const socioSchema = z.object({
   beneficio: z.string().optional(),
   fichaAsomipymes: z.url().optional(),
   estado: z.enum(['Por verificar', 'Aprobado']),
-  /** Descripción de más de 40 caracteres y teléfono: pesa más en "Conocé a nuestros socios". */
+  /** Descripción de más de 40 caracteres y teléfono: pesa más en "Pymes que capaz no conocías". */
   fichaCompleta: z.boolean()
 })
 
