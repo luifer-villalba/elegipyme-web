@@ -1,0 +1,37 @@
+---
+import type { Rubro } from '../data/rubros'
+import Icono from './Icono.astro'
+import TramaRubro from './TramaRubro.astro'
+
+/**
+ * Entrada a un rubro con su color y su trama: la misma identidad de las
+ * portadas. La trama va arriba; el nombre, abajo sobre el color plano.
+ */
+interface Props {
+  rubro: Rubro
+  nombre?: string
+  detalle?: string
+}
+const { rubro, nombre = rubro.corto, detalle } = Astro.props
+---
+
+<a
+  href={`/rubro/${rubro.slug}`}
+  class="tile-rubro relative flex h-full min-h-32 flex-col justify-end gap-1 overflow-hidden rounded-lg p-4 text-sobre-color"
+  style={`background-color:${rubro.color}`}
+>
+  <TramaRubro rubro={rubro} clase="absolute inset-x-0 top-0 h-16" />
+  <Icono paths={rubro.icono} tamano={28} clase="relative mb-auto" />
+  <span class="relative text-lg leading-tight font-extrabold">{nombre}</span>
+  {detalle && <span class="relative text-sm font-semibold">{detalle}</span>}
+</a>
+
+<style>
+  .tile-rubro:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .tile-rubro:focus-visible {
+    outline-color: var(--color-texto);
+  }
+</style>

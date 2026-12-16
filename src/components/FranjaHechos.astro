@@ -1,0 +1,29 @@
+---
+import Icono from './Icono.astro'
+import { ICONOS } from './iconos'
+
+/**
+ * Franja de hechos: solo lo que figura en docs/claims.md. Nada más. Si un
+ * hecho deja de ser cierto, sale de acá y de ese archivo.
+ */
+interface Props {
+  clase?: string
+}
+const { clase = '' } = Astro.props
+const hechos = [
+  { texto: 'Socios de Asomipymes', icono: ICONOS.sello },
+  { texto: 'Directo por WhatsApp', icono: ICONOS.whatsapp },
+  { texto: 'Sin registrarte', icono: ICONOS.abierto }
+]
+---
+
+<ul class={`flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold ${clase}`}>
+  {
+    hechos.map((h) => (
+      <li class="flex items-center gap-2">
+        <Icono paths={h.icono} tamano={18} />
+        {h.texto}
+      </li>
+    ))
+  }
+</ul>

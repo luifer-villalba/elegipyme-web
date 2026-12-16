@@ -1,0 +1,23 @@
+---
+import { type Rubro, tramas } from '../data/rubros'
+
+/**
+ * La trama del rubro, la misma de las portadas, en blanco al 22 %. Va de
+ * fondo, en una zona sin texto: el texto queda sobre el color plano (AA).
+ */
+interface Props {
+  rubro: Rubro
+  clase?: string
+  /** Si el mismo rubro aparece dos veces en una página, cada trama lleva su sufijo. */
+  sufijo?: string
+}
+const { rubro, clase = '', sufijo = '' } = Astro.props
+const id = `trama-${rubro.slug}${sufijo ? `-${sufijo}` : ''}`
+---
+
+<svg class={`pointer-events-none ${clase}`} aria-hidden="true" focusable="false" width="100%" height="100%">
+  <defs>
+    <pattern id={id} width="120" height="120" patternUnits="userSpaceOnUse" set:html={tramas[rubro.trama]} />
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${id})`} opacity="0.22"></rect>
+</svg>

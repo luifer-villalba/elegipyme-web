@@ -30,6 +30,17 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **QR impresos**: no cambies cómo se arma un slug sin pensar en los carteles ya impresos. Si un slug tiene que cambiar, usá la columna Slug o `src/data/redirecciones.json`.
 - **Colores nuevos**: primero en `tokens.css` (y en `colores.ts` si lo usa Satori o el QR), después en el código. Para un rubro nuevo, ver README.
 
+## Copy y diseño
+
+- **Claims**: el sitio solo afirma lo que está en `docs/claims.md`. Si falta un dato, el texto va sin él y queda un TODO.
+- **Ángulo**: "directo a la pyme". Ver `REBRAND.md`.
+- **CTAs**: Escribile por WhatsApp · Ver ficha · Mostrame otras · Publicar mi pedido · Quiero mi ficha gratis. Se dice "pyme" para quien busca y "socio" para el gremio.
+- **Prohibido**: soluciones, calidad, innovación, pasión, a tu medida, líderes, comprometidos, verificado, garantizado, "lo más buscado".
+- **Titulares en dos pesos**: el resto en 300 y la parte que importa en `<b>` (800 terracota). Usá `Encabezado.astro` (volanta → titular → filete → bajada), no títulos sueltos. `.titulo-seccion` queda para rótulos funcionales (Contacto, Lo que ofrece).
+- **Tamaños de display**: `.titular`, `.h1`, `.h2`, `.bajada` (fluidos). Nada de `text-4xl md:text-5xl` a mano.
+- **Secciones**: se separan por cambio de superficie (tinta, blanco, papel, gris), no por líneas. Aire con `.seccion`.
+- **Rubros**: su color y su trama (`TileRubro`, `TramaRubro`) son la identidad visual. El texto va sobre el color plano, nunca sobre la trama.
+
 ## Dónde está cada cosa
 
 - `src/config.ts`: variables de entorno (se leen solo ahí) y constantes.

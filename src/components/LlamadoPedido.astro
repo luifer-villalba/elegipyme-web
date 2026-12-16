@@ -4,15 +4,16 @@ import { PEDIDO_FORM_URL } from '../config'
 /** "¿No está lo que buscás? Pedilo". Sin formulario configurado, no se muestra. */
 interface Props {
   titulo?: string
+  fuerte?: string
 }
-const { titulo = '¿No está lo que buscás? Pedilo.' } = Astro.props
+const { titulo = '¿No está lo que buscás?', fuerte = 'Pedilo.' } = Astro.props
 ---
 
 {
   PEDIDO_FORM_URL && (
-    <section class="rounded-lg bg-beige p-5 md:p-6" aria-labelledby="llamado-pedido">
-      <h2 id="llamado-pedido" class="titulo-seccion">
-        {titulo}
+    <section class="rounded-lg bg-beige p-6 md:p-10" aria-labelledby="llamado-pedido">
+      <h2 id="llamado-pedido" class="h2">
+        {titulo} <b>{fuerte}</b>
       </h2>
       {/* TODO: decir dónde se publica el pedido y quién lo ve (¿los socios? ¿un grupo?). Con ese dato, el texto puede prometer respuesta. */}
       <p class="mt-2 max-w-prose text-secundario">

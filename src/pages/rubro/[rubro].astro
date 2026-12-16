@@ -3,7 +3,9 @@ import type { GetStaticPaths } from 'astro'
 import Buscador from '../../components/Buscador.astro'
 import Icono from '../../components/Icono.astro'
 import LlamadoPedido from '../../components/LlamadoPedido.astro'
+import Migas from '../../components/Migas.astro'
 import TarjetaSocio from '../../components/TarjetaSocio.astro'
+import TramaRubro from '../../components/TramaRubro.astro'
 import Base from '../../layouts/Base.astro'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
 import type { Socio } from '../../lib/socio'
@@ -29,17 +31,25 @@ const { rubro, socios } = Astro.props as {
 ---
 
 <Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: ${socios.length === 1 ? '1 pyme socia' : `${socios.length} pymes socias`} de Asomipymes. Elegí una y escribile directo por WhatsApp.`}>
-  <div class="contenedor mt-8">
-    <a href="/rubro" class="enlace inline-flex min-h-11 items-center text-sm">Todos los rubros</a>
-    <h1 class="mt-1 flex items-center gap-3 text-3xl font-extrabold tracking-tight md:text-4xl">
-      <Icono paths={rubro.icono} tamano={32} clase="shrink-0 text-accion" />
-      {rubro.nombre}
-    </h1>
-    <p class="mt-1 text-secundario">{socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.</p>
-    <div class="mt-5 max-w-2xl">
+  <header class="sobre-rubro relative overflow-hidden text-sobre-color" style={`background-color:${rubro.color}`}>
+    <TramaRubro rubro={rubro} clase="absolute inset-y-0 right-0 hidden w-1/2 md:block" />
+    <TramaRubro rubro={rubro} sufijo="movil" clase="absolute inset-x-0 top-0 h-10 md:hidden" />
+    <div class="contenedor relative pt-10 pb-8 md:py-12">
+      <Migas sobreColor migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Rubros', href: '/rubro' }, { texto: rubro.nombre }]} />
+      <h1 class="h1 mt-3 flex items-center gap-3 font-extrabold">
+        <Icono paths={rubro.icono} tamano={36} clase="shrink-0" />
+        {rubro.nombre}
+      </h1>
+      <p class="mt-2 text-lg font-semibold">
+        {socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.
+      </p>
+    </div>
+  </header>
+  <div class="contenedor seccion pb-0">
+    <div class="max-w-2xl">
       <Buscador id="q-rubro" />
     </div>
-    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         socios.map((s) => (
           <li>
@@ -48,7 +58,7 @@ const { rubro, socios } = Astro.props as {
         ))
       }
     </ul>
-    <div class="mt-10">
+    <div class="mt-12">
       <LlamadoPedido />
     </div>
   </div>

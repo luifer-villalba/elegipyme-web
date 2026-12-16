@@ -56,8 +56,10 @@ const pares = [
   ['sobre-color', 'texto', 4.5],
   // Bandas oscuras: texto secundario sobre --color-texto.
   ['sobre-oscuro-suave', 'texto', 4.5],
-  // Íconos de rubro en terracota sobre blanco y beige (3:1 para gráficos).
-  ['accion', 'beige', 3],
+  ['accion-sobre-oscuro', 'texto', 4.5],
+  // Volanta y palabra fuerte en terracota sobre gris y beige.
+  ['accion', 'gris', 4.5],
+  ['accion', 'beige', 4.5],
   ['texto', 'resaltado', 4.5],
   ['secundario', 'resaltado', 4.5],
   // El rojo de marca es borde (sello) y fondo del logo con tilde blanca: 3:1.
