@@ -1,0 +1,137 @@
+import { describe, expect, it } from 'vitest'
+import {
+  CAMPOS_PRIVADOS,
+  fichaGuardadaSchema,
+  fichaSchema,
+  privadoSchema,
+  solicitudSchema
+} from '../src/lib/ficha/esquema'
+import { parsearTelefono } from '../src/lib/ficha/limpieza'
+
+const solicitudValida = {
+  nombre: 'Panificados Doña Rosa',
+  logo: 'https://ejemplo.com/logo.png',
+  frase: 'Pan casero y chipa para tu negocio',
+  rubro: 'alimentos',
+  productos: ['chipa', 'pan casero', 'tortas'],
+  descripcion:
+    'Hacemos pan, chipa y tortas desde hace quince años en Luque. Entregamos a almacenes y cafeterías todos los días.',
+  vendeA: ['consumidor', 'empresas'],
+  whatsapp: parsearTelefono('0981 234 567'),
+  atencion: ['local'],
+  ciudad: 'Luque',
+  cobertura: { tipo: 'central' }
+}
+
+const privadoValido = {
+  contactoNombre: 'Rosa Benítez',
+  contactoCargo: 'dueno',
+  contactoWhatsapp: parsearTelefono('0981 234 567'),
+  cedula: '1234567',
+  esSocia: 'si',
+  aceptaDatosReales: true,
+  aceptaPublicacion: true
+}
+
+/** Rutas de los problemas de un parse fallido. */
+function rutas(r: { success: boolean; error?: { issues: { path: PropertyKey[] }[] } }): string[] {
+  return (r.error?.issues ?? []).map((i) => i.path.join('.'))
+}
+
+describe('solicitudSchema', () => {
+  it('acepta una solicitud completa', () => {
+    expect(solicitudSchema.safeParse(solicitudValida).success).toBe(true)
+  })
+
+  it('sin logo no pasa', () => {
+    const { logo: _, ...sinLogo } = solicitudValida
+    const r = solicitudSchema.safeParse(sinLogo)
+    expect(r.success).toBe(false)
+    expect(rutas(r)).toContain('logo')
+  })
+
+  it('la frase tiene como mucho 90 letras', () => {
+    const r = solicitudSchema.safeParse({ ...solicitudValida, frase: 'a'.repeat(91) })
+    expect(rutas(r)).toContain('frase')
+  })
+
+  it('pide de 3 a 12 productos; 13 no pasa ni en la ficha guardada', () => {
+    expect(solicitudSchema.safeParse({ ...solicitudValida, productos: ['a', 'b'] }).success).toBe(false)
+    const trece = Array.from({ length: 13 }, (_, i) => `producto ${i}`)
+    expect(fichaSchema.safeParse({ ...solicitudValida, productos: trece }).success).toBe(false)
+  })
+
+  it('una descripción de 79 letras no alcanza para la solicitud, pero sí para la ficha guardada', () => {
+    const corta = { ...solicitudValida, descripcion: 'a'.repeat(79) }
+    expect(solicitudSchema.safeParse(corta).success).toBe(false)
+    expect(fichaSchema.safeParse(corta).success).toBe(true)
+  })
+
+  it('vende a alguien: vendeA no puede estar vacío', () => {
+    expect(solicitudSchema.safeParse({ ...solicitudValida, vendeA: [] }).success).toBe(false)
+  })
+
+  it('el WhatsApp de ventas tiene que ser un celular', () => {
+    const r = solicitudSchema.safeParse({ ...solicitudValida, whatsapp: parsearTelefono('021 123 456') })
+    expect(r.success).toBe(false)
+    const issue = r.error?.issues.find((i) => i.path.join('.') === 'whatsapp')
+    expect(issue?.message).toContain('celular')
+  })
+
+  it('cobertura por ciudades pide la lista', () => {
+    expect(solicitudSchema.safeParse({ ...solicitudValida, cobertura: { tipo: 'ciudades' } }).success).toBe(false)
+    expect(
+      solicitudSchema.safeParse({ ...solicitudValida, cobertura: { tipo: 'ciudades', ciudades: ['Luque'] } }).success
+    ).toBe(true)
+  })
+
+  it('un horario que cierra antes de abrir no pasa', () => {
+    const r = fichaSchema.safeParse({ ...solicitudValida, horarios: { lu: [{ abre: '19:00', cierra: '06:00' }] } })
+    expect(r.success).toBe(false)
+  })
+
+  it('los rubros secundarios no repiten el principal y son como mucho 2', () => {
+    expect(fichaSchema.safeParse({ ...solicitudValida, rubrosSecundarios: ['alimentos'] }).success).toBe(false)
+    expect(fichaSchema.safeParse({ ...solicitudValida, rubro: 'no-existe' }).success).toBe(false)
+  })
+})
+
+describe('fichaSchema', () => {
+  it('solo exige nombre y rubro', () => {
+    expect(fichaSchema.safeParse({ nombre: 'Algo', rubro: 'alimentos' }).success).toBe(true)
+    expect(fichaSchema.safeParse({ nombre: 'Algo' }).success).toBe(false)
+  })
+
+  it('fichaGuardadaSchema envuelve la ficha con id, slug y marcas', () => {
+    const guardada = {
+      id: 'ej-1',
+      slug: 'algo',
+      socia: true,
+      verificada: false,
+      nivel: null,
+      datos: { nombre: 'Algo', rubro: 'alimentos' }
+    }
+    expect(fichaGuardadaSchema.safeParse(guardada).success).toBe(true)
+    expect(fichaGuardadaSchema.safeParse({ ...guardada, nivel: 'genial' }).success).toBe(false)
+  })
+})
+
+describe('privadoSchema', () => {
+  it('pide RUC o cédula', () => {
+    const { cedula: _, ...sinDocumento } = privadoValido
+    expect(privadoSchema.safeParse(sinDocumento).success).toBe(false)
+    expect(privadoSchema.safeParse(privadoValido).success).toBe(true)
+  })
+
+  it('las dos casillas tienen que estar marcadas', () => {
+    expect(privadoSchema.safeParse({ ...privadoValido, aceptaPublicacion: false }).success).toBe(false)
+  })
+
+  it('sus claves son exactamente CAMPOS_PRIVADOS', () => {
+    expect(Object.keys(privadoSchema.shape).sort()).toEqual([...CAMPOS_PRIVADOS].sort())
+  })
+
+  it('ninguna clave privada existe en la ficha pública', () => {
+    for (const clave of CAMPOS_PRIVADOS) expect(Object.keys(fichaSchema.shape)).not.toContain(clave)
+  })
+})
