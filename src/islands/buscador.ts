@@ -107,11 +107,11 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
     const n = filtrados.length
     elEstado.textContent =
       docs.length === 0
-        ? `No encontramos socios para “${consulta}”.`
-        : `${n === 1 ? '1 socio' : `${n} socios`} para “${r.correccion ?? consulta}”${n < docs.length ? ` (de ${docs.length})` : ''}.`
+        ? `Ninguna pyme tiene “${consulta}” en su ficha.`
+        : `${n === 1 ? '1 pyme' : `${n} pymes`} para “${r.correccion ?? consulta}”${n < docs.length ? ` (de ${docs.length})` : ''}.`
     const avisos: string[] = []
     if (r.correccion) avisos.push(`No encontramos “${consulta}”: te mostramos resultados para “${r.correccion}”.`)
-    if (r.parcial) avisos.push('Ningún socio tiene todas las palabras: te mostramos los que tienen casi todas.')
+    if (r.parcial) avisos.push('Ninguna pyme tiene todas las palabras: te mostramos las que tienen casi todas.')
     if (elAviso) {
       elAviso.textContent = avisos.join(' ')
       elAviso.hidden = avisos.length === 0

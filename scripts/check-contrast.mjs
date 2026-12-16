@@ -54,6 +54,10 @@ const pares = [
   ['sobre-color', 'whatsapp-hover', 4.5],
   ['sobre-color', 'oliva', 4.5],
   ['sobre-color', 'texto', 4.5],
+  // Bandas oscuras: texto secundario sobre --color-texto.
+  ['sobre-oscuro-suave', 'texto', 4.5],
+  // Íconos de rubro en terracota sobre blanco y beige (3:1 para gráficos).
+  ['accion', 'beige', 3],
   ['texto', 'resaltado', 4.5],
   ['secundario', 'resaltado', 4.5],
   // El rojo de marca es borde (sello) y fondo del logo con tilde blanca: 3:1.

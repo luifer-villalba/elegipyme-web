@@ -19,6 +19,9 @@
   --color-secundario: #4A4F55;
   --color-meta: #61666C;
 
+  /* Bandas oscuras (hero y llamado a socios): fondo --color-texto, texto blanco y este secundario */
+  --color-sobre-oscuro-suave: #C9C3B8;
+
   /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, blanco y gris. */
   --color-borde: #DDD8CE;
   --color-borde-control: #8A8377;
@@ -66,6 +69,8 @@
   --text-3xl--line-height: 1.2;
   --text-4xl: 2.25rem;
   --text-4xl--line-height: 1.12;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.04;
 
   /* Alto mínimo de un control táctil */
   --spacing-control: 2.75rem;

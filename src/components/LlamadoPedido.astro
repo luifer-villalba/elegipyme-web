@@ -1,11 +1,11 @@
 ---
 import { PEDIDO_FORM_URL } from '../config'
 
-/** "¿No encontrás lo que buscás? Publicá tu pedido". Sin formulario configurado, no se muestra. */
+/** "¿No está lo que buscás? Pedilo". Sin formulario configurado, no se muestra. */
 interface Props {
   titulo?: string
 }
-const { titulo = '¿No encontrás lo que buscás?' } = Astro.props
+const { titulo = '¿No está lo que buscás? Pedilo.' } = Astro.props
 ---
 
 {
@@ -14,11 +14,12 @@ const { titulo = '¿No encontrás lo que buscás?' } = Astro.props
       <h2 id="llamado-pedido" class="titulo-seccion">
         {titulo}
       </h2>
+      {/* TODO: decir dónde se publica el pedido y quién lo ve (¿los socios? ¿un grupo?). Con ese dato, el texto puede prometer respuesta. */}
       <p class="mt-2 max-w-prose text-secundario">
         Contanos qué necesitás en un formulario corto y publicamos tu pedido.
       </p>
       <a href={PEDIDO_FORM_URL} class="boton boton-principal mt-4" target="_blank" rel="noopener" data-evento="pedido">
-        Publicá tu pedido
+        Publicar mi pedido
       </a>
     </section>
   )

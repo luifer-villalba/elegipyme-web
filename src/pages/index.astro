@@ -41,15 +41,18 @@ const datosAzar = {
 ---
 
 <Base>
-  <section class="bg-gris py-10 md:py-14" aria-labelledby="titulo-inicio">
+  <section class="banda-oscura py-10 md:py-16" aria-labelledby="titulo-inicio">
     <div class="contenedor max-w-3xl">
-      <h1 id="titulo-inicio" class="text-3xl font-extrabold md:text-4xl">¿Qué necesitás hoy?</h1>
-      <p class="mt-2 text-secundario">Encontrá entre {socios.length} empresas socias de Asomipymes y escribiles directo por WhatsApp.</p>
-      <div class="mt-5">
+      <p class="volanta suave">{socios.length} pymes socias de Asomipymes</p>
+      <h1 id="titulo-inicio" class="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
+        Encontrá la pyme que lo tiene. Pedíselo directo.
+      </h1>
+      <p class="suave mt-4 text-lg">Escribí qué necesitás: pan, un contador, una imprenta. Te mostramos qué socio lo tiene y le escribís por WhatsApp, sin intermediarios.</p>
+      <div class="mt-6">
         <Buscador grande id="q-inicio" />
       </div>
       <div class="mt-5">
-        <h2 class="text-sm font-bold text-secundario">Lo más buscado</h2>
+        <h2 class="suave text-sm font-bold">Probá con</h2>
         <ul class="mt-2 flex flex-wrap gap-2">
           {
             LO_MAS_BUSCADO.map((t) => (
@@ -65,18 +68,47 @@ const datosAzar = {
     </div>
   </section>
 
+  <section class="border-b border-borde bg-superficie py-8" aria-labelledby="titulo-pasos">
+    <div class="contenedor">
+      <h2 id="titulo-pasos" class="volanta text-meta">Así de directo</h2>
+      <ol class="mt-4 grid gap-5 sm:grid-cols-3">
+        <li class="flex gap-3">
+          <span class="numero-paso w-8 shrink-0" aria-hidden="true">1</span>
+          <div>
+            <p class="font-extrabold">Escribí qué necesitás</p>
+            <p class="text-sm text-secundario">Con tus palabras. Si le errás a una letra, igual te entendemos.</p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="numero-paso w-8 shrink-0" aria-hidden="true">2</span>
+          <div>
+            <p class="font-extrabold">Elegí la pyme</p>
+            <p class="text-sm text-secundario">Mirá qué hace, dónde está y cómo llegar.</p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="numero-paso w-8 shrink-0" aria-hidden="true">3</span>
+          <div>
+            <p class="font-extrabold">Escribile por WhatsApp</p>
+            <p class="text-sm text-secundario">Un toque y le hablás a la pyme. Sin registrarte en nada.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <div class="contenedor mt-10 flex flex-col gap-12">
     <section aria-labelledby="titulo-rubros">
       <div class="flex items-end justify-between gap-4">
-        <h2 id="titulo-rubros" class="titulo-seccion">Buscá por rubro</h2>
-        <a href="/rubro" class="enlace inline-flex min-h-11 items-center text-sm">Ver todos los rubros</a>
+        <h2 id="titulo-rubros" class="titulo-seccion">¿Ya sabés el rubro?</h2>
+        <a href="/rubro" class="enlace inline-flex min-h-11 shrink-0 items-center text-sm">Todos los rubros</a>
       </div>
       <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {
           rubrosInicio.map((r) => (
             <li>
               <a href={`/rubro/${r.slug}`} class="tarjeta flex h-full min-h-24 flex-col items-start gap-2 p-4 font-bold hover:bg-beige">
-                <Icono paths={r.icono} tamano={28} />
+                <Icono paths={r.icono} tamano={28} clase="text-accion" />
                 <span class="leading-tight">{r.corto}</span>
               </a>
             </li>
@@ -87,10 +119,10 @@ const datosAzar = {
 
     <section aria-labelledby="titulo-socios" data-socios-azar>
       <div class="flex items-end justify-between gap-4">
-        <h2 id="titulo-socios" class="titulo-seccion">Conocé a nuestros socios</h2>
+        <h2 id="titulo-socios" class="titulo-seccion">Pymes que capaz no conocías</h2>
         <button type="button" class="boton boton-secundario shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
           <Icono paths={ICONOS.mezclar} />
-          Ver otros
+          Mostrame otras
         </button>
       </div>
       <ul class="mt-4 grid gap-3 sm:grid-cols-2" data-lista aria-live="polite">

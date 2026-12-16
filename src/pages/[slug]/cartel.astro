@@ -27,7 +27,7 @@ const qr = await qrSvg(socio.slug)
       <p class="text-sm font-bold text-secundario">{rubroPorSlug(socio.rubro).nombre}</p>
     </div>
     <div class="flex flex-col items-center gap-5">
-      <p class="text-4xl font-extrabold">{socio.telefono?.whatsapp ? 'Escaneá y pedí por WhatsApp' : 'Escaneá y conocé lo que ofrecemos'}</p>
+      <p class="text-4xl font-extrabold">{socio.telefono?.whatsapp ? 'Escaneá y pedí por WhatsApp' : 'Escaneá y mirá lo que hacemos'}</p>
       <div class="qr" set:html={qr} role="img" aria-label={`Código QR de ${linkCorto(socio.slug)}`} />
       <p class="text-3xl font-extrabold break-words">{socio.nombre}</p>
       <p class="text-xl font-bold">{linkCorto(socio.slug)}</p>

@@ -143,9 +143,40 @@
   }
 
   .titulo-seccion {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
     font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* Banda oscura: el hero y el llamado a socios. Tinta plena, texto blanco. */
+  .banda-oscura {
+    background: var(--color-texto);
+    color: var(--color-sobre-color);
+  }
+  .banda-oscura :focus-visible {
+    outline-color: var(--color-sobre-color);
+  }
+  .banda-oscura .suave {
+    color: var(--color-sobre-oscuro-suave);
+  }
+
+  /* Volanta: la línea chica arriba de un título. */
+  .volanta {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Número grande de los pasos de "Así de directo". */
+  .numero-paso {
+    font-size: var(--text-4xl);
+    line-height: 1;
+    font-weight: 800;
+    color: var(--color-accion);
+    letter-spacing: -0.04em;
   }
 
   /* Descripción de tarjeta: 2 líneas, alto fijo para que el cambio al azar no mueva nada. */

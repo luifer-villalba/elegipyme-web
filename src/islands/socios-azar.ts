@@ -1,7 +1,7 @@
 /**
- * "Conocé a nuestros socios": reemplaza las 4 tarjetas que trae el HTML (para
+ * "Pymes que capaz no conocías": reemplaza las 4 tarjetas que trae el HTML (para
  * SEO y sin saltos de layout) por 4 al azar, con más chances para las fichas
- * completas. "Ver otros" vuelve a mezclar.
+ * completas. "Mostrame otras" vuelve a mezclar.
  */
 import { esc, tarjetaHtml } from './tarjeta-html'
 
