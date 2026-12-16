@@ -1,30 +1,54 @@
 ---
 import Sello from '../components/Sello.astro'
-import { SIGNUP_FORM_URL, SITE_HOST } from '../config'
+import { MENSAJE_WHATSAPP, SIGNUP_FORM_URL, SITE_HOST } from '../config'
 import Base from '../layouts/Base.astro'
 ---
 
-<Base titulo="Sumá tu ficha gratis" descripcion="Si tu empresa es socia de Asomipymes, tu ficha en Elegí Pyme es gratis.">
-  <div class="contenedor mt-8 max-w-2xl">
-    <Sello />
-    <h1 class="mt-3 text-3xl font-extrabold md:text-4xl">¿Sos socio? Tu ficha es gratis</h1>
-    <p class="mt-3 text-lg text-secundario">
-      Elegí Pyme reúne a las empresas socias de Asomipymes para que la gente las encuentre por lo que venden y les escriba
-      directo.
-    </p>
+<Base
+  titulo="Tu ficha gratis"
+  descripcion="Si tu pyme es socia de Asomipymes, tu ficha en Elegí Pyme es gratis: link corto, botón de WhatsApp y cartel con QR."
+>
+  <section class="banda-oscura py-10 md:py-14" aria-labelledby="titulo-sumate">
+    <div class="contenedor max-w-2xl">
+      <Sello />
+      <h1 id="titulo-sumate" class="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">Que te encuentren por lo que vendés.</h1>
+      <p class="suave mt-4 text-lg">
+        Alguien escribe “joyas” o “contador”. Aparece tu ficha. Te escribe por WhatsApp. Si sos socio, es gratis.
+      </p>
+      {
+        SIGNUP_FORM_URL && (
+          <a href={SIGNUP_FORM_URL} class="boton boton-principal mt-6 w-full sm:w-auto" target="_blank" rel="noopener" data-evento="sumate">
+            Quiero mi ficha gratis
+          </a>
+        )
+      }
+    </div>
+  </section>
 
-    <h2 class="titulo-seccion mt-8">Qué trae tu ficha</h2>
-    <ul class="mt-3 flex flex-col gap-3">
-      <li class="tarjeta p-4"><strong>Link corto</strong> para compartir: {SITE_HOST}/tu-empresa.</li>
-      <li class="tarjeta p-4"><strong>Botón de WhatsApp</strong> con un mensaje que dice que te encontraron en Elegí Pyme.</li>
-      <li class="tarjeta p-4"><strong>Código QR</strong> y un cartel A5 listo para imprimir y pegar en tu local.</li>
-      <li class="tarjeta p-4"><strong>Aparecés en el buscador</strong> cuando alguien busca lo que vendés.</li>
+  <div class="contenedor mt-10 max-w-2xl">
+    <h2 class="titulo-seccion">Lo que te llevás</h2>
+    <ul class="mt-4 flex flex-col gap-3">
+      <li class="tarjeta p-4">
+        <p class="font-extrabold">Tu link corto</p>
+        <p class="mt-1 text-secundario">{SITE_HOST}/tu-pyme. Para la bio de Instagram, tus estados y tu firma.</p>
+      </li>
+      <li class="tarjeta p-4">
+        <p class="font-extrabold">Botón de WhatsApp</p>
+        <p class="mt-1 text-secundario">El mensaje te llega con “{MENSAJE_WHATSAPP}”. Sabés de dónde vino.</p>
+      </li>
+      <li class="tarjeta p-4">
+        <p class="font-extrabold">Cartel A5 con QR</p>
+        <p class="mt-1 text-secundario">Lo imprimís y lo pegás en el mostrador. Escanean y te escriben.</p>
+      </li>
+      <li class="tarjeta p-4">
+        <p class="font-extrabold">Aparecés en el buscador</p>
+        <p class="mt-1 text-secundario">Cuando alguien busca lo que hacés, aunque lo escriba distinto o con errores.</p>
+      </li>
     </ul>
 
-    <h2 class="titulo-seccion mt-8">Cómo sumarte</h2>
-    <p class="mt-2 text-secundario">
-      Completá el formulario con los datos de tu empresa y con eso armamos tu ficha.
-    </p>
+    <h2 class="titulo-seccion mt-10">Cómo sumarte</h2>
+    {/* TODO: plazo real entre el formulario y la ficha publicada (por ejemplo, "en 48 horas"). Sin ese dato no se promete tiempo. */}
+    <p class="mt-3 text-secundario">Completá el formulario con los datos de tu pyme. Con eso armamos tu ficha.</p>
     {
       SIGNUP_FORM_URL && (
         <a href={SIGNUP_FORM_URL} class="boton boton-principal mt-5 w-full sm:w-auto" target="_blank" rel="noopener" data-evento="sumate">
