@@ -44,7 +44,7 @@ describe('partesHechas', () => {
 
 describe('sugerencias', () => {
   it('nunca pasa de 3, en orden, con el paso del campo', () => {
-    const s = sugerencias({}, 0)
+    const s = sugerencias({ atencion: ['local'] }, 0)
     expect(s.map((x) => x.campo)).toEqual(['horarios', 'fotos', 'pagos'])
     expect(s.map((x) => x.paso)).toEqual([4, 3, 5])
   })
