@@ -25,6 +25,7 @@
     "@orama/orama": "3.1.18",
     "@resvg/resvg-js": "2.6.2",
     "astro": "7.5.2",
+    "jose": "6.3.1",
     "qrcode": "1.5.4",
     "satori": "0.66.1",
     "sharp": "0.35.6"
