@@ -106,6 +106,28 @@ describe('estadoAhora', () => {
     it('viernes 17:00: abre hoy', () => {
       expect(estadoAhora(bar, new Date('2026-12-18T17:00:00-03:00'))?.texto).toBe('Cerrado · abre hoy a las 18:00')
     })
+    it('sábado 22:00 a 02:00: el domingo a la 01:00 sigue abierto', () => {
+      const sabado: Horarios = { sa: [{ abre: '22:00', cierra: '02:00' }] }
+      expect(estadoAhora(sabado, new Date('2026-12-20T01:00:00-03:00'))).toEqual({
+        abierto: true,
+        texto: 'Abierto · cierra a las 2:00'
+      })
+    })
+    it('domingo 22:00 a 02:00: el lunes a la 01:00 sigue abierto', () => {
+      const domingo: Horarios = { do: [{ abre: '22:00', cierra: '02:00' }] }
+      expect(estadoAhora(domingo, new Date('2026-12-21T01:00:00-03:00'))).toEqual({
+        abierto: true,
+        texto: 'Abierto · cierra a las 2:00'
+      })
+      expect(estadoAhora(domingo, new Date('2026-12-21T03:00:00-03:00'))?.texto).toBe(
+        'Cerrado · abre el domingo a las 22:00'
+      )
+    })
+    it('un día común de 8:00 a 17:00 no cambia', () => {
+      const comun: Horarios = { mi: [{ abre: '08:00', cierra: '17:00' }] }
+      expect(estadoAhora(comun, MIERCOLES_13)).toEqual({ abierto: true, texto: 'Abierto · cierra a las 17:00' })
+      expect(estadoAhora(comun, new Date('2026-12-17T01:00:00-03:00'))?.abierto).toBe(false)
+    })
   })
 })
 
@@ -120,6 +142,11 @@ describe('filasHorario', () => {
       { dia: 'Sábado', texto: 'Cerrado' },
       { dia: 'Domingo', texto: 'Cerrado' }
     ])
+  })
+  it('la franja que cruza la medianoche dice "(del día siguiente)"', () => {
+    const filas = filasHorario({ vi: [{ abre: '18:00', cierra: '02:00' }], sa: [{ abre: '08:00', cierra: '17:00' }] })
+    expect(filas[4]).toEqual({ dia: 'Viernes', texto: '18:00 a 2:00 (del día siguiente)' })
+    expect(filas[5]).toEqual({ dia: 'Sábado', texto: '8:00 a 17:00' })
   })
   it('sin ningún horario no hay filas', () => {
     expect(filasHorario(undefined)).toEqual([])

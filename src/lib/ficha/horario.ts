@@ -93,7 +93,10 @@ export function estadoAhora(
 export function filasHorario(horarios: Horarios | undefined): { dia: string; texto: string }[] {
   if (!horarios || !DIAS.some((d) => (horarios[d]?.length ?? 0) > 0)) return []
   return DIAS.map((d, i) => {
-    const franjas = (horarios[d] ?? []).map((f) => `${hora(minutos(f.abre))} a ${hora(minutos(f.cierra))}`)
+    const franjas = (horarios[d] ?? []).map((f) => {
+      const texto = `${hora(minutos(f.abre))} a ${hora(minutos(f.cierra))}`
+      return minutos(f.cierra) < minutos(f.abre) ? `${texto} (del día siguiente)` : texto
+    })
     return { dia: mayuscula(NOMBRES[i]), texto: franjas.length ? enLista(franjas) : 'Cerrado' }
   })
 }
