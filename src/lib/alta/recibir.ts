@@ -7,6 +7,7 @@
  */
 import { REDES } from '../../data/redes'
 import { CAMPOS_PRIVADOS, type Ficha, privadoSchema, solicitudSchema } from '../ficha/esquema'
+import type { AvisoNuevo } from './avisos'
 import { buscarCandidatas, contarEnvios, cruzarPadron, guardarSolicitud, registrarEnvio } from './base'
 import { armarChequeos } from './chequeos'
 import { type ImagenRevisada, MAX_BYTES_IMAGEN, revisarImagen } from './imagen'
@@ -33,6 +34,8 @@ export interface Dependencias {
   sal: string
   ahora: () => Date
   nuevoId: () => string
+  /** Se llama una vez, con la solicitud ya guardada. La Function lo corre con waitUntil. */
+  avisar?: (a: AvisoNuevo) => void
 }
 
 export interface ErrorDeCampo {
@@ -240,6 +243,11 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       // Sin ficha guardada no quedan imágenes sueltas en R2.
       await imagenes.delete(subidas.map(([clave]) => clave)).catch(() => undefined)
       throw error
+    }
+    try {
+      d.avisar?.({ id, datos: fichaFinal, privado: privadoOk.data, chequeos })
+    } catch {
+      // Un aviso que falla no cambia la respuesta: la ficha ya está guardada.
     }
     return responder(201, { ok: true, id })
   } catch (error) {

@@ -10,6 +10,8 @@ export interface EntornoAvisos {
   AVISOS_DE?: string
   /** Email del dueño, para el aviso de ficha nueva. */
   AVISOS_DUENIO?: string
+  /** Para armar los links de los emails; si falta, https://elegipyme.org. */
+  PUBLIC_SITE_URL?: string
 }
 
 export type ResultadoEnvio = 'enviado' | 'sin-config' | 'fallo'

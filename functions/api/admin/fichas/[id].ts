@@ -3,13 +3,15 @@
  * y POST /api/admin/fichas/:id con { accion, motivo?, nota?, datos? }.
  * Si la acción cambia algo publicado, llama al Deploy Hook después de responder.
  */
+import { avisarAccion, sitioDe } from '../../../../src/lib/alta/avisos'
+import type { EntornoAvisos } from '../../../../src/lib/alta/avisos/resend'
 import { ejecutarAccion, obtenerFicha } from '../../../../src/lib/alta/panel/acciones'
 import { type EntornoAcceso, verificarAcceso } from '../../../../src/lib/alta/panel/acceso'
 import { publicar } from '../../../../src/lib/alta/panel/publicar'
 import { responder } from '../../../../src/lib/alta/panel/respuesta'
 import type { BaseD1 } from '../../../../src/lib/alta/tipos'
 
-interface Entorno extends EntornoAcceso {
+interface Entorno extends EntornoAcceso, EntornoAvisos {
   DB?: BaseD1
   DEPLOY_HOOK_URL?: string
 }
@@ -44,5 +46,15 @@ export const onRequestPost = async ({ request, env, params, waitUntil }: Context
   const r = await ejecutarAccion(env.DB, idDe(params), String(cuerpo?.accion ?? ''), cuerpo, acceso.email)
   // Se publica después de responder; si falla, queda pendiente y el panel muestra Reintentar.
   if (r.publicar) waitUntil(publicar(env.DB, env.DEPLOY_HOOK_URL))
+  // El email a la pyme sale solo si la acción se hizo (un doble toque da 409 y no avisa dos veces).
+  const accion = String(cuerpo?.accion ?? '')
+  if (r.estado === 200 && ['aprobar', 'aprobar-socia', 'correccion'].includes(accion)) {
+    const db = env.DB
+    waitUntil(
+      obtenerFicha(db, idDe(params))
+        .then((f) => f && avisarAccion(env, sitioDe(env), f, accion))
+        .catch(() => console.error('aviso: no se pudo leer la ficha'))
+    )
+  }
   return responder(r.estado, r.cuerpo)
 }

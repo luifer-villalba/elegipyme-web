@@ -115,6 +115,43 @@ describe('recibirSolicitud', () => {
     expect(JSON.parse(fila.chequeos)).toMatchObject({ celular: true, logo: 'ok', duplicados: [] })
   })
 
+  it('avisa una sola vez, con la solicitud guardada', async () => {
+    const avisos: unknown[] = []
+    const res = await recibirSolicitud(armar(), deps({ avisar: (a) => avisos.push(a) }))
+    expect(res.status).toBe(201)
+    expect(avisos).toHaveLength(1)
+    expect(avisos[0]).toMatchObject({
+      id: 'id-1',
+      datos: { nombre: fichaValida().nombre, logo: 'https://img.test/logos/id-1.png' },
+      privado: { contactoNombre: privadoValido().contactoNombre },
+      chequeos: { celular: true }
+    })
+  })
+
+  it('un aviso que tira no cambia el 201', async () => {
+    const res = await recibirSolicitud(
+      armar(),
+      deps({
+        avisar: () => {
+          throw new Error('sin Resend')
+        }
+      })
+    )
+    expect(res.status).toBe(201)
+  })
+
+  it('una solicitud que no se guarda no avisa', async () => {
+    const avisos: unknown[] = []
+    const res = await recibirSolicitud(armar({ ficha: '{roto' }), deps({ avisar: (a) => avisos.push(a) }))
+    expect(res.status).toBe(400)
+    const sinTurnstile = await recibirSolicitud(
+      armar(),
+      deps({ avisar: (a) => avisos.push(a), verificarTurnstile: async () => false })
+    )
+    expect(sinTurnstile.status).toBe(403)
+    expect(avisos).toHaveLength(0)
+  })
+
   it('sin base responde 503 y no rompe', async () => {
     const res = await recibirSolicitud(armar(), deps({ db: undefined }))
     expect(res.status).toBe(503)
