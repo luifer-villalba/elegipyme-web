@@ -45,13 +45,21 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
 
 const FALTA: Record<string, string> = {
   nombre: 'Escribí el nombre de tu pyme.',
-  rubro: 'Elegí un rubro de la lista.'
+  rubro: 'Elegí un rubro de la lista.',
+  contactoNombre: 'Escribí tu nombre y apellido.',
+  contactoCargo: 'Elegí qué sos en el negocio.',
+  contactoWhatsapp: 'Escribí tu WhatsApp, o marcá que es el mismo de ventas.',
+  esSocia: 'Elegí si tu pyme es socia de Asomipymes.',
+  aceptaDatosReales: 'Marcá la casilla para seguir.',
+  aceptaPublicacion: 'Marcá la casilla para seguir.'
 }
 
 /** Los mensajes por defecto de Zod vienen en inglés: los que no son nuestros se cambian por uno en castellano. */
 function mensajeDe(i: { code: string; path: PropertyKey[]; message: string }): string {
   const campo = String(i.path[0] ?? '')
   if (i.code === 'invalid_type') return FALTA[campo] ?? 'Completá este dato.'
+  // Una opción sin elegir (enum o casilla) llega como invalid_value.
+  if (i.code === 'invalid_value' && FALTA[campo]) return FALTA[campo]
   if (/^(Invalid|Too (small|big))/.test(i.message)) return 'Revisá este dato.'
   return i.message
 }

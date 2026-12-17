@@ -11,8 +11,9 @@ import {
   guardarBorrador,
   leerBorrador
 } from '../../lib/alta/formulario/guardado'
-import { borradorVacio, type Borrador, type Imagenes } from '../../lib/alta/formulario/borrador'
+import { armarFicha, borradorVacio, type Borrador, type Imagenes } from '../../lib/alta/formulario/borrador'
 import { corregirTexto } from '../../lib/alta/formulario/correcciones'
+import { partesHechas, sugerencias, TEXTO_PARTES } from '../../lib/alta/formulario/partes'
 import { erroresDelPaso, PASOS } from '../../lib/alta/formulario/pasos'
 import { type ImagenesVista, vistaPreviaHtml } from '../../lib/alta/formulario/vista-previa'
 import { RUBROS } from '../../data/rubros'
@@ -24,6 +25,7 @@ import { iniciarDonde } from './donde'
 import { iniciarFotos } from './fotos'
 import { cajaEnMemoria } from './imagenes'
 import { iniciarLogo } from './logo'
+import { dibujarPrivados, iniciarPrivados } from './privados'
 
 type Opcion = NonNullable<Ficha['vendeA']>[number]
 const LISTAS = { productos: { max: 12, largo: 40 }, busca: { max: 5, largo: 60 } } as const
@@ -122,6 +124,7 @@ export function iniciar(): void {
     const html = vistaPreviaHtml(datosVista(), vistaImagenes)
     if (vista) vista.innerHTML = html
     if (vistaDialogo) vistaDialogo.innerHTML = html
+    if (actual === '6') pintarRevision(html)
   }
   function cambio(campo?: string): void {
     if (campo && conError.has(campo)) validarCampo(campo)
@@ -162,6 +165,7 @@ export function iniciar(): void {
       borrarBorrador(almacen)
       void caja.vaciar().catch(() => undefined)
     }
+    if (paso === '6') pintarRevision()
     if (!enfocar) return
     window.scrollTo({ top: 0 })
     uno(`[data-paso="${paso}"] [tabindex="-1"]`)?.focus()
@@ -189,12 +193,25 @@ export function iniciar(): void {
     if (n >= 1 && n < 6) mostrar(String(n + 1))
   }
 
+  /** "Enviar para revisión": revisa todos los pasos y lleva al primero que tenga algo para corregir. */
+  function revisarParaEnviar(): boolean {
+    const n = primerPasoConErrores()
+    if (n === undefined) return true
+    if (String(n) !== actual) mostrar(String(n), false)
+    seguir()
+    return false
+  }
+
   form.addEventListener('submit', (e) => e.preventDefault())
   form.addEventListener('click', (e) => {
     const boton = (e.target as HTMLElement).closest<HTMLButtonElement>('button')
     if (!boton) return
     if (boton.dataset.ir !== undefined) mostrar(boton.dataset.ir)
     else if (boton.hasAttribute('data-sig')) seguir()
+    else if (boton.dataset.irPaso) {
+      mostrar(boton.dataset.irPaso, false)
+      enfocarCampo(boton.dataset.irCampo ?? '')
+    } else if (boton.hasAttribute('data-enviar')) revisarParaEnviar()
   })
 
   // ---------- textos (nombre, frase, descripción) ----------
@@ -384,6 +401,61 @@ export function iniciar(): void {
   const donde = paso4 ? iniciarDonde(paso4, ctx) : undefined
   const contacto = paso5 ? iniciarContacto(paso5, ctx) : undefined
 
+  // ---------- paso 6: tus datos (se dibujan acá, no están en el HTML) y la revisión ----------
+  const ponerPrivado = (clave: string, valor: unknown): void => {
+    const p = b.privado as Record<string, unknown>
+    if (valor === undefined || valor === '') delete p[clave]
+    else p[clave] = valor
+  }
+  const paso6 = uno('[data-paso="6"]')
+  const contenedorPrivados = uno('[data-privados]')
+  if (contenedorPrivados) dibujarPrivados(contenedorPrivados, uno('[data-casillas]') ?? undefined)
+  const privados = paso6
+    ? iniciarPrivados(paso6, {
+        privado: () => b.privado,
+        poner: ponerPrivado,
+        cambio,
+        error: mostrarError,
+        validar: validarCampo
+      })
+    : undefined
+
+  function pintarRevision(html = vistaPreviaHtml(datosVista(), vistaImagenes)): void {
+    const ficha = armarFicha(b, imagenes)
+    const partes = uno('[data-partes]')
+    if (partes) partes.textContent = TEXTO_PARTES(partesHechas(ficha, imagenes.fotos).hechas)
+    const lista = uno('[data-lista-sugerencias]')
+    const bloque = uno('[data-sugerencias]')
+    const sug = sugerencias(ficha, imagenes.fotos)
+    if (lista) {
+      lista.replaceChildren(
+        ...sug.map((s) => {
+          const li = document.createElement('li')
+          li.className = 'tarjeta flex flex-wrap items-center justify-between gap-2 px-3 py-2'
+          const texto = document.createElement('span')
+          texto.textContent = s.texto
+          const boton = document.createElement('button')
+          boton.type = 'button'
+          boton.className = 'boton boton-secundario'
+          boton.textContent = 'Agregar ahora'
+          boton.dataset.irCampo = s.campo
+          boton.dataset.irPaso = String(s.paso)
+          li.append(texto, boton)
+          return li
+        })
+      )
+    }
+    if (bloque) bloque.hidden = sug.length === 0
+    const grande = uno('[data-vista-revision]')
+    if (grande) grande.innerHTML = html
+  }
+
+  /** El primer paso con algo para corregir, o undefined si está todo. */
+  function primerPasoConErrores(): number | undefined {
+    for (let n = 1; n <= 6; n++) if (erroresDe(n).length) return n
+    return undefined
+  }
+
   // ---------- volcar un borrador en los campos ----------
   function pintarCampos(): void {
     for (const clave of Object.keys(TEXTOS) as ClaveTexto[]) {
@@ -413,6 +485,7 @@ export function iniciar(): void {
     }
     donde?.pintar()
     contacto?.pintar()
+    privados?.pintar()
     pintarVista()
   }
 

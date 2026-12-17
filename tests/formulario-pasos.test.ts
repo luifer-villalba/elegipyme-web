@@ -32,6 +32,15 @@ describe('pasos del formulario', () => {
     expect(rubro).toEqual({ campo: 'rubro', mensaje: 'Elegí un rubro de la lista.' })
   })
 
+  it('el paso 6 vacío dice qué falta en cada dato, no un mensaje genérico', () => {
+    const errores = Object.fromEntries(erroresDelPaso(6, borradorVacio(), sinImagenes).map((e) => [e.campo, e.mensaje]))
+    expect(errores.contactoNombre).toBe('Escribí tu nombre y apellido.')
+    expect(errores.contactoCargo).toBe('Elegí qué sos en el negocio.')
+    expect(errores.esSocia).toBe('Elegí si tu pyme es socia de Asomipymes.')
+    expect(errores.aceptaDatosReales).toBe('Marcá la casilla para seguir.')
+    expect(errores.aceptaPublicacion).toBe('Marcá la casilla para seguir.')
+  })
+
   it('el paso 1 completo no tiene errores', () => {
     const b = borradorVacio()
     b.ficha = { nombre: 'Panadería Don Luis', rubro: 'alimentos', frase: 'Pan casero para almacenes' }

@@ -667,25 +667,27 @@ const TAMANOS = [
           </div>
         </section>
 
-        {
-          [6].map((n) => (
-            <section data-paso={String(n)} aria-labelledby={`t-paso-${n}`} class="grid gap-6" hidden>
-              <h2 id={`t-paso-${n}`} class="h2" tabindex="-1">
-                {paso(n).titulo}
-              </h2>
-              <div data-cuerpo-paso={String(n)} class="grid gap-6" />
-              <p class="font-bold text-accion" role="alert" data-aviso />
-              <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-                <button type="button" class="boton boton-secundario" data-ir={String(n - 1)}>
-                  {paso(n).volver}
-                </button>
-                <button type="button" class="boton boton-principal" data-sig>
-                  {paso(n).seguir}
-                </button>
-              </div>
-            </section>
-          ))
-        }
+        <section data-paso="6" aria-labelledby="t-paso-6" class="grid gap-6" hidden>
+          <h2 id="t-paso-6" class="h2" tabindex="-1">{paso(6).titulo}</h2>
+          <div data-privados></div>
+
+          <div class="grid gap-4">
+            <h3 id="t-revision" class="text-lg font-extrabold">Revisá tu ficha</h3>
+            <p class="font-bold" data-partes></p>
+            <div data-sugerencias hidden>
+              <p class="text-secundario">Con esto tu ficha aparece mejor:</p>
+              <ul class="mt-2 grid gap-2" data-lista-sugerencias></ul>
+            </div>
+            <div class="rounded-lg border border-borde bg-papel p-4 lg:hidden" data-vista-revision></div>
+          </div>
+
+          <div class="grid gap-3" data-casillas></div>
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="5">{paso(6).volver}</button>
+            <button type="button" class="boton boton-principal" data-enviar>Enviar para revisión</button>
+          </div>
+        </section>
 
         <section data-paso="fin" aria-labelledby="t-paso-fin" hidden>
           <h2 id="t-paso-fin" class="h2" tabindex="-1">Listo, recibimos tu ficha</h2>
