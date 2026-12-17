@@ -13,7 +13,8 @@ export interface CiudadLlms {
   cantidad: number
 }
 
-const RESUMEN = `> Directorio de pymes de Paraguay socias de Asomipymes: qué ofrece cada una y cómo escribirle directo por WhatsApp, sin intermediarios. ${GRATIS}.`
+// No dice que todas son socias de Asomipymes (D-015 abre el directorio a cualquier pyme): eso lo marca cada ficha.
+const RESUMEN = `> Directorio de pymes de Paraguay: qué ofrece cada una y cómo escribirle directo por WhatsApp, sin intermediarios. Cada ficha dice si la pyme es socia de Asomipymes. ${GRATIS}.`
 
 /** Texto de la pyme como texto de un link: un corchete no puede cerrarlo. */
 const textoLink = (t: string): string => t.replace(/[\\[\]]/g, (c) => `\\${c}`)
@@ -66,7 +67,7 @@ function fichaEnSeccion(s: Socio, fecha: Date): string {
   return fichaEnMarkdown(fichaPublica(s), fecha)
     .split('\n')
     .filter((l) => l !== cabecera)
-    .map((l) => (l.startsWith('#') ? `#${l}` : l))
+    .map((l) => (/^#{1,6} /.test(l) ? `#${l}` : l))
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trimEnd()

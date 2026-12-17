@@ -209,6 +209,12 @@ describe('textoLlms', () => {
     expect(texto).not.toMatch(/undefined|null/)
   })
 
+  it('el resumen no dice que todas son socias de Asomipymes', () => {
+    const resumen = texto.split('\n').find((l) => l.startsWith('> '))
+    expect(resumen).not.toMatch(/pymes[^.:]* socias de Asomipymes/)
+    expect(resumen).toContain('directo por WhatsApp, sin intermediarios')
+  })
+
   it('un corchete en el nombre no rompe el link', () => {
     const t = textoLlms({ socios: [socio({ nombre: 'A [B] C' }, 'a-b-c')], ciudades: [], fecha: FECHA })
     expect(t).toContain(`[A \\[B\\] C](${SITE_URL}/a-b-c.md)`)
@@ -249,5 +255,22 @@ describe('textoLlmsCompleto', () => {
     expect(texto).toContain(`- Ficha: ${SITE_URL}/nanduti-hogar`)
     expect(texto).not.toMatch(/\n{3,}/)
     expect(texto).not.toMatch(/undefined|null/)
+  })
+
+  it('una descripción que empieza con #hashtag no se toca al bajar los títulos', () => {
+    const s = socio({ nombre: 'Hash Tag', descripcion: '#hashtag de la casa' }, 'hash-tag')
+    const sola = fichaEnMarkdown(fichaPublica(s), FECHA)
+      .split('\n')
+      .find((l) => l.includes('hashtag'))
+    const enCompleto = textoLlmsCompleto([s], FECHA)
+      .split('\n')
+      .find((l) => l.includes('hashtag'))
+    expect(sola).toBe('\\#hashtag de la casa')
+    expect(enCompleto).toBe(sola)
+  })
+
+  it('el mismo resumen que llms.txt', () => {
+    const resumen = (t: string) => t.split('\n').find((l) => l.startsWith('> '))
+    expect(resumen(texto)).toBe(resumen(textoLlms({ socios, ciudades: [], fecha: FECHA })))
   })
 })
