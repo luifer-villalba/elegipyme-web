@@ -10,7 +10,10 @@ import { SITE_URL, TURNSTILE_SITE_KEY, WHATSAPP_AYUDA } from '../../config'
 import { RUBROS } from '../../data/rubros'
 import Base from '../../layouts/Base.astro'
 import { PASOS } from '../../lib/alta/formulario/pasos'
-import { TEXTO_VENDE_A } from '../../lib/ficha/textos'
+import { CIUDADES } from '../../data/ciudades'
+import { REDES } from '../../data/redes'
+import { DIAS, PLANTILLAS } from '../../islands/formulario/horarios'
+import { TEXTO_ENVIO, TEXTO_PAGOS, TEXTO_VENDE_A } from '../../lib/ficha/textos'
 
 const TENER_A_MANO = [
   ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo.'],
@@ -20,6 +23,20 @@ const TENER_A_MANO = [
   ['Tus horarios de atención.', '']
 ]
 const PRECIOS = [0, 1, 2, 3, 4]
+// Las etiquetas del formulario siguen la especificación ("Local a la calle"); la ficha usa TEXTO_ATENCION.
+const ATENCION = [
+  ['local', 'Local a la calle'],
+  ['cita', 'Con cita'],
+  ['envios', 'Solo envíos'],
+  ['domicilio', 'Voy a domicilio'],
+  ['online', 'En línea']
+] as const
+const COBERTURAS = [
+  ['ciudad', 'Solo mi ciudad'],
+  ['ciudades', 'Varias ciudades'],
+  ['central', 'Todo Central'],
+  ['pais', 'Todo el país, por encomienda']
+] as const
 const etiqueta = 'block font-bold'
 const ayuda = 'mt-1 text-sm text-secundario'
 const error = 'error mt-1 text-sm font-bold text-accion'
@@ -377,8 +394,281 @@ const TAMANOS = [
           </div>
         </section>
 
+        <section data-paso="4" aria-labelledby="t-paso-4" class="grid gap-6" hidden>
+          <h2 id="t-paso-4" class="h2" tabindex="-1">{paso(4).titulo}</h2>
+
+          <fieldset data-campo="atencion" aria-describedby="error-atencion">
+            <legend class={etiqueta}>¿Cómo atendés? (marcá todas las que van)</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                ATENCION.map(([valor, texto]) => (
+                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                    <input type="checkbox" class="h-5 w-5" data-multi="atencion" value={valor} />
+                    {texto}
+                  </label>
+                ))
+              }
+            </div>
+            <p class={error} data-error="atencion" id="error-atencion"></p>
+          </fieldset>
+
+          <div data-direccion class="grid gap-4" hidden>
+            <div data-campos-direccion class="grid gap-4">
+              <div data-campo="direccion">
+                <label for="i-direccion" class={etiqueta}>Dirección del local</label>
+                <input
+                  id="i-direccion"
+                  class="campo mt-1.5"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="street-address"
+                  aria-describedby="ayuda-direccion error-direccion"
+                />
+                <p id="ayuda-direccion" class={ayuda}>Calle y número, o las dos calles de la esquina.</p>
+                <p class={error} data-error="direccion" id="error-direccion"></p>
+              </div>
+              <div>
+                <label for="i-referencia" class={etiqueta}>Referencia (opcional)</label>
+                <input id="i-referencia" class="campo mt-1.5" type="text" maxlength="120" aria-describedby="ayuda-referencia" />
+                <p id="ayuda-referencia" class={ayuda}>Ejemplo: frente a la plaza, portón verde.</p>
+              </div>
+            </div>
+            <label class="flex min-h-11 items-center gap-3 font-semibold">
+              <input type="checkbox" class="h-5 w-5" data-sin-direccion />
+              No quiero mostrar mi dirección
+            </label>
+          </div>
+
+          <div data-campo="ciudad">
+            <label for="i-ciudad" class={etiqueta}>Ciudad</label>
+            <input
+              id="i-ciudad"
+              class="campo mt-1.5"
+              type="text"
+              maxlength="60"
+              list="lista-ciudades"
+              autocomplete="address-level2"
+              aria-describedby="error-ciudad"
+            />
+            <datalist id="lista-ciudades">{CIUDADES.map((c) => <option value={c} />)}</datalist>
+            <p class={error} data-error="ciudad" id="error-ciudad"></p>
+          </div>
+
+          <div data-campo="barrio">
+            <label for="i-barrio" class={etiqueta}>Barrio (opcional)</label>
+            <input id="i-barrio" class="campo mt-1.5" type="text" maxlength="60" aria-describedby="error-barrio" />
+            <p class={error} data-error="barrio" id="error-barrio"></p>
+          </div>
+
+          <fieldset data-campo="cobertura" aria-describedby="error-cobertura">
+            <legend class={etiqueta}>¿Hasta dónde llegás?</legend>
+            <div class="mt-2 grid gap-2">
+              {
+                COBERTURAS.map(([valor, texto]) => (
+                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                    <input type="radio" name="cobertura" class="h-5 w-5" data-cobertura value={valor} />
+                    {texto}
+                  </label>
+                ))
+              }
+            </div>
+            <div data-ciudades class="mt-3" hidden>
+              <label for="i-cobertura-ciudades" class="block font-semibold">¿A qué ciudades llegás?</label>
+              <div class="mt-1.5 flex gap-2">
+                <input id="i-cobertura-ciudades" class="campo" type="text" maxlength="60" list="lista-ciudades" />
+                <button type="button" class="boton boton-secundario" data-agregar-ciudad>Agregar</button>
+              </div>
+              <ul class="mt-2 flex flex-wrap gap-2" data-lista-ciudades aria-live="polite"></ul>
+            </div>
+            <p class={error} data-error="cobertura" id="error-cobertura"></p>
+          </fieldset>
+
+          <fieldset data-campo="envio" aria-describedby="error-envio">
+            <legend class={etiqueta}>¿Cómo llega lo que vendés? (opcional)</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                Object.entries(TEXTO_ENVIO).map(([valor, texto]) => (
+                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                    <input type="checkbox" class="h-5 w-5" data-multi="envio" value={valor} />
+                    {texto}
+                  </label>
+                ))
+              }
+            </div>
+            <p class={error} data-error="envio" id="error-envio"></p>
+          </fieldset>
+
+          <fieldset data-campo="horarios" aria-describedby="ayuda-horarios error-horarios">
+            <legend class={etiqueta}>Horarios de atención (opcional)</legend>
+            <p id="ayuda-horarios" class={ayuda}>Elegí uno para empezar y después cambiá lo que haga falta.</p>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {
+                PLANTILLAS.map((p, i) => (
+                  <button type="button" class="chip" data-plantilla={String(i)}>
+                    {p.texto}
+                  </button>
+                ))
+              }
+            </div>
+            <div class="mt-3 grid gap-2">
+              {
+                DIAS.map(([dia, nombre]) => (
+                  <div class="tarjeta grid gap-2 px-3 py-2" data-dia={dia}>
+                    <label class="flex min-h-11 items-center gap-3 font-semibold">
+                      <input type="checkbox" class="h-5 w-5" data-abre />
+                      {nombre}
+                    </label>
+                    <div class="flex flex-wrap items-center gap-2" data-horas hidden>
+                      <label class="sr-only" for={`i-desde-${dia}`}>
+                        {nombre}: abre a las
+                      </label>
+                      <input id={`i-desde-${dia}`} class="campo w-32" type="time" data-desde />
+                      <span aria-hidden="true">a</span>
+                      <label class="sr-only" for={`i-hasta-${dia}`}>
+                        {nombre}: cierra a las
+                      </label>
+                      <input id={`i-hasta-${dia}`} class="campo w-32" type="time" data-hasta />
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <p class={error} data-error="horarios" id="error-horarios"></p>
+          </fieldset>
+
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="3">{paso(4).volver}</button>
+            <button type="button" class="boton boton-principal" data-sig>{paso(4).seguir}</button>
+          </div>
+        </section>
+
+        <section data-paso="5" aria-labelledby="t-paso-5" class="grid gap-6" hidden>
+          <h2 id="t-paso-5" class="h2" tabindex="-1">{paso(5).titulo}</h2>
+
+          <div data-campo="whatsapp">
+            <label for="i-whatsapp" class={etiqueta}>WhatsApp de ventas</label>
+            <input
+              id="i-whatsapp"
+              class="campo mt-1.5"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="20"
+              aria-describedby="ayuda-whatsapp guardado-whatsapp error-whatsapp"
+            />
+            <p id="ayuda-whatsapp" class={ayuda}>Es donde te van a escribir los clientes. Ejemplo: 0981 123 456.</p>
+            <p id="guardado-whatsapp" class="mt-1 text-sm font-semibold" data-whatsapp-guardado aria-live="polite"></p>
+            <a class="boton boton-secundario mt-2" data-probar href="#" target="_blank" rel="noopener" hidden>Probar mi número</a>
+            <p class={error} data-error="whatsapp" id="error-whatsapp"></p>
+          </div>
+
+          <fieldset data-campo="pagos" aria-describedby="error-pagos">
+            <legend class={etiqueta}>¿Cómo te pagan? (opcional)</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                Object.entries(TEXTO_PAGOS).map(([valor, texto]) => (
+                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                    <input type="checkbox" class="h-5 w-5" data-multi="pagos" value={valor} />
+                    {texto}
+                  </label>
+                ))
+              }
+            </div>
+            <p class={error} data-error="pagos" id="error-pagos"></p>
+          </fieldset>
+
+          <fieldset data-campo="factura" aria-describedby="error-factura">
+            <legend class={etiqueta}>¿Das factura? (opcional)</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                <input type="radio" name="factura" class="h-5 w-5" data-factura value="si" />
+                Sí
+              </label>
+              <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                <input type="radio" name="factura" class="h-5 w-5" data-factura value="no" />
+                No
+              </label>
+            </div>
+            <p class={error} data-error="factura" id="error-factura"></p>
+          </fieldset>
+
+          <fieldset data-campo="comoPedir" aria-describedby="ayuda-comoPedir error-comoPedir">
+            <legend class={etiqueta}>Cómo te hacen un pedido (opcional, hasta 3 pasos)</legend>
+            <p id="ayuda-comoPedir" class={ayuda}>
+              Ejemplo: Escribinos qué querés. Te pasamos el precio. Pagás y coordinamos la entrega.
+            </p>
+            <div class="mt-2 grid gap-2">
+              {
+                [1, 2, 3].map((n) => (
+                  <div>
+                    <label for={`i-pedir-${n}`} class="block font-semibold">
+                      Paso {n}
+                    </label>
+                    <input id={`i-pedir-${n}`} class="campo mt-1" type="text" maxlength="120" data-como-pedir />
+                  </div>
+                ))
+              }
+            </div>
+            <p class={error} data-error="comoPedir" id="error-comoPedir"></p>
+          </fieldset>
+
+          <div data-campo="desde">
+            <label for="i-desde" class={etiqueta}>¿Desde qué año trabajás? (opcional)</label>
+            <input id="i-desde" class="campo mt-1.5 w-32" type="text" inputmode="numeric" maxlength="4" aria-describedby="error-desde" />
+            <p class={error} data-error="desde" id="error-desde"></p>
+          </div>
+
+          <details data-campo="redes" class="tarjeta px-4 py-1 open:pb-4">
+            <summary class="cursor-pointer py-2.5 font-bold">Redes, web y email (opcional)</summary>
+            <div class="mt-3 grid gap-4">
+              {
+                REDES.map((red) => (
+                  <div>
+                    <label for={`i-red-${red.clave}`} class="block font-semibold">
+                      {red.nombre}
+                    </label>
+                    <input
+                      id={`i-red-${red.clave}`}
+                      class="campo mt-1"
+                      type="text"
+                      maxlength="200"
+                      data-red={red.clave}
+                      placeholder="Tu usuario o el link"
+                    />
+                  </div>
+                ))
+              }
+              <p class={error} data-error="redes" id="error-redes"></p>
+              <div data-campo="web">
+                <label for="i-web" class="block font-semibold">Página web</label>
+                <input id="i-web" class="campo mt-1" type="url" inputmode="url" maxlength="200" aria-describedby="error-web" />
+                <p class={error} data-error="web" id="error-web"></p>
+              </div>
+              <div data-campo="emailPublico">
+                <label for="i-emailPublico" class="block font-semibold">Email para clientes</label>
+                <input
+                  id="i-emailPublico"
+                  class="campo mt-1"
+                  type="email"
+                  inputmode="email"
+                  maxlength="120"
+                  aria-describedby="error-emailPublico"
+                />
+                <p class={error} data-error="emailPublico" id="error-emailPublico"></p>
+              </div>
+            </div>
+          </details>
+
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="4">{paso(5).volver}</button>
+            <button type="button" class="boton boton-principal" data-sig>{paso(5).seguir}</button>
+          </div>
+        </section>
+
         {
-          [4, 5, 6].map((n) => (
+          [6].map((n) => (
             <section data-paso={String(n)} aria-labelledby={`t-paso-${n}`} class="grid gap-6" hidden>
               <h2 id={`t-paso-${n}`} class="h2" tabindex="-1">
                 {paso(n).titulo}

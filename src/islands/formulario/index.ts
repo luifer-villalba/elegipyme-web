@@ -18,6 +18,9 @@ import { type ImagenesVista, vistaPreviaHtml } from '../../lib/alta/formulario/v
 import { RUBROS } from '../../data/rubros'
 import type { Ficha } from '../../lib/ficha/esquema'
 import { avisoDelPaso, preciosDeFilas, sumarEtiquetas, textoQuedan, textoReanudar } from './campos'
+import { iniciarContacto } from './contacto'
+import type { Contexto } from './controles'
+import { iniciarDonde } from './donde'
 import { iniciarFotos } from './fotos'
 import { cajaEnMemoria } from './imagenes'
 import { iniciarLogo } from './logo'
@@ -373,6 +376,13 @@ export function iniciar(): void {
       )
     : undefined
 
+  // ---------- pasos 4 y 5: dónde y cuándo, contacto y cobro ----------
+  const ctx: Contexto = { ficha: () => b.ficha, poner, cambio, error: mostrarError, validar: validarCampo }
+  const paso4 = uno('[data-paso="4"]')
+  const paso5 = uno('[data-paso="5"]')
+  const donde = paso4 ? iniciarDonde(paso4, ctx) : undefined
+  const contacto = paso5 ? iniciarContacto(paso5, ctx) : undefined
+
   // ---------- volcar un borrador en los campos ----------
   function pintarCampos(): void {
     for (const clave of Object.keys(TEXTOS) as ClaveTexto[]) {
@@ -400,6 +410,8 @@ export function iniciar(): void {
       const plegado = uno<HTMLDetailsElement>('[data-campo="busca"]')
       if (plegado) plegado.open = true
     }
+    donde?.pintar()
+    contacto?.pintar()
     pintarVista()
   }
 
