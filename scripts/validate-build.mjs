@@ -294,6 +294,39 @@ for (const archivo of paginas) {
   if (!urlsCiudadSitemap.has(camino)) error(`${ruta}: página de ciudad fuera del sitemap`)
 }
 
+// ---------- formulario (/sumate/cargar) ----------
+// La página del formulario: sin indexar, un paso por sección y cada campo con su error.
+const formulario = join(dist, 'sumate', 'cargar', 'index.html')
+if (!existsSync(formulario)) error('Falta /sumate/cargar')
+else {
+  const t = readFileSync(formulario, 'utf8')
+  if (!t.includes('<meta name="robots" content="noindex"')) error('/sumate/cargar: sin noindex')
+  for (const p of ['0', '1', '2', '3', '4', '5', '6', 'fin']) {
+    if ((t.match(new RegExp(`data-paso="${p}"`, 'g')) ?? []).length !== 1)
+      error(`/sumate/cargar: falta el paso ${p} o está repetido`)
+  }
+  const ids = new Set([...t.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))
+  for (const [, campo] of t.matchAll(/data-campo="([^"]+)"/g)) {
+    if (!t.includes(`data-error="${campo}"`)) error(`/sumate/cargar: el campo "${campo}" no tiene data-error`)
+    if (!ids.has(`error-${campo}`)) error(`/sumate/cargar: el campo "${campo}" no tiene id="error-${campo}"`)
+  }
+  for (const [, para] of t.matchAll(/<label\b[^>]*\sfor="([^"]+)"/g)) {
+    if (!ids.has(para)) error(`/sumate/cargar: <label for="${para}"> no apunta a nada`)
+  }
+  for (const [, lista] of t.matchAll(/aria-describedby="([^"]+)"/g)) {
+    for (const id of lista.split(/\s+/))
+      if (!ids.has(id)) error(`/sumate/cargar: aria-describedby apunta a "${id}", que no existe`)
+  }
+  // El HTML no trae los campos privados: los dibuja la isla (además del control general de abajo).
+  for (const clave of camposPrivadosForm()) {
+    if (t.includes(`data-campo="${clave}"`) || t.includes(`id="i-${clave}"`))
+      error(`/sumate/cargar: el campo privado "${clave}" viene en el HTML`)
+  }
+}
+function camposPrivadosForm() {
+  return JSON.parse(readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8'))
+}
+
 // ---------- datos privados ----------
 const camposPrivados = JSON.parse(
   readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')

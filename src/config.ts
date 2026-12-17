@@ -35,6 +35,10 @@ export const SITE_DESCRIPTION =
 export const PEDIDO_FORM_URL = url('PEDIDO_FORM_URL', env.PEDIDO_FORM_URL)
 export const SIGNUP_FORM_URL = url('SIGNUP_FORM_URL', env.SIGNUP_FORM_URL)
 export const CF_ANALYTICS_TOKEN = leer(env.PUBLIC_CF_ANALYTICS_TOKEN)
+/** Clave pública (site key) de Turnstile. Con ella, /sumate lleva al formulario propio. */
+export const TURNSTILE_SITE_KEY = leer(env.PUBLIC_TURNSTILE_SITE_KEY)
+/** WhatsApp de ayuda del formulario (595…). Sin él, no se ofrece el botón de ayuda. */
+export const WHATSAPP_AYUDA = leer(env.PUBLIC_WHATSAPP_AYUDA)
 
 /**
  * D1: las tres o ninguna (sin ninguna, el build usa las fichas de ejemplo).

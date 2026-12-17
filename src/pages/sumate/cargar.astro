@@ -1,0 +1,305 @@
+---
+/**
+ * /sumate/cargar: el formulario para cargar una pyme, paso a paso (fase 1B).
+ * La página trae el marcado de cada paso; la isla src/islands/formulario/ los
+ * muestra de a uno, valida, guarda el borrador y arma la vista previa.
+ * Los datos privados (paso 6) los dibuja la isla: no van en el HTML.
+ */
+import TramaRubro from '../../components/TramaRubro.astro'
+import { SITE_URL, TURNSTILE_SITE_KEY, WHATSAPP_AYUDA } from '../../config'
+import { RUBROS } from '../../data/rubros'
+import Base from '../../layouts/Base.astro'
+import { PASOS } from '../../lib/alta/formulario/pasos'
+import { TEXTO_VENDE_A } from '../../lib/ficha/textos'
+
+const TENER_A_MANO = [
+  ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo hoy mismo.'],
+  ['Tu número de WhatsApp de ventas.', 'Es donde te van a escribir los clientes.'],
+  ['Tu cédula o RUC.', 'Es solo para confirmar que el negocio es tuyo. No se publica.'],
+  ['Dos o más fotos de tus trabajos,', 'si tenés. No son obligatorias.'],
+  ['Tus horarios de atención.', '']
+]
+const PRECIOS = [0, 1, 2, 3, 4]
+const etiqueta = 'block font-bold'
+const ayuda = 'mt-1 text-sm text-secundario'
+const error = 'error mt-1 text-sm font-bold text-accion'
+const paso = (n: number) => PASOS[n - 1]
+---
+
+<Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex>
+  <div class="contenedor seccion">
+    <div data-reanudar class="tarjeta mb-6 p-4" role="region" aria-label="Ficha a medio cargar" hidden>
+      <p data-reanudar-texto class="font-semibold">Tenés una ficha a medio cargar.</p>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+        <button type="button" class="boton boton-principal" data-seguir-borrador>Seguir donde quedé</button>
+        <button type="button" class="boton boton-secundario" data-empezar-de-nuevo>Empezar de nuevo</button>
+      </div>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
+      <form
+        id="formulario"
+        novalidate
+        data-sitekey={TURNSTILE_SITE_KEY}
+        data-ayuda={WHATSAPP_AYUDA}
+        data-sitio={SITE_URL}
+        class="min-w-0"
+      >
+        <div data-progreso class="mb-6" hidden>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <p data-progreso-texto class="font-bold">Paso 1 de 6: {paso(1).titulo}</p>
+            <p data-guardado class="text-sm text-secundario" role="status" aria-live="polite"></p>
+          </div>
+          <button type="button" class="boton boton-secundario mt-3 w-full lg:hidden" data-abrir-vista>Ver mi ficha</button>
+        </div>
+
+        <noscript>
+          <p class="tarjeta p-4 font-semibold">Para cargar tu ficha tenés que tener JavaScript activado en el navegador.</p>
+        </noscript>
+
+        <section data-paso="0" aria-labelledby="t-paso-0">
+          <h1 id="t-paso-0" class="h1" tabindex="-1">Cargá tu pyme. <b>Es gratis.</b></h1>
+          <p class="bajada mt-3">Armás la ficha de tu negocio paso a paso, con ejemplos. Nosotros la revisamos antes de publicarla.</p>
+          <p class="mt-2 font-bold">Te lleva unos 10 minutos</p>
+          <h2 class="mt-6 text-xl font-extrabold">Tené a mano:</h2>
+          <ul class="mt-3 grid gap-2.5">
+            {
+              TENER_A_MANO.map(([fuerte, resto]) => (
+                <li class="tarjeta p-3">
+                  <strong>{fuerte}</strong>
+                  {resto && ` ${resto}`}
+                </li>
+              ))
+            }
+          </ul>
+          <button type="button" class="boton boton-secundario mt-3 w-full sm:w-auto" data-ir="3" data-guia-logo>
+            ¿No tenés logo? Mirá cómo conseguirlo
+          </button>
+          <button type="button" class="boton boton-principal mt-6 w-full" data-ir="1">Empezar</button>
+          <p class="mt-3 text-sm text-secundario">
+            Lo que escribas se guarda solo en este navegador. Podés cerrar y seguir después. Las fichas completas salen antes en
+            el buscador.
+          </p>
+        </section>
+
+        <section data-paso="1" aria-labelledby="t-paso-1" class="grid gap-6" hidden>
+          <div>
+            <h2 id="t-paso-1" class="h2" tabindex="-1">{paso(1).titulo}</h2>
+            <p class="mt-1 text-secundario">Lo primero que va a ver la gente.</p>
+          </div>
+
+          <div data-campo="nombre">
+            <label for="i-nombre" class={etiqueta}>Nombre de tu negocio</label>
+            <input
+              id="i-nombre"
+              class="campo mt-1.5"
+              type="text"
+              autocomplete="organization"
+              maxlength="80"
+              aria-describedby="ayuda-nombre error-nombre"
+            />
+            <p id="ayuda-nombre" class={ayuda}>Ejemplo: Panadería Don Luis</p>
+            <p class={error} data-error="nombre" id="error-nombre"></p>
+          </div>
+
+          <fieldset data-campo="rubro" aria-describedby="ayuda-rubro error-rubro">
+            <legend class={etiqueta}>¿A qué se dedica? Tocá una opción.</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {
+                RUBROS.map((r) => (
+                  <button
+                    type="button"
+                    class="relative flex min-h-20 flex-col justify-end overflow-hidden rounded-md p-3 text-left font-bold text-sobre-color"
+                    style={`background-color:${r.color}`}
+                    data-rubro={r.slug}
+                    aria-pressed="false"
+                  >
+                    <TramaRubro rubro={r} clase="absolute inset-x-0 top-0 h-8" sufijo="-form" />
+                    <span class="relative">{r.corto}</span>
+                  </button>
+                ))
+              }
+            </div>
+            <p id="ayuda-rubro" class={ayuda}>Elegí el que más se parezca. Abajo podés sumar otros.</p>
+            <p class={error} data-error="rubro" id="error-rubro"></p>
+          </fieldset>
+
+          <details data-campo="rubrosSecundarios" class="tarjeta px-4 py-1 open:pb-4">
+            <summary class="cursor-pointer py-2.5 font-bold">Sumá hasta 2 rubros más (opcional)</summary>
+            <div class="mt-3 flex flex-wrap gap-2" aria-describedby="error-rubrosSecundarios">
+              {
+                RUBROS.map((r) => (
+                  <button type="button" class="chip" data-rubro-secundario={r.slug} aria-pressed="false">
+                    {r.corto}
+                  </button>
+                ))
+              }
+            </div>
+            <p class={error} data-error="rubrosSecundarios" id="error-rubrosSecundarios"></p>
+          </details>
+
+          <div data-campo="frase">
+            <label for="i-frase" class={etiqueta}>Contá en una frase qué hacés y para quién</label>
+            <input id="i-frase" class="campo mt-1.5" type="text" maxlength="90" aria-describedby="ayuda-frase cuenta-frase error-frase" />
+            <p id="ayuda-frase" class={ayuda}>Ejemplo: Pan y facturas caseras para tu familia, en Luque.</p>
+            <p id="cuenta-frase" class={ayuda} data-cuenta="frase" aria-live="polite"></p>
+            <p class={error} data-error="frase" id="error-frase"></p>
+          </div>
+
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="0">{paso(1).volver}</button>
+            <button type="button" class="boton boton-principal" data-sig>{paso(1).seguir}</button>
+          </div>
+        </section>
+
+        <section data-paso="2" aria-labelledby="t-paso-2" class="grid gap-6" hidden>
+          <div>
+            <h2 id="t-paso-2" class="h2" tabindex="-1">{paso(2).titulo}</h2>
+            <p class="mt-1 text-secundario">Así te encuentran cuando buscan lo que vendés.</p>
+          </div>
+
+          <div data-campo="productos">
+            <label for="i-productos" class={etiqueta}>Tus productos o servicios (de 3 a 12)</label>
+            <div class="mt-1.5 flex gap-2">
+              <input id="i-productos" class="campo" type="text" maxlength="40" data-etiquetas="productos" data-max="12" aria-describedby="ayuda-productos error-productos" />
+              <button type="button" class="boton boton-secundario" data-agregar="productos">Agregar</button>
+            </div>
+            <ul class="mt-2 flex flex-wrap gap-2" data-lista="productos" aria-label="Productos y servicios cargados"></ul>
+            <p id="ayuda-productos" class={ayuda}>Ejemplo: pan casero, facturas, tortas de cumpleaños. Escribí uno y tocá "Agregar".</p>
+            <p class={error} data-error="productos" id="error-productos"></p>
+          </div>
+
+          <div data-campo="descripcion">
+            <label for="i-descripcion" class={etiqueta}>Contanos de tu negocio</label>
+            <ol id="preguntas-descripcion" class="mt-1 list-decimal pl-5 text-secundario">
+              <li>¿Qué hacés?</li>
+              <li>¿Para quién?</li>
+              <li>¿Qué te diferencia de otros?</li>
+            </ol>
+            <textarea
+              id="i-descripcion"
+              class="campo mt-1.5 min-h-36"
+              maxlength="600"
+              aria-describedby="preguntas-descripcion ayuda-descripcion cuenta-descripcion error-descripcion"></textarea>
+            <p id="ayuda-descripcion" class={ayuda}>
+              Ejemplo: Hacemos pan casero todos los días desde las 5 de la mañana. Vendemos a familias y a comercios del barrio.
+              Usamos masa madre y no usamos conservantes.
+            </p>
+            <p id="cuenta-descripcion" class={ayuda} data-cuenta="descripcion" aria-live="polite"></p>
+            <p class={error} data-error="descripcion" id="error-descripcion"></p>
+          </div>
+
+          <fieldset data-campo="vendeA" aria-describedby="ayuda-vendeA error-vendeA">
+            <legend class={etiqueta}>Le vendo a (marcá todas las que van)</legend>
+            <div class="mt-2 grid gap-2 sm:grid-cols-2">
+              {
+                Object.entries(TEXTO_VENDE_A).map(([valor, texto]) => (
+                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                    <input type="checkbox" class="h-5 w-5" data-vende-a value={valor} />
+                    {texto}
+                  </label>
+                ))
+              }
+            </div>
+            <p id="ayuda-vendeA" class={ayuda}>Si marcás "Empresas", otras pymes te van a poder encontrar para comprarte.</p>
+            <p class={error} data-error="vendeA" id="error-vendeA"></p>
+          </fieldset>
+
+          <details data-campo="busca" class="tarjeta px-4 py-1 open:pb-4">
+            <summary class="cursor-pointer py-2.5 font-bold">Lo que buscás comprar (opcional, hasta 5)</summary>
+            <label for="i-busca" class="mt-3 block font-semibold">¿Qué necesitás comprarle a otras pymes?</label>
+            <div class="mt-1.5 flex gap-2">
+              <input id="i-busca" class="campo" type="text" maxlength="60" data-etiquetas="busca" data-max="5" aria-describedby="ayuda-busca error-busca" />
+              <button type="button" class="boton boton-secundario" data-agregar="busca">Agregar</button>
+            </div>
+            <ul class="mt-2 flex flex-wrap gap-2" data-lista="busca" aria-label="Lo que buscás cargado"></ul>
+            <p id="ayuda-busca" class={ayuda}>Ejemplo: harina por bolsa, cajas para tortas. Otras pymes que lo vendan te van a poder escribir.</p>
+            <p class={error} data-error="busca" id="error-busca"></p>
+          </details>
+
+          <details data-campo="precios" class="tarjeta px-4 py-1 open:pb-4">
+            <summary class="cursor-pointer py-2.5 font-bold">Precios de referencia (opcional, hasta 5)</summary>
+            <p class={ayuda}>Un precio "desde" ayuda a que te escriban. Ejemplo: Torta de cumpleaños, desde 120.000.</p>
+            <ol class="mt-3 grid gap-3">
+              {
+                PRECIOS.map((i) => (
+                  <li class="grid grid-cols-[minmax(0,1fr)_8.5rem] gap-2" data-precio={i}>
+                    <div>
+                      <label for={`i-precio-que-${i}`} class="text-sm font-semibold">
+                        Producto {i + 1}
+                      </label>
+                      <input id={`i-precio-que-${i}`} class="campo mt-1" type="text" maxlength="60" data-precio-que={i} />
+                    </div>
+                    <div>
+                      <label for={`i-precio-desde-${i}`} class="text-sm font-semibold">
+                        Desde (Gs.)
+                      </label>
+                      <input id={`i-precio-desde-${i}`} class="campo mt-1" type="text" inputmode="numeric" maxlength="12" data-precio-desde={i} />
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class={error} data-error="precios" id="error-precios"></p>
+          </details>
+
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="1">{paso(2).volver}</button>
+            <button type="button" class="boton boton-principal" data-sig>{paso(2).seguir}</button>
+          </div>
+        </section>
+
+        {
+          [3, 4, 5, 6].map((n) => (
+            <section data-paso={String(n)} aria-labelledby={`t-paso-${n}`} class="grid gap-6" hidden>
+              <h2 id={`t-paso-${n}`} class="h2" tabindex="-1">
+                {paso(n).titulo}
+              </h2>
+              <div data-cuerpo-paso={String(n)} class="grid gap-6" />
+              <p class="font-bold text-accion" role="alert" data-aviso />
+              <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+                <button type="button" class="boton boton-secundario" data-ir={String(n - 1)}>
+                  {paso(n).volver}
+                </button>
+                <button type="button" class="boton boton-principal" data-sig>
+                  {paso(n).seguir}
+                </button>
+              </div>
+            </section>
+          ))
+        }
+
+        <section data-paso="fin" aria-labelledby="t-paso-fin" hidden>
+          <h2 id="t-paso-fin" class="h2" tabindex="-1">Listo, recibimos tu ficha</h2>
+          <p class="mt-2">La revisamos antes de publicarla.</p>
+        </section>
+      </form>
+
+      <aside class="hidden lg:block" aria-label="Así se ve tu ficha">
+        <div class="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-lg border border-borde bg-papel p-4">
+          <p class="volanta text-secundario">Así se ve tu ficha</p>
+          <div id="vista-previa" class="mt-3">
+            <p class="text-secundario">Tu ficha va a aparecer acá mientras la cargás.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <dialog data-dialogo-vista class="m-auto w-[calc(100%-1rem)] max-w-xl rounded-lg bg-papel p-4" aria-labelledby="t-dialogo-vista">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="t-dialogo-vista" class="text-lg font-extrabold">Así se ve tu ficha</h2>
+        <button type="button" class="boton boton-secundario" data-cerrar-vista>Cerrar</button>
+      </div>
+      <div data-vista-dialogo class="mt-3">
+        <p class="text-secundario">Tu ficha va a aparecer acá mientras la cargás.</p>
+      </div>
+    </dialog>
+  </div>
+</Base>
+
+<script>
+  import { iniciar } from '../../islands/formulario/index'
+  iniciar()
+</script>
