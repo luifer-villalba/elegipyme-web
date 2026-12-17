@@ -25,15 +25,15 @@ Actualizado: 2026-12-17.
 
 En producción (`main`): fase 0 (fichas desde D1, o las de ejemplo sin D1), fase 2 adelantada (ficha por bloques), SEO y agentes IA (D-015, D-016) y la búsqueda al escribir (D-017).
 
-En la rama `fase-1a-solicitudes` (sin mergear): **EP-014 y EP-015 hechos**. Function `POST /api/solicitudes` con Turnstile, límite por IP, validación, logo y fotos a R2, chequeos automáticos y guardado en D1. Sin los recursos de Cloudflare responde 503 y no guarda nada. Plan: `docs/superpowers/plans/2026-12-17-fase-1a-solicitudes.md`.
+En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014, EP-015: `POST /api/solicitudes`), fase 1B (EP-010 a EP-013: el formulario `/sumate/cargar`) y **fase 1C (EP-016 a EP-018: el panel `/admin`)**. Sin los recursos de Cloudflare, cada Function responde 503 y no guarda nada.
 
 ---
 
 ## Siguiente sesión
 
-1. Fase 1B: el formulario `/sumate/cargar` (EP-010 a EP-013), que manda a `/api/solicitudes`.
-2. Fase 1C: el panel `/admin` (EP-016 a EP-018). Fase 1D: avisos y E2E (EP-019, EP-020).
-3. El dueño crea R2 y Turnstile, conecta los bindings y aplica la migración 0002 (`docs/cloudflare-alta.md`, sección 6).
+1. Fase 1D: avisos por email con Resend y pruebas E2E (EP-019, EP-020).
+2. El dueño crea R2, Turnstile, Access y el Deploy Hook, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6 y 7).
+3. El dueño confirma o cambia D-018 a D-027.
 
 ---
 
@@ -74,9 +74,9 @@ Entran las primeras fichas reales.
 - [ ] EP-013 · Borrador en el navegador + "Seguir después" por link privado (30 días) (parcial, 2026-12-17: el borrador, el logo y las fotos quedan en el navegador; el link privado se posterga, ver D-018)
 - [x] EP-014 · Function `POST /api/solicitudes`: Turnstile, validación con el esquema, límite por IP, D1 + R2
 - [x] EP-015 · Chequeos automáticos: duplicados, celular, logo, cruce con el padrón de socias
-- [ ] EP-016 · `/admin` detrás de Access: cola, filtros, revisión con vista previa
-- [ ] EP-017 · Acciones: aprobar, aprobar con sello, verificada, pedir corrección, rechazar, editar; tabla `eventos`
-- [ ] EP-018 · Aprobar dispara el Deploy Hook; "Pendiente de publicar" con reintento
+- [x] EP-016 · `/admin` detrás de Access: cola, filtros, revisión con vista previa
+- [x] EP-017 · Acciones: aprobar, aprobar con sello, verificada, pedir corrección, rechazar, editar; tabla `eventos`
+- [x] EP-018 · Aprobar dispara el Deploy Hook; "Pendiente de publicar" con reintento
 - [ ] EP-019 · Avisos por email (Resend): nueva al dueño; recibida, corrección y aprobada a la pyme
 - [ ] EP-020 · E2E a 360 px: alta completa, borrador, errores; aprobación en el panel
 

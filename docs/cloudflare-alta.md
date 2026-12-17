@@ -95,6 +95,46 @@ Tiene que terminar con `0002_solicitudes.sql ✅`. Suma lo que revisa la Functio
 
 Cada IP puede mandar hasta 5 altas por hora. Las imágenes pueden pesar hasta 10 MB cada una (40 MB todo el envío) y tienen que ser JPG, PNG o WebP.
 
+## 7. El panel para revisar las fichas (fase 1C)
+
+El panel está en `/admin`. La página no trae ninguna ficha: todo llega de `/api/admin/*`, y esas Functions solo responden si Cloudflare Access dejó pasar a la persona y su email está en la lista. Hasta que hagas estos pasos, el panel dice "El panel todavía no está configurado." y no muestra nada.
+
+### 7.1 La tabla nueva
+
+```bash
+pnpm wrangler d1 migrations apply elegipyme --remote
+```
+
+Tiene que terminar con `0003_panel.sql ✅`. Suma la marca "pendiente de publicar" para las fichas aprobadas o editadas que todavía no salieron en el sitio.
+
+### 7.2 La puerta (Cloudflare Access)
+
+1. **Zero Trust** (la primera vez pide elegir un nombre de equipo, por ejemplo `elegipyme`: es `ACCESS_EQUIPO`, sin `.cloudflareaccess.com`). El plan Free alcanza hasta 50 personas.
+2. **Access → Applications → Add an application → Self-hosted**:
+   - Nombre: `Elegí Pyme panel`.
+   - Dos destinos (Public hostnames): `elegipyme.org` con ruta `admin`, y `elegipyme.org` con ruta `api/admin`. Si probás en `elegipyme-web.pages.dev`, sumá las mismas dos rutas con ese dominio.
+   - Policy: **Allow**, regla **Emails**, con tu email (y el de quien te ayude a revisar).
+   - Login: **One-time PIN** (te llega un código al email; no hace falta cuenta de Google).
+3. Guardá y copiá el **Application Audience (AUD) Tag** de la aplicación: es `ACCESS_AUD`.
+
+### 7.3 La publicación automática (Deploy Hook)
+
+1. **Workers & Pages →** el proyecto **→ Settings → Builds → Deploy hooks → Add deploy hook**. Nombre: `panel`, rama: `main`.
+2. Copiá la dirección que da: es `DEPLOY_HOOK_URL`. Es secreta (quien la tenga puede recompilar el sitio).
+
+Cada vez que aprobás o editás una ficha publicada, el panel llama al hook y el sitio se recompila en unos minutos. Si el hook falla, la ficha queda "Pendiente de publicar" y el panel muestra el botón **Reintentar**.
+
+### 7.4 Las variables
+
+En **Settings → Variables and Secrets**, en Production:
+
+- `ACCESS_EQUIPO`: el nombre del equipo del paso 7.2.
+- `ACCESS_AUD`: el AUD Tag del paso 7.2.
+- `ACCESS_EMAILS`: los emails que pueden usar el panel, separados por coma. Tienen que ser los mismos de la Policy: Access deja pasar y la Function vuelve a controlar.
+- `DEPLOY_HOOK_URL`: la dirección del paso 7.3. Marcala como **Encrypt**.
+
+Nuevo deploy y entrá a `/admin`: te pide el código por email y después muestra la cola.
+
 ## Medir las descargas de los datos abiertos
 
 Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y `llms-full.txt`) no ejecutan JavaScript, así que Zaraz no los cuenta. Una vez que elegipyme.org esté en Cloudflare, mirá las descargas en Cloudflare → el dominio → Analytics → rutas más solicitadas. Ahí vas a ver cuánto se baja cada archivo, incluidas las visitas de agentes y rastreadores.
@@ -103,6 +143,4 @@ Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y
 
 Todavía no hace falta configurarlos; cada fase suma sus pasos acá.
 
-- **Access**: la puerta de `/admin`, para que solo entres vos.
-- **Deploy Hook**: para que aprobar una ficha recompile el sitio solo.
 - **Resend**: los emails de aviso (ficha recibida, aprobada, a corregir).

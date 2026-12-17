@@ -51,3 +51,15 @@ Plan: `docs/superpowers/plans/2026-12-17-fase-1b-formulario.md`. Las tomó Claud
 | D-020 | El botón **"¿Te trabaste? Escribinos por WhatsApp"** sale solo si el dueño carga el número del gremio (`PUBLIC_WHATSAPP_AYUDA`). | No mostrar un botón que no lleva a nadie. |
 | D-021 | **`/sumate` ofrece el formulario recién cuando está el captcha** (`PUBLIC_TURNSTILE_SITE_KEY`). Mientras tanto sigue el botón de siempre; `/sumate/cargar` existe con `noindex` para probarlo. | Prender el alta es cargar una clave, sin tocar código. |
 | D-022 | **El captcha no se ve** salvo que Cloudflare dude: ahí aparece un cuadrito arriba de "Enviar para revisión". Se carga recién al tocar Enviar. | Gratis y sin acertijos para gente grande; la página no carga nada de Cloudflare mientras se llena. |
+
+## 2026-12-17 · Panel `/admin` (fase 1C): propuestas al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-fase-1c-panel.md`. Las tomó Claude al armar el panel; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-023 | **Rechazar usa los motivos de corrección más los propios** (no es una pyme, datos falsos, repetida). El motivo y la nota quedan en la historia de la ficha, nunca en el sitio. | Una sola lista que aprender; el rechazo casi siempre es por lo mismo que una corrección que no se hizo. |
+| D-024 | **Desde el panel se editan solo textos y listas cortas**: nombre, frase, descripción, productos, lo más pedido, qué busca, cómo pedir, certificaciones, ciudad, barrio, pedido mínimo, entrega, catálogo, web y email público. Logo, fotos, rubro y teléfono los cambia la pyme con el formulario. | Arreglar una falta de ortografía no tiene que esperar a la pyme; cambiar la cara o el contacto de un negocio, sí. |
+| D-025 | **El aviso a la pyme por WhatsApp lo mandás vos** con el botón "Escribirle": abre WhatsApp con el mensaje ya escrito (corrección con su motivo, o el link a la ficha aprobada). El sitio no manda WhatsApp solo. | Gratis y sin cuenta de WhatsApp Business; el email automático llega en la fase 1D. |
+| D-026 | **Si la publicación automática falla, la ficha queda "Pendiente de publicar"** con un aviso arriba del panel y el botón Reintentar. Se publican hasta 90 por vez. | Que una caída de Cloudflare no deje una aprobación perdida sin que te enteres. |
+| D-027 | **`/admin` no sale en el sitemap y robots.txt lo cierra**, además de Access. La página no trae ninguna ficha: todo llega después de entrar. | Que no aparezca en Google y que, aunque alguien vea el HTML, no haya nada. |

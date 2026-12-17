@@ -89,6 +89,10 @@ Para forzar un deploy: pestaña **Actions → Deploy diario → Run workflow**. 
 
 El formulario propio de alta (`/sumate/cargar`) se ofrece en `/sumate` cuando está `PUBLIC_TURNSTILE_SITE_KEY`; `PUBLIC_WHATSAPP_AYUDA` suma el botón de ayuda. Ver `docs/cloudflare-alta.md`.
 
+### Panel
+
+Las altas se revisan en `/admin`, detrás de Cloudflare Access (`ACCESS_EQUIPO`, `ACCESS_AUD`, `ACCESS_EMAILS`). Aprobar llama al Deploy Hook (`DEPLOY_HOOK_URL`) para publicar. Ver `docs/cloudflare-alta.md`, sección 7.
+
 ## Agregar sinónimos
 
 Editá `src/data/sinonimos.json`:
@@ -128,13 +132,15 @@ src/
   data/             rubros, sinónimos, redes, fichas de ejemplo, redirecciones
   lib/ficha/        esquema de la ficha, limpieza, lectura de D1 y vista
   lib/alta/         recibir solicitudes: imágenes, chequeos, nivel y guardado en D1
+  lib/alta/panel/   el panel: acceso, estados, acciones, publicación, mensajes
   lib/alta/formulario/  lógica del formulario de alta sin DOM: pasos, borrador, vista previa, envío
   lib/              buscador, portadas, QR, vCard
   islands/          el poco JS que corre en el navegador
   islands/formulario/   la isla de /sumate/cargar (logo, fotos, horarios, captcha)
+  islands/panel/        la isla de /admin (cola, revisión, edición)
   components/ layouts/ pages/
   styles/           tokens.css (únicos colores del sitio) y global.css
-functions/          Cloudflare Pages Functions (POST /api/solicitudes)
+functions/          Cloudflare Pages Functions (POST /api/solicitudes, /api/admin/*)
 migrations/         tablas de D1 (fichas, privados, eventos, envíos, padrón)
 scripts/            controles de tokens, contraste, redirecciones y build
 tests/              Vitest
