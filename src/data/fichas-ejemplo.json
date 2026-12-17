@@ -1,0 +1,4013 @@
+[
+  {
+    "id": "ej-digital-marketing-py",
+    "slug": "digital-marketing-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Digital Marketing PY",
+      "rubro": "imprenta",
+      "descripcion": "Agencia especializada en transformación digital para MiPyMEs paraguayas. Sitios web, e-commerce, gestión de redes y publicidad en Google y Meta. +150 clientes activos.",
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-don-rubio-panificados",
+    "slug": "don-rubio-panificados",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "DON RUBIO PANIFICADOS",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/119.jpeg",
+      "rubro": "alimentos",
+      "descripcion": "Elaborac. De panificados/ catering",
+      "whatsapp": {
+        "whatsapp": "595972402118",
+        "llamar": "+595972402118",
+        "mostrar": "0972 402 118"
+      },
+      "ciudad": "San Lorenzo",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/don_rubio_py/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ej-eethsa",
+    "slug": "eethsa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "EETHSA",
+      "logo": "https://asomipymes.org.py//assets/optimized/be216a99852c1ca8a8d9324be32c71f56319bf3853766161a43e414c724ac13b-360.webp",
+      "rubro": "salud",
+      "descripcion": "comercio farmaceutico",
+      "whatsapp": {
+        "whatsapp": "595983990041",
+        "llamar": "+595983990041",
+        "mostrar": "0983 990 041"
+      },
+      "ciudad": "Luque",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/enfermeriaentuhogarpy/"
+        }
+      ],
+      "web": "https://enfermeriaentuhogar.com.py/",
+      "emailPublico": "gerencia@enfermeriaentuhogar.com.py"
+    }
+  },
+  {
+    "id": "ej-el-rancho-wiebe",
+    "slug": "el-rancho-wiebe",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "El RANCHO WIEBE",
+      "logo": "https://asomipymes.org.py//assets/optimized/e87872c9db34ce28132b4df4d0e0410e733fa6271a13dc72d882565660dddcc5-360.webp",
+      "rubro": "alimentos",
+      "descripcion": "Servicios de corte y venta de carne",
+      "whatsapp": {
+        "whatsapp": "595982283065",
+        "llamar": "+595982283065",
+        "mostrar": "0982 283 065"
+      },
+      "ciudad": "Loma Plata",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/carnicos_elranchowiebe/"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/people/C%C3%A1rnicos-El-Rancho-Wiebe/61583266756655/#"
+        }
+      ],
+      "web": "https://elranchowiebe.com.py/",
+      "emailPublico": "gaylordwiebeh@gmail.com"
+    }
+  },
+  {
+    "id": "ej-fibromax",
+    "slug": "fibromax",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FIBROMAX",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/98824a48-c98b-4fdf-9365-fd2e0e662c4d.jpeg",
+      "rubro": "imprenta",
+      "descripcion": "Stencils - Acrilico - MDF - Madera Corte y grabado láser Personalizados con grabado láser Envíos a todo el país",
+      "whatsapp": {
+        "whatsapp": "595983449258",
+        "llamar": "+595983449258",
+        "mostrar": "0983 449 258"
+      },
+      "ciudad": "Luque",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/fibromaxpy/"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/p/Fibromax-PY-100054250101145/?locale=es_LA"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ej-fito-green",
+    "slug": "fito-green",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Fito Green",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/123.jpeg",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595986453742",
+        "llamar": "+595986453742",
+        "mostrar": "0986 453 742"
+      },
+      "ciudad": "Iruña",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/fitogreen_py/"
+        }
+      ],
+      "emailPublico": "noeacosta269028@gmail.com"
+    }
+  },
+  {
+    "id": "ej-funcoop",
+    "slug": "funcoop",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FUNCOOP",
+      "logo": "https://asomipymes.org.py//assets/optimized/e25bdd406d42d9de3e2cfa71369d2d0143fb79ef8dfd8f43a36df2a859a7d2a4-360.webp",
+      "frase": "Cooperativa",
+      "rubro": "consultoria",
+      "descripcion": "FUNCOOP Ltda. (Cooperativa de Funcionarios Cooperativos de Usuarios de Vivienda) es una entidad paraguaya regulada por el INCOOP. Originalmente concebida para ofrecer soluciones habitacionales y servicios financieros al sector cooperativo, ha expandido su enfoque hacia el apoyo a microempresas, emprendedores y mipymes",
+      "ciudad": "Asunción",
+      "desde": 2016
+    }
+  },
+  {
+    "id": "ej-lpsoft-sa",
+    "slug": "lpsoft-sa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LPSoft SA",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/1.png",
+      "frase": "Facturacion Electronica - Software de Gestion Empresarial",
+      "rubro": "tecnologia",
+      "descripcion": "LPSoft es una empresa paraguaya de tecnología especializada en el desarrollo de soluciones digitales para pequeñas, medianas y grandes empresas. A través de herramientas como BillPy, su plataforma de facturación electrónica, y servicios de desarrollo de páginas web, automatización y sistemas empresariales, ayuda a las organizaciones a modernizar sus procesos, mejorar su gestión y fortalecer su presencia digital. Su enfoque combina tecnología accesible, soporte local y soluciones adaptadas a las necesidades reales del mercado paraguayo.",
+      "whatsapp": {
+        "whatsapp": "595972960000",
+        "llamar": "+595972960000",
+        "mostrar": "0972 960 000"
+      },
+      "ciudad": "Asunción",
+      "desde": 2023,
+      "web": "https://billpy.com.py/",
+      "emailPublico": "comercial@lpsoft.com.py"
+    }
+  },
+  {
+    "id": "ej-maciado-rico",
+    "slug": "maciado-rico",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Maciado Rico",
+      "logo": "https://asomipymes.org.py//assets/optimized/3a9302c168d4850368d38b45d30a772e4b34ac7def8aacecb01598abb4f618d3-360.webp",
+      "rubro": "alimentos",
+      "descripcion": "Cocido Quemado Paraguayo Aroma y sabor casero garantizado",
+      "whatsapp": {
+        "llamar": "+59521500097",
+        "mostrar": "021 500 097"
+      },
+      "ciudad": "Asunción",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/masiadorico.py/"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/COCIDOmasiadorico/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ej-nutri-fitness-py",
+    "slug": "nutri-fitness-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "NUTRI FITNESS PY",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/039cd8cf-a779-4558-ab43-3b1b8d4482b1.webp",
+      "frase": "Alimentos Saludables",
+      "rubro": "alimentos",
+      "descripcion": "Nutri Fitness Py ofrece alimentos saludables sin azúcar, sin gluten y sin lactosa: mantequilla de maní, mantequilla de almendra, frutos secos, postres saludables y panificados aptos para diabéticos y personas con dietas especiales. También tostamos y molemos nuestro propio café orgánico. Contamos con tienda física y delivery en San Antonio y Gran Asunción.",
+      "whatsapp": {
+        "whatsapp": "595972222490",
+        "llamar": "+595972222490",
+        "mostrar": "0972 222 490"
+      },
+      "ciudad": "Asunción",
+      "desde": 2016,
+      "web": "https://www.nutrifitnesspy.com/",
+      "emailPublico": "info@nutrifitnesspy.com"
+    }
+  },
+  {
+    "id": "ej-printing-servicios-graficos",
+    "slug": "printing-servicios-graficos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Printing Servicios Gráficos",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/41.jpeg",
+      "rubro": "imprenta",
+      "descripcion": "Servicios Graficos",
+      "whatsapp": {
+        "whatsapp": "595983681526",
+        "llamar": "+595983681526",
+        "mostrar": "0983 681 526"
+      },
+      "ciudad": "Asunción",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/printing_serviciosgraficos"
+        }
+      ],
+      "emailPublico": "printingserviciosgraficos@gmail.com"
+    }
+  },
+  {
+    "id": "ej-shopping-glass",
+    "slug": "shopping-glass",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Shopping Glass",
+      "logo": "https://asomipymes.org.py//assets/optimized/935d88bfa3702b0459289a5413f68f8fe45ca27104faa7a48c678afc2447ea3c-360.webp",
+      "rubro": "construccion",
+      "descripcion": "Fabricacion de persianas",
+      "whatsapp": {
+        "whatsapp": "595971543272",
+        "llamar": "+595971543272",
+        "mostrar": "0971 543 272"
+      },
+      "ciudad": "Lambaré",
+      "desde": 1989,
+      "redes": [
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/shoppinglasscde/?locale=es_ES"
+        }
+      ],
+      "web": "https://portal.shoppinglass.com.py/"
+    }
+  },
+  {
+    "id": "ej-taller-benito-cabrera-s-r-l",
+    "slug": "taller-benito-cabrera-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Taller Benito Cabrera S.R.L.",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/125.png",
+      "rubro": "automotor",
+      "descripcion": "Taller de servicios para vehículos: chapería, pintura, mecánica, electricidad, aire acondicionado y lavadero.",
+      "whatsapp": {
+        "llamar": "+59521671216",
+        "mostrar": "021 671 216"
+      },
+      "ciudad": "Fernando de la Mora",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/popular/taller-benito-cabrera/"
+        }
+      ],
+      "web": "https://benitocabrera.com.py/",
+      "emailPublico": "administracion@benitocabrera.com.py"
+    }
+  },
+  {
+    "id": "ej-vgo-ingenieria-s-a",
+    "slug": "vgo-ingenieria-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "VGO INGENIERIA S.A",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/111.jpeg",
+      "rubro": "tecnologia",
+      "descripcion": "Ingenieria informatica y Telecomunicaciones",
+      "whatsapp": {
+        "whatsapp": "595981867977",
+        "llamar": "+595981867977",
+        "mostrar": "0981 867 977"
+      },
+      "ciudad": "Ñemby",
+      "desde": 2013,
+      "web": "https://www.vgoingenieria.com/"
+    }
+  },
+  {
+    "id": "ej-zardus-sa",
+    "slug": "zardus-sa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ZARDUS SA",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/44.png",
+      "rubro": "alimentos",
+      "productos": ["especias", "semillas", "hierbas aromáticas", "frutos secos", "deshidratados"],
+      "descripcion": "Produccion de especies, hierbas, granos y fru",
+      "whatsapp": {
+        "whatsapp": "595984655793",
+        "llamar": "+595984655793",
+        "mostrar": "0984 655 793"
+      },
+      "ciudad": "Limpio",
+      "barrio": "Santa Lucía",
+      "desde": 2015,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/zardussa/"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/zardussa"
+        }
+      ],
+      "web": "https://www.zardussa.com/",
+      "emailPublico": "vz@zardussa.com"
+    }
+  },
+  {
+    "id": "ej-a-y-l-novedades",
+    "slug": "a-y-l-novedades",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "A&L NOVEDADES",
+      "rubro": "ropa",
+      "descripcion": "venta de ropas",
+      "whatsapp": {
+        "whatsapp": "595993452961",
+        "llamar": "+595993452961",
+        "mostrar": "0993 452 961"
+      },
+      "ciudad": "Asunción",
+      "desde": 2024,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/aylnovedadespy_"
+        }
+      ],
+      "emailPublico": "aylnovedades2024@gmail.com"
+    }
+  },
+  {
+    "id": "ej-abu-blanki",
+    "slug": "abu-blanki",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ABU BLANKI",
+      "rubro": "otros",
+      "descripcion": "condominio",
+      "whatsapp": {
+        "whatsapp": "595981849567",
+        "llamar": "+595981849567",
+        "mostrar": "0981 849 567"
+      },
+      "ciudad": "Asunción",
+      "desde": 2018,
+      "emailPublico": "patrysmith15@gmail.com"
+    }
+  },
+  {
+    "id": "ej-achu-ghiglione",
+    "slug": "achu-ghiglione",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ACHU GHIGLIONE",
+      "rubro": "consultoria",
+      "descripcion": "Capacitaciones eventos charlas entrenamientos",
+      "whatsapp": {
+        "whatsapp": "595981402978",
+        "llamar": "+595981402978",
+        "mostrar": "0981 402 978"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "achughi64@gmail.com"
+    }
+  },
+  {
+    "id": "ej-agencia-patino",
+    "slug": "agencia-patino",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Agencia Patiño",
+      "rubro": "consultoria",
+      "descripcion": "Agencia despacho aduanero",
+      "whatsapp": {
+        "whatsapp": "595971812223",
+        "llamar": "+595971812223",
+        "mostrar": "0971 812 223"
+      },
+      "ciudad": "Asunción",
+      "desde": 1992
+    }
+  },
+  {
+    "id": "ej-agroexport-paraguay",
+    "slug": "agroexport-paraguay",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "AgroExport Paraguay",
+      "rubro": "agro",
+      "descripcion": "Producción y exportación de productos agrícolas paraguayos. Soja, sésamo y stevia con trazabilidad completa. Presencia en mercados de América Latina, Europa y Asia.",
+      "ciudad": "San Lorenzo"
+    }
+  },
+  {
+    "id": "ej-alma-mia",
+    "slug": "alma-mia",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ALMA MIA",
+      "rubro": "ropa",
+      "descripcion": "Fabricacion de ropa interior",
+      "whatsapp": {
+        "whatsapp": "595973378914",
+        "llamar": "+595973378914",
+        "mostrar": "0973 378 914"
+      },
+      "ciudad": "San Ignacio",
+      "desde": 2023,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/almamia_lenceria_femenina"
+        }
+      ],
+      "emailPublico": "dahianamjacquet25011993@gmail.com"
+    }
+  },
+  {
+    "id": "ej-almacen-sofi",
+    "slug": "almacen-sofi",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ALMACEN SOFI",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595973712392",
+        "llamar": "+595973712392",
+        "mostrar": "0973 712 392"
+      },
+      "ciudad": "Presidente Franco"
+    }
+  },
+  {
+    "id": "ej-amaranthus-group",
+    "slug": "amaranthus-group",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "AMARANTHUS GROUP",
+      "rubro": "alimentos",
+      "descripcion": "Alimentos",
+      "whatsapp": {
+        "whatsapp": "595975889426",
+        "llamar": "+595975889426",
+        "mostrar": "0975 889 426"
+      },
+      "ciudad": "Ciudad del Este",
+      "desde": 2024,
+      "emailPublico": "amaranthus.pasteleria@gmail.com"
+    }
+  },
+  {
+    "id": "ej-andres-giammarinaro",
+    "slug": "andres-giammarinaro",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Andres Giammarinaro",
+      "rubro": "gastronomia",
+      "descripcion": "Restaurante",
+      "whatsapp": {
+        "whatsapp": "595981376230",
+        "llamar": "+595981376230",
+        "mostrar": "0981 376 230"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-andresa",
+    "slug": "andresa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ANDRESA",
+      "rubro": "ropa",
+      "descripcion": "venta de ropa interior",
+      "whatsapp": {
+        "whatsapp": "595986427985",
+        "llamar": "+595986427985",
+        "mostrar": "0986 427 985"
+      },
+      "ciudad": "Itá",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/andressa_paraguay"
+        }
+      ],
+      "emailPublico": "romyperaltasosa69@gmail.com"
+    }
+  },
+  {
+    "id": "ej-apte-py",
+    "slug": "apte-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Apté Py",
+      "rubro": "consultoria",
+      "descripcion": "Consultora de Mercado Couch Capacitación",
+      "whatsapp": {
+        "whatsapp": "595981969969",
+        "llamar": "+595981969969",
+        "mostrar": "0981 969 969"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "marketingpy2014@gmail.com"
+    }
+  },
+  {
+    "id": "ej-arcco-visual-brand",
+    "slug": "arcco-visual-brand",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ARCCO VISUAL BRAND",
+      "rubro": "imprenta",
+      "whatsapp": {
+        "whatsapp": "595994490339",
+        "llamar": "+595994490339",
+        "mostrar": "0994 490 339"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "andres@arcco.com.py"
+    }
+  },
+  {
+    "id": "ej-artesania-la-preferida",
+    "slug": "artesania-la-preferida",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ARTESANIA LA PREFERIDA",
+      "rubro": "joyas",
+      "descripcion": "Artesania Ceramica",
+      "whatsapp": {
+        "whatsapp": "595982067885",
+        "llamar": "+595982067885",
+        "mostrar": "0982 067 885"
+      },
+      "ciudad": "Areguá",
+      "desde": 2010,
+      "emailPublico": "crispina.25diaz@gmail.com"
+    }
+  },
+  {
+    "id": "ej-asann-beauty-barger",
+    "slug": "asann-beauty-barger",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ASANN BEAUTY BARGER",
+      "rubro": "belleza",
+      "descripcion": "peluqueria",
+      "whatsapp": {
+        "whatsapp": "595987332589",
+        "llamar": "+595987332589",
+        "mostrar": "0987 332 589"
+      },
+      "ciudad": "Asunción",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/asann.py"
+        }
+      ],
+      "emailPublico": "easgruposa@gmail.com"
+    }
+  },
+  {
+    "id": "ej-avans",
+    "slug": "avans",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "AVANS",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/avans-203.jpg",
+      "frase": "Consultoría estratégica y desarrollo empresarial",
+      "rubro": "consultoria",
+      "descripcion": "AVANS acompaña a empresas en su diagnóstico, planificación estratégica y mejora comercial. Ofrece capacitación de equipos de ventas, optimización de procesos, definición de roles e indicadores de gestión, con seguimiento en la implementación. Club AVANS 360 reúne formación continua, herramientas prácticas y comunidad empresarial.",
+      "whatsapp": {
+        "whatsapp": "595971760330",
+        "llamar": "+595971760330",
+        "mostrar": "0971 760 330"
+      },
+      "ciudad": "San Lorenzo",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/avansconsultoria.py"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/avansconsultoria.py"
+        }
+      ],
+      "web": "https://avans.com.py/",
+      "emailPublico": "director@avans.com.py"
+    }
+  },
+  {
+    "id": "ej-ayf-electricidad",
+    "slug": "ayf-electricidad",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "AYF ELECTRICIDAD",
+      "rubro": "construccion",
+      "descripcion": "Venta de productos eléctricos",
+      "whatsapp": {
+        "whatsapp": "595982589196",
+        "llamar": "+595982589196",
+        "mostrar": "0982 589 196"
+      },
+      "ciudad": "Villa Hayes",
+      "desde": 2023,
+      "emailPublico": "antonellamateu@gmail.com"
+    }
+  },
+  {
+    "id": "ej-azucaroga",
+    "slug": "azucaroga",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Azucaroga",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595972690092",
+        "llamar": "+595972690092",
+        "mostrar": "0972 690 092"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "maceciliarecalde@gmail.com"
+    }
+  },
+  {
+    "id": "ej-azur",
+    "slug": "azur",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Azur",
+      "rubro": "tecnologia",
+      "productos": ["seguridad electrónica", "cámaras", "alarmas", "asesoramiento"],
+      "descripcion": "Asesoramiento y provisión de equipos de seguridad electrónica.",
+      "whatsapp": {
+        "whatsapp": "595981563251",
+        "llamar": "+595981563251",
+        "mostrar": "0981 563 251"
+      },
+      "ciudad": "Villa Elisa",
+      "barrio": "Mcal. López",
+      "emailPublico": "info@azur.com.py"
+    }
+  },
+  {
+    "id": "ej-baratove",
+    "slug": "baratove",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Baratove",
+      "rubro": "tecnologia",
+      "descripcion": "Servicios Digitales/ Consultoria",
+      "whatsapp": {
+        "whatsapp": "595986519777",
+        "llamar": "+595986519777",
+        "mostrar": "0986 519 777"
+      },
+      "ciudad": "Asunción",
+      "desde": 2004,
+      "emailPublico": "sylvia@verdun.com.py"
+    }
+  },
+  {
+    "id": "ej-bc-y-a-abogados-y-consultores-e-a-s",
+    "slug": "bc-y-a-abogados-y-consultores-e-a-s",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BC&A Abogados & Consultores E.A.S.",
+      "rubro": "legal",
+      "descripcion": "Asesoría Jurídica y Notarial Consultoría",
+      "whatsapp": {
+        "whatsapp": "595984616807",
+        "llamar": "+595984616807",
+        "mostrar": "0984 616 807"
+      },
+      "ciudad": "Asunción",
+      "desde": 2025,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/abg_osmarbaezcardozo"
+        }
+      ],
+      "emailPublico": "bca.abogadosyconsultores@gmail.com"
+    }
+  },
+  {
+    "id": "ej-beebag-py",
+    "slug": "beebag-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BEEBAG PY",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595962328139",
+        "llamar": "+595962328139",
+        "mostrar": "0962 328 139"
+      },
+      "ciudad": "Itauguá",
+      "emailPublico": "mcandia77@gmail.com"
+    }
+  },
+  {
+    "id": "ej-bema-srl",
+    "slug": "bema-srl",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Bema SRL",
+      "rubro": "imprenta",
+      "descripcion": "Servicios publicitarios",
+      "whatsapp": {
+        "whatsapp": "595982688165",
+        "llamar": "+595982688165",
+        "mostrar": "0982 688 165"
+      },
+      "ciudad": "Central"
+    }
+  },
+  {
+    "id": "ej-bg-multitienda",
+    "slug": "bg-multitienda",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BG MULTITIENDA",
+      "rubro": "comercio",
+      "descripcion": "venta estuche celulares",
+      "whatsapp": {
+        "whatsapp": "595994138340",
+        "llamar": "+595994138340",
+        "mostrar": "0994 138 340"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "gilberto1977@msm.com"
+    }
+  },
+  {
+    "id": "ej-bianca-sport",
+    "slug": "bianca-sport",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BIANCA SPORT",
+      "rubro": "ropa",
+      "descripcion": "prendas de vestir interior",
+      "whatsapp": {
+        "whatsapp": "595975586841",
+        "llamar": "+595975586841",
+        "mostrar": "0975 586 841"
+      },
+      "ciudad": "Horqueta",
+      "desde": 2022,
+      "emailPublico": "biancagomez0496@gmail.com"
+    }
+  },
+  {
+    "id": "ej-bill-py",
+    "slug": "bill-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BILL PY",
+      "rubro": "tecnologia",
+      "descripcion": "servicios informáticos",
+      "whatsapp": {
+        "whatsapp": "595972240560",
+        "llamar": "+595972240560",
+        "mostrar": "0972 240 560"
+      },
+      "ciudad": "Asunción",
+      "desde": 2025,
+      "emailPublico": "rodrigo.alvarez@laplata.com.py"
+    }
+  },
+  {
+    "id": "ej-biolaser-s-r-l",
+    "slug": "biolaser-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BIOLASER S.R.L.",
+      "rubro": "belleza",
+      "descripcion": "Medicina Estética",
+      "whatsapp": {
+        "llamar": "+59521602700",
+        "mostrar": "021 602 700"
+      },
+      "ciudad": "Asunción",
+      "desde": 2012
+    }
+  },
+  {
+    "id": "ej-brilla-mas",
+    "slug": "brilla-mas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "BRILLA MAS+",
+      "rubro": "limpieza",
+      "descripcion": "jabón y detergente",
+      "whatsapp": {
+        "whatsapp": "595984734132",
+        "llamar": "+595984734132",
+        "mostrar": "0984 734 132"
+      },
+      "ciudad": "Caaguazú",
+      "desde": 2025,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/becker_hnos"
+        }
+      ],
+      "emailPublico": "evanderbecker747.45@gmail.com"
+    }
+  },
+  {
+    "id": "ej-canaltex",
+    "slug": "canaltex",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "CANALTEX",
+      "rubro": "ropa",
+      "descripcion": "venta de prendas y calzados",
+      "whatsapp": {
+        "whatsapp": "595981501166",
+        "llamar": "+595981501166",
+        "mostrar": "0981 501 166"
+      },
+      "ciudad": "Asunción",
+      "desde": 2006,
+      "emailPublico": "gerencia@canaltex.com.py"
+    }
+  },
+  {
+    "id": "ej-cape-consultoria",
+    "slug": "cape-consultoria",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Cape Consultoría",
+      "rubro": "consultoria",
+      "whatsapp": {
+        "whatsapp": "595981205023",
+        "llamar": "+595981205023",
+        "mostrar": "0981 205 023"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-ceramix-shop",
+    "slug": "ceramix-shop",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Ceramix Shop",
+      "rubro": "comercio",
+      "descripcion": "Comercio al por mayor",
+      "whatsapp": {
+        "whatsapp": "595981674404",
+        "llamar": "+595981674404",
+        "mostrar": "0981 674 404"
+      },
+      "ciudad": "Fernando de la Mora",
+      "emailPublico": "lidiamigone@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-cinthia-viviana-t-torres-numbay",
+    "slug": "cinthia-viviana-t-torres-numbay",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "CINTHIA VIVIANA .T TORRES ÑUMBAY",
+      "rubro": "otros"
+    }
+  },
+  {
+    "id": "ej-comercial-jv",
+    "slug": "comercial-jv",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "COMERCIAL JV",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595994241854",
+        "llamar": "+595994241854",
+        "mostrar": "0994 241 854"
+      },
+      "ciudad": "Loma Plata",
+      "emailPublico": "javiervilla@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-db-compras",
+    "slug": "db-compras",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "DB COMPRAS",
+      "rubro": "ropa",
+      "descripcion": "venta de ropas y calzados",
+      "ciudad": "Asunción",
+      "emailPublico": "diegbae@gmail.com"
+    }
+  },
+  {
+    "id": "ej-distribuidora-cabral",
+    "slug": "distribuidora-cabral",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Distribuidora cabral",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595986810258",
+        "llamar": "+595986810258",
+        "mostrar": "0986 810 258"
+      },
+      "ciudad": "San Lorenzo"
+    }
+  },
+  {
+    "id": "ej-distribuidora-vmv",
+    "slug": "distribuidora-vmv",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Distribuidora VMV",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595982885825",
+        "llamar": "+595982885825",
+        "mostrar": "0982 885 825"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "barbozaarmoaermelinda@gmail.com"
+    }
+  },
+  {
+    "id": "ej-dr-pintura",
+    "slug": "dr-pintura",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "DR. PINTURA",
+      "rubro": "construccion",
+      "descripcion": "Pinturas industriales/inmob. Ferreteria",
+      "whatsapp": {
+        "whatsapp": "595981488901",
+        "llamar": "+595981488901",
+        "mostrar": "0981 488 901"
+      },
+      "ciudad": "Ñemby"
+    }
+  },
+  {
+    "id": "ej-dulcemente",
+    "slug": "dulcemente",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Dulcemente",
+      "rubro": "alimentos",
+      "whatsapp": {
+        "whatsapp": "595985710016",
+        "llamar": "+595985710016",
+        "mostrar": "0985 710 016"
+      },
+      "ciudad": "Central",
+      "emailPublico": "cynthiaparedesdegonza@gmail.com"
+    }
+  },
+  {
+    "id": "ej-duper",
+    "slug": "duper",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Duper",
+      "rubro": "construccion",
+      "productos": ["hormigón", "construcción"],
+      "descripcion": "Fabricación de productos de hormigón.",
+      "whatsapp": {
+        "whatsapp": "595976343486",
+        "llamar": "+595976343486",
+        "mostrar": "0976 343 486"
+      },
+      "ciudad": "Caaguazú",
+      "barrio": "Centenario"
+    }
+  },
+  {
+    "id": "ej-eassy-soluciones-py",
+    "slug": "eassy-soluciones-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Eassy soluciones Py",
+      "rubro": "tecnologia",
+      "descripcion": "consultoria y gestion informatica",
+      "whatsapp": {
+        "whatsapp": "595982640096",
+        "llamar": "+595982640096",
+        "mostrar": "0982 640 096"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2023,
+      "emailPublico": "ventas@eassy.com.py"
+    }
+  },
+  {
+    "id": "ej-eclat",
+    "slug": "eclat",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ECLAT",
+      "rubro": "industria",
+      "descripcion": "manufactura de cuero",
+      "whatsapp": {
+        "whatsapp": "595984333282",
+        "llamar": "+595984333282",
+        "mostrar": "0984 333 282"
+      },
+      "ciudad": "Fernando de la Mora",
+      "emailPublico": "ximenamarroco@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-eco-tradicion-eas",
+    "slug": "eco-tradicion-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ECO TRADICION EAS",
+      "rubro": "gastronomia",
+      "descripcion": "Gastronomia",
+      "whatsapp": {
+        "whatsapp": "595982953082",
+        "llamar": "+595982953082",
+        "mostrar": "0982 953 082"
+      },
+      "ciudad": "Asunción",
+      "desde": 2025
+    }
+  },
+  {
+    "id": "ej-eie-maderas",
+    "slug": "eie-maderas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "EIE Maderas",
+      "rubro": "madera",
+      "productos": ["madera", "aberturas", "muebles", "mayorista"],
+      "descripcion": "Piezas de madera al por mayor y menor, aberturas y muebles de madera.",
+      "whatsapp": {
+        "whatsapp": "595984490511",
+        "llamar": "+595984490511",
+        "mostrar": "0984 490 511"
+      },
+      "ciudad": "Mariano Roque Alonso",
+      "barrio": "Palermo",
+      "emailPublico": "roelcape@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-el-harinero",
+    "slug": "el-harinero",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "El HARINERO",
+      "rubro": "gastronomia",
+      "descripcion": "Gastronomia",
+      "ciudad": "Asunción",
+      "emailPublico": "jorjejara@elharinero.com"
+    }
+  },
+  {
+    "id": "ej-element-tech-srl",
+    "slug": "element-tech-srl",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Element Tech SRL",
+      "rubro": "tecnologia",
+      "descripcion": "Comercio al por menor y mayor informaticos",
+      "whatsapp": {
+        "whatsapp": "595974284411",
+        "llamar": "+595974284411",
+        "mostrar": "0974 284 411"
+      },
+      "ciudad": "San Lorenzo",
+      "desde": 2022,
+      "emailPublico": "administracion@elementch.com.py"
+    }
+  },
+  {
+    "id": "ej-elevare-consulting",
+    "slug": "elevare-consulting",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ELEVARE CONSULTING",
+      "rubro": "consultoria",
+      "descripcion": "Desarrollo organizacional",
+      "ciudad": "Asunción",
+      "emailPublico": "elevareconsultingmg@gmail.com"
+    }
+  },
+  {
+    "id": "ej-embutidos-el-chaqueno",
+    "slug": "embutidos-el-chaqueno",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Embutidos el Chaqueño",
+      "rubro": "alimentos",
+      "descripcion": "chorizo crudo congelado tradicional con pican",
+      "whatsapp": {
+        "whatsapp": "595984942808",
+        "llamar": "+595984942808",
+        "mostrar": "0984 942 808"
+      },
+      "ciudad": "Ypacaraí",
+      "desde": 2019
+    }
+  },
+  {
+    "id": "ej-emilen-confecciones",
+    "slug": "emilen-confecciones",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Emilen Confecciones",
+      "rubro": "ropa",
+      "descripcion": "Confección de Empresas",
+      "whatsapp": {
+        "whatsapp": "595982435387",
+        "llamar": "+595982435387",
+        "mostrar": "0982 435 387"
+      },
+      "ciudad": "Fernando de la Mora",
+      "emailPublico": "emilenfacturas@gmail.com"
+    }
+  },
+  {
+    "id": "ej-epsilon",
+    "slug": "epsilon",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "EPSILON",
+      "rubro": "comercio",
+      "descripcion": "Libreria, jugueteria merceria",
+      "whatsapp": {
+        "whatsapp": "595994671465",
+        "llamar": "+595994671465",
+        "mostrar": "0994 671 465"
+      },
+      "ciudad": "Itá",
+      "desde": 2001,
+      "emailPublico": "gabyrg.py@gmail.com"
+    }
+  },
+  {
+    "id": "ej-eq-legql-consultora",
+    "slug": "eq-legql-consultora",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "EQ LEGQL CONSULTORA",
+      "rubro": "legal",
+      "descripcion": "Estudio juridico",
+      "whatsapp": {
+        "whatsapp": "595992031087",
+        "llamar": "+595992031087",
+        "mostrar": "0992 031 087"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "erdelarosa@consultoraeqlegal.com"
+    }
+  },
+  {
+    "id": "ej-equipa-s-r-l",
+    "slug": "equipa-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Equipa S.R.L.",
+      "rubro": "construccion",
+      "productos": ["mosaicos", "pisos", "bordes atérmicos", "piscinas", "WPC", "porcelanato", "obras civiles"],
+      "descripcion": "Construccion",
+      "whatsapp": {
+        "whatsapp": "595981558234",
+        "llamar": "+595981558234",
+        "mostrar": "0981 558 234"
+      },
+      "ciudad": "Asunción",
+      "barrio": "Villa Morra",
+      "web": "https://www.equipa.com.py/",
+      "emailPublico": "equipamo@equipa.com.py"
+    }
+  },
+  {
+    "id": "ej-ergo-alimentos",
+    "slug": "ergo-alimentos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Ergo Alimentos",
+      "rubro": "alimentos",
+      "whatsapp": {
+        "whatsapp": "595982953082",
+        "llamar": "+595982953082",
+        "mostrar": "0982 953 082"
+      }
+    }
+  },
+  {
+    "id": "ej-espectro-digital",
+    "slug": "espectro-digital",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Espectro Digital",
+      "rubro": "imprenta",
+      "descripcion": "Diseño Grafico e Industrial-Artes Graficas",
+      "whatsapp": {
+        "whatsapp": "595981419440",
+        "llamar": "+595981419440",
+        "mostrar": "0981 419 440"
+      },
+      "ciudad": "Villa Elisa"
+    }
+  },
+  {
+    "id": "ej-etna-cafe-bar",
+    "slug": "etna-cafe-bar",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "ETNA CAFE BAR",
+      "rubro": "gastronomia",
+      "descripcion": "cafe bar",
+      "whatsapp": {
+        "whatsapp": "595981408707",
+        "llamar": "+595981408707",
+        "mostrar": "0981 408 707"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "everdavidportillo@outlook.com"
+    }
+  },
+  {
+    "id": "ej-evolucion-srl",
+    "slug": "evolucion-srl",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Evolucion SRL",
+      "rubro": "construccion",
+      "descripcion": "Herrería",
+      "whatsapp": {
+        "whatsapp": "595982353800",
+        "llamar": "+595982353800",
+        "mostrar": "0982 353 800"
+      },
+      "ciudad": "Central"
+    }
+  },
+  {
+    "id": "ej-eze-import",
+    "slug": "eze-import",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Eze Import",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595994715515",
+        "llamar": "+595994715515",
+        "mostrar": "0994 715 515"
+      },
+      "ciudad": "Capiatá"
+    }
+  },
+  {
+    "id": "ej-f-y-a-servicios-de-ingenieria",
+    "slug": "f-y-a-servicios-de-ingenieria",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "F y A Servicios de Ingeniería",
+      "rubro": "construccion",
+      "productos": [
+        "electricidad",
+        "aire acondicionado",
+        "sanitarios",
+        "pintura",
+        "mantenimiento",
+        "materiales de construcción"
+      ],
+      "descripcion": "Proyectos eléctricos, climatización, instalaciones sanitarias, pintura y mantenimiento edilicio. Venta de materiales de construcción.",
+      "whatsapp": {
+        "whatsapp": "595982989727",
+        "llamar": "+595982989727",
+        "mostrar": "0982 989 727"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "fyaconstrucciones@gmail.com"
+    }
+  },
+  {
+    "id": "ej-femoura-boutique",
+    "slug": "femoura-boutique",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FEMOURA BOUTIQUE",
+      "rubro": "ropa",
+      "descripcion": "venta de accesorio y prendas",
+      "whatsapp": {
+        "whatsapp": "595982510823",
+        "llamar": "+595982510823",
+        "mostrar": "0982 510 823"
+      },
+      "ciudad": "Asunción",
+      "desde": 2025,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/femourapy"
+        }
+      ],
+      "emailPublico": "walterozzy0@gmail.com"
+    }
+  },
+  {
+    "id": "ej-fgg-desarrollos-eas",
+    "slug": "fgg-desarrollos-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FGG desarrollos EAS",
+      "rubro": "consultoria",
+      "descripcion": "Administracion Inmobiliaria",
+      "whatsapp": {
+        "whatsapp": "595981232191",
+        "llamar": "+595981232191",
+        "mostrar": "0981 232 191"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-finanflow-s-a",
+    "slug": "finanflow-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Finanflow S.A.",
+      "rubro": "consultoria",
+      "descripcion": "factoración",
+      "whatsapp": {
+        "whatsapp": "595982688041",
+        "llamar": "+595982688041",
+        "mostrar": "0982 688 041"
+      },
+      "ciudad": "Asunción",
+      "web": "https://finanflow.com.py/",
+      "emailPublico": "victorarza@finanflow.com.py"
+    }
+  },
+  {
+    "id": "ej-flex-tech-eas",
+    "slug": "flex-tech-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FLEX TECH EAS",
+      "rubro": "tecnologia",
+      "descripcion": "consultora y servicios informaticos",
+      "whatsapp": {
+        "whatsapp": "595982330583",
+        "llamar": "+595982330583",
+        "mostrar": "0982 330 583"
+      },
+      "ciudad": "Salto del Guairá",
+      "web": "https://flextech.com.py/",
+      "emailPublico": "rafael.toebe@flextech.com.py"
+    }
+  },
+  {
+    "id": "ej-focal-point-e-a-s",
+    "slug": "focal-point-e-a-s",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Focal Point E.A.S.",
+      "rubro": "tecnologia",
+      "descripcion": "Servicio de Software",
+      "whatsapp": {
+        "whatsapp": "595982537109",
+        "llamar": "+595982537109",
+        "mostrar": "0982 537 109"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "samuelcardenas1411@gmail.com"
+    }
+  },
+  {
+    "id": "ej-fontclara-soluciones-gastronomicas",
+    "slug": "fontclara-soluciones-gastronomicas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Fontclara Soluciones Gastronómicas",
+      "rubro": "consultoria",
+      "productos": [
+        "consultoría alimentaria",
+        "capacitación",
+        "sin gluten",
+        "chipa congelada",
+        "comidas congeladas",
+        "paella a domicilio"
+      ],
+      "descripcion": "Consultoría en productividad y calidad para industrias de alimentos, chipas y comidas congeladas, y paella a domicilio.",
+      "whatsapp": {
+        "whatsapp": "595981341000",
+        "llamar": "+595981341000",
+        "mostrar": "0981 341 000"
+      },
+      "ciudad": "Lambaré",
+      "barrio": "4 Mojones",
+      "emailPublico": "carlos@fontclara.com.py"
+    }
+  },
+  {
+    "id": "ej-forglass",
+    "slug": "forglass",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Forglass",
+      "rubro": "construccion",
+      "descripcion": "Terminaciones de obras. Arquitectura",
+      "whatsapp": {
+        "whatsapp": "595981220269",
+        "llamar": "+595981220269",
+        "mostrar": "0981 220 269"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2014
+    }
+  },
+  {
+    "id": "ej-frutalia",
+    "slug": "frutalia",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Frutalia",
+      "rubro": "alimentos",
+      "productos": ["jugos naturales", "jugo de naranja", "jugo de pomelo", "mburucuyá", "distribución"],
+      "descripcion": "Fabricamos y distribuimos jugos naturales de naranja, pomelo y naranja con mburucuyá.",
+      "whatsapp": {
+        "whatsapp": "595981450992",
+        "llamar": "+595981450992",
+        "mostrar": "0981 450 992"
+      },
+      "ciudad": "San Lorenzo",
+      "barrio": "San Miguel",
+      "web": "https://www.frutalia.com.py/",
+      "emailPublico": "ventas@frutalia.com.py"
+    }
+  },
+  {
+    "id": "ej-frutos-de-nuestra-tierra-eas-unipersonal",
+    "slug": "frutos-de-nuestra-tierra-eas-unipersonal",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FRUTOS DE NUESTRA TIERRA EAS UNIPERSONAL",
+      "rubro": "alimentos",
+      "descripcion": "frutos secos y harinas",
+      "whatsapp": {
+        "whatsapp": "595983518060",
+        "llamar": "+595983518060",
+        "mostrar": "0983 518 060"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "frutosdelatierra@gmail.com"
+    }
+  },
+  {
+    "id": "ej-fumigacion-integral",
+    "slug": "fumigacion-integral",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "FUMIGACIÓN INTEGRAL",
+      "rubro": "limpieza",
+      "descripcion": "Fumigacion Integral",
+      "whatsapp": {
+        "whatsapp": "595971300950",
+        "llamar": "+595971300950",
+        "mostrar": "0971 300 950"
+      },
+      "ciudad": "Mariano Roque Alonso",
+      "desde": 1997
+    }
+  },
+  {
+    "id": "ej-funeraria-sacramento",
+    "slug": "funeraria-sacramento",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Funeraria Sacramento",
+      "rubro": "otros",
+      "descripcion": "servicios de funeraria",
+      "whatsapp": {
+        "whatsapp": "595981865266",
+        "llamar": "+595981865266",
+        "mostrar": "0981 865 266"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-gekko-py",
+    "slug": "gekko-py",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Gekko Py",
+      "rubro": "limpieza",
+      "descripcion": "Fumigación y riego",
+      "whatsapp": {
+        "whatsapp": "595983182192",
+        "llamar": "+595983182192",
+        "mostrar": "0983 182 192"
+      },
+      "ciudad": "San Lorenzo",
+      "desde": 2023,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/gekko.py"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/share/1EvnUcu8tH/"
+        }
+      ],
+      "emailPublico": "fede@jbf.com.py"
+    }
+  },
+  {
+    "id": "ej-gh-muebles",
+    "slug": "gh-muebles",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "GH MUEBLES",
+      "rubro": "madera",
+      "descripcion": "Fabricacion de Sofàs, Somier y Muebles.",
+      "whatsapp": {
+        "whatsapp": "595983332576",
+        "llamar": "+595983332576",
+        "mostrar": "0983 332 576"
+      },
+      "ciudad": "Itauguá",
+      "desde": 2013,
+      "emailPublico": "julioarrua93@gmail.com"
+    }
+  },
+  {
+    "id": "ej-granja-santa-lucia",
+    "slug": "granja-santa-lucia",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "GRANJA SANTA LUCIA",
+      "rubro": "agro",
+      "descripcion": "cria de aves",
+      "whatsapp": {
+        "whatsapp": "595981094702",
+        "llamar": "+595981094702",
+        "mostrar": "0981 094 702"
+      },
+      "ciudad": "Luque",
+      "emailPublico": "gerencia@granjasantalucia.com.py"
+    }
+  },
+  {
+    "id": "ej-grupo-c3",
+    "slug": "grupo-c3",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "GRUPO C3",
+      "rubro": "consultoria",
+      "descripcion": "Agencia de cobros y oficinas de crédito",
+      "whatsapp": {
+        "whatsapp": "595986472723",
+        "llamar": "+595986472723",
+        "mostrar": "0986 472 723"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "rapai.villa@gmail.com"
+    }
+  },
+  {
+    "id": "ej-grupo-espectro",
+    "slug": "grupo-espectro",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Grupo Espectro",
+      "rubro": "imprenta",
+      "descripcion": "Artes Graficas-Editorial-Publicitarias",
+      "whatsapp": {
+        "llamar": "+59521447133",
+        "mostrar": "021 447 133"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "espectropublic@gmail.com"
+    }
+  },
+  {
+    "id": "ej-grupo-nasaindy-s-a-import-export",
+    "slug": "grupo-nasaindy-s-a-import-export",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Grupo Ñasaindy S.A. Import - Export",
+      "rubro": "gastronomia",
+      "descripcion": "Gastronomía",
+      "whatsapp": {
+        "whatsapp": "595984497711",
+        "llamar": "+595984497711",
+        "mostrar": "0984 497 711"
+      }
+    }
+  },
+  {
+    "id": "ej-grupo-sannio",
+    "slug": "grupo-sannio",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Grupo SANNIO",
+      "rubro": "consultoria",
+      "descripcion": "Consultoria Corporativa Empresarial",
+      "whatsapp": {
+        "whatsapp": "595981411309",
+        "llamar": "+595981411309",
+        "mostrar": "0981 411 309"
+      },
+      "ciudad": "Fernando de la Mora",
+      "web": "https://gruposannio.com/",
+      "emailPublico": "gerenciasannio@gmail.com"
+    }
+  },
+  {
+    "id": "ej-grupo-sga-eas",
+    "slug": "grupo-sga-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "GRUPO SGA EAS",
+      "rubro": "alimentos",
+      "descripcion": "cria de ganado vacuno lechero",
+      "whatsapp": {
+        "whatsapp": "595971405624",
+        "llamar": "+595971405624",
+        "mostrar": "0971 405 624"
+      },
+      "ciudad": "San José de los Arroyos",
+      "emailPublico": "carmenarmoa07@gmail.com"
+    }
+  },
+  {
+    "id": "ej-gs-mandio-pora",
+    "slug": "gs-mandio-pora",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "GS MANDIO PORA",
+      "rubro": "alimentos",
+      "descripcion": "envasado de mandioca",
+      "whatsapp": {
+        "whatsapp": "595982467005",
+        "llamar": "+595982467005",
+        "mostrar": "0982 467 005"
+      },
+      "ciudad": "Atyrá",
+      "emailPublico": "gsmandiopora@gmail.com.py"
+    }
+  },
+  {
+    "id": "ej-gugu-farma-eas",
+    "slug": "gugu-farma-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Gugu Farma EAS",
+      "rubro": "salud"
+    }
+  },
+  {
+    "id": "ej-heladomania",
+    "slug": "heladomania",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Heladomanía",
+      "rubro": "alimentos",
+      "descripcion": "Industria y distribución Heladería",
+      "whatsapp": {
+        "whatsapp": "595981179284",
+        "llamar": "+595981179284",
+        "mostrar": "0981 179 284"
+      },
+      "ciudad": "Cambyretá",
+      "desde": 2020,
+      "emailPublico": "rubdosantos1978@gmail.com"
+    }
+  },
+  {
+    "id": "ej-hic-sum",
+    "slug": "hic-sum",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "HIC SUM",
+      "rubro": "alimentos",
+      "descripcion": "Elaboración y Fraccionamiento de Alimentos",
+      "whatsapp": {
+        "whatsapp": "595992682211",
+        "llamar": "+595992682211",
+        "mostrar": "0992 682 211"
+      },
+      "ciudad": "Luque",
+      "desde": 2021,
+      "emailPublico": "civelli.ad@gmail.com"
+    }
+  },
+  {
+    "id": "ej-hugo-andres-menchaca-barriocanal",
+    "slug": "hugo-andres-menchaca-barriocanal",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Hugo Andrés Menchaca Barriocanal",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595981428631",
+        "llamar": "+595981428631",
+        "mostrar": "0981 428 631"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-imperial-ind-publicitaria",
+    "slug": "imperial-ind-publicitaria",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Imperial Ind. Publicitaria",
+      "rubro": "imprenta",
+      "productos": ["regalos empresariales", "serigrafía", "impresión digital", "offset", "PVC", "estuches"],
+      "descripcion": "Imprenta",
+      "whatsapp": {
+        "whatsapp": "595971395911",
+        "llamar": "+595971395911",
+        "mostrar": "0971 395 911"
+      },
+      "ciudad": "Asunción",
+      "barrio": "Pettirossi",
+      "emailPublico": "imperial1082@gmail.com"
+    }
+  },
+  {
+    "id": "ej-ingenio-360-eas",
+    "slug": "ingenio-360-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "INGENIO 360 EAS",
+      "rubro": "consultoria",
+      "descripcion": "Consultora de Proyecto",
+      "whatsapp": {
+        "whatsapp": "595981378627",
+        "llamar": "+595981378627",
+        "mostrar": "0981 378 627"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "proyectos@ingenio360.com.py"
+    }
+  },
+  {
+    "id": "ej-intelligo-consulting-group",
+    "slug": "intelligo-consulting-group",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Intelligo Consulting Group",
+      "rubro": "consultoria",
+      "descripcion": "Consultoría en gestión de calidad, gestión educativa, representaciones, asesorías y logística.",
+      "whatsapp": {
+        "whatsapp": "595991726000",
+        "llamar": "+595991726000",
+        "mostrar": "0991 726 000"
+      },
+      "ciudad": "Asunción",
+      "desde": 2023,
+      "web": "https://www.intelligo.world/",
+      "emailPublico": "direccion@intelligo.world"
+    }
+  },
+  {
+    "id": "ej-ja-asesoria-juridica-la-caporal-artesania",
+    "slug": "ja-asesoria-juridica-la-caporal-artesania",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "JA Asesoria Juridica / La Caporal Artesania",
+      "rubro": "legal",
+      "whatsapp": {
+        "whatsapp": "595985555368",
+        "llamar": "+595985555368",
+        "mostrar": "0985 555 368"
+      }
+    }
+  },
+  {
+    "id": "ej-jms-despachos",
+    "slug": "jms-despachos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "JMS Despachos",
+      "rubro": "consultoria",
+      "descripcion": "despachos aduaneros",
+      "whatsapp": {
+        "whatsapp": "595981409960",
+        "llamar": "+595981409960",
+        "mostrar": "0981 409 960"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "jmsdespachos@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-jojot-industria-grafica",
+    "slug": "jojot-industria-grafica",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Jojot Industria Grafica",
+      "rubro": "imprenta",
+      "descripcion": "Industria Grafica.",
+      "whatsapp": {
+        "whatsapp": "595986730611",
+        "llamar": "+595986730611",
+        "mostrar": "0986 730 611"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "vivijojot@gmail.com"
+    }
+  },
+  {
+    "id": "ej-jorge-martinez-producciones",
+    "slug": "jorge-martinez-producciones",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Jorge Martínez Producciones",
+      "rubro": "comercio",
+      "descripcion": "Purificador de agua",
+      "whatsapp": {
+        "whatsapp": "595983574041",
+        "llamar": "+595983574041",
+        "mostrar": "0983 574 041"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "jorgemarticandia@gmail.com"
+    }
+  },
+  {
+    "id": "ej-karumbe-cycles",
+    "slug": "karumbe-cycles",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Karumbe Cycles",
+      "rubro": "construccion",
+      "descripcion": "Instalaciones electricas",
+      "whatsapp": {
+        "whatsapp": "595981125279",
+        "llamar": "+595981125279",
+        "mostrar": "0981 125 279"
+      },
+      "ciudad": "Asunción",
+      "desde": 2022,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/karumbeservice"
+        }
+      ],
+      "emailPublico": "karumbeservice@gmail.com"
+    }
+  },
+  {
+    "id": "ej-kimchi-club",
+    "slug": "kimchi-club",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "KIMCHI CLUB",
+      "rubro": "alimentos",
+      "descripcion": "Alimentos",
+      "whatsapp": {
+        "whatsapp": "595981426876",
+        "llamar": "+595981426876",
+        "mostrar": "0981 426 876"
+      },
+      "ciudad": "Mariano Roque Alonso",
+      "desde": 2020,
+      "emailPublico": "kinchiclubfactory@gmail.com"
+    }
+  },
+  {
+    "id": "ej-ksk-promociones",
+    "slug": "ksk-promociones",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "KSK PROMOCIONES",
+      "rubro": "automotor",
+      "descripcion": "Alquiler de vehiculos comercio al por mayor e",
+      "whatsapp": {
+        "llamar": "+59521904423",
+        "mostrar": "021 904 423"
+      },
+      "ciudad": "Lambaré"
+    }
+  },
+  {
+    "id": "ej-la-brasa",
+    "slug": "la-brasa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LA BRASA",
+      "rubro": "alimentos",
+      "descripcion": "Elaboracion de productos alimenticios",
+      "whatsapp": {
+        "whatsapp": "595983253769",
+        "llamar": "+595983253769",
+        "mostrar": "0983 253 769"
+      },
+      "ciudad": "Alto Paraguay",
+      "desde": 2025,
+      "emailPublico": "ivete_klasner@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-la-cantinita",
+    "slug": "la-cantinita",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LA CANTINITA",
+      "rubro": "gastronomia",
+      "descripcion": "minutas, bocaditos",
+      "whatsapp": {
+        "whatsapp": "595981214478",
+        "llamar": "+595981214478",
+        "mostrar": "0981 214 478"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-la-catarineta",
+    "slug": "la-catarineta",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "La Catarineta",
+      "rubro": "ropa",
+      "descripcion": "Confeccion de prendas",
+      "whatsapp": {
+        "whatsapp": "595994484594",
+        "llamar": "+595994484594",
+        "mostrar": "0994 484 594"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-la-paloma",
+    "slug": "la-paloma",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "La Paloma",
+      "rubro": "joyas",
+      "descripcion": "Venta de artículos artesanales decorativo hog",
+      "whatsapp": {
+        "whatsapp": "595981428333",
+        "llamar": "+595981428333",
+        "mostrar": "0981 428 333"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-la-petit-confecciones",
+    "slug": "la-petit-confecciones",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "La Petit confecciones",
+      "rubro": "ropa",
+      "productos": ["ropa de cama", "edredones", "sábanas", "cortinas", "mantelería", "ajuar de bebé"],
+      "descripcion": "Confección y venta de ropa de cama: edredones, sábanas, almohadas, cortinas, mantelería y ajuar de bebé.",
+      "whatsapp": {
+        "whatsapp": "595983454265",
+        "llamar": "+595983454265",
+        "mostrar": "0983 454 265"
+      },
+      "ciudad": "Coronel Bogado",
+      "barrio": "San Francisco viejo"
+    }
+  },
+  {
+    "id": "ej-la-santa",
+    "slug": "la-santa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LA SANTA",
+      "rubro": "belleza",
+      "descripcion": "Peluqueria",
+      "whatsapp": {
+        "whatsapp": "595981300503",
+        "llamar": "+595981300503",
+        "mostrar": "0981 300 503"
+      },
+      "ciudad": "Asunción",
+      "desde": 2017,
+      "emailPublico": "rosannasuarez@gmail.com"
+    }
+  },
+  {
+    "id": "ej-la-victoria-tienda",
+    "slug": "la-victoria-tienda",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "La Victoria Tienda.",
+      "rubro": "comercio",
+      "productos": ["bijouterie", "lencería", "juguetes", "ropa", "cosméticos", "librería", "boca de cobranza"],
+      "descripcion": "Prendas de vestir y accesorios",
+      "whatsapp": {
+        "whatsapp": "595981541010",
+        "llamar": "+595981541010",
+        "mostrar": "0981 541 010"
+      },
+      "ciudad": "Asunción",
+      "barrio": "San Pablo",
+      "desde": 2014,
+      "emailPublico": "marisatorcen_65@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-lasartec",
+    "slug": "lasartec",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LASARTEC",
+      "rubro": "imprenta",
+      "descripcion": "Grabado de laser",
+      "whatsapp": {
+        "whatsapp": "595986270165",
+        "llamar": "+595986270165",
+        "mostrar": "0986 270 165"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2025,
+      "emailPublico": "sebastianzevallos@gmail.com"
+    }
+  },
+  {
+    "id": "ej-lee-oswald-andres-benitez-noguera",
+    "slug": "lee-oswald-andres-benitez-noguera",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LEE OSWALD ANDRES BENITEZ NOGUERA",
+      "rubro": "salud",
+      "descripcion": "Servicio Técnico de equipos de Odontologia",
+      "whatsapp": {
+        "whatsapp": "595982425062",
+        "llamar": "+595982425062",
+        "mostrar": "0982 425 062"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "leben.ingenieria@gmail.com"
+    }
+  },
+  {
+    "id": "ej-legalcorpy-soluciones-corporativas-paraguay-s-r-l",
+    "slug": "legalcorpy-soluciones-corporativas-paraguay-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LegalCorPy (Soluciones Corporativas Paraguay S.R.L.)",
+      "rubro": "legal",
+      "productos": [
+        "abogados",
+        "asesoría legal",
+        "contratos",
+        "marcas",
+        "laboral",
+        "tributario",
+        "contrataciones públicas"
+      ],
+      "descripcion": "Actividades Juridicas",
+      "whatsapp": {
+        "llamar": "+59521609496",
+        "mostrar": "021 609 496"
+      },
+      "ciudad": "Asunción",
+      "barrio": "Manorá",
+      "desde": 2017,
+      "web": "https://www.legalcorp.com.py/",
+      "emailPublico": "gildacardozo@gmail.com"
+    }
+  },
+  {
+    "id": "ej-lex-consulting-group",
+    "slug": "lex-consulting-group",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Lex Consulting Group",
+      "rubro": "legal",
+      "descripcion": "Asesoria Legal, consultoria",
+      "whatsapp": {
+        "whatsapp": "595982414125",
+        "llamar": "+595982414125",
+        "mostrar": "0982 414 125"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "carlabdr@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-libreria-m-y-m",
+    "slug": "libreria-m-y-m",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LIBRERIA M&M",
+      "rubro": "comercio",
+      "descripcion": "Libreria",
+      "whatsapp": {
+        "whatsapp": "595971908798",
+        "llamar": "+595971908798",
+        "mostrar": "0971 908 798"
+      },
+      "ciudad": "San Lorenzo",
+      "desde": 2024,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/libreriamym24"
+        }
+      ],
+      "emailPublico": "libreriamym24@gmail.com"
+    }
+  },
+  {
+    "id": "ej-los-mimados",
+    "slug": "los-mimados",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LOS MIMADOS",
+      "rubro": "alimentos",
+      "descripcion": "Harina de Maiz madioca choclo queso",
+      "whatsapp": {
+        "whatsapp": "595981479233",
+        "llamar": "+595981479233",
+        "mostrar": "0981 479 233"
+      },
+      "ciudad": "Ñemby",
+      "emailPublico": "losmimados22@gmail.com"
+    }
+  },
+  {
+    "id": "ej-lubrimovil",
+    "slug": "lubrimovil",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LUBRIMOVIL",
+      "rubro": "automotor",
+      "descripcion": "Venta de lubricantes de vehiculos",
+      "whatsapp": {
+        "whatsapp": "595985337888",
+        "llamar": "+595985337888",
+        "mostrar": "0985 337 888"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2007,
+      "emailPublico": "juaneav981@gmail.com"
+    }
+  },
+  {
+    "id": "ej-luna-comercial",
+    "slug": "luna-comercial",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "LUNA COMERCIAL",
+      "rubro": "comercio",
+      "descripcion": "Venta de frutas y verduras y perfumes auricul",
+      "whatsapp": {
+        "whatsapp": "595974542137",
+        "llamar": "+595974542137",
+        "mostrar": "0974 542 137"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "garayflamel@gmail.com"
+    }
+  },
+  {
+    "id": "ej-maker-s-a",
+    "slug": "maker-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Maker S.A",
+      "rubro": "imprenta",
+      "descripcion": "Imprenta Digital",
+      "whatsapp": {
+        "whatsapp": "595971999304",
+        "llamar": "+595971999304",
+        "mostrar": "0971 999 304"
+      },
+      "ciudad": "Asunción",
+      "desde": 2003,
+      "emailPublico": "julio@maker.com.py"
+    }
+  },
+  {
+    "id": "ej-mandi-o-pizza",
+    "slug": "mandi-o-pizza",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Mandi’o Pizza",
+      "rubro": "alimentos",
+      "productos": ["pizza", "sin gluten", "celíacos", "congelados"],
+      "descripcion": "Pizza sin gluten congelada, envasada al vacío y sin conservantes.",
+      "whatsapp": {
+        "whatsapp": "595981322722",
+        "llamar": "+595981322722",
+        "mostrar": "0981 322 722"
+      },
+      "ciudad": "Coronel Bogado",
+      "barrio": "San Blas",
+      "emailPublico": "aleprychodko@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-mani-21",
+    "slug": "mani-21",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Maní 21",
+      "rubro": "alimentos",
+      "productos": ["maní", "manteca de maní"],
+      "descripcion": "Elaboramos y envasamos productos de maní y manteca de maní.",
+      "whatsapp": {
+        "whatsapp": "595984700045",
+        "llamar": "+595984700045",
+        "mostrar": "0984 700 045"
+      },
+      "ciudad": "Fernando de la Mora",
+      "barrio": "Laguna Satí",
+      "emailPublico": "hermanos_mani21@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-maria-ines-siri-cano",
+    "slug": "maria-ines-siri-cano",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Maria Ines Siri Cano",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595981228479",
+        "llamar": "+595981228479",
+        "mostrar": "0981 228 479"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-mascoterra-s-a",
+    "slug": "mascoterra-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Mascoterra S.A.",
+      "rubro": "salud",
+      "descripcion": "Veterinaria",
+      "whatsapp": {
+        "whatsapp": "595981824671",
+        "llamar": "+595981824671",
+        "mostrar": "0981 824 671"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-masiado-rico-s-a",
+    "slug": "masiado-rico-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MASIADO RICO S.A.",
+      "rubro": "alimentos",
+      "descripcion": "Cocido quemado",
+      "whatsapp": {
+        "llamar": "+59521500097",
+        "mostrar": "021 500 097"
+      },
+      "ciudad": "Asunción",
+      "desde": 2023,
+      "emailPublico": "info@masiadorico.com.py"
+    }
+  },
+  {
+    "id": "ej-maxem-by-xela",
+    "slug": "maxem-by-xela",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Maxem by Xela",
+      "rubro": "ropa",
+      "descripcion": "Almohadas ortopédicas",
+      "whatsapp": {
+        "whatsapp": "595984233900",
+        "llamar": "+595984233900",
+        "mostrar": "0984 233 900"
+      },
+      "ciudad": "Luque",
+      "emailPublico": "maxembyxela@gmail.com"
+    }
+  },
+  {
+    "id": "ej-mbe-boxes-etc",
+    "slug": "mbe-boxes-etc",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MBE Boxes Etc",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595982410013",
+        "llamar": "+595982410013",
+        "mostrar": "0982 410 013"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "info@mbe.com.py"
+    }
+  },
+  {
+    "id": "ej-mg-plastic",
+    "slug": "mg-plastic",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MG Plastic",
+      "rubro": "industria",
+      "whatsapp": {
+        "whatsapp": "595982597495",
+        "llamar": "+595982597495",
+        "mostrar": "0982 597 495"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "guillermo@mgplastic.com.py"
+    }
+  },
+  {
+    "id": "ej-micro-cajas-s-r-l",
+    "slug": "micro-cajas-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Micro Cajas S.R.L.",
+      "rubro": "industria",
+      "whatsapp": {
+        "llamar": "+59521449679",
+        "mostrar": "021 449 679"
+      },
+      "ciudad": "Asunción",
+      "desde": 2019
+    }
+  },
+  {
+    "id": "ej-miel-de-abeja-aromita",
+    "slug": "miel-de-abeja-aromita",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Miel de Abeja Aromita",
+      "rubro": "alimentos",
+      "descripcion": "Venta y produccion de miel",
+      "whatsapp": {
+        "whatsapp": "595981227322",
+        "llamar": "+595981227322",
+        "mostrar": "0981 227 322"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-miel-de-abeja-de-familia",
+    "slug": "miel-de-abeja-de-familia",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Miel De Abeja de familia",
+      "rubro": "alimentos",
+      "descripcion": "Elaboracion de miel",
+      "whatsapp": {
+        "whatsapp": "595994100100",
+        "llamar": "+595994100100",
+        "mostrar": "0994 100 100"
+      },
+      "ciudad": "Asunción",
+      "desde": 2018
+    }
+  },
+  {
+    "id": "ej-milessi-consultora",
+    "slug": "milessi-consultora",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MILESSI CONSULTORA",
+      "rubro": "alimentos",
+      "descripcion": "Servicios Consultora Alimentos",
+      "whatsapp": {
+        "whatsapp": "595992744145",
+        "llamar": "+595992744145",
+        "mostrar": "0992 744 145"
+      },
+      "ciudad": "Limpio",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/milessiconsultora.py"
+        }
+      ],
+      "emailPublico": "milessiconsultora@gmail.com"
+    }
+  },
+  {
+    "id": "ej-mini-market-dona-nelly",
+    "slug": "mini-market-dona-nelly",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Mini Market Doña Nelly",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595971187687",
+        "llamar": "+595971187687",
+        "mostrar": "0971 187 687"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-montevideo",
+    "slug": "montevideo",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Montevideo",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595961795136",
+        "llamar": "+595961795136",
+        "mostrar": "0961 795 136"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "carmenterersasilvapiris95@gmail.com"
+    }
+  },
+  {
+    "id": "ej-mr-publicidad",
+    "slug": "mr-publicidad",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MR Publicidad",
+      "rubro": "industria",
+      "descripcion": "hierro y acero",
+      "whatsapp": {
+        "whatsapp": "595982344490",
+        "llamar": "+595982344490",
+        "mostrar": "0982 344 490"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "mrmetalurgicaypublicidad@gmail.com"
+    }
+  },
+  {
+    "id": "ej-mundo-de-oficina",
+    "slug": "mundo-de-oficina",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MUNDO DE OFICINA",
+      "rubro": "tecnologia",
+      "descripcion": "al por mayor equipos de informáticos",
+      "whatsapp": {
+        "whatsapp": "595981523200",
+        "llamar": "+595981523200",
+        "mostrar": "0981 523 200"
+      },
+      "ciudad": "Asunción",
+      "desde": 2009,
+      "emailPublico": "mundodeoficinas@gmail.com"
+    }
+  },
+  {
+    "id": "ej-mundo-nautico-paraguay-eas",
+    "slug": "mundo-nautico-paraguay-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "MUNDO NÁUTICO PARAGUAY EAS",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595983521145",
+        "llamar": "+595983521145",
+        "mostrar": "0983 521 145"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-natubely",
+    "slug": "natubely",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Natubely",
+      "rubro": "alimentos",
+      "descripcion": "elaboracion de jugos Naturales",
+      "whatsapp": {
+        "whatsapp": "595981582830",
+        "llamar": "+595981582830",
+        "mostrar": "0981 582 830"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-negrisima-solarium",
+    "slug": "negrisima-solarium",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Negrisima Solarium",
+      "rubro": "belleza",
+      "descripcion": "Servicios- centro de belleza",
+      "whatsapp": {
+        "whatsapp": "595981489845",
+        "llamar": "+595981489845",
+        "mostrar": "0981 489 845"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "unvitazo@yahoo.com.ar"
+    }
+  },
+  {
+    "id": "ej-nelson-domingo-barrios-martinez",
+    "slug": "nelson-domingo-barrios-martinez",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Nelson Domingo Barrios Martinez",
+      "rubro": "tecnologia",
+      "descripcion": "Consultoria y Gestion de servicios informatic",
+      "whatsapp": {
+        "whatsapp": "595982835569",
+        "llamar": "+595982835569",
+        "mostrar": "0982 835 569"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "corina@computersservices.com.py"
+    }
+  },
+  {
+    "id": "ej-nempre-producciones",
+    "slug": "nempre-producciones",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Nempre Producciones",
+      "rubro": "imprenta",
+      "descripcion": "Publicitaria, servicios personales",
+      "whatsapp": {
+        "whatsapp": "595991204084",
+        "llamar": "+595991204084",
+        "mostrar": "0991 204 084"
+      },
+      "ciudad": "Fernando de la Mora",
+      "desde": 2006,
+      "emailPublico": "comercial@nempre.com"
+    }
+  },
+  {
+    "id": "ej-noi-lupi-e-a-s",
+    "slug": "noi-lupi-e-a-s",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Noi Lupi E.A.S.",
+      "rubro": "limpieza",
+      "descripcion": "Distribución de papeles sanitarios, trapos",
+      "whatsapp": {
+        "whatsapp": "595994400007",
+        "llamar": "+595994400007",
+        "mostrar": "0994 400 007"
+      },
+      "ciudad": "Itauguá"
+    }
+  },
+  {
+    "id": "ej-norma-beatriz-almiron-dominguez",
+    "slug": "norma-beatriz-almiron-dominguez",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "NORMA BEATRIZ ALMIRON DOMINGUEZ",
+      "rubro": "industria",
+      "descripcion": "Venta de cuero y sus derivados.",
+      "whatsapp": {
+        "whatsapp": "595981318174",
+        "llamar": "+595981318174",
+        "mostrar": "0981 318 174"
+      },
+      "ciudad": "Lambaré"
+    }
+  },
+  {
+    "id": "ej-nuestra-senora",
+    "slug": "nuestra-senora",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Nuestra señora",
+      "rubro": "comercio",
+      "descripcion": "Ventas de perfumes y electrodomesticos",
+      "whatsapp": {
+        "whatsapp": "595973563220",
+        "llamar": "+595973563220",
+        "mostrar": "0973 563 220"
+      },
+      "ciudad": "Ciudad del Este",
+      "emailPublico": "isabelrios798@gmail.com"
+    }
+  },
+  {
+    "id": "ej-nutri-fitness-py-nemby",
+    "slug": "nutri-fitness-py-nemby",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "NUTRI FITNESS PY",
+      "rubro": "alimentos",
+      "descripcion": "mani fitnes",
+      "whatsapp": {
+        "whatsapp": "595984550519",
+        "llamar": "+595984550519",
+        "mostrar": "0984 550 519"
+      },
+      "ciudad": "Ñemby",
+      "desde": 2020,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/nutrifitnessparaguay"
+        },
+        {
+          "clave": "facebook",
+          "nombre": "Facebook",
+          "url": "https://www.facebook.com/share/1C6ih3YNPF/?mibextid=wwXIfr"
+        }
+      ],
+      "emailPublico": "bcgonzalez85@gmail.com"
+    }
+  },
+  {
+    "id": "ej-nystar",
+    "slug": "nystar",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "NyStar",
+      "rubro": "comercio",
+      "whatsapp": {
+        "whatsapp": "595991965458",
+        "llamar": "+595991965458",
+        "mostrar": "0991 965 458"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-objetivo-do-consultora",
+    "slug": "objetivo-do-consultora",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Objetivo Do Consultora",
+      "rubro": "consultoria",
+      "productos": ["recursos humanos", "nómina", "tercerización", "coaching", "capacitación"],
+      "descripcion": "Consultora de RR.HH.: desarrollo organizacional, administración de nómina, tercerización, coaching y capacitación.",
+      "whatsapp": {
+        "whatsapp": "595982675204",
+        "llamar": "+595982675204",
+        "mostrar": "0982 675 204"
+      },
+      "ciudad": "Fernando de la Mora",
+      "barrio": "Mcal. López",
+      "emailPublico": "objetivodo@gmail.com"
+    }
+  },
+  {
+    "id": "ej-olympus-eau-de-parfum",
+    "slug": "olympus-eau-de-parfum",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "OLYMPUS EAU DE PARFUM",
+      "rubro": "belleza",
+      "descripcion": "Producción Domisanitarios cosmeticos y perfu",
+      "whatsapp": {
+        "whatsapp": "595983959000",
+        "llamar": "+595983959000",
+        "mostrar": "0983 959 000"
+      },
+      "ciudad": "Luque",
+      "emailPublico": "info@olympus.com.py"
+    }
+  },
+  {
+    "id": "ej-optica-mas-vision-como-queres-ver",
+    "slug": "optica-mas-vision-como-queres-ver",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Optica mas vision \"como queres ver\"",
+      "rubro": "salud",
+      "descripcion": "optica",
+      "whatsapp": {
+        "whatsapp": "595976155555",
+        "llamar": "+595976155555",
+        "mostrar": "0976 155 555"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "opticamasvisionpy@gmail.com"
+    }
+  },
+  {
+    "id": "ej-pan-de-fe",
+    "slug": "pan-de-fe",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Pan de Fé",
+      "rubro": "alimentos",
+      "whatsapp": {
+        "whatsapp": "595984173535",
+        "llamar": "+595984173535",
+        "mostrar": "0984 173 535"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "laurariv4321felis@gmail.com"
+    }
+  },
+  {
+    "id": "ej-panaderia-asuncion",
+    "slug": "panaderia-asuncion",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Panadería Asunción",
+      "rubro": "alimentos",
+      "descripcion": "Panaderia",
+      "whatsapp": {
+        "whatsapp": "595981437141",
+        "llamar": "+595981437141",
+        "mostrar": "0981 437 141"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-panaderia-confiteria-torres-hnos",
+    "slug": "panaderia-confiteria-torres-hnos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PANADERIA CONFITERIA TORRES HNOS.",
+      "rubro": "alimentos",
+      "descripcion": "Panadería",
+      "whatsapp": {
+        "whatsapp": "595992249039",
+        "llamar": "+595992249039",
+        "mostrar": "0992 249 039"
+      },
+      "ciudad": "Liberación",
+      "desde": 2020,
+      "emailPublico": "marlenetorrescabello@gmail.com"
+    }
+  },
+  {
+    "id": "ej-paraguay-me-inspira",
+    "slug": "paraguay-me-inspira",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Paraguay Me Inspira",
+      "rubro": "ropa",
+      "descripcion": "diseño y confección",
+      "whatsapp": {
+        "whatsapp": "595972630028",
+        "llamar": "+595972630028",
+        "mostrar": "0972 630 028"
+      },
+      "ciudad": "Luque",
+      "emailPublico": "comercial@andrearenas.com"
+    }
+  },
+  {
+    "id": "ej-parrillada-y-polleria-44",
+    "slug": "parrillada-y-polleria-44",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Parrillada y Pollería 44",
+      "rubro": "gastronomia",
+      "descripcion": "Parrillada",
+      "whatsapp": {
+        "whatsapp": "595992261945",
+        "llamar": "+595992261945",
+        "mostrar": "0992 261 945"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-patronita-artesanias",
+    "slug": "patronita-artesanias",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PATRONITA ARTESANIAS",
+      "rubro": "joyas",
+      "descripcion": "Artesania",
+      "whatsapp": {
+        "whatsapp": "595972132386",
+        "llamar": "+595972132386",
+        "mostrar": "0972 132 386"
+      },
+      "ciudad": "Asunción",
+      "desde": 1983,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/pao_clari_13"
+        }
+      ],
+      "emailPublico": "insfranpaola838@gmail.com"
+    }
+  },
+  {
+    "id": "ej-pisapisuela",
+    "slug": "pisapisuela",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Pisapisuela",
+      "rubro": "ropa",
+      "descripcion": "Textil",
+      "whatsapp": {
+        "whatsapp": "595971348143",
+        "llamar": "+595971348143",
+        "mostrar": "0971 348 143"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "teresacuttier@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-pivot",
+    "slug": "pivot",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PIVOT",
+      "logo": "https://asomipymes.org.py//assets/optimized/44b829118a1f4401aea970e397972ec61c504beca87123a67277d5ddae07cf11-360.webp",
+      "frase": "Bolsa de Trabajo",
+      "rubro": "consultoria",
+      "descripcion": "Pivot es la bolsa de trabajo más grande de Paraguay. Pionera en la vinculación entre la Oferta y la Demanda laboral en un Mercado Virtual",
+      "ciudad": "Asunción",
+      "web": "https://www.pivot.com.py/"
+    }
+  },
+  {
+    "id": "ej-plagano",
+    "slug": "plagano",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PLAGANO",
+      "rubro": "limpieza",
+      "descripcion": "fumigacion y riego",
+      "whatsapp": {
+        "whatsapp": "595983182142",
+        "llamar": "+595983182142",
+        "mostrar": "0983 182 142"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "fedeabalr96@gmail.com"
+    }
+  },
+  {
+    "id": "ej-planned-furniture-company",
+    "slug": "planned-furniture-company",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PLANNED FURNITURE COMPANY",
+      "rubro": "madera",
+      "descripcion": "Fabricacion de muebles",
+      "whatsapp": {
+        "whatsapp": "595983999256",
+        "llamar": "+595983999256",
+        "mostrar": "0983 999 256"
+      },
+      "ciudad": "Mariano Roque Alonso",
+      "desde": 2021,
+      "emailPublico": "companyfurnitureplanned@gmail.com"
+    }
+  },
+  {
+    "id": "ej-polo-sur-m-i-c-s-r-l",
+    "slug": "polo-sur-m-i-c-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Polo Sur M.I.C. S.R.L.",
+      "rubro": "alimentos",
+      "descripcion": "Elaboracion industrial de helados",
+      "ciudad": "San Lorenzo"
+    }
+  },
+  {
+    "id": "ej-pope-360",
+    "slug": "pope-360",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "POPE 360",
+      "rubro": "ropa",
+      "descripcion": "Uniformes",
+      "whatsapp": {
+        "whatsapp": "595985837126",
+        "llamar": "+595985837126",
+        "mostrar": "0985 837 126"
+      },
+      "ciudad": "San Lorenzo",
+      "emailPublico": "info@pope360py.com"
+    }
+  },
+  {
+    "id": "ej-postres-cretta",
+    "slug": "postres-cretta",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Postres Cretta",
+      "rubro": "alimentos",
+      "descripcion": "Pasteleria",
+      "whatsapp": {
+        "whatsapp": "595984683076",
+        "llamar": "+595984683076",
+        "mostrar": "0984 683 076"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2017
+    }
+  },
+  {
+    "id": "ej-potencial-humano-s-a",
+    "slug": "potencial-humano-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Potencial Humano S.A.",
+      "rubro": "consultoria",
+      "whatsapp": {
+        "whatsapp": "595994719400",
+        "llamar": "+595994719400",
+        "mostrar": "0994 719 400"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-premium-parts",
+    "slug": "premium-parts",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PREMIUM PARTS",
+      "rubro": "automotor",
+      "descripcion": "Venta de repuestos",
+      "whatsapp": {
+        "whatsapp": "595991559247",
+        "llamar": "+595991559247",
+        "mostrar": "0991 559 247"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2022,
+      "emailPublico": "premiunrepuestos@gmail.com"
+    }
+  },
+  {
+    "id": "ej-produmed",
+    "slug": "produmed",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "PRODUMED",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595991810700",
+        "llamar": "+595991810700",
+        "mostrar": "0991 810 700"
+      },
+      "ciudad": "Villa Elisa",
+      "emailPublico": "portilloleticiabenitez@gmail.com"
+    }
+  },
+  {
+    "id": "ej-puro-fruta",
+    "slug": "puro-fruta",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Puro Fruta",
+      "rubro": "alimentos",
+      "descripcion": "Elaboracion de jugos Naturales",
+      "whatsapp": {
+        "whatsapp": "595982107074",
+        "llamar": "+595982107074",
+        "mostrar": "0982 107 074"
+      },
+      "ciudad": "Luque"
+    }
+  },
+  {
+    "id": "ej-qualinova-paraguay-sociedad-anonima",
+    "slug": "qualinova-paraguay-sociedad-anonima",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Qualinova Paraguay Sociedad Anonima",
+      "rubro": "otros",
+      "whatsapp": {
+        "whatsapp": "595986120699",
+        "llamar": "+595986120699",
+        "mostrar": "0986 120 699"
+      }
+    }
+  },
+  {
+    "id": "ej-racimo",
+    "slug": "racimo",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Racimo",
+      "rubro": "alimentos",
+      "productos": ["panadería", "confitería", "pan para lomito", "pan chip", "pan dulce", "eventos"],
+      "descripcion": "Panadería y confitería: panificados a granel o empaquetados. Pedidos para eventos: pan de lomito, pan chip y pan dulce.",
+      "whatsapp": {
+        "whatsapp": "595971393496",
+        "llamar": "+595971393496",
+        "mostrar": "0971 393 496"
+      },
+      "ciudad": "Lambaré",
+      "barrio": "Villa Virginia",
+      "emailPublico": "panaderiaracimo@gmail.com"
+    }
+  },
+  {
+    "id": "ej-resinnova",
+    "slug": "resinnova",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "RESINNOVA",
+      "rubro": "madera",
+      "descripcion": "Lustra Mueble y resina",
+      "whatsapp": {
+        "whatsapp": "595981953584",
+        "llamar": "+595981953584",
+        "mostrar": "0981 953 584"
+      },
+      "ciudad": "Capiatá",
+      "emailPublico": "psbloesk17@gmail.com"
+    }
+  },
+  {
+    "id": "ej-rielsa-baterias",
+    "slug": "rielsa-baterias",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "RIELSA BATERIAS",
+      "rubro": "automotor",
+      "whatsapp": {
+        "whatsapp": "595985785945",
+        "llamar": "+595985785945",
+        "mostrar": "0985 785 945"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-rincon-de-la-paz-eas",
+    "slug": "rincon-de-la-paz-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "RINCON DE LA PAZ EAS",
+      "rubro": "joyas",
+      "descripcion": "Venta de art religiosos",
+      "ciudad": "Asunción",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/rincondpazpy"
+        }
+      ],
+      "emailPublico": "rincondepazpy@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-rincon-de-paz",
+    "slug": "rincon-de-paz",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Rincon de Paz",
+      "logo": "https://asomipymes.org.py/assets/logos/asociados/0d41cadc-4cf7-44a4-a021-7d40f436cf97.jpg",
+      "frase": "Venta de Articulos Religiosos",
+      "rubro": "joyas",
+      "descripcion": "Somos una empresa de comercialización de artículos religiosos joyas, cuadros, rosarios, biblias",
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-roca-samaniego-abogados",
+    "slug": "roca-samaniego-abogados",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Roca Samaniego Abogados",
+      "rubro": "legal",
+      "descripcion": "Asesoria Juridica",
+      "whatsapp": {
+        "whatsapp": "595975144444",
+        "llamar": "+595975144444",
+        "mostrar": "0975 144 444"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "sroca@rocasamaniego.com"
+    }
+  },
+  {
+    "id": "ej-ronmariel-joyas",
+    "slug": "ronmariel-joyas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Ronmariel Joyas",
+      "rubro": "joyas",
+      "descripcion": "venta de joyas",
+      "whatsapp": {
+        "llamar": "+595213393900",
+        "mostrar": "021 339 3900"
+      },
+      "ciudad": "Luque"
+    }
+  },
+  {
+    "id": "ej-rs-torneria-s-r-l",
+    "slug": "rs-torneria-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "RS TORNERIA S.R.L",
+      "frase": "Tornería CNC y mecanizado",
+      "rubro": "industria",
+      "descripcion": "Fabrica bujes, engranajes, bridas y pernos. También realiza fresado, rectificado y corte de chapa por plasma u oxicorte.",
+      "whatsapp": {
+        "whatsapp": "595981192049",
+        "llamar": "+595981192049",
+        "mostrar": "0981 192 049"
+      },
+      "ciudad": "Limpio",
+      "web": "https://rstorneria.com.py/"
+    }
+  },
+  {
+    "id": "ej-russell-bedford-paraguay-rbpy",
+    "slug": "russell-bedford-paraguay-rbpy",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "RUSSELL BEDFORD PARAGUAY - RBPY",
+      "rubro": "legal",
+      "descripcion": "consultoria auditoria y legal",
+      "whatsapp": {
+        "llamar": "+59521480260",
+        "mostrar": "021 480 260"
+      },
+      "ciudad": "Asunción",
+      "desde": 2009,
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/russellbedfordparaguay"
+        }
+      ],
+      "web": "https://russellbedford.com.py/",
+      "emailPublico": "cbenitez@russellbedford.com.py"
+    }
+  },
+  {
+    "id": "ej-santino-chorizo",
+    "slug": "santino-chorizo",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Santino Chorizo",
+      "rubro": "alimentos",
+      "descripcion": "Ventas al por menor de derivados carne",
+      "whatsapp": {
+        "whatsapp": "595994625006",
+        "llamar": "+595994625006",
+        "mostrar": "0994 625 006"
+      },
+      "ciudad": "San Juan Bautista",
+      "desde": 2015,
+      "emailPublico": "saldivarantonia27@gmail.com"
+    }
+  },
+  {
+    "id": "ej-sattor-tech-eas",
+    "slug": "sattor-tech-eas",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SATTOR TECH EAS",
+      "rubro": "alimentos",
+      "descripcion": "Ind. Alimentaria",
+      "whatsapp": {
+        "whatsapp": "595983080141",
+        "llamar": "+595983080141",
+        "mostrar": "0983 080 141"
+      },
+      "ciudad": "Lambaré",
+      "emailPublico": "agrotech.ramos@gmail.com"
+    }
+  },
+  {
+    "id": "ej-semillero-boutique",
+    "slug": "semillero-boutique",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SEMILLERO BOUTIQUE",
+      "rubro": "agro",
+      "descripcion": "Vivero",
+      "whatsapp": {
+        "whatsapp": "595971689210",
+        "llamar": "+595971689210",
+        "mostrar": "0971 689 210"
+      },
+      "ciudad": "Luque"
+    }
+  },
+  {
+    "id": "ej-servibrillo",
+    "slug": "servibrillo",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SERVIBRILLO",
+      "rubro": "limpieza",
+      "descripcion": "Servicios de Limpieza",
+      "whatsapp": {
+        "whatsapp": "595985982766",
+        "llamar": "+595985982766",
+        "mostrar": "0985 982 766"
+      },
+      "ciudad": "Asunción",
+      "desde": 2023,
+      "emailPublico": "claudia010688@gmail.com"
+    }
+  },
+  {
+    "id": "ej-servicios-graficos-tenondete",
+    "slug": "servicios-graficos-tenondete",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Servicios Gráficos Tenondete",
+      "logo": "https://asomipymes.org.py//assets/optimized/42c9484f73efad897f146b8a949a23936ac49163ecc1cd26b643dae82c3e88ad-360.webp",
+      "frase": "Imprenta",
+      "rubro": "imprenta",
+      "productos": ["imprenta", "offset", "timbrados", "publicidad", "eventos"],
+      "descripcion": "Empresa paraguaya con más de 30 años de experiencia en el sector gráfico, comprometidos con la calidad y el servicio al cliente. Calidad Garantizada: Utilizamos los mejores materiales y tecnología de impresión para garantizar resultados excepcionales. Entrega Puntual: Cumplimos con los plazos de entrega establecidos, con servicio de envío a todo Paraguay. Precios Competitivos: Ofrecemos los mejores precios del mercado sin comprometer la calidad de nuestros productos.",
+      "whatsapp": {
+        "whatsapp": "595974117409",
+        "llamar": "+595974117409",
+        "mostrar": "0974 117 409"
+      },
+      "ciudad": "Asunción",
+      "barrio": "Don Bosco",
+      "desde": 1996,
+      "web": "https://tenondete.com/",
+      "emailPublico": "recepcion@tenondete.com"
+    }
+  },
+  {
+    "id": "ej-servicios-graficos-tenondete-sa",
+    "slug": "servicios-graficos-tenondete-sa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Servicios Graficos Tenondete SA",
+      "rubro": "imprenta",
+      "descripcion": "Imprenta",
+      "whatsapp": {
+        "whatsapp": "595981189835",
+        "llamar": "+595981189835",
+        "mostrar": "0981 189 835"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-shopping-de-los-quesos",
+    "slug": "shopping-de-los-quesos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SHOPPING DE LOS QUESOS",
+      "rubro": "alimentos",
+      "descripcion": "venta de insumos de lomiteria y pizzeria",
+      "whatsapp": {
+        "whatsapp": "595984501771",
+        "llamar": "+595984501771",
+        "mostrar": "0984 501 771"
+      },
+      "ciudad": "San Lorenzo",
+      "redes": [
+        {
+          "clave": "instagram",
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/shopping_de_los_quesos"
+        }
+      ],
+      "emailPublico": "ortizromina613@gmail.com"
+    }
+  },
+  {
+    "id": "ej-software-y-services-consulting-s-r-l",
+    "slug": "software-y-services-consulting-s-r-l",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SOFTWARE & SERVICES CONSULTING S.R.L",
+      "rubro": "tecnologia",
+      "descripcion": "Consultoria y Gestión de Servicios Informatic",
+      "whatsapp": {
+        "llamar": "+595213289540",
+        "mostrar": "021 328 9540"
+      },
+      "ciudad": "Asunción"
+    }
+  },
+  {
+    "id": "ej-sol-naciente",
+    "slug": "sol-naciente",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Sol Naciente",
+      "rubro": "alimentos",
+      "productos": ["hamburguesas vegetarianas", "vegano", "sin gluten", "alimentos saludables"],
+      "descripcion": "Hamburguesas vegetarianas aptas para celíacos, veganos y diabéticos. Paquetes de 6 unidades.",
+      "whatsapp": {
+        "whatsapp": "595981381408",
+        "llamar": "+595981381408",
+        "mostrar": "0981 381 408"
+      },
+      "ciudad": "Asunción",
+      "barrio": "María Auxiliadora",
+      "emailPublico": "solnaciente.ecologico@gmail.com"
+    }
+  },
+  {
+    "id": "ej-sonia-elizabeth-caceres",
+    "slug": "sonia-elizabeth-caceres",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Sonia Elizabeth Caceres",
+      "rubro": "gastronomia",
+      "descripcion": "Eventos, montajes Etc.",
+      "whatsapp": {
+        "whatsapp": "595981436207",
+        "llamar": "+595981436207",
+        "mostrar": "0981 436 207"
+      },
+      "ciudad": "Lambaré",
+      "desde": 2000
+    }
+  },
+  {
+    "id": "ej-squza-calzados-y-accesorios",
+    "slug": "squza-calzados-y-accesorios",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Squza calzados y accesorios",
+      "rubro": "ropa",
+      "productos": ["calzados", "cuero", "accesorios", "a medida"],
+      "descripcion": "Calzados y accesorios en cuero legítimo, con diseños exclusivos y a medida. Mano de obra 100% nacional.",
+      "whatsapp": {
+        "whatsapp": "595985770706",
+        "llamar": "+595985770706",
+        "mostrar": "0985 770 706"
+      },
+      "ciudad": "Caaguazú",
+      "barrio": "María Auxiliadora",
+      "web": "https://www.squza.com.py/",
+      "emailPublico": "squza_py@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-steticfisiospa",
+    "slug": "steticfisiospa",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SteticfisioSpa",
+      "rubro": "belleza",
+      "descripcion": "Estetica facial y fisioterapia",
+      "ciudad": "Ybicuí",
+      "desde": 2015,
+      "emailPublico": "griseldaalfonso@gmail.com"
+    }
+  },
+  {
+    "id": "ej-suvet",
+    "slug": "suvet",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "SUVET",
+      "rubro": "salud",
+      "descripcion": "Veterinaria",
+      "whatsapp": {
+        "whatsapp": "595971366178",
+        "llamar": "+595971366178",
+        "mostrar": "0971 366 178"
+      },
+      "ciudad": "Fernando de la Mora",
+      "emailPublico": "sueberdenp@gmail.com"
+    }
+  },
+  {
+    "id": "ej-teixeira-s-a",
+    "slug": "teixeira-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "TEIXEIRA S.A.",
+      "rubro": "industria",
+      "whatsapp": {
+        "whatsapp": "595972953466",
+        "llamar": "+595972953466",
+        "mostrar": "0972 953 466"
+      },
+      "ciudad": "San Lorenzo"
+    }
+  },
+  {
+    "id": "ej-trazados-s-a",
+    "slug": "trazados-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Trazados S.A.",
+      "rubro": "construccion",
+      "productos": ["construcción", "obras viales", "arquitectura", "fiscalización de obras", "consultoría"],
+      "descripcion": "Construcciones civiles, obras viales, proyectos arquitectónicos, fiscalización de obras y consultoría.",
+      "whatsapp": {
+        "whatsapp": "595981862834",
+        "llamar": "+595981862834",
+        "mostrar": "0981 862 834"
+      },
+      "ciudad": "Ciudad del Este",
+      "barrio": "Boquerón II",
+      "web": "https://www.trazados.com.py/",
+      "emailPublico": "jorgecespedes@trazados.com.py"
+    }
+  },
+  {
+    "id": "ej-tremendos",
+    "slug": "tremendos",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Tremendos",
+      "rubro": "ropa",
+      "descripcion": "Indumentaria",
+      "whatsapp": {
+        "whatsapp": "595981657095",
+        "llamar": "+595981657095",
+        "mostrar": "0981 657 095"
+      },
+      "ciudad": "Lambaré",
+      "desde": 1996
+    }
+  },
+  {
+    "id": "ej-vidalia-sanchez",
+    "slug": "vidalia-sanchez",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Vidalia Sanchez",
+      "rubro": "comercio",
+      "descripcion": "Edicion, distribucion y venta de libros",
+      "whatsapp": {
+        "whatsapp": "595981415615",
+        "llamar": "+595981415615",
+        "mostrar": "0981 415 615"
+      },
+      "ciudad": "Asunción",
+      "desde": 2007,
+      "emailPublico": "servilibro@gmail.com"
+    }
+  },
+  {
+    "id": "ej-viena",
+    "slug": "viena",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "VIENA",
+      "rubro": "belleza",
+      "descripcion": "Peluqueria",
+      "whatsapp": {
+        "whatsapp": "595972615887",
+        "llamar": "+595972615887",
+        "mostrar": "0972 615 887"
+      },
+      "ciudad": "Capiatá",
+      "emailPublico": "jakycamaraza@hotmail.com"
+    }
+  },
+  {
+    "id": "ej-visual-print-de-suselaine-orue",
+    "slug": "visual-print-de-suselaine-orue",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Visual Print de Suselaine Orué",
+      "rubro": "imprenta",
+      "whatsapp": {
+        "whatsapp": "595991890354",
+        "llamar": "+595991890354",
+        "mostrar": "0991 890 354"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "visualgp@gmail.com"
+    }
+  },
+  {
+    "id": "ej-w-r-s-a",
+    "slug": "w-r-s-a",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "W.R.S.A",
+      "rubro": "comercio",
+      "descripcion": "compra-venta de productos alimenticios",
+      "whatsapp": {
+        "whatsapp": "595983515373",
+        "llamar": "+595983515373",
+        "mostrar": "0983 515 373"
+      },
+      "ciudad": "Asunción",
+      "desde": 2003,
+      "emailPublico": "wrsa@wrsa.com.py"
+    }
+  },
+  {
+    "id": "ej-walter-ismael-baez-figueredo",
+    "slug": "walter-ismael-baez-figueredo",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "WALTER ISMAEL BAEZ FIGUEREDO",
+      "rubro": "industria",
+      "descripcion": "forrado de termo y taller metalúrgico",
+      "ciudad": "Asunción",
+      "emailPublico": "tererematehierrobaez@gmail.com"
+    }
+  },
+  {
+    "id": "ej-yolita-sport",
+    "slug": "yolita-sport",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "Yolita Sport",
+      "rubro": "ropa",
+      "descripcion": "Ventas de ropas y calzados",
+      "whatsapp": {
+        "whatsapp": "595984219247",
+        "llamar": "+595984219247",
+        "mostrar": "0984 219 247"
+      },
+      "ciudad": "Mariano Roque Alonso"
+    }
+  },
+  {
+    "id": "ej-yuko",
+    "slug": "yuko",
+    "socia": true,
+    "verificada": false,
+    "nivel": null,
+    "datos": {
+      "nombre": "YUKO",
+      "rubro": "agro",
+      "descripcion": "cultivo y envasado de hierbas medicinales",
+      "whatsapp": {
+        "whatsapp": "595981890756",
+        "llamar": "+595981890756",
+        "mostrar": "0981 890 756"
+      },
+      "ciudad": "Asunción",
+      "emailPublico": "yukofresco@gmail.com"
+    }
+  }
+]

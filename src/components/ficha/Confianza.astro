@@ -1,0 +1,58 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+
+/**
+ * Confianza: quién está detrás (nombre y foto), las preguntas frecuentes con <details>
+ * y las certificaciones. El título nombra la primera parte que hay, para no repetirse;
+ * sin ninguna, no hay sección.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'detras' | 'preguntas' | 'certificaciones'>
+}
+const { ficha } = Astro.props
+const detras = ficha.detras
+const preguntas = ficha.preguntas ?? []
+const certificaciones = ficha.certificaciones ?? []
+const titulo = detras ? 'Quién está detrás' : preguntas.length > 0 ? 'Preguntas frecuentes' : 'Certificaciones'
+---
+
+{
+  (detras || preguntas.length > 0 || certificaciones.length > 0) && (
+    <section class="mt-10" aria-labelledby="t-confianza">
+      <h2 id="t-confianza" class="titulo-seccion">
+        {titulo}
+      </h2>
+      {detras && (
+        <div class="mt-3 flex items-center gap-4">
+          {detras.foto && (
+            <img src={detras.foto} alt={`Foto de ${detras.nombre}`} width="72" height="72" loading="lazy" class="size-18 shrink-0 rounded-md bg-gris object-cover" />
+          )}
+          <p class="text-lg font-bold">{detras.nombre}</p>
+        </div>
+      )}
+      {preguntas.length > 0 && (
+        <>
+          {titulo !== 'Preguntas frecuentes' && <h3 class="mt-5 text-lg font-extrabold">Preguntas frecuentes</h3>}
+          <div class="mt-3 grid gap-2">
+            {preguntas.map((q) => (
+              <details class="tarjeta">
+                <summary class="min-h-11 cursor-pointer px-4 py-2.5 font-bold">{q.p}</summary>
+                <p class="px-4 pb-4 whitespace-pre-line text-secundario">{q.r}</p>
+              </details>
+            ))}
+          </div>
+        </>
+      )}
+      {certificaciones.length > 0 && (
+        <>
+          {titulo !== 'Certificaciones' && <h3 class="mt-5 text-lg font-extrabold">Certificaciones</h3>}
+          <ul class="mt-3 grid gap-1.5">
+            {certificaciones.map((c) => (
+              <li class="font-semibold">{c}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  )
+}

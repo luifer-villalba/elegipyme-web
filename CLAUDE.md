@@ -1,6 +1,6 @@
 # Elegí Pyme: reglas del proyecto
 
-Directorio de socios de Asomipymes. Astro estático + Tailwind 4, datos desde una planilla publicada como CSV. Ver README.md para correrlo.
+Directorio de socios de Asomipymes. Astro estático + Tailwind 4, fichas desde la base D1 de Cloudflare (solo las aprobadas; sin D1, las de ejemplo). Ver README.md para correrlo.
 
 ## Idioma
 
@@ -14,20 +14,20 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Colores solo por tokens** (`pnpm lint:tokens` → `scripts/check-tokens.mjs`). Ningún hex, rgb, paleta de Tailwind (`text-gray-500`), `black`/`white` ni color arbitrario fuera de `src/styles/tokens.css`, `src/styles/colores.ts` (para Satori y el QR, iguales a los tokens) y `src/data/rubros.ts`.
 - **Texto mínimo 12 px** (`text-xs` es el más chico; nada de `text-[10px]`).
 - **Contraste AA** (`scripts/check-contrast.mjs`): todo par texto/fondo ≥ 4,5:1, bordes de controles ≥ 3:1, cada color de rubro ≥ 4,5:1 con blanco, sin hex repetidos en los tokens.
-- **Sitio compilado** (`pnpm validate:build`): sin links internos rotos, ninguna ficha con "—", "Sin datos", "undefined", elementos vacíos o links a medio armar; slugs únicos y no reservados; og:image existe; JSON-LD LocalBusiness con name, url e image.
+- **Sitio compilado** (`pnpm validate:build`): ningún dato privado en `dist/`; sin links internos rotos, ninguna ficha con "—", "Sin datos", "undefined", elementos vacíos o links a medio armar; slugs únicos y no reservados; og:image existe; JSON-LD LocalBusiness con name, url e image; ninguna sección con solo el título y nada después.
 - **Buscador** (`pnpm test`): "joyas" trae Ronmariel, Rincón de Paz y La Victoria; "aro" no trae Aromita; "plata" no trae LPSoft; "jollas" sugiere "joyas".
 - **Slugs reservados**: un socio que genera `buscar`, `rubro`, etc. rompe el build.
 
 ## Reglas que dependen de vos
 
 - **Nada de relleno.** Si falta un dato, no se muestra su fila ni su botón. Nunca "—", "Sin datos", "No disponible", "Próximamente" ni texto genérico inventado. Cada campo opcional va dentro de un `{dato && …}`.
-- **Datos privados**: nunca mostrar, guardar en el índice ni mandar a la analítica RUC, Contacto, Notas ni Fuente. El sitio no lee esas columnas; no las agregues al esquema. No subas al repo un CSV con esas columnas.
+- **Datos privados**: nunca mostrar, guardar en el índice ni mandar a la analítica el contacto, RUC, cédula, razón social ni nada de `src/lib/ficha/campos-privados.json`. Viven en la tabla `privados` de D1, que el build no lee; `validate:build` frena si una de esas claves aparece en `dist/`. No subas al repo datos reales de contacto.
 - **Analítica sin datos personales**: solo el slug del socio y el término buscado (cortado a 100 caracteres).
 - **Diseño sobrio**: sin pasteles, sin degradés, sin emojis, sin tarjetas con borde izquierdo de color. El rojo de marca (`marca`) solo en el logo y el sello.
 - **Controles de 44 px mínimo** (`min-h-11` o las clases `.boton`, `.campo` y `.chip`), radios de 4 a 8 px, Manrope.
 - **Mobile-first**: probá cada pantalla a 360 px de ancho.
 - **JS mínimo**: solo islas chicas en `src/islands/`. El índice del buscador se carga con `import()` recién cuando la persona escribe.
-- **QR impresos**: no cambies cómo se arma un slug sin pensar en los carteles ya impresos. Si un slug tiene que cambiar, usá la columna Slug o `src/data/redirecciones.json`.
+- **QR impresos**: no cambies cómo se arma un slug sin pensar en los carteles ya impresos. El slug se fija al aprobar la ficha; si tiene que cambiar, agregá la redirección en `src/data/redirecciones.json`.
 - **Colores nuevos**: primero en `tokens.css` (y en `colores.ts` si lo usa Satori o el QR), después en el código. Para un rubro nuevo, ver README.
 
 ## Copy y diseño
@@ -41,10 +41,22 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Secciones**: se separan por cambio de superficie (tinta, blanco, papel, gris), no por líneas. Aire con `.seccion`.
 - **Rubros**: su color y su trama (`TileRubro`, `TramaRubro`) son la identidad visual. El texto va sobre el color plano, nunca sobre la trama.
 
+## Rumbo y decisiones
+
+- `ROADMAP.md`: fases y tickets `EP-`. Se actualiza al cerrar cada ticket.
+- `docs/decisiones.md`: decisiones del dueño (D-0XX), con fecha. No se contradicen sin él; si cambian, se marca "Reemplazada por".
+- `docs/superpowers/specs/` y `plans/`: diseño y planes. Nada se implementa sin plan aprobado.
+- `design-audit/maquetas/`: maquetas navegables (no se importan desde `src/`).
+
 ## Dónde está cada cosa
 
 - `src/config.ts`: variables de entorno (se leen solo ahí) y constantes.
-- `src/lib/socio.ts`: esquema Zod y limpieza de cada fila (teléfonos, mayúsculas, redes, slugs).
+- `src/lib/ficha/`: el contrato único de la ficha. `esquema.ts` (Zod: ficha pública, solicitud del formulario, datos privados), `limpieza.ts` (teléfonos, mayúsculas, links), `d1.ts` y `cargar.ts` (lectura de D1 en el build), `vista.ts` (lo que usan las páginas). Para la ficha: `horario.ts` (filas y "abierto ahora"), `cobertura.ts` ("llega a tu ciudad"), `pedido.ts` (mensaje de WhatsApp), `textos.ts` (etiquetas de cada opción) y `nombre.ts` (nombre corto).
+- `src/components/ficha/`: un componente por bloque de la ficha (`section[aria-labelledby]`). Si no hay dato, no hay sección.
+- `src/islands/ahora.ts` (abierto ahora y el día de hoy), `pedido.ts` (armá tu pedido) y `barra-whatsapp.ts` (la barra de abajo): islas de la ficha.
+- `migrations/`: tablas de D1. `docs/cloudflare-alta.md`: cómo crear los recursos en Cloudflare.
+- `src/data/fichas-ejemplo.json`: fichas de prueba cuando no hay D1.
+- `src/data/fichas-muestra.json` y `public/muestra/`: cuatro fichas de muestra inventadas con sus imágenes (D-014). Nunca salen en producción.
 - `src/lib/busqueda/motor.ts`: buscador (Orama + sinónimos + corrector). `campos.ts` no importa nada de Node: lo usa el navegador.
 - `src/lib/portadas/`: portadas con Satori + resvg.
 - `src/data/rubros.ts`, `sinonimos.json`, `redes.ts`: lo que más se toca.

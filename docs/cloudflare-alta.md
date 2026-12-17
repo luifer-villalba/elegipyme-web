@@ -1,0 +1,67 @@
+# Cloudflare para el alta de pymes
+
+Paso a paso para conectar el sitio a la base de fichas. No hace falta haber usado Cloudflare antes. Se hace una sola vez y lleva unos 20 minutos.
+
+Necesitás:
+
+- La cuenta de Cloudflare donde ya está publicado el sitio (Workers & Pages).
+- Una compu con este repo y `pnpm install` hecho.
+
+## 1. Crear la base de datos
+
+1. En la terminal, dentro del repo: `pnpm wrangler login`. Se abre el navegador: aceptá.
+2. Creá la base: `pnpm wrangler d1 create elegipyme`.
+3. La respuesta muestra un `database_id` (letras y números con guiones). Copialo.
+4. Abrí `wrangler.toml` y pegalo entre las comillas de `database_id = ""`. Guardá y subí el cambio.
+
+## 2. Crear las tablas
+
+```bash
+pnpm wrangler d1 migrations apply elegipyme --remote
+```
+
+Te pregunta si querés seguir: respondé que sí. Tiene que terminar con `0001_alta.sql ✅`. Crea tres tablas:
+
+- `fichas`: lo que se publica, con su estado (recibida, corrección, aprobada, rechazada).
+- `privados`: contacto, RUC, cédula y razón social. **Nunca se publica**: el build no la lee.
+- `eventos`: el historial de cada ficha (quién la aprobó, cuándo).
+
+## 3. Crear el token de solo lectura
+
+El build usa este token para leer las fichas aprobadas. Es de **solo lectura**: aunque alguien lo vea, no puede cambiar ni borrar nada.
+
+1. En Cloudflare: arriba a la derecha, tu perfil → **My Profile → API Tokens → Create Token**.
+2. Elegí **Create Custom Token**.
+3. Nombre: `elegipyme build (solo lectura)`.
+4. Permisos: **Account → D1 → Read**. Ningún otro.
+5. Account Resources: **Include → tu cuenta**.
+6. **Continue to summary → Create Token**. Copiá el token: se muestra una sola vez.
+
+## 4. Cargar las variables en Pages
+
+1. **Workers & Pages →** el proyecto del sitio **→ Settings → Variables and Secrets**.
+2. En **Production**, agregá:
+   - `CF_ACCOUNT_ID`: el id de tu cuenta. Está en la columna derecha de la página principal de Cloudflare, como **Account ID**.
+   - `D1_DATABASE_ID`: el mismo id que pegaste en `wrangler.toml`.
+   - `D1_TOKEN_LECTURA`: el token del paso 3. Marcalo como **Encrypt** (secreto).
+3. Guardá y hacé un nuevo deploy (**Deployments → Retry deployment**).
+
+Las tres van juntas. Si falta una, el build falla y dice cuál.
+
+En producción (rama `main`), sin estas tres el build también falla: así nunca se publican las fichas de ejemplo por error. Si necesitás publicar sin D1 a propósito, agregá `PERMITIR_EJEMPLO` con el valor `1`.
+
+## 5. Comprobar
+
+Mientras no haya ninguna ficha aprobada, **el build falla** con "No hay ninguna ficha aprobada para publicar" y queda publicado el sitio anterior. Es a propósito: nunca se publica un directorio vacío.
+
+Cuando haya fichas aprobadas, abrí `https://elegipyme.org/build-info.json`: tiene que decir `"fuente": "d1"`.
+
+## Pendiente para las fases siguientes
+
+Todavía no hace falta configurarlos; cada fase suma sus pasos acá.
+
+- **R2**: bucket para los logos y las fotos que suben las pymes.
+- **Turnstile**: el captcha gratis del formulario de alta.
+- **Access**: la puerta de `/admin`, para que solo entres vos.
+- **Deploy Hook**: para que aprobar una ficha recompile el sitio solo.
+- **Resend**: los emails de aviso (ficha recibida, aprobada, a corregir).

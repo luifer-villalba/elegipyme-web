@@ -1,0 +1,23 @@
+---
+import Sello from '../Sello.astro'
+
+/** Marcas de confianza de la cabecera. Sin ninguna, no queda ni el contenedor. */
+interface Props {
+  socia: boolean
+  verificada: boolean
+}
+const { socia, verificada } = Astro.props
+---
+
+{
+  (socia || verificada) && (
+    <div class="mt-3.5 flex flex-wrap items-center gap-2">
+      {socia && <Sello />}
+      {verificada && (
+        <span class="inline-flex min-h-8 items-center rounded-sm border border-borde-control bg-superficie px-3 text-sm font-bold text-texto">
+          Verificada
+        </span>
+      )}
+    </div>
+  )
+}

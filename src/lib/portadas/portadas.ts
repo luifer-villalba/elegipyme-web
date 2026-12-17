@@ -21,7 +21,7 @@ import sharp from 'sharp'
 import { tramas, rubroPorSlug } from '../../data/rubros'
 import { COLOR_BLANCO } from '../../styles/colores'
 import { actividad } from '../presentacion'
-import type { Socio } from '../socio'
+import type { Socio } from '../ficha/vista'
 
 const VERSION = 1
 export const TAMANOS = { og: { ancho: 1200, alto: 630 }, ficha: { ancho: 1200, alto: 480 } } as const
@@ -77,7 +77,7 @@ export function fotoDe(s: Socio): Promise<Buffer | undefined> {
 /* ---------- Rutas ---------- */
 
 function hash(s: Socio, conFoto: boolean): string {
-  const clave = JSON.stringify([VERSION, s.nombre, s.rubro, actividad(s), s.ciudad, conFoto ? s.foto : null])
+  const clave = JSON.stringify([VERSION, s.nombre, s.rubro, actividad(s), s.ciudad, s.socia, conFoto ? s.foto : null])
   return createHash('sha1').update(clave).digest('hex').slice(0, 8)
 }
 
@@ -140,7 +140,7 @@ async function capaTexto(s: Socio, ancho: number, alto: number): Promise<string>
           letterSpacing: 2,
           color: COLOR_BLANCO
         },
-        `SOCIO ASOMIPYMES · ${rubro.corto.toUpperCase()}`
+        s.socia ? `SOCIO ASOMIPYMES · ${rubro.corto.toUpperCase()}` : rubro.corto.toUpperCase()
       ),
       el(
         'div',

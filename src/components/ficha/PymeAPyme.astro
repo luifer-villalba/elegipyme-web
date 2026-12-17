@@ -1,0 +1,61 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+import { nombreCorto } from '../../lib/ficha/nombre'
+import { TEXTO_CAPACIDAD, TEXTO_VENDE_A } from '../../lib/ficha/textos'
+
+/**
+ * "Pyme a pyme": lo que otra empresa necesita saber para comprarle (a quién le vende, factura,
+ * pedido mínimo, capacidad) y lo que esta pyme busca comprar. Si solo le vende al consumidor
+ * final y no hay nada más, no hay sección. La factura aparece solo si la emite.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'nombre' | 'vendeA' | 'busca' | 'factura' | 'pedidoMinimo' | 'capacidad'>
+}
+const { ficha } = Astro.props
+const busca = ficha.busca ?? []
+const vendeA = ficha.vendeA ?? []
+const vendeAEmpresas = vendeA.some((v) => v !== 'consumidor')
+const textoVendeA = vendeA
+  .map((v, i) => (i === 0 || v === 'estado' ? TEXTO_VENDE_A[v] : TEXTO_VENDE_A[v].toLocaleLowerCase('es')))
+  .join(', ')
+
+const hechos = [
+  vendeAEmpresas && { titulo: 'Le vende a', texto: textoVendeA },
+  ficha.factura === true && { titulo: 'Factura', texto: 'Emite factura legal' },
+  ficha.pedidoMinimo && { titulo: 'Pedido mínimo', texto: ficha.pedidoMinimo },
+  ficha.capacidad && { titulo: 'Capacidad', texto: TEXTO_CAPACIDAD[ficha.capacidad] }
+].filter((h): h is { titulo: string; texto: string } => Boolean(h))
+
+const titulo = busca.length > 0 ? `${nombreCorto(ficha.nombre)} vende y también compra` : 'Para empresas'
+---
+
+{
+  (hechos.length > 0 || busca.length > 0) && (
+    <section class="banda-oscura mt-10 rounded-lg p-5" aria-labelledby="t-p2p">
+      <p class="volanta text-resaltado">Pyme a pyme</p>
+      <h2 id="t-p2p" class="titulo-seccion mt-1">
+        {titulo}
+      </h2>
+      {hechos.length > 0 && (
+        <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+          {hechos.map((h) => (
+            <div class="rounded-md border border-secundario p-3">
+              <dt class="suave text-sm font-bold">{h.titulo}</dt>
+              <dd class="mt-0.5 font-semibold">{h.texto}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {busca.length > 0 && (
+        <div class="mt-5 rounded-md bg-superficie p-4 text-texto">
+          <h3 class="volanta text-secundario">Lo que busca</h3>
+          <ul class="mt-2 grid list-disc gap-1.5 pl-5 marker:text-meta">
+            {busca.map((b) => (
+              <li class="font-semibold">{b}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}

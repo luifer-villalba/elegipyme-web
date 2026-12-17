@@ -8,7 +8,7 @@ import TarjetaSocio from '../../components/TarjetaSocio.astro'
 import TramaRubro from '../../components/TramaRubro.astro'
 import Base from '../../layouts/Base.astro'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
-import type { Socio } from '../../lib/socio'
+import type { Socio } from '../../lib/ficha/vista'
 
 export const getStaticPaths = (async () => {
   const socios = await todosLosSocios()

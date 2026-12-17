@@ -1,7 +1,7 @@
 /** Cómo se muestra un socio: textos derivados, links y rutas. Sin relleno: si no hay dato, undefined. */
 import { SITE_HOST, SITE_URL } from '../config'
 import { rubroPorSlug } from '../data/rubros'
-import type { Socio } from './socio'
+import type { Socio } from './ficha/vista'
 
 /** "Actividad" de la portada y de las tarjetas: especialidad, o el primer servicio. */
 export function actividad(s: Socio): string | undefined {
@@ -13,15 +13,15 @@ export function rubroYCiudad(s: Pick<Socio, 'rubro' | 'ciudad'>): string {
   return [rubroPorSlug(s.rubro).nombre, s.ciudad].filter(Boolean).join(' · ')
 }
 
-/** "Ciudad · Barrio", o undefined. */
-export function ubicacion(s: Socio): string | undefined {
-  const partes = [s.ciudad, s.barrio].filter(Boolean)
-  return partes.length > 0 ? partes.join(' · ') : undefined
-}
-
 export function urlMaps(s: Socio): string | undefined {
   if (!s.ciudad) return undefined
   const q = [s.nombre, s.barrio, s.ciudad, 'Paraguay'].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+}
+
+/** "Cómo llegar" a una dirección: con el punto del mapa si está, si no con el texto. */
+export function urlComoLlegar(d: { texto: string; lat?: number; lng?: number }): string {
+  const q = d.lat !== undefined && d.lng !== undefined ? `${d.lat},${d.lng}` : `${d.texto}, Paraguay`
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 }
 
@@ -49,4 +49,18 @@ export function dominio(url: string): string {
   } catch {
     return url
   }
+}
+
+/** Lugar de la cabecera de la ficha: "Barrio, Ciudad", o lo que haya, o undefined. */
+export function lugarCabecera(s: { barrio?: string; ciudad?: string }): string | undefined {
+  const partes = [s.barrio, s.ciudad].filter(Boolean)
+  return partes.length > 0 ? partes.join(', ') : undefined
+}
+
+/**
+ * Imagen de la portada en la ficha. Las imágenes locales (las de muestra) van
+ * tal cual; las fotos externas pasan por la portada generada, que ya las recorta.
+ */
+export function portadaCabecera(foto: string | undefined, generada: string): string {
+  return foto?.startsWith('/') ? foto : generada
 }

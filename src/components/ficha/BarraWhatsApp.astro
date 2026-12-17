@@ -1,0 +1,23 @@
+---
+import BotonWhatsApp from '../BotonWhatsApp.astro'
+
+/**
+ * Barra fija abajo, solo en celular: aparece cuando el botón grande de WhatsApp
+ * de la cabecera ([data-wa-principal]) ya salió de pantalla por arriba. Sin JS
+ * no aparece y la ficha se usa igual con el botón de la cabecera.
+ */
+interface Props {
+  numero: string
+  slug: string
+}
+const { numero, slug } = Astro.props
+---
+
+<div class="fixed inset-x-0 bottom-0 z-40 border-t border-borde bg-superficie px-4 py-2.5 lg:hidden" data-barra-whatsapp hidden>
+  <BotonWhatsApp numero={numero} slug={slug} origen="barra" texto="Escribile por WhatsApp" clase="w-full" />
+</div>
+
+<script>
+  import { iniciarBarraWhatsApp } from '../../islands/barra-whatsapp'
+  iniciarBarraWhatsApp()
+</script>

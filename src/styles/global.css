@@ -303,3 +303,10 @@
     border: 0;
   }
 }
+
+/* Con la barra de WhatsApp a la vista (celular), el final de la página no queda tapado. */
+@media (width < 64rem) {
+  body:has([data-barra-whatsapp]:not([hidden])) {
+    padding-bottom: 4.5rem;
+  }
+}

@@ -9,6 +9,7 @@ import LlamadoPedido from '../components/LlamadoPedido.astro'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
 import TileRubro from '../components/TileRubro.astro'
+import { textoTarjeta } from '../islands/tarjeta-html'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
 import { rubroPorSlug } from '../data/rubros'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
@@ -37,11 +38,12 @@ const datosAzar = {
     s: s.slug,
     n: s.nombre,
     r: rubroYCiudad(s),
-    d: s.descripcion,
+    d: textoTarjeta(s),
     w: s.telefono?.whatsapp,
     l: s.logo,
     i: iniciales(s.nombre),
     a: claseAvatar(s.slug),
+    o: s.socia || undefined,
     p: s.fichaCompleta ? PESO_FICHA_COMPLETA : 1
   }))
 }
@@ -55,10 +57,10 @@ const datosAzar = {
         tamano="titular"
         id="titulo-inicio"
         volanta={`${socios.length} pymes socias de Asomipymes`}
-        titulo="Encontrá la pyme que lo tiene."
-        fuerte="Pedíselo directo."
+        titulo="Las pymes de Paraguay,"
+        fuerte="comprándose entre ellas."
         filete
-        bajada="Escribí qué necesitás: pan, un contador, una imprenta. Te mostramos qué socio lo tiene y le escribís por WhatsApp, sin intermediarios."
+        bajada="Encontrá quién lo hace, mirá qué ofrece y escribile directo por WhatsApp. Sin intermediarios."
       />
       <div class="mt-8 max-w-2xl">
         <Buscador grande id="q-inicio" />

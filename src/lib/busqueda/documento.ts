@@ -4,7 +4,7 @@
  */
 import { rubroPorSlug } from '../../data/rubros'
 import { claseAvatar } from '../presentacion'
-import type { Socio } from '../socio'
+import type { Socio } from '../ficha/vista'
 import { iniciales } from '../texto'
 import type { DocBusqueda } from './campos'
 
@@ -18,13 +18,13 @@ export function aDocumento(s: Socio): DocBusqueda {
     servicios: s.servicios.join(', '),
     especialidad: s.especialidad ?? '',
     descripcion: s.descripcion ?? '',
-    descripcionLarga: s.descripcionLarga ?? '',
     rubro: rubroPorSlug(s.rubro).nombre,
     rubroSlug: s.rubro,
     ciudad: s.ciudad ?? '',
     whatsapp: s.telefono?.whatsapp ?? '',
     logo: s.logo ?? '',
     iniciales: iniciales(s.nombre),
-    avatar: claseAvatar(s.slug)
+    avatar: claseAvatar(s.slug),
+    socia: s.socia
   }
 }

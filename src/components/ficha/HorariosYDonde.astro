@@ -1,0 +1,131 @@
+---
+import { REDES } from '../../data/redes'
+import type { Ficha } from '../../lib/ficha/esquema'
+import { filasHorario } from '../../lib/ficha/horario'
+import { dominio, urlComoLlegar } from '../../lib/presentacion'
+import Icono from '../Icono.astro'
+import { ICONOS } from '../iconos'
+
+/**
+ * "Horarios y dónde estamos": la tabla de la semana (la isla pone en negrita el día de hoy),
+ * la dirección con su referencia y "Cómo llegar", y el teléfono fijo, el email, la web y las redes.
+ * Cada parte aparece solo si tiene dato; el título nombra solo lo que hay.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'horarios' | 'direccion' | 'fijo' | 'whatsapp' | 'emailPublico' | 'web' | 'redes'>
+  slug: string
+}
+const { ficha, slug } = Astro.props
+const filas = filasHorario(ficha.horarios)
+const direccion = ficha.direccion
+const redes = ficha.redes ?? []
+/** El fijo va en su fila solo si no es el mismo número que el WhatsApp. */
+const fijo = ficha.fijo && ficha.fijo.llamar !== ficha.whatsapp?.llamar ? ficha.fijo : undefined
+const hayContacto = Boolean(fijo || ficha.emailPublico || ficha.web || redes.length > 0)
+/** El título nombra solo lo que hay: horarios, dónde estamos y contacto. */
+function tituloDe(horarios: boolean, donde: boolean, contacto: boolean): string {
+  if (horarios && donde) return 'Horarios y dónde estamos'
+  if (horarios) return contacto ? 'Horarios y contacto' : 'Horarios'
+  if (donde) return contacto ? 'Dónde estamos y contacto' : 'Dónde estamos'
+  return 'Contacto'
+}
+const titulo = tituloDe(filas.length > 0, Boolean(direccion), hayContacto)
+const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono ?? ICONOS.web
+---
+
+{
+  (filas.length > 0 || direccion || hayContacto) && (
+    <section class="mt-10" aria-labelledby="t-donde">
+      <h2 id="t-donde" class="titulo-seccion">
+        {titulo}
+      </h2>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2 sm:items-start">
+        {filas.length > 0 && (
+          <table class="tarjeta w-full text-left" data-tabla-horarios>
+            <caption class="solo-lectores">Horarios por día</caption>
+            <tbody class="divide-y divide-borde">
+              {filas.map((f, i) => (
+                <tr data-dia={i}>
+                  <th scope="row" class="px-4 py-2.5 font-semibold [tr.font-extrabold_&]:font-extrabold">
+                    {f.dia}
+                  </th>
+                  <td class="px-4 py-2.5 text-right">{f.texto}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {(direccion || hayContacto) && (
+          <div>
+            {direccion && (
+              <div>
+                <p class="font-bold">{direccion.texto}</p>
+                {direccion.referencia && <p class="mt-1 text-secundario">{direccion.referencia}</p>}
+                <a href={urlComoLlegar(direccion)} class="boton boton-secundario mt-3" target="_blank" rel="noopener">
+                  <Icono paths={ICONOS.mapa} />
+                  Cómo llegar
+                </a>
+              </div>
+            )}
+            {hayContacto && (
+              <dl class:list={['tarjeta divide-y divide-borde', direccion && 'mt-4']}>
+                {fijo && (
+                  <div class="flex items-center gap-3 px-4 py-1">
+                    <dt class="w-20 shrink-0 text-sm font-bold text-meta">Teléfono</dt>
+                    <dd>
+                      <a href={`tel:${fijo.llamar}`} class="inline-flex min-h-11 items-center underline" data-evento="llamar" data-socio={slug}>
+                        {fijo.mostrar}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {ficha.emailPublico && (
+                  <div class="flex items-center gap-3 px-4 py-1">
+                    <dt class="w-20 shrink-0 text-sm font-bold text-meta">Email</dt>
+                    <dd class="min-w-0 break-all">
+                      <a href={`mailto:${ficha.emailPublico}`} class="inline-flex min-h-11 items-center underline">
+                        {ficha.emailPublico}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {ficha.web && (
+                  <div class="flex items-center gap-3 px-4 py-1">
+                    <dt class="w-20 shrink-0 text-sm font-bold text-meta">Sitio web</dt>
+                    <dd class="min-w-0 break-all">
+                      <a href={ficha.web} class="inline-flex min-h-11 items-center underline" target="_blank" rel="noopener">
+                        {dominio(ficha.web)}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {redes.length > 0 && (
+                  <div class="flex items-center gap-3 px-4 py-2">
+                    <dt class="w-20 shrink-0 text-sm font-bold text-meta">Redes</dt>
+                    <dd>
+                      <ul class="flex flex-wrap gap-2">
+                        {redes.map((r) => (
+                          <li>
+                            <a href={r.url} class="boton boton-secundario px-3" target="_blank" rel="noopener" data-evento="red" data-socio={slug} data-origen={r.clave}>
+                              <Icono paths={iconoRed(r.clave)} />
+                              <span>{r.nombre}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { resaltarHoy } from '../../islands/ahora'
+  for (const tabla of document.querySelectorAll<HTMLElement>('[data-tabla-horarios]')) resaltarHoy(tabla)
+</script>

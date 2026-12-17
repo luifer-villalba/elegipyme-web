@@ -1,0 +1,66 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+import { guaranies, linkWhatsApp, mensajePedido } from '../../lib/ficha/pedido'
+import Icono from '../Icono.astro'
+import { ICONOS } from '../iconos'
+
+/**
+ * "Armá tu pedido": una casilla por precio y el mensaje de WhatsApp armado en vivo (isla pedido.ts).
+ * Solo con precios y WhatsApp. Sin JS, el botón abre WhatsApp con el mensaje sin items.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'precios' | 'whatsapp'>
+  slug: string
+}
+const { ficha, slug } = Astro.props
+const precios = ficha.precios ?? []
+const numero = ficha.whatsapp?.whatsapp
+const mensaje = mensajePedido([])
+---
+
+{
+  numero && precios.length > 0 && (
+    <section class="mt-10" aria-labelledby="t-pedido" data-pedido data-numero={numero}>
+      <h2 id="t-pedido" class="titulo-seccion">
+        Armá tu pedido
+      </h2>
+      <p class="mt-1 text-secundario">Marcá lo que te interesa y te escribimos el mensaje. Los precios son desde.</p>
+      <ul class="mt-4 grid gap-2">
+        {precios.map((p) => (
+          <li>
+            <label class="flex min-h-13 cursor-pointer items-center gap-3 rounded-lg border border-borde-control bg-superficie px-3 py-2 has-checked:border-whatsapp has-checked:bg-beige has-checked:ring-1 has-checked:ring-whatsapp">
+              <input type="checkbox" value={p.que} class="size-6 shrink-0 accent-whatsapp" data-item />
+              <span class="flex-1 font-semibold">{p.que}</span>
+              <span class="font-extrabold whitespace-nowrap">
+                <span class="text-sm font-semibold text-meta">desde</span> {guaranies(p.desde)}
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm font-bold text-secundario">Tu mensaje</p>
+      <p class="mt-1 rounded-md bg-gris p-3.5 whitespace-pre-wrap wrap-anywhere" aria-live="polite" data-mensaje>
+        {mensaje}
+      </p>
+      <a
+        href={linkWhatsApp(numero, mensaje)}
+        class="boton boton-whatsapp mt-4 w-full sm:w-auto"
+        target="_blank"
+        rel="noopener"
+        data-evento="whatsapp"
+        data-socio={slug}
+        data-origen="pedido"
+        data-wa-pedido
+      >
+        <Icono paths={ICONOS.whatsapp} />
+        <span>Escribile por WhatsApp</span>
+      </a>
+      <p class="mt-2 text-sm text-meta">Se abre WhatsApp con el mensaje listo. Podés cambiarlo antes de mandarlo.</p>
+    </section>
+  )
+}
+
+<script>
+  import { iniciarPedido } from '../../islands/pedido'
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-pedido]')) iniciarPedido(raiz)
+</script>

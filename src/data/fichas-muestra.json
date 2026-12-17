@@ -1,0 +1,300 @@
+[
+  {
+    "id": "muestra-panificados-dona-rosa",
+    "slug": "muestra-panificados-dona-rosa",
+    "socia": true,
+    "verificada": true,
+    "nivel": "destacable",
+    "datos": {
+      "nombre": "Panificados Doña Rosa",
+      "logo": "/muestra/panificados-dona-rosa-logo.svg",
+      "frase": "Pan de horno de barro, tortas y bocaditos para tu casa y para tu empresa.",
+      "rubro": "alimentos",
+      "rubrosSecundarios": ["gastronomia"],
+      "portada": "/muestra/panificados-dona-rosa-portada.svg",
+      "productos": [
+        "Pan de horno de barro",
+        "Tortas de cumpleaños",
+        "Bocaditos para eventos",
+        "Sopa paraguaya",
+        "Chipa",
+        "Alfajores de dulce de leche",
+        "Pan para restaurantes"
+      ],
+      "descripcion": "Rosa empezó en 2009 con el horno de barro de su casa. Hoy atiende con su familia y un equipo de 8 personas en el obrador de Luque. Hacemos pan todos los días desde las 6:00, tortas por encargo y bocaditos para cumpleaños y eventos de empresas. También le entregamos pan por mayor a restaurantes y despensas de la zona. Ficha de muestra: esta panadería no existe.",
+      "fotos": [
+        { "url": "/muestra/panificados-dona-rosa-1.svg", "pie": "Torta de dos pisos para 40 personas." },
+        { "url": "/muestra/panificados-dona-rosa-2.svg", "pie": "Bandeja de bocaditos para evento corporativo." },
+        { "url": "/muestra/panificados-dona-rosa-3.svg", "pie": "Pan del día, listo desde las 6:00." },
+        { "url": "/muestra/panificados-dona-rosa-4.svg", "pie": "Sopa paraguaya, bandeja de 12 porciones." }
+      ],
+      "precios": [
+        { "que": "Pan de horno de barro, docena", "desde": 18000 },
+        { "que": "Torta de cumpleaños", "desde": 120000 },
+        { "que": "Bocaditos para eventos, ciento", "desde": 95000 },
+        { "que": "Pan para restaurantes, por mayor (c/u)", "desde": 2500 },
+        { "que": "Sopa paraguaya y chipa, bandeja", "desde": 45000 }
+      ],
+      "masPedido": ["Pan de horno de barro", "Torta de cumpleaños", "Bocaditos para eventos"],
+      "catalogo": "https://example.com/muestra/dona-rosa/catalogo",
+      "vendeA": ["consumidor", "empresas", "mayoristas"],
+      "busca": ["Cajas para tortas", "Harina por bolsa", "Diseño de etiquetas", "Reparto en moto para pedidos chicos"],
+      "factura": true,
+      "pedidoMinimo": "50 unidades por producto",
+      "capacidad": "6-20",
+      "whatsapp": { "whatsapp": "595981000001", "llamar": "+595981000001", "mostrar": "0981 000 001" },
+      "atencion": ["local", "envios"],
+      "ciudad": "Luque",
+      "barrio": "Centro",
+      "cobertura": { "tipo": "central" },
+      "envio": ["propio", "retiro"],
+      "horarios": {
+        "lu": [{ "abre": "06:00", "cierra": "19:00" }],
+        "ma": [{ "abre": "06:00", "cierra": "19:00" }],
+        "mi": [{ "abre": "06:00", "cierra": "19:00" }],
+        "ju": [{ "abre": "06:00", "cierra": "19:00" }],
+        "vi": [{ "abre": "06:00", "cierra": "19:00" }],
+        "sa": [{ "abre": "06:00", "cierra": "13:00" }]
+      },
+      "pagos": ["efectivo", "transferencia", "tarjeta", "billetera"],
+      "comoPedir": [
+        "Marcá lo que querés y escribinos por WhatsApp.",
+        "Te confirmamos precio, fecha y si llegamos a tu zona.",
+        "Pagás al recibir o por transferencia, y listo."
+      ],
+      "entrega": "Pan del día: en el día. Tortas: con 48 horas de aviso.",
+      "desde": 2009,
+      "detras": { "nombre": "Rosa", "foto": "/muestra/panificados-dona-rosa-detras.svg" },
+      "preguntas": [
+        { "p": "¿Hacen tortas sin gluten?", "r": "Sí, con 72 horas de aviso. Consultanos por WhatsApp." },
+        {
+          "p": "¿Cuál es el pedido mínimo para empresas?",
+          "r": "50 unidades por producto. Para menos, pasá por el local."
+        },
+        { "p": "¿Dan factura?", "r": "Sí, factura legal. Pedila al hacer el pedido." }
+      ],
+      "certificaciones": ["Registro sanitario INAN (dato de ejemplo)"],
+      "direccion": {
+        "texto": "Av. Mariscal Estigarribia 1240, Luque",
+        "referencia": "A media cuadra de la plaza, frente a la farmacia.",
+        "lat": -25.2697,
+        "lng": -57.4872
+      },
+      "redes": [
+        { "clave": "instagram", "nombre": "Instagram", "url": "https://example.com/muestra/dona-rosa/instagram" },
+        { "clave": "facebook", "nombre": "Facebook", "url": "https://example.com/muestra/dona-rosa/facebook" }
+      ],
+      "web": "https://example.com/muestra/dona-rosa",
+      "fijo": { "llamar": "+59521000001", "mostrar": "021 000 001" },
+      "emailPublico": "pedidos@example.com"
+    }
+  },
+  {
+    "id": "muestra-estudio-contable-benitez",
+    "slug": "muestra-estudio-contable-benitez",
+    "socia": false,
+    "verificada": true,
+    "nivel": "completa",
+    "datos": {
+      "nombre": "Estudio Contable Benítez",
+      "logo": "/muestra/estudio-contable-benitez-logo.svg",
+      "frase": "Contabilidad, impuestos y sueldos para pymes, sin que pierdas un vencimiento.",
+      "rubro": "legal",
+      "rubrosSecundarios": ["consultoria"],
+      "portada": "/muestra/estudio-contable-benitez-portada.svg",
+      "productos": [
+        "Contabilidad mensual",
+        "Liquidación de IVA e IRE",
+        "Sueldos e IPS",
+        "Balances anuales",
+        "Inscripción en la DNIT",
+        "Asesoría para empezar"
+      ],
+      "descripcion": "Llevamos la contabilidad de comercios, talleres y empresas de servicios de todo el país. Te avisamos antes de cada vencimiento, liquidamos sueldos e IPS y armamos tus balances. Atendemos con cita en la oficina o por videollamada, y todo el papeleo se maneja por correo. Ficha de muestra: este estudio no existe.",
+      "precios": [
+        { "que": "Contabilidad mensual para pyme chica", "desde": 450000 },
+        { "que": "Liquidación de sueldos, por persona", "desde": 35000 },
+        { "que": "Balance anual", "desde": 1200000 }
+      ],
+      "masPedido": ["Contabilidad mensual", "Sueldos e IPS"],
+      "vendeA": ["empresas", "estado"],
+      "factura": true,
+      "capacidad": "2-5",
+      "whatsapp": { "whatsapp": "595981000002", "llamar": "+595981000002", "mostrar": "0981 000 002" },
+      "atencion": ["cita", "online"],
+      "ciudad": "Asunción",
+      "barrio": "Villa Morra",
+      "cobertura": { "tipo": "pais" },
+      "horarios": {
+        "lu": [{ "abre": "08:00", "cierra": "17:00" }],
+        "ma": [{ "abre": "08:00", "cierra": "17:00" }],
+        "mi": [{ "abre": "08:00", "cierra": "17:00" }],
+        "ju": [{ "abre": "08:00", "cierra": "17:00" }],
+        "vi": [{ "abre": "08:00", "cierra": "16:00" }]
+      },
+      "pagos": ["transferencia", "qr"],
+      "comoPedir": [
+        "Escribinos por WhatsApp y contanos qué hace tu empresa.",
+        "Coordinamos una cita, en la oficina o por videollamada.",
+        "Te pasamos el presupuesto mensual por escrito."
+      ],
+      "entrega": "Presupuesto en 48 horas hábiles.",
+      "desde": 2014,
+      "detras": { "nombre": "Lucía Benítez" },
+      "preguntas": [
+        {
+          "p": "¿Atienden empresas del interior?",
+          "r": "Sí, trabajamos con pymes de todo el país. Los papeles van por correo o los subís a una carpeta compartida."
+        },
+        {
+          "p": "¿Qué necesito para empezar?",
+          "r": "Los datos de tu empresa y los comprobantes del último mes. Lo demás lo vemos en la primera cita."
+        }
+      ],
+      "certificaciones": ["Contadora matriculada (dato de ejemplo)"],
+      "direccion": {
+        "texto": "Calle de ejemplo 450, Asunción",
+        "referencia": "Segundo piso, oficina 3."
+      },
+      "web": "https://example.com/muestra/benitez",
+      "emailPublico": "estudio@example.com"
+    }
+  },
+  {
+    "id": "muestra-metalurgica-san-roque",
+    "slug": "muestra-metalurgica-san-roque",
+    "socia": true,
+    "verificada": false,
+    "nivel": "completa",
+    "datos": {
+      "nombre": "Metalúrgica San Roque",
+      "logo": "/muestra/metalurgica-san-roque-logo.svg",
+      "frase": "Estructuras, portones y piezas a medida para empresas y obras.",
+      "rubro": "industria",
+      "rubrosSecundarios": ["construccion"],
+      "productos": [
+        "Estructuras metálicas",
+        "Portones y rejas",
+        "Estanterías para depósito",
+        "Corte y plegado de chapa",
+        "Piezas a medida",
+        "Mantenimiento industrial"
+      ],
+      "descripcion": "Taller metalúrgico con 20 años de oficio. Fabricamos estructuras, estanterías y portones para depósitos, fábricas y obras, y hacemos piezas a medida desde un plano o una muestra. Trabajamos con empresas y revendedores, con factura y entrega en obra. Ficha de muestra: esta metalúrgica no existe.",
+      "fotos": [
+        {
+          "url": "/muestra/metalurgica-san-roque-1.svg",
+          "pie": "Portón corredizo para un depósito de Mariano Roque Alonso."
+        },
+        { "url": "/muestra/metalurgica-san-roque-2.svg", "pie": "Estanterías para un supermercado mayorista." },
+        { "url": "/muestra/metalurgica-san-roque-3.svg", "pie": "Piezas cortadas a medida para una fábrica." }
+      ],
+      "precios": [
+        { "que": "Portón corredizo, por metro cuadrado", "desde": 650000 },
+        { "que": "Estantería metálica de 2 metros", "desde": 1100000 }
+      ],
+      "masPedido": ["Estanterías para depósito", "Portones y rejas"],
+      "vendeA": ["empresas", "mayoristas", "revendedores"],
+      "busca": ["Chapa y perfiles por mayor", "Pintura epoxi", "Flete con camión grúa"],
+      "factura": true,
+      "pedidoMinimo": "Trabajos desde Gs. 2.000.000",
+      "capacidad": "6-20",
+      "whatsapp": { "whatsapp": "595981000003", "llamar": "+595981000003", "mostrar": "0981 000 003" },
+      "atencion": ["local", "domicilio"],
+      "ciudad": "Mariano Roque Alonso",
+      "cobertura": {
+        "tipo": "ciudades",
+        "ciudades": ["Mariano Roque Alonso", "Limpio", "Luque", "Asunción", "Villa Hayes"]
+      },
+      "envio": ["propio"],
+      "horarios": {
+        "lu": [{ "abre": "07:00", "cierra": "17:00" }],
+        "ma": [{ "abre": "07:00", "cierra": "17:00" }],
+        "mi": [{ "abre": "07:00", "cierra": "17:00" }],
+        "ju": [{ "abre": "07:00", "cierra": "17:00" }],
+        "vi": [{ "abre": "07:00", "cierra": "17:00" }],
+        "sa": [{ "abre": "07:00", "cierra": "11:00" }]
+      },
+      "pagos": ["transferencia", "efectivo"],
+      "comoPedir": [
+        "Mandanos el plano, una foto o las medidas por WhatsApp.",
+        "Vamos a medir y te pasamos el presupuesto.",
+        "Con la seña empezamos y te avisamos la fecha de entrega."
+      ],
+      "entrega": "De 7 a 20 días, según el trabajo.",
+      "desde": 2006,
+      "preguntas": [
+        { "p": "¿Hacen trabajos para particulares?", "r": "Sí, pero el pedido mínimo es el mismo que para empresas." },
+        { "p": "¿Instalan en obra?", "r": "Sí, llevamos e instalamos en las ciudades donde llegamos." }
+      ],
+      "direccion": {
+        "texto": "Ruta de ejemplo km 15, Mariano Roque Alonso",
+        "referencia": "Portón verde al lado de la estación de servicio."
+      },
+      "redes": [{ "clave": "facebook", "nombre": "Facebook", "url": "https://example.com/muestra/san-roque/facebook" }]
+    }
+  },
+  {
+    "id": "muestra-confecciones-mburucuya",
+    "slug": "muestra-confecciones-mburucuya",
+    "socia": false,
+    "verificada": false,
+    "nivel": "completa",
+    "datos": {
+      "nombre": "Confecciones Mburucuyá",
+      "logo": "/muestra/confecciones-mburucuya-logo.svg",
+      "frase": "Ropa de trabajo, uniformes y remeras estampadas, hechas en Itauguá.",
+      "rubro": "ropa",
+      "portada": "/muestra/confecciones-mburucuya-portada.svg",
+      "productos": ["Uniformes escolares", "Ropa de trabajo", "Remeras estampadas", "Delantales", "Arreglos de ropa"],
+      "descripcion": "Taller de confección familiar con local a la calle. Cosemos uniformes para colegios y empresas, ropa de trabajo y remeras con tu logo, y hacemos arreglos en el día. Mandamos por encomienda a todo el país. Ficha de muestra: este taller no existe.",
+      "fotos": [
+        { "url": "/muestra/confecciones-mburucuya-1.svg", "pie": "Uniformes listos para un colegio de Itauguá." },
+        { "url": "/muestra/confecciones-mburucuya-2.svg", "pie": "El taller, donde cosemos cada pedido." }
+      ],
+      "precios": [
+        { "que": "Remera estampada con logo", "desde": 45000 },
+        { "que": "Uniforme escolar completo", "desde": 180000 },
+        { "que": "Arreglo de ruedo", "desde": 15000 }
+      ],
+      "masPedido": ["Uniformes escolares", "Remeras estampadas"],
+      "vendeA": ["consumidor", "empresas"],
+      "factura": false,
+      "capacidad": "2-5",
+      "whatsapp": { "whatsapp": "595981000004", "llamar": "+595981000004", "mostrar": "0981 000 004" },
+      "atencion": ["local", "envios"],
+      "ciudad": "Itauguá",
+      "barrio": "San Miguel",
+      "cobertura": { "tipo": "pais" },
+      "envio": ["encomienda", "retiro"],
+      "horarios": {
+        "lu": [{ "abre": "08:00", "cierra": "12:00" }, { "abre": "14:00", "cierra": "18:30" }],
+        "ma": [{ "abre": "08:00", "cierra": "12:00" }, { "abre": "14:00", "cierra": "18:30" }],
+        "mi": [{ "abre": "08:00", "cierra": "12:00" }, { "abre": "14:00", "cierra": "18:30" }],
+        "ju": [{ "abre": "08:00", "cierra": "12:00" }, { "abre": "14:00", "cierra": "18:30" }],
+        "vi": [{ "abre": "08:00", "cierra": "12:00" }, { "abre": "14:00", "cierra": "18:30" }],
+        "sa": [{ "abre": "08:00", "cierra": "12:00" }]
+      },
+      "pagos": ["efectivo", "transferencia", "billetera"],
+      "comoPedir": [
+        "Escribinos por WhatsApp con las prendas, talles y cantidad.",
+        "Te pasamos el precio y, si hace falta, una muestra.",
+        "Retirás en el local o te lo mandamos por encomienda."
+      ],
+      "entrega": "Arreglos en el día. Pedidos grandes, de 10 a 15 días.",
+      "desde": 2017,
+      "detras": { "nombre": "Ña Chela y sus hijas" },
+      "preguntas": [
+        { "p": "¿Hacen talles grandes?", "r": "Sí, cosemos a medida en todos los talles." },
+        { "p": "¿Cuánto tarda la encomienda?", "r": "De 1 a 3 días hábiles, según la ciudad." }
+      ],
+      "direccion": {
+        "texto": "Calle de ejemplo 89, Itauguá",
+        "referencia": "Frente a la cancha del barrio."
+      },
+      "redes": [
+        { "clave": "instagram", "nombre": "Instagram", "url": "https://example.com/muestra/mburucuya/instagram" }
+      ]
+    }
+  }
+]

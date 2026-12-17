@@ -1,7 +1,7 @@
 /** Acceso a la colección desde las páginas, ordenado y tipado. */
 import { getCollection } from 'astro:content'
 import { RUBROS } from '../data/rubros'
-import type { Socio } from './socio'
+import type { Socio } from './ficha/vista'
 
 export async function todosLosSocios(): Promise<Socio[]> {
   const entradas = await getCollection('socios')

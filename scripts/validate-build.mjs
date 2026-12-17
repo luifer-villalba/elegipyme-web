@@ -5,15 +5,22 @@
 // - Links internos: todo href/src que empieza con / existe en dist/ o en _redirects.
 // - Fichas sin campos vacíos visibles: nada de "—", "Sin datos", "undefined",
 //   elementos vacíos ni links a medio armar.
+// - Ninguna sección section[aria-labelledby] con el título y nada más
+//   (scripts/secciones-vacias.mjs).
 // - Slugs únicos y ninguno reservado.
 // - Un solo canonical por página, JSON-LD válido y LocalBusiness completo en
 //   cada ficha, og:image que existe.
 // - /build-info.json con commit y fecha.
+// - Fichas de muestra (data-muestra): con noindex, fuera del sitemap y de
+//   slugs.json, y ninguna en un build de producción (build-info.json).
+// - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
+//   aparece en el HTML, JSON, XML, vCard ni texto de dist/.
 //
 // Uso: node scripts/validate-build.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { seccionesVacias } from './secciones-vacias.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 if (!existsSync(dist)) {
@@ -24,16 +31,28 @@ if (!existsSync(dist)) {
 const errores = []
 const error = (msg) => errores.push(msg)
 
-function html(dir) {
+function archivos(dir, extensiones) {
   return readdirSync(dir).flatMap((nombre) => {
     const ruta = join(dir, nombre)
-    if (statSync(ruta).isDirectory()) return html(ruta)
-    return nombre.endsWith('.html') ? [ruta] : []
+    if (statSync(ruta).isDirectory()) return archivos(ruta, extensiones)
+    return extensiones.some((ext) => nombre.endsWith(ext)) ? [ruta] : []
   })
 }
+const html = (dir) => archivos(dir, ['.html'])
 
 const paginas = html(dist)
 const rel = (ruta) => `/${relative(dist, ruta).split('\\').join('/')}`
+
+// ---------- build-info ----------
+let info = {}
+try {
+  info = JSON.parse(readFileSync(join(dist, 'build-info.json'), 'utf8'))
+  if (!info.commit || !info.fecha) error('build-info.json sin commit o fecha')
+  if (typeof info.produccion !== 'boolean') error('build-info.json sin produccion')
+  if (typeof info.muestras !== 'number') error('build-info.json sin muestras')
+} catch (e) {
+  error(`build-info.json: ${e.message}`)
+}
 
 // ---------- Slugs ----------
 const socios = JSON.parse(readFileSync(join(dist, 'slugs.json'), 'utf8'))
@@ -104,11 +123,25 @@ function jsonLd(t, ruta) {
   })
 }
 
+const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : ''
 let fichas = 0
+let muestras = 0
 for (const archivo of paginas) {
   const ruta = rel(archivo)
   const t = readFileSync(archivo, 'utf8')
   const visible = sinScripts(t)
+  const slug = ruta.match(/^\/([^/]+)\/index\.html$/)?.[1]
+  // En todas las páginas, no solo en las fichas.
+  for (const id of seccionesVacias(visible)) error(`${ruta}: la sección "${id}" tiene el título y nada más`)
+
+  // Fichas de muestra: pymes inventadas que nunca se publican ni se indexan.
+  const muestra = /<[^>]+\sdata-muestra(?=[\s=>])/.test(visible)
+  if (muestra) {
+    if (info.produccion) error(`${ruta}: ficha de muestra en un build de producción`)
+    if (!t.includes('<meta name="robots" content="noindex"')) error(`${ruta}: ficha de muestra sin noindex`)
+    if (slug && slugs.includes(slug)) error(`${ruta}: ficha de muestra en slugs.json`)
+    if (slug && new RegExp(`/${slug}</loc>`).test(sitemap)) error(`${ruta}: ficha de muestra en el sitemap`)
+  }
 
   // Links internos (href y src), sin los externos ni los protocolos.
   for (const m of t.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
@@ -126,9 +159,9 @@ for (const archivo of paginas) {
     if (!existe(camino)) error(`${ruta}: og:image no existe → ${camino}`)
   }
 
-  const slug = ruta.match(/^\/([^/]+)\/index\.html$/)?.[1]
-  if (slug && slugs.includes(slug)) {
-    fichas++
+  if (slug && (slugs.includes(slug) || muestra)) {
+    if (muestra) muestras++
+    else fichas++
     for (const [re, que] of visibleVacio) {
       const m = visible.match(re)
       if (m) error(`${ruta}: ${que} → ${m[0].slice(0, 80)}`)
@@ -146,13 +179,31 @@ for (const archivo of paginas) {
 }
 
 if (fichas !== slugs.length) error(`Hay ${slugs.length} socios y ${fichas} fichas`)
+// En producción no se mira solo el marcador data-muestra: nada llamado `muestra`
+// ni `muestra-…` en la raíz de dist/ (páginas muestra-* ni las imágenes de
+// public/muestra/). Un socio real "Muestrario X" (muestrario-x) no frena el build.
+if (info.produccion) {
+  if (info.muestras !== 0) error(`build-info.json: build de producción con ${info.muestras} fichas de muestra`)
+  for (const nombre of readdirSync(dist)) {
+    if (nombre === 'muestra' || nombre.startsWith('muestra-'))
+      error(`/${nombre}: contenido de muestra en un build de producción`)
+  }
+}
+if (typeof info.muestras === 'number' && muestras !== info.muestras) {
+  error(`build-info.json dice ${info.muestras} fichas de muestra y hay ${muestras}`)
+}
 
-// ---------- build-info ----------
-try {
-  const info = JSON.parse(readFileSync(join(dist, 'build-info.json'), 'utf8'))
-  if (!info.commit || !info.fecha) error('build-info.json sin commit o fecha')
-} catch (e) {
-  error(`build-info.json: ${e.message}`)
+// ---------- datos privados ----------
+const camposPrivados = JSON.parse(
+  readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')
+)
+for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt'])) {
+  const t = readFileSync(ruta, 'utf8')
+  for (const clave of camposPrivados) {
+    if (t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
+      error(`${rel(ruta)}: aparece el dato privado "${clave}"`)
+    }
+  }
 }
 
 if (errores.length > 0) {
@@ -160,4 +211,6 @@ if (errores.length > 0) {
   if (errores.length > 100) console.error(`… y ${errores.length - 100} más.`)
   process.exit(1)
 }
-console.log(`validate:build OK: ${paginas.length} páginas, ${fichas} fichas, ${redirects.length} redirecciones.`)
+console.log(
+  `validate:build OK: ${paginas.length} páginas, ${fichas} fichas, ${muestras} de muestra, ${redirects.length} redirecciones.`
+)

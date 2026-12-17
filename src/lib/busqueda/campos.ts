@@ -5,7 +5,6 @@ export interface DocBusqueda {
   servicios: string
   especialidad: string
   descripcion: string
-  descripcionLarga: string
   rubro: string
   rubroSlug: string
   ciudad: string
@@ -13,6 +12,8 @@ export interface DocBusqueda {
   logo: string
   iniciales: string
   avatar: string
+  /** Socia de Asomipymes (marca pública de la ficha): la tarjeta lleva el sello. */
+  socia: boolean
 }
 
 /** Campos indexados y su peso. */
@@ -21,7 +22,6 @@ export const PESOS = {
   servicios: 8,
   especialidad: 4,
   descripcion: 1,
-  descripcionLarga: 1,
   rubro: 1
 } as const
 

@@ -1,10 +1,16 @@
 ---
+import { textoTarjeta } from '../islands/tarjeta-html'
 import { rubroYCiudad, rutaFicha } from '../lib/presentacion'
-import type { Socio } from '../lib/socio'
+import type { Socio } from '../lib/ficha/vista'
 import Avatar from './Avatar.astro'
 import BotonWhatsApp from './BotonWhatsApp.astro'
+import Sello from './Sello.astro'
 
-/** Tarjeta de socio para listados. Lo que no existe no se muestra. */
+/**
+ * Tarjeta de socio para listados: logo (o iniciales), nombre, frase (o
+ * descripción), rubro y ciudad y el sello si es socia. Lo que no existe no se
+ * muestra. src/islands/tarjeta-html.ts arma la misma en el navegador.
+ */
 interface Props {
   socio: Socio
   origen: string
@@ -12,6 +18,8 @@ interface Props {
 }
 const { socio, origen, titulo = 'h3' } = Astro.props
 const Titulo = titulo
+const texto = textoTarjeta(socio)
+const meta = rubroYCiudad(socio)
 ---
 
 <article class="tarjeta flex h-full flex-col gap-3 p-4" data-tarjeta-socio>
@@ -21,10 +29,17 @@ const Titulo = titulo
       <Titulo class="text-lg leading-tight font-extrabold break-words">
         <a href={rutaFicha(socio.slug)} class="hover:underline">{socio.nombre}</a>
       </Titulo>
-      <p class="mt-1 text-sm text-meta">{rubroYCiudad(socio)}</p>
+      {texto && <p class="recorte-2 mt-1 text-sm text-secundario">{texto}</p>}
     </div>
   </div>
-  {socio.descripcion && <p class="recorte-2 text-sm text-secundario">{socio.descripcion}</p>}
+  {
+    (meta || socio.socia) && (
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {meta && <p class="text-sm text-meta">{meta}</p>}
+        {socio.socia && <Sello />}
+      </div>
+    )
+  }
   <div class="mt-auto flex flex-wrap gap-2 pt-1">
     {socio.telefono?.whatsapp && <BotonWhatsApp numero={socio.telefono.whatsapp} slug={socio.slug} origen={origen} clase="flex-1" />}
     <a href={rutaFicha(socio.slug)} class="boton boton-secundario flex-1">Ver ficha</a>

@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargá tu pyme | Elegí Pyme (maqueta)</title>
+<meta name="claude:search" content="Maqueta del formulario paso a paso para que una pyme cargue su ficha: vista previa en vivo, taller de logo con recorte, fotos, horarios y WhatsApp, con borrador guardado. Pensado para gente mayor, letra grande y ejemplos.">
+<link rel="stylesheet" href="maqueta.css">
+<style>
+[hidden] { display: none !important; }
+body { padding-bottom: 6rem; }
+
+/* Estructura: formulario + vista previa */
+.pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.form-col { width: 100%; max-width: 40rem; margin: 0 auto; }
+@media (min-width: 960px) {
+  .pagina { grid-template-columns: minmax(0, 40rem) 23rem; justify-content: center; }
+  .form-col { margin: 0; }
+  .vista { display: block; position: sticky; top: 3.5rem; align-self: start; max-height: calc(100vh - 4.5rem); overflow: auto; }
+  .btn-vista, .vista .cerrar-vista { display: none !important; }
+}
+@media (max-width: 959px) {
+  .vista { display: none; }
+  .vista.abierta { display: block; position: fixed; inset: 0; z-index: 60; background: var(--papel); overflow: auto; padding: 1rem; }
+}
+.pagina.sin-vista { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+.pagina.sin-vista .vista { display: none !important; }
+
+/* Tipografía y campos grandes (gente mayor) */
+h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 1rem; font-weight: 800; }
+h2 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .5rem; font-weight: 800; }
+h2:focus { outline: none; }
+h3 { font-size: 1.25rem; margin: 0 0 .5rem; font-weight: 800; }
+.lead { font-size: 1.25rem; color: var(--secundario); margin: 0 0 1.5rem; }
+.f { margin: 0 0 2rem; padding: 0; border: 0; min-width: 0; }
+.f label, .f legend { display: block; font-size: 1.125rem; font-weight: 800; margin-bottom: .5rem; padding: 0; }
+.f .campo, .f textarea { min-height: var(--control-grande); font-size: 1.125rem; padding: .75rem 1rem; }
+.f textarea { min-height: 9rem; resize: vertical; line-height: 1.5; }
+.ej { font-size: 1rem; color: var(--meta); margin: .5rem 0 0; }
+.err { margin: .5rem 0 0; font-size: 1rem; font-weight: 700; color: var(--accion-hover); display: flex; gap: .5rem; align-items: flex-start; }
+.err:empty { display: none; }
+.ok-msg { margin: .5rem 0 0; font-size: 1rem; font-weight: 700; color: var(--whatsapp); display: flex; gap: .5rem; align-items: flex-start; }
+.ok-msg:empty { display: none; }
+.ico { flex: none; width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-top: .15rem; }
+.invalido .campo, .invalido textarea { border-color: var(--accion); border-width: 3px; }
+.campo:focus-visible, textarea:focus-visible { outline: 3px solid var(--accion); outline-offset: 2px; }
+
+/* Casillas y botones de elección grandes */
+.opciones { display: grid; gap: .75rem; }
+.opcion { display: flex; align-items: center; gap: .875rem; min-height: var(--control-grande); padding: .5rem 1rem; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); font-size: 1.125rem; font-weight: 600; cursor: pointer; margin: 0 !important; }
+.opcion input { width: 1.625rem; height: 1.625rem; flex: none; accent-color: var(--texto); margin: 0; }
+.opcion:has(input:checked) { border-color: var(--texto); background: var(--beige); box-shadow: inset 0 0 0 1px var(--texto); }
+.opcion:has(input:focus-visible), .tile:has(input:focus-visible) { outline: 3px solid var(--accion); outline-offset: 2px; }
+.rubros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+@media (min-width: 560px) { .rubros { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; text-align: center; min-height: 7rem; padding: .75rem .5rem; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); font-size: 1rem; font-weight: 700; cursor: pointer; margin: 0 !important; }
+.tile input { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: pointer; }
+.tile svg { width: 2.25rem; height: 2.25rem; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tile:has(input:checked) { background: var(--texto); color: var(--superficie); border-color: var(--texto); }
+
+/* Etiquetas (productos) */
+.lista-tags { list-style: none; margin: 0 0 .75rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.lista-tags .chip { gap: .25rem; padding-right: .25rem; font-size: 1rem; }
+.chip .x { width: 2.25rem; height: 2.25rem; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; border-radius: 9999px; color: var(--texto); }
+.chip .x:hover { background: var(--gris); }
+.chip .x svg { width: 1.125rem; height: 1.125rem; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.fila-agregar { display: flex; gap: .5rem; flex-wrap: wrap; }
+.fila-agregar .campo { flex: 1 1 12rem; width: auto; }
+.sugs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.chip.sug { cursor: pointer; font-size: 1rem; background: var(--superficie); border-style: dashed; }
+.chip.sug:hover { background: var(--beige); }
+.preguntas { margin: 0 0 .75rem; padding-left: 1.25rem; font-size: 1rem; color: var(--secundario); }
+.preguntas li { margin-bottom: .25rem; }
+
+/* Botonera de pasos */
+.botonera { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 2.5rem; }
+.botonera .boton { flex: 1 1 14rem; text-align: center; }
+.boton-grande { text-align: center; line-height: 1.2; padding-top: .5rem; padding-bottom: .5rem; }
+.boton .ico { margin-top: 0; }
+.aviso-paso { margin: 1.5rem 0 0; padding: 1rem; border: 2px solid var(--accion); border-radius: var(--r-md); background: var(--superficie); font-size: 1.0625rem; font-weight: 700; display: flex; gap: .5rem; }
+.aviso-paso:empty { display: none; }
+
+/* Progreso */
+.progreso { margin-bottom: 2rem; }
+.progreso-fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; align-items: baseline; }
+.progreso-txt { font-size: 1.125rem; font-weight: 800; margin: 0; }
+.guardado { font-size: .9375rem; color: var(--meta); margin: 0; }
+.barra { height: .75rem; background: var(--gris); border-radius: var(--r-sm); margin-top: .5rem; overflow: hidden; }
+.barra > div { height: 100%; background: var(--texto); transition: width .25s; }
+
+/* Aviso de borrador */
+.aviso-borrador { max-width: 72rem; margin: 1rem auto 0; padding: 1.25rem; background: var(--beige); border: 1px solid var(--borde); border-radius: var(--r-lg); }
+.aviso-borrador p { margin: 0 0 .75rem; font-size: 1.125rem; font-weight: 700; }
+.aviso-borrador .fila { display: flex; gap: .75rem; flex-wrap: wrap; }
+.aviso-borrador-ext { padding: 0 1rem; }
+
+/* Pantalla 0 */
+.tener-a-mano { margin: 0 0 2rem; padding: 0; list-style: none; display: grid; gap: .75rem; }
+.tener-a-mano li { display: flex; gap: .75rem; font-size: 1.125rem; align-items: flex-start; }
+.tener-a-mano .ico { margin-top: .2rem; color: var(--whatsapp); }
+.nota-fina { font-size: 1rem; color: var(--secundario); margin-top: 1.5rem; }
+
+/* Ficha (vista previa) */
+.vista h2.vista-t { font-size: 1.125rem; margin-bottom: .75rem; }
+.ficha { padding: 1rem; overflow: hidden; }
+.fl-cab { display: flex; gap: .875rem; align-items: center; }
+.fl-logo { width: 4.5rem; height: 4.5rem; flex: none; border-radius: var(--r-md); border: 1px solid var(--borde); object-fit: cover; background: var(--superficie); }
+.fl-logo.vacio { display: flex; align-items: center; justify-content: center; text-align: center; font-size: .75rem; font-weight: 700; color: var(--meta); border: 2px dashed var(--borde-control); background: var(--gris); padding: .25rem; }
+.fl-nombre { font-size: 1.25rem; font-weight: 800; margin: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.fl-frase { margin: .25rem 0 0; font-size: .9375rem; color: var(--secundario); overflow-wrap: anywhere; }
+.ph { color: var(--meta); font-weight: 600; }
+.fl-fila { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .75rem; }
+.fl-chip { display: inline-flex; align-items: center; min-height: 1.75rem; padding: 0 .625rem; border: 1px solid var(--borde-control); border-radius: 9999px; font-size: .8125rem; font-weight: 600; background: var(--superficie); }
+.fl-chip.rubro { background: var(--texto); color: var(--superficie); border-color: var(--texto); }
+.fl-linea { margin: .625rem 0 0; font-size: .875rem; color: var(--secundario); }
+.fl-wa { margin-top: 1rem; width: 100%; min-height: var(--control-grande); font-size: 1rem; cursor: default; }
+.fl-bloque { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
+.fl-bloque h4 { margin: 0 0 .5rem; font-size: .875rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--meta); }
+.fl-bloque p { margin: 0; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.fl-fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.fl-fotos figure { margin: 0; }
+.fl-fotos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--borde); }
+.fl-fotos figcaption { font-size: .8125rem; color: var(--secundario); margin-top: .25rem; }
+
+/* Indicador de ficha completa */
+.completo { margin-top: 1rem; padding: 1rem; }
+.completo h3 { font-size: 1.125rem; }
+.completo ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .125rem; }
+.completo li { display: flex; align-items: center; gap: .625rem; font-size: 1rem; min-height: 2rem; color: var(--secundario); }
+.completo li.ok { color: var(--texto); font-weight: 700; }
+.completo li.ok .ico { color: var(--whatsapp); }
+.completo li .ico { margin-top: 0; }
+.completo li .nombre-b { flex: 1; }
+.completo .enlace { min-height: var(--control); padding: 0 .75rem; border: 0; background: transparent; font: 700 1rem "Manrope", sans-serif; text-decoration: underline; cursor: pointer; color: var(--texto); }
+.sugerencia { margin: 1rem 0 0; padding: .75rem; background: var(--beige); border-radius: var(--r-md); font-size: 1rem; }
+.sugerencia + .sugerencia { margin-top: .5rem; }
+.completo .nota-fina { margin: .75rem 0 0; font-size: .875rem; }
+
+/* Taller de logo */
+.zona-logo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; text-align: center; min-height: 11rem; padding: 1.5rem 1rem; border: 3px dashed var(--borde-control); border-radius: var(--r-lg); background: var(--superficie); cursor: pointer; font-size: 1.375rem; font-weight: 800; }
+.zona-logo:hover { background: var(--beige); }
+.zona-logo:has(input:focus-visible) { outline: 3px solid var(--accion); outline-offset: 2px; }
+.zona-logo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.zona-logo svg { width: 2.5rem; height: 2.5rem; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.zona-logo small { font-size: 1rem; font-weight: 600; color: var(--secundario); }
+.invalido .zona-logo { border-color: var(--accion); }
+.no-vale { font-size: 1rem; color: var(--secundario); margin: .75rem 0 0; }
+.taller { margin-top: 1.5rem; padding: 1.25rem; }
+.taller-fila { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.cv-caja { width: 100%; max-width: 20rem; aspect-ratio: 1; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--gris); overflow: hidden; touch-action: none; }
+.cv-caja canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.controles { display: grid; gap: .75rem; flex: 1 1 12rem; }
+.controles .fila-c { display: flex; gap: .5rem; }
+.controles .boton { flex: 1; }
+.cruceta { display: grid; grid-template-columns: repeat(3, 3.5rem); grid-template-rows: repeat(3, 3.5rem); gap: .375rem; justify-content: start; }
+.cruceta .boton { padding: 0; min-height: var(--control-grande); }
+.cruceta .arr { grid-column: 2; grid-row: 1; }
+.cruceta .izq { grid-column: 1; grid-row: 2; }
+.cruceta .der { grid-column: 3; grid-row: 2; }
+.cruceta .abj { grid-column: 2; grid-row: 3; }
+.cruceta svg, .controles .boton svg { width: 1.5rem; height: 1.5rem; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.nitidez { margin-top: 1rem; padding: 1rem; border-radius: var(--r-md); border: 2px solid var(--borde-control); background: var(--superficie); font-size: 1.0625rem; font-weight: 600; display: flex; gap: .5rem; }
+.nitidez:empty { display: none; }
+.nitidez.aviso { background: var(--resaltado); border-color: var(--texto); }
+.nitidez.bien { border-color: var(--whatsapp); color: var(--whatsapp); }
+.tamanos { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-end; margin-top: 1.25rem; }
+.tam { display: grid; gap: .375rem; justify-items: start; font-size: .875rem; color: var(--secundario); font-weight: 600; }
+.tam img.l { border: 1px solid var(--borde); border-radius: var(--r-md); background: var(--superficie); object-fit: cover; }
+.cartel { display: flex; gap: .75rem; align-items: center; padding: .75rem; border: 1px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); }
+.cartel .qr { width: 5.5rem; height: 5.5rem; }
+.cartel .txt { font-size: .8125rem; font-weight: 700; color: var(--texto); max-width: 6rem; line-height: 1.3; }
+
+/* Guía sin logo (acordeón) */
+.guia { margin-top: 1.5rem; display: grid; gap: .5rem; }
+details.cam { border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); }
+details.cam > summary { min-height: var(--control-grande); display: flex; align-items: center; padding: .5rem 1rem; font-size: 1.125rem; font-weight: 800; cursor: pointer; list-style: none; gap: .5rem; }
+details.cam > summary::-webkit-details-marker { display: none; }
+details.cam > summary::after { content: ""; margin-left: auto; width: .625rem; height: .625rem; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: rotate(45deg); }
+details.cam[open] > summary::after { transform: rotate(-135deg); }
+details.cam > .cuerpo { padding: 0 1rem 1rem; font-size: 1.0625rem; }
+details.cam ol { margin: 0; padding-left: 1.5rem; display: grid; gap: .5rem; }
+details.cam textarea { width: 100%; min-height: 9rem; font: 400 1rem/1.5 "Manrope", sans-serif; padding: .75rem; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--papel); color: var(--texto); resize: vertical; margin-bottom: .75rem; }
+
+/* Fotos de trabajos */
+.fotos { display: grid; gap: 1rem; margin-top: 1rem; }
+.foto-item { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; padding: 1rem; align-items: start; }
+.foto-item img { width: 7rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--borde); }
+.foto-item .acc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.foto-item .acc .boton { min-height: var(--control); padding: 0 .75rem; font-size: .9375rem; }
+.foto-item .acc svg { width: 1.125rem; height: 1.125rem; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.foto-item .campo { min-height: var(--control); font-size: 1rem; padding: .5rem .75rem; }
+@media (max-width: 480px) { .foto-item { grid-template-columns: minmax(0, 1fr); } .foto-item img { width: 100%; } }
+
+/* Datos privados (paso 6) */
+.privado { background: var(--beige); border: 1px solid var(--borde); border-radius: var(--r-lg); padding: 1.5rem 1.25rem; margin-bottom: 1.5rem; }
+.privado > h3 { font-size: 1.375rem; line-height: 1.3; margin-bottom: 1.5rem; }
+.privado .f:last-child { margin-bottom: 0; }
+.privado .campo { background: var(--superficie); }
+.nota-socia { margin-top: .75rem; padding: .75rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--r-md); font-size: 1rem; }
+.nota-socia:empty { display: none; }
+
+/* Revisión final */
+.tabs { display: flex; gap: .5rem; margin: 1rem 0; }
+.tabs button { flex: 1; min-height: var(--control-grande); font: 800 1.0625rem "Manrope", sans-serif; border: 2px solid var(--borde-control); border-radius: var(--r-md); background: var(--superficie); cursor: pointer; color: var(--texto); }
+.tabs button[aria-selected="true"] { background: var(--texto); color: var(--superficie); border-color: var(--texto); }
+.marco { margin: 0 auto; background: var(--gris); border-radius: var(--r-lg); padding: 1rem; }
+.marco.celu .ficha { max-width: 22rem; margin: 0 auto; }
+.marco.pc .ficha { max-width: none; padding: 1.5rem; }
+.marco.pc .fl-logo { width: 6rem; height: 6rem; }
+.marco.pc .fl-nombre { font-size: 1.75rem; }
+.marco.pc .fl-frase { font-size: 1.125rem; }
+.marco.pc .fl-fotos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.marco.pc .fl-wa { width: auto; padding: 0 2rem; }
+
+/* Final */
+.link-ficha { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: 1rem; border: 2px solid var(--texto); border-radius: var(--r-md); background: var(--superficie); font-size: 1.25rem; font-weight: 800; overflow-wrap: anywhere; }
+.pasos-despues { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; counter-reset: p; }
+.pasos-despues li { counter-increment: p; display: flex; gap: 1rem; align-items: flex-start; font-size: 1.125rem; }
+.pasos-despues li::before { content: counter(p); flex: none; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: var(--texto); color: var(--superficie); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+/* Botones flotantes */
+.flotantes { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; justify-content: space-between; align-items: flex-end; gap: .75rem; padding: .75rem; pointer-events: none; }
+.flotantes > * { pointer-events: auto; }
+.flotantes .boton { box-shadow: 0 2px 6px var(--borde-control); }
+.flotantes .wa-ayuda { min-height: var(--control-grande); max-width: 17rem; font-size: 1rem; text-align: center; line-height: 1.2; margin-left: auto; }
+.flotantes .btn-vista { min-height: var(--control-grande); font-size: 1.0625rem; background: var(--texto); color: var(--superficie); }
+.vista .cerrar-vista { width: 100%; margin-bottom: 1rem; min-height: var(--control-grande); }
+.contador-ayuda { font-size: 1rem; font-weight: 700; margin: .5rem 0 0; color: var(--secundario); }
+.pregunta-mayus { margin-top: .75rem; padding: 1rem; border: 2px solid var(--texto); border-radius: var(--r-md); background: var(--superficie); font-size: 1.125rem; }
+.pregunta-mayus:empty { display: none; }
+.pregunta-mayus p { margin: 0 0 .75rem; font-weight: 700; }
+.pregunta-mayus .fila { display: flex; gap: .5rem; flex-wrap: wrap; }
+.pregunta-mayus .boton { flex: 1 1 10rem; }
+.copiado { font-size: 1rem; font-weight: 700; color: var(--whatsapp); margin: .5rem 0 0; }
+</style>
+</head>
+<body>
+
+<nav class="nav-maqueta" aria-label="Pantallas de la maqueta">
+  <span class="marca-maqueta">Maqueta Elegí Pyme</span>
+  <a href="index.html">Inicio</a>
+  <a href="ficha.html">La ficha</a>
+  <a href="cargar.html" aria-current="page">Cargar mi pyme</a>
+  <a href="admin.html">Panel del dueño</a>
+</nav>
+
+<div class="aviso-borrador-ext"><div class="aviso-borrador" id="aviso-borrador" role="region" aria-label="Borrador guardado" hidden>
+  <p id="aviso-borrador-txt"></p>
+  <div class="fila">
+    <button type="button" class="boton boton-principal boton-grande" id="b-seguir">Seguir donde quedé</button>
+    <button type="button" class="boton boton-secundario boton-grande" id="b-nuevo">Empezar de nuevo</button>
+  </div>
+</div></div>
+
+<div class="pagina sin-vista" id="pagina">
+<main class="form-col" id="form-col">
+
+  <div class="progreso" id="progreso" hidden>
+    <div class="progreso-fila">
+      <p class="progreso-txt" id="progreso-txt"></p>
+      <p class="guardado" id="guardado" role="status" aria-live="polite"></p>
+    </div>
+    <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="6" id="barra-ar" aria-label="Avance del formulario"><div id="barra"></div></div>
+  </div>
+
+  <!-- PANTALLA 0 -->
+  <section data-paso="0">
+    <h1 tabindex="-1">Cargá tu pyme en 10 minutos. Es gratis.</h1>
+    <p class="lead">Armás la ficha de tu negocio paso a paso, con ejemplos. Nosotros la revisamos antes de publicarla.</p>
+    <h2 style="font-size:1.375rem">Tené a mano:</h2>
+    <ul class="tener-a-mano">
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><strong>El logo de tu negocio.</strong> Si no tenés, te ayudamos a conseguirlo hoy mismo.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><strong>Tu número de WhatsApp de ventas.</strong> Es donde te van a escribir los clientes.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><strong>Tu cédula o RUC.</strong> Es solo para confirmar que el negocio es tuyo. No se publica.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><strong>Dos o más fotos de tus trabajos</strong>, si tenés. No son obligatorias.</span></li>
+      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><strong>Tus horarios de atención.</strong></span></li>
+    </ul>
+    <button type="button" class="boton boton-principal boton-grande" data-ir="1" style="width:100%">Empezar</button>
+    <p class="nota-fina">Lo que escribas se guarda solo en este navegador. Podés cerrar y seguir después. Las fichas completas salen antes en el buscador.</p>
+  </section>
+
+  <!-- PASO 1 -->
+  <section data-paso="1" hidden>
+    <h2 tabindex="-1">Tu negocio</h2>
+    <p class="lead">Lo primero que va a ver la gente.</p>
+
+    <div class="f" id="f-nombre">
+      <label for="i-nombre">Nombre de tu negocio</label>
+      <input class="campo" id="i-nombre" data-k="nombre" type="text" autocomplete="organization" maxlength="60">
+      <p class="ej">Ejemplo: Panadería Don Luis</p>
+      <div class="pregunta-mayus" id="mayus" role="group" aria-live="polite"></div>
+      <p class="err"></p>
+    </div>
+
+    <fieldset class="f" id="f-rubro">
+      <legend>¿A qué se dedica? Tocá una opción.</legend>
+      <div class="rubros" id="rubros"></div>
+      <p class="ej">Elegí el que más se parezca. Más adelante podés sumar otros.</p>
+      <p class="err"></p>
+    </fieldset>
+
+    <div class="f" id="f-frase">
+      <label for="i-frase">Contá en una frase qué hacés y para quién</label>
+      <input class="campo" id="i-frase" data-k="frase" type="text" maxlength="90">
+      <p class="ej">Ejemplo: Pan y facturas caseras para tu familia, en Luque.</p>
+      <p class="contador-ayuda" id="cuenta-frase" aria-live="polite"></p>
+      <p class="err"></p>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="0">Volver al inicio</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con lo que ofrecés</button>
+    </div>
+  </section>
+
+  <!-- PASO 2 -->
+  <section data-paso="2" hidden>
+    <h2 tabindex="-1">Qué ofrecés</h2>
+    <p class="lead">Así te encuentran cuando buscan lo que vendés.</p>
+
+    <div class="f" id="f-productos">
+      <label for="i-productos">Tus productos o servicios (de 3 a 12)</label>
+      <div class="tags" data-tags="productos" data-max="12"></div>
+      <p class="ej">Ejemplo: pan casero, facturas, tortas de cumpleaños. Escribí uno y tocá "Agregar".</p>
+      <p class="err"></p>
+    </div>
+
+    <div class="f" id="f-descripcion">
+      <label for="i-descripcion">Contanos de tu negocio</label>
+      <ol class="preguntas"><li>¿Qué hacés?</li><li>¿Para quién?</li><li>¿Qué te diferencia de otros?</li></ol>
+      <textarea class="campo" id="i-descripcion" data-k="descripcion" maxlength="600"></textarea>
+      <p class="ej">Ejemplo: Hacemos pan casero todos los días desde las 5 de la mañana. Vendemos a familias y a comercios del barrio. Usamos masa madre y no usamos conservantes.</p>
+      <p class="contador-ayuda" id="cuenta-desc" aria-live="polite"></p>
+      <p class="err"></p>
+    </div>
+
+    <fieldset class="f" id="f-vendeA">
+      <legend>Le vendo a (marcá todas las que apliquen)</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="checkbox" data-g="vendeA" value="Consumidor final"> Consumidor final</label>
+        <label class="opcion"><input type="checkbox" data-g="vendeA" value="Empresas"> Empresas</label>
+        <label class="opcion"><input type="checkbox" data-g="vendeA" value="Mayoristas"> Mayoristas</label>
+        <label class="opcion"><input type="checkbox" data-g="vendeA" value="Revendedores"> Revendedores</label>
+        <label class="opcion"><input type="checkbox" data-g="vendeA" value="El Estado"> El Estado</label>
+      </div>
+      <p class="ej">Si marcás "Empresas", otras pymes te van a poder encontrar para comprarte.</p>
+      <p class="err"></p>
+    </fieldset>
+
+    <div class="f" id="f-busco">
+      <label for="i-busco">Lo que busco comprar (opcional, hasta 5)</label>
+      <div class="tags" data-tags="busco" data-max="5"></div>
+      <p class="ej">Ejemplo: harina por bolsa, cajas para tortas, un freezer usado. Otras pymes que lo vendan te van a poder escribir.</p>
+      <p class="err"></p>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="1">Volver a tu negocio</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con el logo y las fotos</button>
+    </div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section data-paso="3" hidden>
+    <h2 tabindex="-1">Logo y fotos</h2>
+    <p class="lead">El logo es obligatorio: es lo que la gente reconoce primero.</p>
+
+    <div class="f" id="f-logo">
+      <label for="i-logo">Tu logo</label>
+      <label class="zona-logo" for="i-logo" style="font-size:1.375rem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+        <span id="zona-txt">Tocá acá para elegir tu logo</span>
+        <small>Foto o imagen en JPG, PNG o WebP. Cuadrado y de al menos 400 px.</small>
+        <input type="file" id="i-logo" accept="image/png,image/jpeg,image/webp,image/heic,.heic" data-foco>
+      </label>
+      <p class="no-vale">No sirve como logo: fotos de personas, fotos de productos ni capturas de pantalla.</p>
+      <p class="err"></p>
+
+      <div class="tarjeta taller" id="taller" hidden>
+        <h3>Acomodá tu logo</h3>
+        <p class="ej" style="margin:0 0 1rem">Se recorta en cuadrado. Podés acercar, alejar y mover con los botones, o arrastrar con el dedo.</p>
+        <div class="taller-fila">
+          <div class="cv-caja"><canvas id="cv" width="512" height="512" aria-label="Recorte de tu logo"></canvas></div>
+          <div class="controles">
+            <div class="fila-c">
+              <button type="button" class="boton boton-secundario boton-grande" id="z-mas" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Acercar</button>
+              <button type="button" class="boton boton-secundario boton-grande" id="z-menos" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg> Alejar</button>
+            </div>
+            <div class="cruceta" role="group" aria-label="Mover el recorte">
+              <button type="button" class="boton boton-secundario arr" data-mov="0,-1" aria-label="Mover hacia arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+              <button type="button" class="boton boton-secundario izq" data-mov="-1,0" aria-label="Mover hacia la izquierda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" class="boton boton-secundario der" data-mov="1,0" aria-label="Mover hacia la derecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <button type="button" class="boton boton-secundario abj" data-mov="0,1" aria-label="Mover hacia abajo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+            </div>
+            <button type="button" class="boton boton-secundario boton-grande" id="b-blanco" aria-pressed="false">Poner fondo blanco</button>
+          </div>
+        </div>
+        <div class="nitidez" id="nitidez" role="status" aria-live="polite"></div>
+        <h3 style="margin-top:1.5rem">Así se va a ver, en tamaño real</h3>
+        <div class="tamanos" id="tamanos"></div>
+      </div>
+
+      <details class="cam" style="margin-top:1.5rem" id="guia-logo">
+        <summary>No tengo logo todavía. ¿Cómo lo consigo hoy?</summary>
+        <div class="cuerpo">
+          <div class="guia">
+            <details class="cam">
+              <summary>Camino 1: Hacerlo en Canva (gratis)</summary>
+              <div class="cuerpo"><ol>
+                <li>Entrá a canva.com y creá una cuenta gratis.</li>
+                <li>Buscá "Logo" y elegí la plantilla que más te guste.</li>
+                <li>Cambiá el texto por el nombre de tu negocio y los colores.</li>
+                <li>Tocá "Compartir", después "Descargar", elegí PNG y subí el archivo acá arriba.</li>
+              </ol></div>
+            </details>
+            <details class="cam">
+              <summary>Camino 2: Pedírselo a una IA</summary>
+              <div class="cuerpo">
+                <p style="margin-top:0">Copiá este texto y pegalo en ChatGPT, Gemini o Claude. Ya lo completamos con los datos que cargaste.</p>
+                <label for="i-prompt" class="solo-lectores">Texto para pedir tu logo a una IA</label>
+                <textarea id="i-prompt" readonly></textarea>
+                <button type="button" class="boton boton-principal boton-grande" id="b-copiar">Copiar el texto</button>
+                <p class="copiado" id="copiado" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+            <details class="cam">
+              <summary>Camino 3: Sacarle una foto a tu cartel o tarjeta</summary>
+              <div class="cuerpo"><p style="margin-top:0">Fotografiá el cartel del local o tu tarjeta personal, de frente, con buena luz y sin sombras. Subí la foto acá arriba y recortá solo el logo con los botones de acercar y mover.</p></div>
+            </details>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="f" id="f-fotos" style="margin-top:2.5rem">
+      <label for="i-fotos">Fotos de tus trabajos (opcional, de 2 a 8)</label>
+      <label class="boton boton-secundario boton-grande" for="i-fotos" style="width:100%;cursor:pointer">Elegir fotos
+        <input type="file" id="i-fotos" accept="image/*" multiple class="solo-lectores"></label>
+      <p class="ej">Ejemplo: la vitrina del local, una torta terminada, tu equipo trabajando. Escribí un pie corto debajo de cada una.</p>
+      <div class="fotos" id="fotos"></div>
+      <p class="err"></p>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="2">Volver a lo que ofrecés</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con dónde y cuándo</button>
+    </div>
+  </section>
+
+  <!-- PASO 4 -->
+  <section data-paso="4" hidden>
+    <h2 tabindex="-1">Dónde y cuándo</h2>
+    <p class="lead">Para que sepan cómo y dónde comprarte.</p>
+
+    <fieldset class="f" id="f-atiende">
+      <legend>¿Cómo atendés? (marcá todas las que apliquen)</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="checkbox" data-g="atiende" value="Local a la calle"> Local a la calle</label>
+        <label class="opcion"><input type="checkbox" data-g="atiende" value="Con cita previa"> Con cita previa</label>
+        <label class="opcion"><input type="checkbox" data-g="atiende" value="Solo envíos"> Solo envíos</label>
+        <label class="opcion"><input type="checkbox" data-g="atiende" value="A domicilio"> A domicilio</label>
+        <label class="opcion"><input type="checkbox" data-g="atiende" value="Online"> Online</label>
+      </div>
+      <p class="err"></p>
+    </fieldset>
+
+    <div class="f" id="f-ciudad">
+      <label for="i-ciudad">Ciudad</label>
+      <input class="campo" id="i-ciudad" data-k="ciudad" type="text" list="ciudades" autocomplete="off">
+      <datalist id="ciudades"></datalist>
+      <p class="ej">Ejemplo: Luque. Empezá a escribir y elegí de la lista.</p>
+      <p class="err"></p>
+    </div>
+
+    <fieldset class="f" id="f-cobertura">
+      <legend>¿Hasta dónde llegás con tus ventas?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="cobertura" data-r="cobertura" value="Mi ciudad"> Solo mi ciudad</label>
+        <label class="opcion"><input type="radio" name="cobertura" data-r="cobertura" value="Varias ciudades"> Varias ciudades cercanas</label>
+        <label class="opcion"><input type="radio" name="cobertura" data-r="cobertura" value="Todo Central"> Todo el Departamento Central</label>
+        <label class="opcion"><input type="radio" name="cobertura" data-r="cobertura" value="Todo el país por encomienda"> Todo el país por encomienda</label>
+      </div>
+      <p class="err"></p>
+    </fieldset>
+
+    <fieldset class="f" id="f-envio">
+      <legend>Envíos (opcional)</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="checkbox" data-g="envio" value="No hago envíos"> No hago envíos</label>
+        <label class="opcion"><input type="checkbox" data-g="envio" value="Delivery propio"> Delivery propio</label>
+        <label class="opcion"><input type="checkbox" data-g="envio" value="Encomienda"> Encomienda</label>
+        <label class="opcion"><input type="checkbox" data-g="envio" value="Retiro en el local"> Retiro en el local</label>
+      </div>
+    </fieldset>
+
+    <div class="f" id="f-horarios">
+      <label for="i-horarios">Tus horarios (opcional)</label>
+      <div class="sugs" style="margin:0 0 .75rem" id="plantillas-h">
+        <button type="button" class="chip sug" data-h="Lunes a viernes de 8 a 17">Lunes a viernes de 8 a 17</button>
+        <button type="button" class="chip sug" data-h="Lunes a sábado de 8 a 18">Lunes a sábado de 8 a 18</button>
+        <button type="button" class="chip sug" data-h="Todos los días de 9 a 21">Todos los días de 9 a 21</button>
+        <button type="button" class="chip sug" data-h="Solo con cita previa">Solo con cita previa</button>
+      </div>
+      <input class="campo" id="i-horarios" data-k="horarios" type="text" maxlength="120">
+      <p class="ej">Ejemplo: Lunes a viernes de 8 a 17, sábados de 8 a 12. Tocá una opción de arriba o escribí la tuya.</p>
+      <p class="err"></p>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="3">Volver al logo y las fotos</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con el contacto y el cobro</button>
+    </div>
+  </section>
+
+  <!-- PASO 5 -->
+  <section data-paso="5" hidden>
+    <h2 tabindex="-1">Contacto y cobro</h2>
+    <p class="lead">Cómo te escriben y cómo te pagan.</p>
+
+    <div class="f" id="f-whatsapp">
+      <label for="i-whatsapp">WhatsApp de ventas</label>
+      <input class="campo" id="i-whatsapp" data-k="whatsapp" type="tel" inputmode="tel" autocomplete="tel">
+      <p class="ej">Ejemplo: 0981 123 456</p>
+      <p class="ok-msg" id="hint-wa" aria-live="polite"></p>
+      <p class="err"></p>
+      <button type="button" class="boton boton-secundario boton-grande" id="b-probar" style="margin-top:1rem;width:100%">Probar mi número</button>
+      <p class="ej" id="probar-msg" aria-live="polite"></p>
+    </div>
+
+    <fieldset class="f" id="f-pagos">
+      <legend>¿Cómo cobrás? (opcional)</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="checkbox" data-g="pagos" value="Efectivo"> Efectivo</label>
+        <label class="opcion"><input type="checkbox" data-g="pagos" value="Transferencia"> Transferencia bancaria</label>
+        <label class="opcion"><input type="checkbox" data-g="pagos" value="Tarjeta"> Tarjeta de débito o crédito</label>
+        <label class="opcion"><input type="checkbox" data-g="pagos" value="Billetera o QR"> Billetera o QR (Tigo Money, Personal Pay)</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="f" id="f-factura">
+      <legend>¿Emitís factura legal?</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="radio" name="factura" data-r="factura" value="si"> Sí, emito factura legal</label>
+        <label class="opcion"><input type="radio" name="factura" data-r="factura" value="no"> No</label>
+      </div>
+      <p class="ej">Si contestás que no, no se muestra nada en tu ficha.</p>
+    </fieldset>
+
+    <div class="f" id="f-anio">
+      <label for="i-anio">¿Desde qué año trabajás? (opcional)</label>
+      <input class="campo" id="i-anio" data-k="anio" type="text" inputmode="numeric" maxlength="4">
+      <p class="ej">Ejemplo: 2011. En tu ficha va a decir "Desde 2011".</p>
+      <p class="err"></p>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="4">Volver a dónde y cuándo</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con tus datos</button>
+    </div>
+  </section>
+
+  <!-- PASO 6a -->
+  <section data-paso="6" data-sub="0" hidden>
+    <h2 tabindex="-1">Tus datos</h2>
+    <div class="privado">
+      <h3>Esto no se publica. Es solo para confirmar que el negocio es tuyo.</h3>
+
+      <div class="f" id="f-p-nombre">
+        <label for="i-priv-nombre">Tu nombre y apellido</label>
+        <input class="campo" id="i-priv-nombre" data-k="priv.nombre" type="text" autocomplete="name">
+        <p class="ej">Ejemplo: Luis Benítez</p>
+        <p class="err"></p>
+      </div>
+
+      <fieldset class="f" id="f-p-cargo">
+        <legend>¿Qué sos en el negocio?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="cargo" data-r="priv.cargo" value="Dueño/a"> Dueño o dueña</label>
+          <label class="opcion"><input type="radio" name="cargo" data-r="priv.cargo" value="Socio/a"> Socio o socia</label>
+          <label class="opcion"><input type="radio" name="cargo" data-r="priv.cargo" value="Encargado/a"> Encargado o encargada</label>
+          <label class="opcion"><input type="radio" name="cargo" data-r="priv.cargo" value="Familiar que ayuda"> Familiar que ayuda</label>
+        </div>
+        <p class="err"></p>
+      </fieldset>
+
+      <div class="f" id="f-p-wa">
+        <label for="i-priv-wa">Tu WhatsApp de contacto</label>
+        <label class="opcion" style="margin-bottom:.75rem !important"><input type="checkbox" data-k="priv.mismo" id="i-priv-mismo"> Es el mismo que el de ventas</label>
+        <input class="campo" id="i-priv-wa" data-k="priv.wa" type="tel" inputmode="tel">
+        <p class="ej">Ejemplo: 0981 123 456. Te avisamos acá cuando revisemos tu ficha.</p>
+        <p class="err"></p>
+      </div>
+
+      <div class="f" id="f-p-doc">
+        <label for="i-priv-doc">Tu RUC o número de cédula</label>
+        <input class="campo" id="i-priv-doc" data-k="priv.doc" type="text" inputmode="text" autocomplete="off">
+        <p class="ej">Ejemplo: 1.234.567 o 80012345-6</p>
+        <p class="err"></p>
+      </div>
+
+      <fieldset class="f" id="f-p-socia">
+        <legend>¿Sos socio o socia de Asomipymes?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="socia" data-r="priv.socia" value="si"> Sí, soy socio o socia</label>
+          <label class="opcion"><input type="radio" name="socia" data-r="priv.socia" value="no"> No</label>
+          <label class="opcion"><input type="radio" name="socia" data-r="priv.socia" value="quiero"> Quiero serlo</label>
+        </div>
+        <div class="nota-socia" id="nota-socia" aria-live="polite"></div>
+        <p class="err"></p>
+      </fieldset>
+    </div>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="5">Volver al contacto y el cobro</button>
+      <button type="button" class="boton boton-principal boton-grande" data-sig>Seguir con la revisión final</button>
+    </div>
+  </section>
+
+  <!-- PASO 6b -->
+  <section data-paso="6" data-sub="1" hidden>
+    <h2 tabindex="-1">Revisá tu ficha y enviala</h2>
+    <p class="lead">Así la va a ver la gente cuando la aprobemos. No se publica nada tuyo privado.</p>
+
+    <div class="tabs" role="tablist" aria-label="Cómo se ve">
+      <button type="button" role="tab" id="tab-celu" aria-selected="true" aria-controls="panel-final">En el celular</button>
+      <button type="button" role="tab" id="tab-pc" aria-selected="false" aria-controls="panel-final">En la computadora</button>
+    </div>
+    <div id="panel-final" role="tabpanel" aria-labelledby="tab-celu"></div>
+
+    <div class="tarjeta completo" id="completo-final"></div>
+
+    <fieldset class="f" id="f-c1" style="margin-top:2rem">
+      <legend>Antes de enviar</legend>
+      <div class="opciones">
+        <label class="opcion"><input type="checkbox" data-k="priv.c1" id="i-c1"> Los datos son reales y tengo permiso para usar el logo y las fotos.</label>
+        <label class="opcion"><input type="checkbox" data-k="priv.c2" id="i-c2"> Estoy de acuerdo con que Elegí Pyme publique esta ficha cuando la apruebe.</label>
+      </div>
+      <p class="err"></p>
+    </fieldset>
+
+    <p class="aviso-paso" role="alert" data-aviso></p>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" data-ir="6,0">Volver a tus datos</button>
+      <button type="button" class="boton boton-principal boton-grande" id="b-enviar">Enviar para revisión</button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section data-paso="7" hidden>
+    <h1 tabindex="-1">Recibimos tu ficha.</h1>
+    <p class="lead" id="final-lead"></p>
+    <h2 style="font-size:1.25rem">El link que va a tener tu ficha</h2>
+    <div class="link-ficha"><span id="final-link"></span>
+      <button type="button" class="boton boton-secundario" id="b-copiar-link">Copiar el link</button></div>
+    <p class="ej">Todavía no funciona: se activa cuando aprobemos tu ficha.</p>
+    <p class="copiado" id="copiado-link" role="status" aria-live="polite"></p>
+    <h2 style="font-size:1.25rem;margin-top:2rem">Qué pasa ahora</h2>
+    <ol class="pasos-despues">
+      <li><span>Miramos que el logo, los datos y las fotos estén bien. Una persona revisa cada ficha.</span></li>
+      <li><span>Te escribimos por WhatsApp. Si hace falta cambiar algo, te decimos qué.</span></li>
+      <li><span>Cuando la aprobamos, tu ficha aparece en Elegí Pyme y te mandamos el link para compartirlo con tus clientes.</span></li>
+    </ol>
+    <div class="botonera">
+      <button type="button" class="boton boton-secundario boton-grande" id="b-otra">Cargar otra pyme</button>
+    </div>
+  </section>
+</main>
+
+<aside class="vista" id="vista" aria-label="Vista previa de tu ficha">
+  <button type="button" class="boton boton-principal cerrar-vista" id="b-cerrar-vista">Cerrar y seguir cargando</button>
+  <h2 class="vista-t">Así va quedando tu ficha</h2>
+  <div id="vista-ficha" aria-live="polite"></div>
+  <div class="tarjeta completo" id="completo"></div>
+</aside>
+</div>
+
+<div class="flotantes">
+  <button type="button" class="boton btn-vista" id="btn-vista" aria-expanded="false" aria-controls="vista" hidden>Ver mi ficha</button>
+  <a class="boton boton-whatsapp wa-ayuda" href="https://wa.me/?text=Hola%2C%20necesito%20ayuda%20para%20cargar%20mi%20pyme%20en%20Eleg%C3%AD%20Pyme" target="_blank" rel="noopener">¿Te trabaste? Escribinos por WhatsApp</a>
+</div>
+
+<script>
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+const LS = 'elegipyme-borrador-maqueta';
+
+const ICO = p => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I = {
+  alerta: ICO('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'),
+  check: ICO('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
+  vacio: ICO('<circle cx="12" cy="12" r="9"/>'),
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  izq: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  der: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+};
+
+const RUBROS = [
+  { id: 'comida', n: 'Comida y bebida', i: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 4-3 7h3v11"/>' },
+  { id: 'ropa', n: 'Ropa y calzado', i: '<path d="M8 3L3 6l2 4 3-1v11h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/>' },
+  { id: 'hogar', n: 'Construcción y hogar', i: '<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>' },
+  { id: 'belleza', n: 'Belleza y salud', i: '<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>' },
+  { id: 'servicios', n: 'Servicios profesionales', i: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>' },
+  { id: 'tecno', n: 'Tecnología', i: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>' },
+  { id: 'taller', n: 'Taller y mecánica', i: '<path d="M14 6a4 4 0 005 5l-9 9a2 2 0 01-3-3l9-9a4 4 0 00-2-2z"/><path d="M15 6l3-3"/>' },
+  { id: 'agro', n: 'Agro y campo', i: '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c3-5 6-8 10-10"/>' }
+];
+const SUG = {
+  comida: ['Pan casero', 'Tortas', 'Empanadas', 'Catering para eventos', 'Almuerzos', 'Bebidas'],
+  ropa: ['Remeras', 'Uniformes', 'Ropa a medida', 'Calzado', 'Arreglos de ropa', 'Bordados'],
+  hogar: ['Albañilería', 'Pintura', 'Electricidad', 'Muebles a medida', 'Plomería', 'Materiales de obra'],
+  belleza: ['Corte de pelo', 'Uñas', 'Masajes', 'Maquillaje', 'Productos de cuidado', 'Consultas a domicilio'],
+  servicios: ['Contabilidad', 'Asesoría legal', 'Diseño gráfico', 'Traducciones', 'Capacitaciones', 'Gestoría'],
+  tecno: ['Reparación de celulares', 'Páginas web', 'Soporte técnico', 'Redes e instalaciones', 'Venta de equipos', 'Sistemas a medida'],
+  taller: ['Mecánica general', 'Cambio de aceite', 'Frenos', 'Chapa y pintura', 'Gomería', 'Aire acondicionado'],
+  agro: ['Verduras', 'Frutas', 'Lácteos', 'Miel', 'Insumos agrícolas', 'Plantines']
+};
+const CIUDADES = ['Asunción', 'San Lorenzo', 'Luque', 'Capiatá', 'Lambaré', 'Fernando de la Mora', 'Limpio', 'Ñemby', 'Mariano Roque Alonso', 'Villa Elisa', 'San Antonio', 'Areguá', 'Itauguá', 'Itá', 'Encarnación', 'Ciudad del Este', 'Presidente Franco', 'Hernandarias', 'Pedro Juan Caballero', 'Salto del Guairá', 'Villarrica', 'Coronel Oviedo', 'Caaguazú', 'Caacupé', 'Paraguarí', 'San Juan Bautista', 'Pilar', 'Concepción', 'Villa Hayes', 'Fuerte Olimpo'];
+const NOMBRES_PASO = ['', 'Tu negocio', 'Qué ofrecés', 'Logo y fotos', 'Dónde y cuándo', 'Contacto y cobro', 'Tus datos y revisión'];
+
+const vacio = () => ({
+  nombre: '', rubro: '', frase: '', productos: [], descripcion: '', vendeA: [], busco: [],
+  logo: '', logoLado: 0, logoOrig: 0, logoPng: false, fotos: [], atiende: [], ciudad: '', cobertura: '', envio: [],
+  horarios: '', whatsapp: '', pagos: [], factura: '', anio: '', nombreDejado: '',
+  priv: { nombre: '', cargo: '', mismo: false, wa: '', doc: '', socia: '', c1: false, c2: false }
+});
+let D = vacio(), paso = 0, sub = 0, tabFinal = 'celu';
+
+const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+const setP = (o, p, v) => { const ks = p.split('.'); const u = ks.pop(); const t = ks.reduce((a, k) => a[k], o); t[u] = v; };
+const rubroNombre = id => (RUBROS.find(r => r.id === id) || {}).n || '';
+
+/* ---------- Teléfono ---------- */
+function parseTel(v) { let d = String(v).replace(/\D/g, ''); if (d.indexOf('595') === 0) d = d.slice(3); if (d[0] === '0') d = d.slice(1); return d; }
+function telFmt(v) { const d = parseTel(v); return (d.length === 9 && d[0] === '9') ? `+595 ${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : null; }
+function telMsg(v) {
+  const d = parseTel(v);
+  if (!d) return 'Escribí tu número de WhatsApp. Ejemplo: 0981 123 456.';
+  if (d[0] !== '9') return 'Los celulares de Paraguay empiezan con 09. Revisá el primer número. Ejemplo: 0981 123 456.';
+  if (d.length < 9) return `Te faltan ${9 - d.length} números. Un celular tiene 10 números con el 0 del principio. Ejemplo: 0981 123 456.`;
+  if (d.length > 9) return `Te sobran ${d.length - 9} números. Un celular tiene 10 números con el 0 del principio. Ejemplo: 0981 123 456.`;
+  return '';
+}
+
+/* ---------- Nombre en mayúsculas ---------- */
+function tituloCaso(v) {
+  const chicas = ['de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'en', 'por', 'para', 'a'];
+  return v.trim().toLowerCase().split(/\s+/).map((w, i) => (i > 0 && chicas.indexOf(w) >= 0) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+const esMayus = v => { const l = v.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, ''); return l.length >= 4 && v === v.toUpperCase() && v !== v.toLowerCase(); };
+const slug = v => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'tu-pyme';
+
+/* ---------- Bloques de ficha completa ---------- */
+function bloques() {
+  return [
+    { k: 'Identidad', paso: 1, ok: !!(D.nombre.trim() && D.rubro && D.frase.trim().length >= 10 && D.logo), sug: 'Completá nombre, rubro, frase y logo, y la gente te reconoce en el buscador.' },
+    { k: 'Qué ofrecés', paso: 2, ok: D.productos.length >= 3 && D.descripcion.trim().length >= 80, sug: 'Sumá 3 productos y una descripción, y te encuentran cuando buscan lo que vendés.' },
+    { k: 'Fotos', paso: 3, ok: D.fotos.length >= 2, sug: 'Agregá 2 fotos de tus trabajos y la gente ve lo que hacés antes de escribirte.' },
+    { k: 'Pyme a pyme', paso: 2, ok: D.vendeA.length > 0 && D.busco.length > 0, sug: 'Contá qué querés comprar y otras pymes te pueden escribir para venderte.' },
+    { k: 'Dónde y cuándo', paso: 4, ok: !!(D.ciudad.trim() && D.horarios.trim()), sug: 'Agregá tus horarios y la gente va a ver "Abierto ahora".' },
+    { k: 'Cómo comprar', paso: 5, ok: !!(telFmt(D.whatsapp) && D.pagos.length && D.cobertura), sug: 'Elegí cómo cobrás y hasta dónde llegás, y saben cómo pedirte.' },
+    { k: 'Confianza', paso: 5, ok: !!D.anio, sug: 'Poné desde qué año trabajás y la gente se fía más.' }
+  ];
+}
+function completoHTML(cambiar) {
+  const b = bloques(), n = b.filter(x => x.ok).length, falt = b.filter(x => !x.ok).slice(0, 2);
+  return `<h3>Tu ficha tiene ${n} de 7 partes</h3>
+  <ul>${b.map(x => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? I.check : I.vacio}<span class="nombre-b">${esc(x.k)}${x.ok ? '<span class="solo-lectores"> (completa)</span>' : '<span class="solo-lectores"> (falta)</span>'}</span>${cambiar ? `<button type="button" class="enlace" data-ir="${x.paso}">Cambiar</button>` : ''}</li>`).join('')}</ul>
+  ${falt.map(x => `<p class="sugerencia"><strong>${esc(x.k)}:</strong> ${esc(x.sug)}</p>`).join('')}
+  <p class="nota-fina">Las fichas completas salen antes en el buscador.</p>`;
+}
+
+/* ---------- Ficha (vista previa) ---------- */
+function bl(t, h) { return h ? `<div class="fl-bloque"><h4>${esc(t)}</h4>${h}</div>` : ''; }
+function fichaHTML(full) {
+  const logo = D.logo ? `<img class="fl-logo" src="${D.logo}" alt="Logo de ${esc(D.nombre) || 'tu pyme'}">` : '<div class="fl-logo vacio" role="img" aria-label="Todavía no elegiste logo">Tu logo va acá</div>';
+  const tel = telFmt(D.whatsapp);
+  const cn = rubroNombre(D.rubro);
+  const maxP = full ? 12 : 5;
+  const prods = D.productos.slice(0, maxP).map(p => `<span class="fl-chip">${esc(p)}</span>`).join('') + (D.productos.length > maxP ? `<span class="fl-chip">+${D.productos.length - maxP}</span>` : '');
+  let h = `<article class="tarjeta ficha"><div class="fl-cab">${logo}<div><p class="fl-nombre">${D.nombre.trim() ? esc(D.nombre) : '<span class="ph">El nombre de tu pyme</span>'}</p>${D.frase.trim() ? `<p class="fl-frase">${esc(D.frase)}</p>` : ''}</div></div>`;
+  if (cn || D.ciudad.trim() || D.anio) h += `<div class="fl-fila">${cn ? `<span class="fl-chip rubro">${esc(cn)}</span>` : ''}${D.ciudad.trim() ? `<span class="fl-chip">${esc(D.ciudad)}</span>` : ''}${D.anio ? `<span class="fl-chip">Desde ${esc(D.anio)}</span>` : ''}</div>`;
+  if (prods) h += `<div class="fl-fila">${prods}</div>`;
+  if (D.horarios.trim()) h += `<p class="fl-linea"><strong>Horarios:</strong> ${esc(D.horarios)}</p>`;
+  if (tel) h += `<div class="boton boton-whatsapp fl-wa">Escribir por WhatsApp (${esc(tel)})</div>`;
+  if (full) {
+    h += bl('Qué hacemos', D.descripcion.trim() ? `<p>${esc(D.descripcion)}</p>` : '');
+    h += bl('Fotos de trabajos', D.fotos.length ? `<div class="fl-fotos">${D.fotos.map(f => `<figure><img src="${f.src}" alt="${esc(f.pie) || 'Foto de un trabajo'}">${f.pie.trim() ? `<figcaption>${esc(f.pie)}</figcaption>` : ''}</figure>`).join('')}</div>` : '');
+    h += bl('Le vende a', D.vendeA.length ? `<p>${esc(D.vendeA.join(', '))}</p>` : '');
+    h += bl('Está buscando comprar', D.busco.length ? `<div class="fl-fila" style="margin-top:0">${D.busco.map(b => `<span class="fl-chip">${esc(b)}</span>`).join('')}</div>` : '');
+    h += bl('Cómo comprar', [D.atiende.length ? `Atiende: ${D.atiende.join(', ')}.` : '', D.cobertura ? `Llega a: ${D.cobertura}.` : '', D.envio.length ? `Envíos: ${D.envio.join(', ')}.` : '', D.pagos.length ? `Paga con: ${D.pagos.join(', ')}.` : '', D.factura === 'si' ? 'Emite factura legal.' : ''].filter(Boolean).map(t => `<p>${esc(t)}</p>`).join(''));
+  }
+  return h + '</article>';
+}
+
+/* ---------- Refresco general ---------- */
+let tGuardar = null;
+function refrescar() {
+  $('#vista-ficha').innerHTML = fichaHTML(false);
+  $('#completo').innerHTML = completoHTML(false);
+  const ur = $('#cuenta-frase');
+  const q = 90 - D.frase.length;
+  ur.textContent = q === 0 ? 'Llegaste al máximo de letras.' : (q === 1 ? 'Te queda 1 letra.' : `Te quedan ${q} letras.`);
+  const dl = D.descripcion.trim().length;
+  $('#cuenta-desc').textContent = dl < 80 ? `Llevás ${dl} letras. Con 80 alcanza para empezar (hasta 600).` : `Llevás ${dl} letras. Está muy bien.`;
+  const tel = telFmt(D.whatsapp);
+  $('#hint-wa').innerHTML = tel ? I.check + `<span>Lo vamos a guardar como ${esc(tel)}</span>` : '';
+  const pr = $('#i-prompt');
+  if (pr) pr.value = textoIA();
+  const w = $('#i-priv-wa');
+  w.disabled = !!D.priv.mismo;
+  if (D.priv.mismo) { D.priv.wa = D.whatsapp; w.value = D.whatsapp; }
+  const ns = D.priv.socia;
+  $('#nota-socia').textContent = ns === 'quiero' ? 'Le avisamos a Asomipymes para que te contacten. No cambia nada en tu ficha.' : (ns === 'si' ? 'La marca "Socia de Asomipymes" la pone Asomipymes cuando lo confirma. No la ponés vos.' : '');
+  if (paso === 6 && sub === 1) $('#panel-final').innerHTML = `<div class="marco ${tabFinal}">${fichaHTML(true)}</div>`, $('#completo-final').innerHTML = completoHTML(true);
+  clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 500);
+}
+
+function guardar() {
+  const hora = new Date().toLocaleTimeString('es-PY', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const g = $('#guardado');
+  const pack = d => JSON.stringify({ v: 1, D: d, paso, sub });
+  try { localStorage.setItem(LS, pack(D)); g.textContent = `Guardado ${hora}`; }
+  catch (e) {
+    try { localStorage.setItem(LS, pack(Object.assign({}, D, { fotos: [] }))); g.textContent = `Guardado ${hora} (las fotos no entraron en el borrador)`; }
+    catch (e2) { try { localStorage.setItem(LS, pack(Object.assign({}, D, { fotos: [], logo: '' }))); g.textContent = `Guardado ${hora} (sin imágenes)`; } catch (e3) { g.textContent = 'No pudimos guardar el borrador en este navegador.'; } }
+  }
+}
+
+/* ---------- Validación ---------- */
+const F = [
+  { id: 'f-nombre', paso: 1, label: 'Nombre de tu negocio', v: () => D.nombre.trim().length < 2 ? 'Escribí el nombre de tu negocio, como lo conoce la gente. Ejemplo: Panadería Don Luis.' : '' },
+  { id: 'f-rubro', paso: 1, label: 'A qué se dedica', v: () => !D.rubro ? 'Elegí a qué se dedica tu negocio. Tocá el botón que más se parezca.' : '' },
+  { id: 'f-frase', paso: 1, label: 'La frase de tu negocio', v: () => D.frase.trim().length < 10 ? 'Contá en una frase qué hacés y para quién. Ejemplo: Pan y facturas caseras para tu familia, en Luque.' : '' },
+  { id: 'f-productos', paso: 2, label: 'Tus productos o servicios', v: () => D.productos.length < 3 ? `Agregá al menos 3 productos o servicios. Te faltan ${3 - D.productos.length}.` : '' },
+  { id: 'f-descripcion', paso: 2, label: 'Contanos de tu negocio', v: () => { const l = D.descripcion.trim().length; return l < 80 ? `Contanos un poco más: te faltan ${80 - l} letras para llegar a 80. Podés contestar las 3 preguntas de arriba.` : ''; } },
+  { id: 'f-vendeA', paso: 2, label: 'Le vendo a', v: () => !D.vendeA.length ? 'Marcá al menos una opción. Así las empresas que buscan lo tuyo te encuentran.' : '' },
+  { id: 'f-logo', paso: 3, label: 'Tu logo', v: () => !D.logo ? 'Sin logo no podemos publicar tu ficha. El logo es lo primero que la gente ve en el buscador y es lo que te hace reconocible. Si todavía no tenés, abajo hay 3 caminos para conseguirlo hoy mismo.' : '' },
+  { id: 'f-atiende', paso: 4, label: 'Cómo atendés', v: () => !D.atiende.length ? 'Marcá al menos una forma de atender.' : '' },
+  { id: 'f-ciudad', paso: 4, label: 'Ciudad', v: () => D.ciudad.trim().length < 2 ? 'Escribí la ciudad de tu negocio y elegila de la lista. Ejemplo: Luque.' : '' },
+  { id: 'f-cobertura', paso: 4, label: 'Hasta dónde llegás', v: () => !D.cobertura ? 'Elegí hasta dónde llegás con tus ventas.' : '' },
+  { id: 'f-whatsapp', paso: 5, label: 'WhatsApp de ventas', v: () => telMsg(D.whatsapp) },
+  { id: 'f-anio', paso: 5, label: 'Año de inicio', v: () => (D.anio && !/^(19|20)\d{2}$/.test(D.anio)) ? 'Escribí el año con 4 números. Ejemplo: 2011.' : '' },
+  { id: 'f-p-nombre', paso: 6, sub: 0, label: 'Tu nombre y apellido', v: () => !/\S+\s+\S+/.test(D.priv.nombre.trim()) ? 'Escribí tu nombre y apellido. Ejemplo: Luis Benítez.' : '' },
+  { id: 'f-p-cargo', paso: 6, sub: 0, label: 'Qué sos en el negocio', v: () => !D.priv.cargo ? 'Elegí qué sos en el negocio.' : '' },
+  { id: 'f-p-wa', paso: 6, sub: 0, label: 'Tu WhatsApp de contacto', v: () => D.priv.mismo ? (telFmt(D.whatsapp) ? '' : 'Primero completá el WhatsApp de ventas en el paso 5, o escribí otro número acá.') : telMsg(D.priv.wa) },
+  { id: 'f-p-doc', paso: 6, sub: 0, label: 'Tu RUC o cédula', v: () => !/^[0-9][0-9.\-]{4,}$/.test(D.priv.doc.trim()) ? 'Escribí tu número de cédula o de RUC, solo números. Ejemplo: 1.234.567 o 80012345-6.' : '' },
+  { id: 'f-p-socia', paso: 6, sub: 0, label: 'Si sos socio o socia de Asomipymes', v: () => !D.priv.socia ? 'Elegí una opción. Si no estás seguro, elegí "No".' : '' },
+  { id: 'f-c1', paso: 6, sub: 1, label: 'Las dos casillas finales', v: () => (!D.priv.c1 || !D.priv.c2) ? 'Marcá las dos casillas para poder enviar. Sin eso no podemos publicar tu ficha.' : '' }
+];
+function showErr(id, msg) {
+  const w = document.getElementById(id); if (!w) return;
+  const e = $('.err', w); if (!e) return;
+  e.innerHTML = msg ? I.alerta + `<span>${esc(msg)}</span>` : '';
+  w.classList.toggle('invalido', !!msg);
+  const c = $('[data-foco]', w) || $('input,textarea,select', w);
+  if (c) { if (msg) c.setAttribute('aria-invalid', 'true'); else c.removeAttribute('aria-invalid'); }
+}
+function campo(id) { return F.find(f => f.id === id); }
+function validarCampo(id) { const f = campo(id); if (f) showErr(id, f.v()); }
+function enPaso(p, s) { return F.filter(f => f.paso === p && (f.sub || 0) === (p === 6 ? s : 0)); }
+function validarPaso(p, s) { const errs = []; enPaso(p, s).forEach(f => { const m = f.v(); showErr(f.id, m); if (m) errs.push({ f, m }); }); return errs; }
+function enfocar(id) {
+  const w = document.getElementById(id); if (!w) return;
+  const c = $('[data-foco]', w) || $('input:not([type=hidden]):not(:disabled),textarea,select', w);
+  w.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (c) setTimeout(() => c.focus({ preventScroll: true }), 150);
+}
+function aviso(txt) {
+  $$('[data-aviso]').forEach(a => { a.innerHTML = ''; });
+  const act = $$('[data-aviso]').find(a => !a.closest('[hidden]'));
+  if (act && txt) act.innerHTML = I.alerta + `<span>${esc(txt)}</span>`;
+}
+
+function siguiente() {
+  const errs = validarPaso(paso, sub);
+  if (errs.length) {
+    aviso(`Falta completar: ${errs[0].f.label}. Ya te llevamos ahí.` + (errs.length > 1 ? ` Después faltan ${errs.length - 1} más.` : ''));
+    if (errs[0].f.id === 'f-logo') { $('#guia-logo').open = true; }
+    enfocar(errs[0].f.id); return;
+  }
+  aviso('');
+  if (paso === 6 && sub === 0) go(6, 1); else go(paso + 1);
+}
+function enviar() {
+  const e1 = validarPaso(6, 1);
+  const todos = [];
+  for (let p = 1; p <= 6; p++) for (let s = 0; s <= (p === 6 ? 1 : 0); s++) { if (p === 6 && s === 1) continue; enPaso(p, s).forEach(f => { if (f.v()) todos.push({ f, p, s }); }); }
+  if (todos.length) {
+    const t = todos[0]; go(t.p, t.s); validarPaso(t.p, t.s);
+    aviso(`Antes de enviar falta completar: ${t.f.label}. Ya te llevamos ahí.`); enfocar(t.f.id); return;
+  }
+  if (e1.length) { aviso('Marcá las dos casillas para poder enviar.'); enfocar('f-c1'); return; }
+  const tel = D.priv.mismo ? D.whatsapp : D.priv.wa;
+  const loc = '0' + parseTel(tel);
+  $('#final-lead').textContent = `La revisamos y te avisamos por WhatsApp al ${loc.slice(0, 4)}…`;
+  $('#final-link').textContent = 'elegipyme.org/' + slug(D.nombre);
+  try { localStorage.removeItem(LS); } catch (e) { /* nada */ }
+  $('#guardado').textContent = '';
+  go(7);
+}
+
+/* ---------- Navegación ---------- */
+function go(n, s) {
+  paso = n; sub = s || 0;
+  $$('[data-paso]').forEach(sec => { const m = +sec.dataset.paso === paso && (sec.dataset.sub === undefined || +sec.dataset.sub === sub); sec.hidden = !m; });
+  const prog = paso >= 1 && paso <= 6;
+  $('#progreso').hidden = !prog;
+  if (prog) {
+    $('#progreso-txt').textContent = `Paso ${paso} de 6: ${NOMBRES_PASO[paso]}`;
+    $('#barra').style.width = (paso / 6 * 100) + '%';
+    $('#barra-ar').setAttribute('aria-valuenow', paso);
+  }
+  const conVista = prog && !(paso === 6 && sub === 1);
+  $('#pagina').classList.toggle('sin-vista', !conVista);
+  $('#btn-vista').hidden = !conVista;
+  cerrarVista();
+  aviso('');
+  refrescar();
+  window.scrollTo(0, 0);
+  const sec = $$('[data-paso]').find(x => !x.hidden); const h = sec && $('h1,h2', sec); if (h) h.focus({ preventScroll: true });
+  if (paso > 0 && paso < 7) guardar();
+}
+function abrirVista() { $('#vista').classList.add('abierta'); $('#btn-vista').setAttribute('aria-expanded', 'true'); $('#b-cerrar-vista').focus(); }
+function cerrarVista() { $('#vista').classList.remove('abierta'); $('#btn-vista').setAttribute('aria-expanded', 'false'); }
+
+/* ---------- Etiquetas ---------- */
+function renderTags(el) {
+  const k = el.dataset.tags, max = +el.dataset.max, lista = D[k];
+  const sug = k === 'productos' ? (SUG[D.rubro] || []).filter(s => !lista.some(x => x.toLowerCase() === s.toLowerCase())) : [];
+  el.innerHTML = `<ul class="lista-tags">${lista.map((t, i) => `<li class="chip">${esc(t)}<button type="button" class="x" data-quitar="${k}" data-i="${i}" aria-label="Sacar ${esc(t)}">${I.x}</button></li>`).join('')}</ul>
+  <div class="fila-agregar"><input class="campo" id="i-${k}" data-taginput="${k}" type="text" maxlength="40" ${lista.length >= max ? 'disabled' : ''}><button type="button" class="boton boton-secundario boton-grande" data-agregar="${k}" ${lista.length >= max ? 'disabled' : ''}>Agregar</button></div>
+  <p class="contador-ayuda" aria-live="polite">${lista.length >= max ? `Llegaste al máximo de ${max}.` : `Agregaste ${lista.length} de ${max}.`}</p>
+  ${sug.length && lista.length < max ? `<p class="ej">Tocá para agregar uno de los más comunes:</p><div class="sugs">${sug.map(s => `<button type="button" class="chip sug" data-sug="${k}" data-v="${esc(s)}">+ ${esc(s)}</button>`).join('')}</div>` : (k === 'productos' && !D.rubro ? '<p class="ej">Si elegís tu rubro en el paso 1, acá te sugerimos productos comunes.</p>' : '')}`;
+}
+function renderTodasTags() { $$('[data-tags]').forEach(renderTags); }
+function agregarTag(k, txt) {
+  const el = $(`[data-tags="${k}"]`), max = +el.dataset.max;
+  txt.split(',').map(t => t.trim()).filter(Boolean).forEach(t => { if (D[k].length < max && !D[k].some(x => x.toLowerCase() === t.toLowerCase())) D[k].push(t); });
+  renderTags(el); const i = $(`#i-${k}`); if (i && !i.disabled) i.focus();
+  if (k === 'productos') validarCampoSiHayError('f-productos');
+  refrescar();
+}
+function validarCampoSiHayError(id) { const w = document.getElementById(id); if (w && w.classList.contains('invalido')) validarCampo(id); }
+
+/* ---------- Taller de logo ---------- */
+const cv = $('#cv'), cx2 = cv.getContext('2d');
+const L = { img: null, zoom: 1, cx: 0, cy: 0, blanco: false, origMin: 0 };
+function colorSuperficie() { return getComputedStyle(document.documentElement).getPropertyValue('--superficie').trim() || 'white'; }
+function msgLogo(t) { const e = $('#f-logo .err'); e.innerHTML = t ? I.alerta + `<span>${esc(t)}</span>` : ''; }
+function abrirLogo(file) {
+  if (!file) return;
+  msgLogo('');
+  const url = URL.createObjectURL(file);
+  const im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(url);
+    L.img = im; L.zoom = 1; L.cx = im.naturalWidth / 2; L.cy = im.naturalHeight / 2; L.blanco = false;
+    L.origMin = Math.min(im.naturalWidth, im.naturalHeight);
+    D.logoOrig = L.origMin; D.logoPng = /png|webp/.test(file.type);
+    $('#b-blanco').textContent = 'Poner fondo blanco'; $('#b-blanco').setAttribute('aria-pressed', 'false');
+    dibujarLogo(true);
+    $('#f-logo').classList.remove('invalido');
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); msgLogo('No pudimos abrir esa imagen. Si es una foto de iPhone en formato HEIC, guardala como JPG o PNG, o sacale una captura, y probá de nuevo.'); };
+  im.src = url;
+}
+function dibujarLogo(exportar) {
+  if (!L.img) return;
+  const iw = L.img.naturalWidth, ih = L.img.naturalHeight, s = Math.min(iw, ih) / L.zoom;
+  L.cx = clamp(L.cx, s / 2, iw - s / 2); L.cy = clamp(L.cy, s / 2, ih - s / 2);
+  cx2.clearRect(0, 0, 512, 512);
+  if (L.blanco) { cx2.fillStyle = colorSuperficie(); cx2.fillRect(0, 0, 512, 512); }
+  cx2.drawImage(L.img, L.cx - s / 2, L.cy - s / 2, s, s, 0, 0, 512, 512);
+  $('#taller').hidden = false;
+  if (exportar) {
+    const png = D.logoPng && !L.blanco;
+    try { D.logo = cv.toDataURL(png ? 'image/png' : 'image/jpeg', 0.9); } catch (e) { D.logo = ''; }
+    D.logoLado = Math.round(s * (L.origMin / Math.min(iw, ih)));
+    validarCampoSiHayError('f-logo');
+    refrescar();
+  }
+  estadoLogo();
+}
+function estadoLogo() {
+  $('#zona-txt').textContent = D.logo ? 'Tocá acá para cambiar tu logo' : 'Tocá acá para elegir tu logo';
+  if (D.logo) $('#taller').hidden = false;
+  const n = $('#nitidez');
+  if (!D.logo) { n.className = 'nitidez'; n.innerHTML = ''; $('#tamanos').innerHTML = ''; return; }
+  if (D.logoLado && D.logoLado < 400) { n.className = 'nitidez aviso'; n.innerHTML = I.alerta + `<span>Tu imagen mide ${D.logoLado} píxeles de lado: se ve chico y puede salir borroso en la tarjeta. Si podés, buscá una más grande. Si no, podés seguir igual.</span>`; }
+  else { n.className = 'nitidez bien'; n.innerHTML = I.check + `<span>Se ve nítido${D.logoLado ? ` (${D.logoLado} píxeles de lado)` : ''}. Está bien para seguir.</span>`; }
+  $('#tamanos').innerHTML = `<div class="tam"><img class="l" src="${D.logo}" width="56" height="56" alt="Logo en la tarjeta del buscador"><span>En el buscador (tarjeta)</span></div>
+  <div class="tam"><img class="l" src="${D.logo}" width="96" height="96" alt="Logo en tu ficha"><span>En tu ficha</span></div>
+  <div class="tam"><div class="cartel"><img class="l" src="${D.logo}" width="112" height="112" alt="Logo en el cartel con QR">${qrSVG()}<span class="txt">Escaneá y mirá mi ficha</span></div><span>En el cartel con QR (ilustración)</span></div>`;
+}
+function qrSVG() {
+  let r = '', s = 11, seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="currentColor"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="var(--superficie)"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="currentColor"/>`;
+  for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) { const enF = (i < 8 && j < 8) || (i > s - 9 && j < 8) || (i < 8 && j > s - 9); if (!enF && rnd() > .5) r += `<rect x="${i}" y="${j}" width="1" height="1" fill="currentColor"/>`; }
+  return `<svg class="qr" viewBox="0 0 11 11" aria-hidden="true" shape-rendering="crispEdges" style="color:var(--texto)">${r}</svg>`;
+}
+function textoIA() {
+  const n = D.nombre.trim() || '[el nombre de tu negocio]', r = rubroNombre(D.rubro).toLowerCase() || '[a qué se dedica tu negocio]';
+  return `Necesito un logo para mi negocio "${n}", que se dedica a: ${r}. Quiero un logo cuadrado, con fondo blanco, con pocos colores, simple, que se lea bien aunque sea chiquito en un celular y que incluya el nombre del negocio. Sin fotos de personas. Dámelo como imagen PNG de buena calidad.`;
+}
+function copiar(texto, destino) {
+  const ok = () => { destino.textContent = 'Copiado. Ya lo podés pegar.'; setTimeout(() => { destino.textContent = ''; }, 4000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok, () => fallbackCopiar(texto, ok, destino));
+  else fallbackCopiar(texto, ok, destino);
+}
+function fallbackCopiar(texto, ok, destino) {
+  const t = document.createElement('textarea'); t.value = texto; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); ok(); } catch (e) { destino.textContent = 'No pudimos copiar solos. Seleccioná el texto y copialo con el dedo.'; }
+  t.remove();
+}
+
+/* ---------- Fotos ---------- */
+function reducir(file, cb) {
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(url);
+    const m = 900, k = Math.min(1, m / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.72));
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); cb(null); };
+  im.src = url;
+}
+function renderFotos() {
+  const n = D.fotos.length;
+  $('#fotos').innerHTML = D.fotos.map((f, i) => `<div class="tarjeta foto-item"><img src="${f.src}" alt="Foto ${i + 1}">
+    <div><label for="pie-${i}" style="font-size:1rem;margin-bottom:.25rem">Pie de la foto ${i + 1}</label>
+    <input class="campo" id="pie-${i}" data-pie="${i}" type="text" maxlength="80" value="${esc(f.pie)}">
+    <p class="ej">Ejemplo: Torta de cumpleaños para 30 personas</p>
+    <div class="acc">
+      <button type="button" class="boton boton-secundario" data-fmov="${i},-1" ${i === 0 ? 'disabled' : ''} aria-label="Mover la foto ${i + 1} antes">${I.izq} Antes</button>
+      <button type="button" class="boton boton-secundario" data-fmov="${i},1" ${i === n - 1 ? 'disabled' : ''} aria-label="Mover la foto ${i + 1} después">Después ${I.der}</button>
+      <button type="button" class="boton boton-secundario" data-fquitar="${i}" aria-label="Sacar la foto ${i + 1}">Sacar</button>
+    </div></div></div>`).join('');
+}
+
+/* ---------- Formulario <-> datos ---------- */
+function llenarForm() {
+  $$('[data-k]').forEach(el => { const v = getP(D, el.dataset.k); if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
+  $$('[data-g]').forEach(el => { el.checked = D[el.dataset.g].indexOf(el.value) >= 0; });
+  $$('[data-r]').forEach(el => { el.checked = getP(D, el.dataset.r) === el.value; });
+  renderTodasTags(); renderFotos();
+  if (D.logo) { const im = new Image(); im.onload = () => { L.img = im; L.zoom = 1; L.cx = im.naturalWidth / 2; L.cy = im.naturalHeight / 2; L.origMin = D.logoOrig || Math.min(im.naturalWidth, im.naturalHeight); L.blanco = false; dibujarLogo(false); }; im.src = D.logo; }
+  else { L.img = null; cx2.clearRect(0, 0, 512, 512); $('#taller').hidden = true; }
+  estadoLogo();
+}
+function limpiarErrores() { $$('.f').forEach(w => { const e = $('.err', w); if (e) e.innerHTML = ''; w.classList.remove('invalido'); }); $('#mayus').innerHTML = ''; }
+
+/* ---------- Eventos ---------- */
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.k && t.type !== 'checkbox') {
+    setP(D, t.dataset.k, t.value);
+    if (t.dataset.k === 'nombre') $('#mayus').innerHTML = '';
+    const w = t.closest('.f'); if (w) validarCampoSiHayError(w.id);
+    refrescar();
+  } else if (t.dataset.pie !== undefined) { D.fotos[+t.dataset.pie].pie = t.value; refrescar(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.k && t.type === 'checkbox') { setP(D, t.dataset.k, t.checked); const w = t.closest('.f'); if (w) validarCampoSiHayError(w.id); if (t.id === 'i-priv-mismo' && !t.checked) { D.priv.wa = ''; $('#i-priv-wa').value = ''; } refrescar(); }
+  else if (t.dataset.g) { D[t.dataset.g] = $$(`[data-g="${t.dataset.g}"]:checked`).map(x => x.value); const w = t.closest('.f'); validarCampoSiHayError(w.id); refrescar(); }
+  else if (t.dataset.r) {
+    setP(D, t.dataset.r, t.value);
+    const w = t.closest('.f'); validarCampoSiHayError(w.id);
+    if (t.dataset.r === 'rubro') renderTodasTags();
+    refrescar();
+  }
+  else if (t.id === 'i-logo') { abrirLogo(t.files[0]); t.value = ''; }
+  else if (t.id === 'i-fotos') {
+    const files = Array.from(t.files).slice(0, 8 - D.fotos.length); t.value = '';
+    let pend = files.length; if (!pend) return;
+    files.forEach(f => reducir(f, src => { if (src) D.fotos.push({ src, pie: '' }); if (--pend === 0) { renderFotos(); refrescar(); } }));
+  }
+});
+document.addEventListener('focusout', e => {
+  const t = e.target, w = t.closest && t.closest('.f');
+  if (!w || (e.relatedTarget && w.contains(e.relatedTarget))) return;
+  if (t.matches('input,textarea,select') && !t.matches('[type=file]')) {
+    const f = campo(w.id);
+    if (f && (t.type !== 'checkbox' || w.id === 'f-c1' ? true : true)) {
+      const vacioCampo = t.type === 'text' || t.type === 'tel' || t.tagName === 'TEXTAREA' ? t.value === '' && !w.classList.contains('invalido') && !t.dataset.tocado : false;
+      if (!(vacioCampo && f.id.indexOf('f-p-') === 0 && false)) validarCampo(w.id);
+    }
+    if (t.id === 'i-nombre') preguntarMayus();
+  }
+}, true);
+function preguntarMayus() {
+  const v = D.nombre.trim(), m = $('#mayus');
+  if (esMayus(v) && v !== D.nombreDejado) {
+    const prop = tituloCaso(v);
+    m.innerHTML = `<p>Lo pasamos a "${esc(prop)}". ¿Está bien?</p><div class="fila"><button type="button" class="boton boton-principal boton-grande" data-mayus="si">Sí</button><button type="button" class="boton boton-secundario boton-grande" data-mayus="no">Dejarlo como estaba</button></div>`;
+  } else m.innerHTML = '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button,a,summary'); if (!b) return;
+  if (b.dataset.ir !== undefined) { const p = b.dataset.ir.split(',').map(Number); go(p[0], p[1] || 0); return; }
+  if (b.hasAttribute('data-sig')) { siguiente(); return; }
+  if (b.dataset.mayus) { if (b.dataset.mayus === 'si') { D.nombre = tituloCaso(D.nombre); $('#i-nombre').value = D.nombre; } else D.nombreDejado = D.nombre.trim(); $('#mayus').innerHTML = ''; $('#i-nombre').focus(); refrescar(); return; }
+  if (b.dataset.agregar) { const i = $(`#i-${b.dataset.agregar}`); agregarTag(b.dataset.agregar, i.value); return; }
+  if (b.dataset.sug) { agregarTag(b.dataset.sug, b.dataset.v); return; }
+  if (b.dataset.quitar) { D[b.dataset.quitar].splice(+b.dataset.i, 1); renderTags($(`[data-tags="${b.dataset.quitar}"]`)); refrescar(); return; }
+  if (b.dataset.h) { D.horarios = b.dataset.h; $('#i-horarios').value = D.horarios; validarCampoSiHayError('f-horarios'); refrescar(); $('#i-horarios').focus(); return; }
+  if (b.dataset.mov) { const m = b.dataset.mov.split(',').map(Number); if (L.img) { const s = Math.min(L.img.naturalWidth, L.img.naturalHeight) / L.zoom; L.cx += m[0] * s * 0.08; L.cy += m[1] * s * 0.08; dibujarLogo(true); } return; }
+  if (b.dataset.fmov) { const [i, d] = b.dataset.fmov.split(',').map(Number); const j = i + d; if (j >= 0 && j < D.fotos.length) { const t = D.fotos[i]; D.fotos[i] = D.fotos[j]; D.fotos[j] = t; renderFotos(); const nb = $(`[data-fmov="${j},${d}"]`) || $(`[data-fmov="${j},${-d}"]`); if (nb) nb.focus(); refrescar(); } return; }
+  if (b.dataset.fquitar) { D.fotos.splice(+b.dataset.fquitar, 1); renderFotos(); refrescar(); return; }
+});
+$('#z-mas').addEventListener('click', () => { if (L.img) { L.zoom = clamp(L.zoom * 1.15, 1, 6); dibujarLogo(true); } });
+$('#z-menos').addEventListener('click', () => { if (L.img) { L.zoom = clamp(L.zoom / 1.15, 1, 6); dibujarLogo(true); } });
+$('#b-blanco').addEventListener('click', e => { if (!L.img) return; L.blanco = !L.blanco; e.currentTarget.textContent = L.blanco ? 'Sacar el fondo blanco' : 'Poner fondo blanco'; e.currentTarget.setAttribute('aria-pressed', String(L.blanco)); dibujarLogo(true); });
+(function arrastre() {
+  let p = null;
+  cv.addEventListener('pointerdown', e => { if (!L.img) return; p = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!p || !L.img) return;
+    const s = Math.min(L.img.naturalWidth, L.img.naturalHeight) / L.zoom, k = s / cv.getBoundingClientRect().width;
+    L.cx -= (e.clientX - p.x) * k; L.cy -= (e.clientY - p.y) * k; p = { x: e.clientX, y: e.clientY }; dibujarLogo(false);
+  });
+  const fin = () => { if (p) { p = null; dibujarLogo(true); } };
+  cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', fin);
+})();
+$('#b-copiar').addEventListener('click', () => copiar($('#i-prompt').value, $('#copiado')));
+$('#b-copiar-link').addEventListener('click', () => copiar('https://' + $('#final-link').textContent, $('#copiado-link')));
+$('#b-probar').addEventListener('click', () => {
+  const m = telMsg(D.whatsapp), out = $('#probar-msg');
+  if (m) { validarCampo('f-whatsapp'); out.textContent = ''; $('#i-whatsapp').focus(); return; }
+  out.textContent = 'Te abrimos WhatsApp con tu número. Si se abre tu chat, está bien.';
+  window.open('https://wa.me/' + telFmt(D.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, estoy probando mi número en Elegí Pyme'), '_blank', 'noopener');
+});
+$('#b-enviar').addEventListener('click', enviar);
+$('#btn-vista').addEventListener('click', abrirVista);
+$('#b-cerrar-vista').addEventListener('click', () => { cerrarVista(); $('#btn-vista').focus(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') cerrarVista();
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.taginput) { e.preventDefault(); agregarTag(e.target.dataset.taginput, e.target.value); }
+});
+$('#tab-celu').addEventListener('click', () => cambiarTab('celu'));
+$('#tab-pc').addEventListener('click', () => cambiarTab('pc'));
+function cambiarTab(t) {
+  tabFinal = t;
+  $('#tab-celu').setAttribute('aria-selected', String(t === 'celu')); $('#tab-pc').setAttribute('aria-selected', String(t === 'pc'));
+  $('#panel-final').setAttribute('aria-labelledby', t === 'celu' ? 'tab-celu' : 'tab-pc');
+  refrescar();
+}
+function nuevo() {
+  D = vacio(); try { localStorage.removeItem(LS); } catch (e) { /* nada */ }
+  limpiarErrores(); llenarForm(); $('#aviso-borrador').hidden = true; $('#guardado').textContent = ''; go(0);
+}
+$('#b-nuevo').addEventListener('click', nuevo);
+$('#b-otra').addEventListener('click', nuevo);
+$('#b-seguir').addEventListener('click', () => {
+  const s = JSON.parse(localStorage.getItem(LS) || '{}');
+  D = Object.assign(vacio(), s.D || {}); D.priv = Object.assign(vacio().priv, (s.D || {}).priv || {});
+  llenarForm(); $('#aviso-borrador').hidden = true; go(s.paso >= 1 && s.paso <= 6 ? s.paso : 1, s.sub || 0);
+});
+
+/* ---------- Arranque ---------- */
+(function init() {
+  $('#rubros').innerHTML = RUBROS.map(r => `<label class="tile"><input type="radio" name="rubro" data-r="rubro" value="${r.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${r.i}</svg><span>${esc(r.n)}</span></label>`).join('');
+  $('#ciudades').innerHTML = CIUDADES.map(c => `<option value="${esc(c)}"></option>`).join('');
+  $$('.f').forEach(w => {
+    const err = $('.err', w); if (!err) return;
+    err.id = 'e-' + w.id; const ej = $('.ej', w); const ids = [ej && ej.id ? ej.id : '', err.id].filter(Boolean).join(' ');
+    const c = w.tagName === 'FIELDSET' ? w : ($('[data-foco]', w) || $('input,textarea,select', w));
+    if (c) c.setAttribute('aria-describedby', ids);
+  });
+  llenarForm(); refrescar();
+  let s = null; try { s = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { s = null; }
+  if (s && s.D && (s.D.nombre || s.D.frase || s.D.productos.length || s.D.logo || s.D.whatsapp)) {
+    $('#aviso-borrador-txt').textContent = `Tenés una ficha a medio cargar de ${s.D.nombre || 'tu pyme'}.`;
+    $('#aviso-borrador').hidden = false;
+  }
+  go(0);
+})();
+})();
+</script>
+</body>
+</html>
