@@ -1,9 +1,9 @@
-import sharp from 'sharp'
+import sharp, { type Sharp } from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { MAX_BYTES_IMAGEN, medirImagen, revisarImagen } from '../src/lib/alta/imagen'
 
 const lienzo = () => sharp({ create: { width: 300, height: 150, channels: 3, background: '#ffffff' } })
-const bytes = async (s: sharp.Sharp) => new Uint8Array(await s.toBuffer())
+const bytes = async (s: Sharp) => new Uint8Array(await s.toBuffer())
 
 describe('medirImagen', () => {
   it.each([
