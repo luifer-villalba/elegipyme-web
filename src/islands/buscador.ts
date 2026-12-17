@@ -4,27 +4,9 @@
  */
 import { cancelarBusquedaPendiente, registrarBusquedaSinResultados } from '../lib/analitica'
 import type { DocBusqueda } from '../lib/busqueda/campos'
-import type { Motor, Respuesta } from '../lib/busqueda/motor'
+import type { Respuesta } from '../lib/busqueda/motor'
+import { cargarMotor } from './motor-compartido'
 import { esc, fraseBusquedaHtml, tarjetaHtml } from './tarjeta-html'
-
-interface Estado {
-  motor?: Promise<{ motor: Motor; resaltar: typeof import('../lib/busqueda/motor').resaltar }>
-}
-const estado: Estado = {}
-
-function cargarMotor() {
-  estado.motor ??= (async () => {
-    const [{ crearMotor, resaltar }, sinonimos, respuesta] = await Promise.all([
-      import('../lib/busqueda/motor'),
-      import('../data/sinonimos.json'),
-      fetch('/indice-busqueda.json')
-    ])
-    if (!respuesta.ok) throw new Error(`No se pudo cargar el índice (${respuesta.status})`)
-    const docs = (await respuesta.json()) as DocBusqueda[]
-    return { motor: crearMotor(docs, sinonimos.default), resaltar }
-  })()
-  return estado.motor
-}
 
 export function iniciarBusqueda(raiz: HTMLElement): void {
   const form = raiz.querySelector<HTMLFormElement>('[data-buscador]')
@@ -150,7 +132,6 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
     try {
       motorListo = await cargarMotor()
     } catch (error) {
-      estado.motor = undefined
       elEstado.textContent = 'No se pudo cargar el buscador. Revisá tu conexión y probá de nuevo.'
       console.error('[buscador]', error)
       return
@@ -160,6 +141,9 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
     ultima = { consulta: limpia, r: motorListo.motor.buscar(limpia) }
     pintar()
   }
+
+  // Precarga: el motor se baja apenas la persona llega al campo.
+  input.addEventListener('focus', () => void cargarMotor().catch(() => {}), { once: true })
 
   let espera: ReturnType<typeof setTimeout> | undefined
   input.addEventListener('input', () => {
