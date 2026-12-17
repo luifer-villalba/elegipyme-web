@@ -21,21 +21,19 @@ Prefijo de tickets: `EP-`. Rama de trabajo: `alta-de-pymes`.
 
 ## Estado actual
 
-Actualizado: 2026-12-16.
+Actualizado: 2026-12-17.
 
-En producción: directorio estático de ~200 socias de Asomipymes desde un CSV, con buscador, rubros, fichas con WhatsApp, QR y portadas. Rebrand "Directo a la pyme" mergeado (#2).
+En producción (`main`): fase 0 (fichas desde D1, o las de ejemplo sin D1), fase 2 adelantada (ficha por bloques), SEO y agentes IA (D-015, D-016) y la búsqueda al escribir (D-017).
 
-En la rama `alta-de-pymes` (sin mergear): **fase 0 terminada**. El CSV se fue: el build lee las fichas aprobadas de D1 y, sin D1, usa `src/data/fichas-ejemplo.json`. Esquema único en `src/lib/ficha/`, migraciones de D1 y `validate:build` frena datos privados. Nada visible cambió salvo que se fueron los bloques de beneficio y de ficha en Asomipymes.
-
-En la rama `ficha-genial` (sin mergear): **fase 2 adelantada** (D-014). Ficha nueva por bloques, "abierto ahora", "llega a tu ciudad", pedido por WhatsApp, JSON-LD ampliado y cuatro fichas de muestra (`src/data/fichas-muestra.json`) que nunca salen en producción. `validate:build` frena secciones con el título y nada más.
+En la rama `fase-1a-solicitudes` (sin mergear): **EP-014 y EP-015 hechos**. Function `POST /api/solicitudes` con Turnstile, límite por IP, validación, logo y fotos a R2, chequeos automáticos y guardado en D1. Sin los recursos de Cloudflare responde 503 y no guarda nada. Plan: `docs/superpowers/plans/2026-12-17-fase-1a-solicitudes.md`.
 
 ---
 
 ## Siguiente sesión
 
-1. El dueño revisa la rama `alta-de-pymes` y decide si se mergea (ojo: con D1 configurado y sin fichas aprobadas el build falla a propósito; mientras tanto, sin variables de D1, publica las de ejemplo).
-2. Plan de la fase 1 (formulario y panel) con `superpowers:writing-plans`.
-3. El dueño crea la base D1 siguiendo `docs/cloudflare-alta.md`. R2, Turnstile, Access, Deploy Hook y Resend se suman a esa guía en la fase 1.
+1. Fase 1B: el formulario `/sumate/cargar` (EP-010 a EP-013), que manda a `/api/solicitudes`.
+2. Fase 1C: el panel `/admin` (EP-016 a EP-018). Fase 1D: avisos y E2E (EP-019, EP-020).
+3. El dueño crea R2 y Turnstile, conecta los bindings y aplica la migración 0002 (`docs/cloudflare-alta.md`, sección 6).
 
 ---
 
@@ -74,8 +72,8 @@ Entran las primeras fichas reales.
 - [ ] EP-011 · Taller de logo: recorte, fondo blanco, nitidez, tres tamaños, guía sin logo
 - [ ] EP-012 · Fotos de trabajos: subida múltiple, achicar en el navegador, reordenar, pie
 - [ ] EP-013 · Borrador en el navegador + "Seguir después" por link privado (30 días)
-- [ ] EP-014 · Function `POST /api/solicitudes`: Turnstile, validación con el esquema, límite por IP, D1 + R2
-- [ ] EP-015 · Chequeos automáticos: duplicados, celular, logo, cruce con el padrón de socias
+- [x] EP-014 · Function `POST /api/solicitudes`: Turnstile, validación con el esquema, límite por IP, D1 + R2
+- [x] EP-015 · Chequeos automáticos: duplicados, celular, logo, cruce con el padrón de socias
 - [ ] EP-016 · `/admin` detrás de Access: cola, filtros, revisión con vista previa
 - [ ] EP-017 · Acciones: aprobar, aprobar con sello, verificada, pedir corrección, rechazar, editar; tabla `eventos`
 - [ ] EP-018 · Aprobar dispara el Deploy Hook; "Pendiente de publicar" con reintento
@@ -86,7 +84,7 @@ Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 
 - El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).
 - ~~Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).~~ Hecho el 2026-12-17: el esquema acepta que cierre antes de abrir (cierra al día siguiente) y la fila dice "(del día siguiente)".
-- `redes[].clave` como lista cerrada de `REDES` (EP-014).
+- ~~`redes[].clave` como lista cerrada de `REDES` (EP-014).~~ Hecho el 2026-12-17: la Function rechaza una red que no está en `REDES`.
 - El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
 - Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).
 - Textos generales "pymes socias de Asomipymes" (inicio, rubros, buscar, pie): revisarlos cuando entren pymes no socias.

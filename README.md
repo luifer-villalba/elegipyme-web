@@ -125,11 +125,13 @@ src/
   content.config.ts loader de las fichas (Content Layer + Zod)
   data/             rubros, sinónimos, redes, fichas de ejemplo, redirecciones
   lib/ficha/        esquema de la ficha, limpieza, lectura de D1 y vista
+  lib/alta/         recibir solicitudes: imágenes, chequeos, nivel y guardado en D1
   lib/              buscador, portadas, QR, vCard
   islands/          el poco JS que corre en el navegador
   components/ layouts/ pages/
   styles/           tokens.css (únicos colores del sitio) y global.css
-migrations/         tablas de D1 (fichas, privados, eventos)
+functions/          Cloudflare Pages Functions (POST /api/solicitudes)
+migrations/         tablas de D1 (fichas, privados, eventos, envíos, padrón)
 scripts/            controles de tokens, contraste, redirecciones y build
 tests/              Vitest
 ```

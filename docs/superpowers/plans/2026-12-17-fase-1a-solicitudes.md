@@ -43,11 +43,11 @@
 **Interfaces:**
 - Produces: columna `fichas.chequeos TEXT` (JSON o NULL, `CHECK (chequeos IS NULL OR json_valid(chequeos))`); tabla `envios (ip TEXT NOT NULL, cuando TEXT NOT NULL DEFAULT (datetime('now')))` con índice `envios_por_ip (ip, cuando)`; tabla `padron (nombre TEXT NOT NULL, ruc TEXT)` con índices `padron_por_nombre (nombre)` y `padron_por_ruc (ruc)`. `padron.nombre` se guarda normalizado (`normalizar()` de `src/lib/texto.ts`); la carga del padrón queda fuera de este plan.
 
-- [ ] **Step 1: Pruebas** en `tests/migraciones.test.ts`, describe `migración 0002`: `fichas.chequeos` acepta `'{"celular":true}'` y NULL y rechaza `'no es json'` (`/CHECK/`); `envios` guarda una fila con `cuando` por defecto no nulo; `padron` acepta una fila con `ruc` NULL. Las pruebas de 0001 siguen pasando con las dos migraciones aplicadas.
-- [ ] **Step 2:** `pnpm vitest run tests/migraciones.test.ts | tail -5` → fallan las nuevas.
-- [ ] **Step 3:** Escribir `migrations/0002_solicitudes.sql` (`ALTER TABLE fichas ADD COLUMN …`, `CREATE TABLE …`, con un comentario arriba que diga para qué es cada cosa).
-- [ ] **Step 4:** Pasan.
-- [ ] **Step 5:** Commit "Migración 0002: chequeos, envíos por IP y padrón de socias".
+- [x] **Step 1: Pruebas** en `tests/migraciones.test.ts`, describe `migración 0002`: `fichas.chequeos` acepta `'{"celular":true}'` y NULL y rechaza `'no es json'` (`/CHECK/`); `envios` guarda una fila con `cuando` por defecto no nulo; `padron` acepta una fila con `ruc` NULL. Las pruebas de 0001 siguen pasando con las dos migraciones aplicadas.
+- [x] **Step 2:** `pnpm vitest run tests/migraciones.test.ts | tail -5` → fallan las nuevas.
+- [x] **Step 3:** Escribir `migrations/0002_solicitudes.sql` (`ALTER TABLE fichas ADD COLUMN …`, `CREATE TABLE …`, con un comentario arriba que diga para qué es cada cosa).
+- [x] **Step 4:** Pasan.
+- [x] **Step 5:** Commit "Migración 0002: chequeos, envíos por IP y padrón de socias".
 
 ### Task 2: Nivel de la ficha
 
@@ -64,11 +64,11 @@ Reglas (spec §3, "Indicador de ficha completa"):
 - **completa**: lista + al menos 2 fotos + `pagos` con algo + `envio` con algo + horarios. Los horarios no aplican (cuentan como completos) si `atencion` no incluye `local` ni `cita`.
 - **destacable**: completa + `precios` con algo + `preguntas` con algo + `desde` + `busca` con algo.
 
-- [ ] **Step 1: Pruebas** con una ficha base que pasa `solicitudSchema` (armarla en el test con logo `https://imagenes.elegipyme.org/logos/x.webp`, frase, 3 productos, descripción de 80+ letras, `vendeA`, WhatsApp válido de `parsearTelefono('0981234567')`, `atencion: ['envios']`, ciudad y cobertura): base → `'lista'`; sin logo → `null`; base + 2 fotos + pagos + envio → `'completa'` (sin horarios, porque solo hace envíos); la misma con `atencion: ['local']` y sin horarios → `'lista'`; con horarios → `'completa'`; completa + precios + preguntas + desde + busca → `'destacable'`; completa + todo eso menos `busca` → `'completa'`.
-- [ ] **Step 2:** Fallan.
-- [ ] **Step 3:** Implementar.
-- [ ] **Step 4:** Pasan.
-- [ ] **Step 5:** Commit "Nivel de la ficha: lista, completa, destacable".
+- [x] **Step 1: Pruebas** con una ficha base que pasa `solicitudSchema` (armarla en el test con logo `https://imagenes.elegipyme.org/logos/x.webp`, frase, 3 productos, descripción de 80+ letras, `vendeA`, WhatsApp válido de `parsearTelefono('0981234567')`, `atencion: ['envios']`, ciudad y cobertura): base → `'lista'`; sin logo → `null`; base + 2 fotos + pagos + envio → `'completa'` (sin horarios, porque solo hace envíos); la misma con `atencion: ['local']` y sin horarios → `'lista'`; con horarios → `'completa'`; completa + precios + preguntas + desde + busca → `'destacable'`; completa + todo eso menos `busca` → `'completa'`.
+- [x] **Step 2:** Fallan.
+- [x] **Step 3:** Implementar.
+- [x] **Step 4:** Pasan.
+- [x] **Step 5:** Commit "Nivel de la ficha: lista, completa, destacable".
 
 ### Task 3: Leer y revisar imágenes
 
@@ -84,11 +84,11 @@ Reglas (spec §3, "Indicador de ficha completa"):
   - `medirImagen(bytes: Uint8Array): { tipo: keyof typeof TIPOS_IMAGEN; ancho: number; alto: number } | undefined`: lee la cabecera real (PNG: IHDR; JPEG: primer marcador SOF0–SOF15 salvo C4, C8 y CC; WebP: `VP8 `, `VP8L` y `VP8X`). No confía en el tipo que manda el navegador.
   - `revisarImagen(archivo: { type: string; size: number }, bytes: Uint8Array): { ok: true; tipo: …; extension: string; ancho: number; alto: number } | { ok: false; mensaje: string }`. Mensajes: tipo no permitido → "Subí la imagen en JPG, PNG o WebP."; más de 10 MB → "La imagen pesa más de 10 MB. Probá con una más chica."; no se puede medir, o el tipo real no coincide con `archivo.type` → "No pudimos leer la imagen. Probá con otra."
 
-- [ ] **Step 1: Pruebas** generando imágenes reales con sharp en el test (`sharp({ create: { width: 300, height: 150, channels: 3, background: '#ffffff' } }).png().toBuffer()`, y lo mismo en `.jpeg()`, `.webp()` y `.webp({ lossless: true })`): `medirImagen` da tipo, ancho 300 y alto 150 en los cuatro casos; bytes al azar → `undefined`; `revisarImagen` con PNG declarado como `image/png` → ok con extensión `png`; un PNG declarado `image/jpeg` → el mensaje de "No pudimos leer"; `type: 'image/gif'` → el mensaje de JPG, PNG o WebP; `size` de 10 MB + 1 → el mensaje de 10 MB.
-- [ ] **Step 2:** Fallan.
-- [ ] **Step 3:** Implementar con `DataView`, sin dependencias.
-- [ ] **Step 4:** Pasan.
-- [ ] **Step 5:** Commit "Imágenes del alta: tipo real, tamaño y medidas".
+- [x] **Step 1: Pruebas** generando imágenes reales con sharp en el test (`sharp({ create: { width: 300, height: 150, channels: 3, background: '#ffffff' } }).png().toBuffer()`, y lo mismo en `.jpeg()`, `.webp()` y `.webp({ lossless: true })`): `medirImagen` da tipo, ancho 300 y alto 150 en los cuatro casos; bytes al azar → `undefined`; `revisarImagen` con PNG declarado como `image/png` → ok con extensión `png`; un PNG declarado `image/jpeg` → el mensaje de "No pudimos leer"; `type: 'image/gif'` → el mensaje de JPG, PNG o WebP; `size` de 10 MB + 1 → el mensaje de 10 MB.
+- [x] **Step 2:** Fallan.
+- [x] **Step 3:** Implementar con `DataView`, sin dependencias.
+- [x] **Step 4:** Pasan.
+- [x] **Step 5:** Commit "Imágenes del alta: tipo real, tamaño y medidas".
 
 ### Task 4: Chequeos automáticos (parte pura)
 
@@ -104,11 +104,11 @@ Reglas (spec §3, "Indicador de ficha completa"):
   - `interface Candidata { id: string; nombre: string; whatsapp?: string; ruc?: string }` (lo que devuelve la base, tarea 5).
   - `armarChequeos(entrada: { ficha: Ficha; privado: Privado; logo: { ancho: number; alto: number }; candidatas: Candidata[]; padron: 'coincide' | 'no-coincide' | 'revisar' | null }): Chequeos`. `celular` = `ficha.whatsapp?.whatsapp` existe. `logo` = `'chico'` si el lado menor es menor que `LOGO_MINIMO`. `socia` = `padron` tal cual (lo decide la tarea 5).
 
-- [ ] **Step 1: Pruebas:** `nombreParecido('Dulces Mirta', 'Dulces Mirta Express')` → true; `('Panadería Don Luis', 'PANADERIA DON LUIS S.A.')` → true; `('Ferretería Sur', 'Joyería Norte')` → false; `('Rincon de Paz', 'Rincón de Pas')` → true; `('Pan', 'Panadería')` → false (menos de 5 letras). `armarChequeos` con una candidata del mismo WhatsApp → `duplicados` tiene `'Mismo WhatsApp que "X"'`; con el mismo RUC → `'Mismo RUC que "X"'`; con nombre parecido → `'Nombre parecido a "X"'`; una candidata que cumple las tres da una sola línea por candidata, la de WhatsApp primero (orden: WhatsApp, RUC, nombre); logo de 150×400 → `'chico'`; 200×200 → `'ok'`.
-- [ ] **Step 2:** Fallan.
-- [ ] **Step 3:** Implementar.
-- [ ] **Step 4:** Pasan.
-- [ ] **Step 5:** Commit "Chequeos del alta: duplicados, celular, logo y padrón".
+- [x] **Step 1: Pruebas:** `nombreParecido('Dulces Mirta', 'Dulces Mirta Express')` → true; `('Panadería Don Luis', 'PANADERIA DON LUIS S.A.')` → true; `('Ferretería Sur', 'Joyería Norte')` → false; `('Rincon de Paz', 'Rincón de Pas')` → true; `('Pan', 'Panadería')` → false (menos de 5 letras). `armarChequeos` con una candidata del mismo WhatsApp → `duplicados` tiene `'Mismo WhatsApp que "X"'`; con el mismo RUC → `'Mismo RUC que "X"'`; con nombre parecido → `'Nombre parecido a "X"'`; una candidata que cumple las tres da una sola línea por candidata, la de WhatsApp primero (orden: WhatsApp, RUC, nombre); logo de 150×400 → `'chico'`; 200×200 → `'ok'`.
+- [x] **Step 2:** Fallan.
+- [x] **Step 3:** Implementar.
+- [x] **Step 4:** Pasan.
+- [x] **Step 5:** Commit "Chequeos del alta: duplicados, celular, logo y padrón".
 
 ### Task 5: La base del alta
 
@@ -129,12 +129,12 @@ Reglas (spec §3, "Indicador de ficha completa"):
   - `cruzarPadron(db: BaseD1, p: { esSocia: Privado['esSocia']; ruc?: string; razonSocial?: string }, nombre: string): Promise<Chequeos['socia']>`: `null` si `esSocia !== 'si'`; `'revisar'` si `padron` está vacía; `'coincide'` si hay fila con ese RUC o con `nombre` igual a `normalizar(nombre)` o a `normalizar(razonSocial)`; si no, `'no-coincide'`.
   - `guardarSolicitud(db: BaseD1, s: { id: string; ficha: Ficha; privado: Privado; nivel: Nivel | null; chequeos: Chequeos }): Promise<void>`: un solo `db.batch` con el INSERT en `fichas` (estado por defecto `recibida`, sin slug), en `privados` y en `eventos` (`quien: 'formulario'`, `accion: 'recibida'`, `detalle` NULL).
 
-- [ ] **Step 1: Apoyo de pruebas** `tests/apoyo/d1-sqlite.ts`: `crearD1(): BaseD1 & { sqlite: DatabaseSync }`. `batch` corre todo dentro de `BEGIN`/`COMMIT` y hace `ROLLBACK` si una falla (como D1).
-- [ ] **Step 2: Pruebas:** contar y registrar envíos (2 registros → 2; con `desde` en el futuro → 0); `buscarCandidatas` encuentra por WhatsApp y por RUC, no devuelve rechazadas y el resultado no trae claves privadas salvo `ruc`; `cruzarPadron` en sus cuatro salidas; `guardarSolicitud` deja una fila en cada tabla con `estado = 'recibida'` y `chequeos` JSON; si el INSERT de `privados` falla (forzalo con un id de ficha repetido en una segunda llamada), no queda ninguna fila nueva de esa llamada (Review Focus 4).
-- [ ] **Step 3:** Fallan.
-- [ ] **Step 4:** Implementar `tipos.ts` y `base.ts`.
-- [ ] **Step 5:** Pasan.
-- [ ] **Step 6:** Commit "Base del alta: envíos, candidatas, padrón y guardado en un solo batch".
+- [x] **Step 1: Apoyo de pruebas** `tests/apoyo/d1-sqlite.ts`: `crearD1(): BaseD1 & { sqlite: DatabaseSync }`. `batch` corre todo dentro de `BEGIN`/`COMMIT` y hace `ROLLBACK` si una falla (como D1).
+- [x] **Step 2: Pruebas:** contar y registrar envíos (2 registros → 2; con `desde` en el futuro → 0); `buscarCandidatas` encuentra por WhatsApp y por RUC, no devuelve rechazadas y el resultado no trae claves privadas salvo `ruc`; `cruzarPadron` en sus cuatro salidas; `guardarSolicitud` deja una fila en cada tabla con `estado = 'recibida'` y `chequeos` JSON; si el INSERT de `privados` falla (forzalo con un id de ficha repetido en una segunda llamada), no queda ninguna fila nueva de esa llamada (Review Focus 4).
+- [x] **Step 3:** Fallan.
+- [x] **Step 4:** Implementar `tipos.ts` y `base.ts`.
+- [x] **Step 5:** Pasan.
+- [x] **Step 6:** Commit "Base del alta: envíos, candidatas, padrón y guardado en un solo batch".
 
 ### Task 6: Recibir la solicitud
 
@@ -168,11 +168,11 @@ Orden y respuestas (todas JSON, `content-type: application/json; charset=utf-8`)
 9. Recién con todo válido: se suben las imágenes a R2 (con `contentType`), `registrarEnvio`, chequeos (`buscarCandidatas`, `cruzarPadron`, `armarChequeos`), `calcularNivel`, `guardarSolicitud`. → 201 `{ ok: true, id }`.
 10. Cualquier excepción → 500 `{ ok: false, error: 'interno' }`, con `console.error('[solicitudes]', error.message)` y nada de los datos.
 
-- [ ] **Step 1: Pruebas** con el D1 falso de la tarea 5, una `CajaR2` falsa que guarda en un `Map`, Turnstile falso y una ficha + privado válidos armados en el test, imágenes de sharp: pedido completo → 201, una fila en `fichas` con `logo` `https://img.test/logos/<id>.png` y fotos con URL, una en `privados`, el `Map` de R2 con las claves; sin `db` → 503 (Review Focus 5); `ficha` que no es JSON → 400 con campo `formulario` (Review Focus 2); Turnstile en false → 403 y nada guardado; 5 envíos previos → 429; `ficha.ruc = '80012345-6'` → 201 y `fichas.datos` no contiene `ruc` (Review Focus 1); logo con bytes al azar declarado `image/png` → 400 con campo `logo` y R2 y D1 vacíos (Review Focus 3); sin `frase` → 400 con campo `frase`; red con clave `myspace` → 400 con campo `redes`; dos `ficha.fotos` y un archivo → 400 con campo `fotos`; la respuesta 201 no contiene ninguna clave privada ni el RUC.
-- [ ] **Step 2:** Fallan.
-- [ ] **Step 3:** Implementar. La función que lee el formulario y la que arma la respuesta van separadas y chicas.
-- [ ] **Step 4:** Pasan.
-- [ ] **Step 5:** Commit "POST de solicitudes: Turnstile, límite por IP, validación, imágenes y guardado".
+- [x] **Step 1: Pruebas** con el D1 falso de la tarea 5, una `CajaR2` falsa que guarda en un `Map`, Turnstile falso y una ficha + privado válidos armados en el test, imágenes de sharp: pedido completo → 201, una fila en `fichas` con `logo` `https://img.test/logos/<id>.png` y fotos con URL, una en `privados`, el `Map` de R2 con las claves; sin `db` → 503 (Review Focus 5); `ficha` que no es JSON → 400 con campo `formulario` (Review Focus 2); Turnstile en false → 403 y nada guardado; 5 envíos previos → 429; `ficha.ruc = '80012345-6'` → 201 y `fichas.datos` no contiene `ruc` (Review Focus 1); logo con bytes al azar declarado `image/png` → 400 con campo `logo` y R2 y D1 vacíos (Review Focus 3); sin `frase` → 400 con campo `frase`; red con clave `myspace` → 400 con campo `redes`; dos `ficha.fotos` y un archivo → 400 con campo `fotos`; la respuesta 201 no contiene ninguna clave privada ni el RUC.
+- [x] **Step 2:** Fallan.
+- [x] **Step 3:** Implementar. La función que lee el formulario y la que arma la respuesta van separadas y chicas.
+- [x] **Step 4:** Pasan.
+- [x] **Step 5:** Commit "POST de solicitudes: Turnstile, límite por IP, validación, imágenes y guardado".
 
 ### Task 7: La Function y la guía de Cloudflare
 
@@ -184,9 +184,9 @@ Orden y respuestas (todas JSON, `content-type: application/json; charset=utf-8`)
 - Consumes: `recibirSolicitud`, `Dependencias`.
 - Produces: `export const onRequestPost = (ctx: { request: Request; env: Entorno }) => recibirSolicitud(ctx.request, …)` con `interface Entorno { DB?: BaseD1; IMAGENES?: CajaR2; IMAGENES_URL?: string; TURNSTILE_SECRET?: string; SAL_IP?: string }`. `verificarTurnstile` hace `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` con `secret`, `response` y `remoteip` en un `FormData` y devuelve `json.success === true`; sin `TURNSTILE_SECRET` devuelve false. Sin `SAL_IP`, 503 `sin-base` (nunca guardar hashes sin sal).
 
-- [ ] **Step 1:** Escribir la Function.
-- [ ] **Step 2:** Comprobar que compila para Workers sin tocar Cloudflare: `pnpm wrangler pages functions build --outdir /tmp/claude-1000/s/660561314008/scratchpad/fn-build 2>&1 | tail -5` → sin errores. Si el bundle trae `astro` entero por `astro/zod`, anotarlo en el reporte (no cambiar el import en este plan).
-- [ ] **Step 3:** `docs/cloudflare-alta.md`, sección "4. Recibir fichas (fase 1)": crear el bucket R2 `elegipyme-imagenes` con dominio propio, el widget de Turnstile (clave pública para el formulario, secreta como `TURNSTILE_SECRET`), `IMAGENES_URL`, `SAL_IP` (texto al azar largo) y los bindings `DB` e `IMAGENES` en el proyecto de Pages; aplicar la migración 0002 con `pnpm wrangler d1 migrations apply elegipyme --remote`. Lenguaje para alguien que no usó Cloudflare.
-- [ ] **Step 4:** ROADMAP: tildar EP-014 y EP-015, "Estado actual" al 2026-12-17.
-- [ ] **Step 5:** Cadena completa con build y `validate:build`.
-- [ ] **Step 6:** Commit "Function de solicitudes y guía para R2, Turnstile y variables".
+- [x] **Step 1:** Escribir la Function.
+- [x] **Step 2:** Comprobar que compila para Workers sin tocar Cloudflare: `pnpm wrangler pages functions build --outdir /tmp/claude-1000/s/660561314008/scratchpad/fn-build 2>&1 | tail -5` → sin errores. Si el bundle trae `astro` entero por `astro/zod`, anotarlo en el reporte (no cambiar el import en este plan).
+- [x] **Step 3:** `docs/cloudflare-alta.md`, sección "4. Recibir fichas (fase 1)": crear el bucket R2 `elegipyme-imagenes` con dominio propio, el widget de Turnstile (clave pública para el formulario, secreta como `TURNSTILE_SECRET`), `IMAGENES_URL`, `SAL_IP` (texto al azar largo) y los bindings `DB` e `IMAGENES` en el proyecto de Pages; aplicar la migración 0002 con `pnpm wrangler d1 migrations apply elegipyme --remote`. Lenguaje para alguien que no usó Cloudflare.
+- [x] **Step 4:** ROADMAP: tildar EP-014 y EP-015, "Estado actual" al 2026-12-17.
+- [x] **Step 5:** Cadena completa con build y `validate:build`.
+- [x] **Step 6:** Commit "Function de solicitudes y guía para R2, Turnstile y variables".

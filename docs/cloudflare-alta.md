@@ -56,6 +56,42 @@ Mientras no haya ninguna ficha aprobada, **el build falla** con "No hay ninguna 
 
 Cuando haya fichas aprobadas, abrí `https://elegipyme.org/build-info.json`: tiene que decir `"fuente": "d1"`.
 
+## 6. Recibir fichas del formulario (fase 1)
+
+El formulario manda cada alta a `/api/solicitudes`, una Function que vive en el mismo proyecto de Pages (`functions/api/solicitudes.ts`). Hasta que hagas estos pasos responde "sin base" y no guarda nada: no se rompe nada si todavía no los hiciste.
+
+### 6.1 Las tablas nuevas
+
+```bash
+pnpm wrangler d1 migrations apply elegipyme --remote
+```
+
+Tiene que terminar con `0002_solicitudes.sql ✅`. Suma lo que revisa la Function al recibir (chequeos), el registro de envíos por IP (solo un código, nunca la IP) y el padrón de socias, que por ahora queda vacío.
+
+### 6.2 Dónde se guardan los logos y las fotos (R2)
+
+1. **R2 Object Storage → Create bucket**. Nombre: `elegipyme-imagenes`. Cloudflare pide cargar una tarjeta para activar R2, aunque los primeros 10 GB por mes son gratis.
+2. En el bucket, **Settings → Public access**: conectá un dominio propio, por ejemplo `imagenes.elegipyme.org` (hace falta que el dominio esté en Cloudflare). Mientras tanto podés activar la dirección `r2.dev`, que sirve para probar pero no para producción.
+3. Anotá la dirección pública, sin barra al final: es `IMAGENES_URL`.
+
+### 6.3 El captcha (Turnstile)
+
+1. **Turnstile → Add widget**. Nombre: `Elegí Pyme alta`. Dominios: `elegipyme.org` y `elegipyme-web.pages.dev`. Modo: **Invisible**.
+2. Te da dos claves. La **site key** es pública: la usa el formulario. La **secret key** es secreta: es `TURNSTILE_SECRET`.
+
+### 6.4 Conectar todo en Pages
+
+1. **Workers & Pages →** el proyecto **→ Settings → Bindings**:
+   - **D1 database**: nombre `DB`, base `elegipyme`.
+   - **R2 bucket**: nombre `IMAGENES`, bucket `elegipyme-imagenes`.
+2. **Settings → Variables and Secrets**, en Production:
+   - `IMAGENES_URL`: la dirección del paso 6.2.
+   - `TURNSTILE_SECRET`: la secret key del paso 6.3. Marcala como **Encrypt**.
+   - `SAL_IP`: un texto largo al azar (por ejemplo, el que da `openssl rand -hex 32`). Marcala como **Encrypt**. Sirve para que el registro de envíos no permita volver a la IP. Si la cambiás, se reinicia el límite de envíos.
+3. Nuevo deploy (**Deployments → Retry deployment**).
+
+Cada IP puede mandar hasta 5 altas por hora. Las imágenes pueden pesar hasta 10 MB y tienen que ser JPG, PNG o WebP.
+
 ## Medir las descargas de los datos abiertos
 
 Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y `llms-full.txt`) no ejecutan JavaScript, así que Zaraz no los cuenta. Una vez que elegipyme.org esté en Cloudflare, mirá las descargas en Cloudflare → el dominio → Analytics → rutas más solicitadas. Ahí vas a ver cuánto se baja cada archivo, incluidas las visitas de agentes y rastreadores.
@@ -64,8 +100,6 @@ Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y
 
 Todavía no hace falta configurarlos; cada fase suma sus pasos acá.
 
-- **R2**: bucket para los logos y las fotos que suben las pymes.
-- **Turnstile**: el captcha gratis del formulario de alta.
 - **Access**: la puerta de `/admin`, para que solo entres vos.
 - **Deploy Hook**: para que aprobar una ficha recompile el sitio solo.
 - **Resend**: los emails de aviso (ficha recibida, aprobada, a corregir).
