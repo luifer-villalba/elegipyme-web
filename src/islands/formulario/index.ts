@@ -13,8 +13,10 @@ import {
 } from '../../lib/alta/formulario/guardado'
 import { armarFicha, borradorVacio, type Borrador, type Imagenes } from '../../lib/alta/formulario/borrador'
 import { corregirTexto } from '../../lib/alta/formulario/correcciones'
+import { armarFormulario, enviarFicha } from '../../lib/alta/formulario/envio'
+import { textoFin } from '../../lib/alta/formulario/fin'
 import { partesHechas, sugerencias, TEXTO_PARTES } from '../../lib/alta/formulario/partes'
-import { erroresDelPaso, PASOS } from '../../lib/alta/formulario/pasos'
+import { erroresDelPaso, PASOS, pasoDelCampo, primero as campoDelError } from '../../lib/alta/formulario/pasos'
 import { type ImagenesVista, vistaPreviaHtml } from '../../lib/alta/formulario/vista-previa'
 import { RUBROS } from '../../data/rubros'
 import type { Ficha } from '../../lib/ficha/esquema'
@@ -22,6 +24,7 @@ import { avisoDelPaso, preciosDeFilas, sumarEtiquetas, textoQuedan, textoReanuda
 import { iniciarContacto } from './contacto'
 import type { Contexto } from './controles'
 import { iniciarDonde } from './donde'
+import { MSJ_SIN_LOGO, MSJ_SIN_VERIFICAR, pedirToken } from './enviar'
 import { iniciarFotos } from './fotos'
 import { cajaEnMemoria } from './imagenes'
 import { iniciarLogo } from './logo'
@@ -63,6 +66,7 @@ function almacenSeguro(): Almacen | undefined {
 export function iniciar(): void {
   const form = document.querySelector<HTMLFormElement>('#formulario')
   if (!form) return
+  const datos = form.dataset
   const almacen = almacenSeguro()
   const imagenes: Imagenes = { logo: false, fotos: 0 }
   const vistaImagenes: ImagenesVista = { fotos: [] }
@@ -70,6 +74,8 @@ export function iniciar(): void {
   let b: Borrador = borradorVacio()
   let actual = '0'
   let ultimoSello = ''
+  /** Después de enviar no se vuelve a guardar nada en este navegador. */
+  let enviada = false
 
   const uno = <T extends Element = HTMLElement>(sel: string, desde: ParentNode = form): T | null =>
     desde.querySelector<T>(sel)
@@ -131,6 +137,7 @@ export function iniciar(): void {
     // El aviso de arriba del botón se va cuando el paso ya no tiene nada que corregir.
     const aviso = uno(`[data-paso="${actual}"] [data-aviso]`)
     if (aviso?.textContent && erroresDe(Number(actual)).length === 0) aviso.textContent = ''
+    if (enviada) return
     const n = Number(actual)
     if (n >= 1 && n <= 6) b.paso = n
     const hora = guardarBorrador(almacen, b, new Date())
@@ -211,8 +218,79 @@ export function iniciar(): void {
     else if (boton.dataset.irPaso) {
       mostrar(boton.dataset.irPaso, false)
       enfocarCampo(boton.dataset.irCampo ?? '')
-    } else if (boton.hasAttribute('data-enviar')) revisarParaEnviar()
+    } else if (boton.hasAttribute('data-enviar')) void enviar(boton)
   })
+
+  // ---------- envío ----------
+  let enviando = false
+  async function enviar(boton: HTMLButtonElement): Promise<void> {
+    if (enviando || !revisarParaEnviar()) return
+    const aviso = uno('[data-paso="6"] [data-aviso]')
+    const decir = (texto: string): void => {
+      if (aviso) aviso.textContent = texto
+    }
+    const blobLogo = logo?.blob()
+    if (!blobLogo) {
+      mostrar('3', false)
+      mostrarError('logo', MSJ_SIN_LOGO)
+      enfocarCampo('logo')
+      return
+    }
+    enviando = true
+    const texto = boton.textContent
+    boton.disabled = true
+    boton.textContent = 'Enviando…'
+    decir('')
+    try {
+      const sitekey = datos.sitekey ?? ''
+      let token = ''
+      if (sitekey) {
+        try {
+          token = await pedirToken(sitekey, uno('[data-turnstile]') ?? boton)
+        } catch {
+          decir(MSJ_SIN_VERIFICAR)
+          return
+        }
+      }
+      const r = await enviarFicha(fetch.bind(window), armarFormulario(b, blobLogo, fotos?.blobs() ?? []), token)
+      if (r.ok) {
+        terminar()
+        return
+      }
+      // El servidor rechazó un dato: se lleva a la persona al paso de ese dato, marcado.
+      const conPaso = r.errores.find((e) => pasoDelCampo(e.campo) !== undefined)
+      if (!conPaso) {
+        decir(r.mensaje)
+        return
+      }
+      for (const e of r.errores) mostrarError(campoDelError(e.campo), e.mensaje)
+      const paso = String(pasoDelCampo(conPaso.campo))
+      mostrar(paso, false)
+      const avisoPaso = uno(`[data-paso="${paso}"] [data-aviso]`)
+      if (avisoPaso) avisoPaso.textContent = r.mensaje
+      enfocarCampo(campoDelError(conPaso.campo))
+    } finally {
+      enviando = false
+      boton.disabled = false
+      boton.textContent = texto
+    }
+  }
+
+  /** Ficha recibida: se muestra qué pasa ahora y se borra todo lo guardado en este navegador. */
+  function terminar(): void {
+    const fin = textoFin(b, datos.sitio ?? '')
+    const avisoFin = uno('[data-fin-aviso]')
+    const link = uno('[data-fin-link]')
+    if (avisoFin) avisoFin.textContent = fin.aviso
+    if (link) {
+      link.textContent = fin.link
+      link.parentElement?.toggleAttribute('hidden', !fin.link)
+    }
+    enviada = true
+    borrarBorrador(almacen)
+    void caja.vaciar().catch(() => undefined)
+    mostrar('fin')
+  }
 
   // ---------- textos (nombre, frase, descripción) ----------
   for (const clave of Object.keys(TEXTOS) as ClaveTexto[]) {

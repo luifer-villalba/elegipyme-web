@@ -64,7 +64,8 @@ function mensajeDe(i: { code: string; path: PropertyKey[]; message: string }): s
   return i.message
 }
 
-function primero(campo: string): string {
+/** El campo del formulario al que apunta un error ("fotos.2" → "fotos", "ruc" → "documento"). */
+export function primero(campo: string): string {
   const p = campo.split('.')[0] ?? ''
   return p === 'ruc' || p === 'cedula' ? 'documento' : p
 }

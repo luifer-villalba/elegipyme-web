@@ -322,6 +322,9 @@ else {
     if (t.includes(`data-campo="${clave}"`) || t.includes(`id="i-${clave}"`))
       error(`/sumate/cargar: el campo privado "${clave}" viene en el HTML`)
   }
+  // Turnstile se carga recién al tocar "Enviar"; el bloque de tus datos lo dibuja la isla.
+  if (t.includes('challenges.cloudflare.com')) error('/sumate/cargar: Turnstile viene en el HTML; se carga al enviar')
+  if (t.includes('Esto no se publica')) error('/sumate/cargar: el bloque de datos privados viene en el HTML')
 }
 function camposPrivadosForm() {
   return JSON.parse(readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8'))
