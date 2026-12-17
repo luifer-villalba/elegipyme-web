@@ -31,12 +31,14 @@ function cargarTurnstile(): Promise<Turnstile> {
     const s = document.createElement('script')
     s.src = SCRIPT_TURNSTILE
     s.async = true
-    s.onload = () => (w.turnstile ? listo(w.turnstile) : fallo(new Error('turnstile')))
-    s.onerror = () => {
+    // Si falla, se olvida la carga para que el próximo toque en "Enviar" pruebe de nuevo.
+    const fallar = () => {
       cargando = undefined
       s.remove()
       fallo(new Error('turnstile'))
     }
+    s.onload = () => (w.turnstile ? listo(w.turnstile) : fallar())
+    s.onerror = fallar
     document.head.append(s)
   })
   return cargando
