@@ -1,0 +1,67 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+import Icono from '../Icono.astro'
+import { ICONOS } from '../iconos'
+
+/**
+ * "Qué ofrece": la descripción, los productos como chips, lo que más le piden y los links
+ * al catálogo y al sitio. Cada parte aparece solo si tiene dato; sin ninguno, no hay sección.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'descripcion' | 'productos' | 'masPedido' | 'catalogo' | 'web'>
+  slug: string
+}
+const { ficha, slug } = Astro.props
+const productos = ficha.productos ?? []
+const masPedido = ficha.masPedido ?? []
+const hayAlgo = Boolean(ficha.descripcion || productos.length > 0 || masPedido.length > 0 || ficha.catalogo || ficha.web)
+---
+
+{
+  hayAlgo && (
+    <section class="mt-10" aria-labelledby="t-ofrece">
+      <h2 id="t-ofrece" class="titulo-seccion">
+        Qué ofrece
+      </h2>
+      {ficha.descripcion && <p class="mt-3 text-lg whitespace-pre-line">{ficha.descripcion}</p>}
+      {productos.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Productos y servicios">
+          {productos.map((p) => (
+            <li class="rounded-full bg-gris px-3 py-1 text-sm font-semibold">{p}</li>
+          ))}
+        </ul>
+      )}
+      {masPedido.length > 0 && (
+        <div class="tarjeta mt-5 p-4">
+          <h3 class="volanta text-secundario">Lo que más nos piden</h3>
+          <ol class="mt-2 grid gap-1.5">
+            {masPedido.map((p, i) => (
+              <li class="flex items-baseline gap-3 font-semibold">
+                <span class="w-5 shrink-0 text-sm font-extrabold text-meta" aria-hidden="true">
+                  {i + 1}
+                </span>
+                {p}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {(ficha.catalogo || ficha.web) && (
+        <div class="mt-5 flex flex-col gap-2 sm:flex-row">
+          {ficha.catalogo && (
+            <a href={ficha.catalogo} class="boton boton-principal" target="_blank" rel="noopener" data-evento="catalogo" data-socio={slug}>
+              <Icono paths={ICONOS.catalogo} />
+              Ver catálogo
+            </a>
+          )}
+          {ficha.web && (
+            <a href={ficha.web} class="boton boton-secundario" target="_blank" rel="noopener" data-evento="web" data-socio={slug}>
+              <Icono paths={ICONOS.web} />
+              Visitá su sitio web
+            </a>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}

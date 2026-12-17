@@ -4,6 +4,9 @@ import AhoraMismo from '../../components/ficha/AhoraMismo.astro'
 import ArmaTuPedido from '../../components/ficha/ArmaTuPedido.astro'
 import BarraWhatsApp from '../../components/ficha/BarraWhatsApp.astro'
 import Cabecera from '../../components/ficha/Cabecera.astro'
+import PymeAPyme from '../../components/ficha/PymeAPyme.astro'
+import QueOfrece from '../../components/ficha/QueOfrece.astro'
+import Trabajos from '../../components/ficha/Trabajos.astro'
 import Icono from '../../components/Icono.astro'
 import { ICONOS } from '../../components/iconos'
 import { REDES } from '../../data/redes'
@@ -26,7 +29,6 @@ const portadaFicha = await rutaPortada(socio, 'ficha')
 const lugar = ubicacion(socio)
 const qr = await qrSvg(socio.slug)
 const tel = socio.telefono
-const ofrece = Boolean(socio.web || socio.catalogo || socio.servicios.length > 0)
 const hayContacto = Boolean(lugar || tel || socio.email || socio.web || socio.redes.length > 0)
 const descripcion =
   socio.descripcion ??
@@ -54,43 +56,11 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
     <Cabecera socio={socio} portada={portadaCabecera(socio.foto, portadaFicha)} />
 
     <div class="px-4 sm:px-0">
-      {socio.descripcion && <p class="mt-8 text-lg">{socio.descripcion}</p>}
-
+      <QueOfrece ficha={socio.ficha} slug={socio.slug} />
       <AhoraMismo ficha={socio.ficha} />
       <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
-
-      {
-        ofrece && (
-          <section class="mt-10" aria-labelledby="ofrece">
-            <h2 id="ofrece" class="titulo-seccion">
-              Lo que ofrece
-            </h2>
-            {socio.servicios.length > 0 && (
-              <ul class="mt-4 flex flex-wrap gap-2" aria-label="Servicios">
-                {socio.servicios.map((s) => (
-                  <li class="rounded-full bg-gris px-3 py-1 text-sm font-semibold">{s}</li>
-                ))}
-              </ul>
-            )}
-            {(socio.web || socio.catalogo) && (
-              <div class="mt-5 flex flex-col gap-2 sm:flex-row">
-                {socio.web && (
-                  <a href={socio.web} class="boton boton-principal" target="_blank" rel="noopener" data-evento="web" data-socio={socio.slug}>
-                    <Icono paths={ICONOS.web} />
-                    Visitá su sitio web
-                  </a>
-                )}
-                {socio.catalogo && (
-                  <a href={socio.catalogo} class="boton boton-secundario" target="_blank" rel="noopener" data-evento="catalogo" data-socio={socio.slug}>
-                    <Icono paths={ICONOS.catalogo} />
-                    Ver catálogo
-                  </a>
-                )}
-              </div>
-            )}
-          </section>
-        )
-      }
+      <Trabajos ficha={socio.ficha} />
+      <PymeAPyme ficha={socio.ficha} />
 
       {
         hayContacto && (

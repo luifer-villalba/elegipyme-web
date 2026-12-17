@@ -1,0 +1,41 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+
+/**
+ * "Trabajos": las fotos en grilla (2 columnas en el celular, 3 en pantallas anchas), cada una
+ * con su pie si lo tiene. Carga diferida y medidas puestas para que la página no salte.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'fotos' | 'nombre'>
+}
+const { ficha } = Astro.props
+const fotos = ficha.fotos ?? []
+---
+
+{
+  fotos.length > 0 && (
+    <section class="mt-10" aria-labelledby="t-trabajos">
+      <h2 id="t-trabajos" class="titulo-seccion">
+        Trabajos
+      </h2>
+      <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {fotos.map((f, i) => (
+          <li>
+            <figure>
+              <img
+                src={f.url}
+                alt={f.pie ?? `Trabajo ${i + 1}${ficha.nombre ? ` de ${ficha.nombre}` : ''}`}
+                width="600"
+                height="440"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[15/11] w-full rounded-md border border-borde bg-gris object-cover"
+              />
+              {f.pie && <figcaption class="mt-1.5 text-sm text-secundario">{f.pie}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
