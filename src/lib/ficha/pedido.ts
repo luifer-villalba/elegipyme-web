@@ -15,3 +15,8 @@ export function mensajePedido(items: string[]): string {
 export function linkWhatsApp(numero: string, mensaje: string): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
 }
+
+/** 18000 → "Gs. 18.000": punto de miles, como se escribe en Paraguay. */
+export function guaranies(monto: number): string {
+  return `Gs. ${String(Math.round(monto)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')}`
+}

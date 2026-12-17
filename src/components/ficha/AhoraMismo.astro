@@ -1,0 +1,83 @@
+---
+import { CIUDADES } from '../../data/ciudades'
+import { textoCobertura } from '../../lib/ficha/cobertura'
+import type { Ficha } from '../../lib/ficha/esquema'
+import { resumenSemana } from '../../lib/ficha/horario'
+
+/**
+ * "Ahora mismo": el horario de la semana y hasta dónde llega, que se leen sin JS.
+ * La isla suma el "abierto ahora" (calculado en el navegador, con la hora de Asunción)
+ * y el "¿Llega a tu ciudad?". Sin horarios ni cobertura que decir, no hay sección.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'horarios' | 'cobertura' | 'ciudad'>
+}
+const { ficha } = Astro.props
+const semana = resumenSemana(ficha.horarios)
+const cobertura = ficha.cobertura
+const llega = cobertura && textoCobertura(cobertura, ficha.ciudad)
+// A todo el país siempre llega: preguntar por la ciudad no suma nada.
+const elegirCiudad = cobertura && llega && cobertura.tipo !== 'pais'
+---
+
+{
+  (semana.length > 0 || llega) && (
+    <section
+      class="mt-10"
+      aria-labelledby="t-ahora"
+      data-ahora
+      data-horarios={semana.length > 0 ? JSON.stringify(ficha.horarios) : undefined}
+      data-cobertura={elegirCiudad ? JSON.stringify(cobertura) : undefined}
+      data-ciudad={elegirCiudad ? ficha.ciudad : undefined}
+    >
+      <h2 id="t-ahora" class="titulo-seccion">
+        Ahora mismo
+      </h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {semana.length > 0 && (
+          <div class="tarjeta flex flex-col gap-3 p-4">
+            <p class="flex items-center gap-2.5 text-lg font-extrabold" data-estado hidden>
+              <i class="size-3.5 shrink-0 rounded-full bg-whatsapp" aria-hidden="true" data-punto />
+              <span aria-live="polite" data-estado-texto />
+            </p>
+            <div>
+              <p class="text-sm font-bold text-meta">Horario</p>
+              <ul class="mt-1">
+                {semana.map((linea) => (
+                  <li>{linea}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+        {llega && (
+          <div class="tarjeta flex flex-col gap-3 p-4">
+            <p>
+              <span class="block text-sm font-bold text-meta">Hasta dónde llega</span>
+              <span class="font-semibold">{llega}</span>
+            </p>
+            {elegirCiudad && (
+              <div data-elegir-ciudad hidden>
+                <label for="ciudad-envio" class="mb-1.5 block font-bold">
+                  ¿Hace envíos a tu ciudad?
+                </label>
+                <select id="ciudad-envio" class="campo" data-ciudad-elegida>
+                  <option value="">Elegí tu ciudad</option>
+                  {CIUDADES.map((c) => (
+                    <option>{c}</option>
+                  ))}
+                </select>
+                <p class="mt-3 rounded-md bg-beige p-3 font-semibold empty:hidden" aria-live="polite" data-respuesta />
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { iniciarAhora } from '../../islands/ahora'
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-ahora]')) iniciarAhora(raiz)
+</script>

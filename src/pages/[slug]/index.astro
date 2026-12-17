@@ -1,5 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro'
+import AhoraMismo from '../../components/ficha/AhoraMismo.astro'
+import ArmaTuPedido from '../../components/ficha/ArmaTuPedido.astro'
 import BarraWhatsApp from '../../components/ficha/BarraWhatsApp.astro'
 import Cabecera from '../../components/ficha/Cabecera.astro'
 import Icono from '../../components/Icono.astro'
@@ -53,6 +55,9 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
 
     <div class="px-4 sm:px-0">
       {socio.descripcion && <p class="mt-8 text-lg">{socio.descripcion}</p>}
+
+      <AhoraMismo ficha={socio.ficha} />
+      <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
 
       {
         ofrece && (

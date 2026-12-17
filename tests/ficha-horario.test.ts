@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Horarios } from '../src/lib/ficha/esquema'
-import { estadoAhora, filasHorario } from '../src/lib/ficha/horario'
+import { estadoAhora, filasHorario, resumenSemana } from '../src/lib/ficha/horario'
 
 /** Miércoles 16/12/2026 a las 13:00 en Asunción. */
 const MIERCOLES_13 = new Date('2026-12-16T13:00:00-03:00')
@@ -120,5 +120,33 @@ describe('con las fichas de muestra', () => {
     expect(estadoAhora(h, MIERCOLES_13)?.texto).toBe('Cerrado · abre hoy a las 14:00')
     expect(filasHorario(h)[0]).toEqual({ dia: 'Lunes', texto: '8:00 a 12:00 y 14:00 a 18:30' })
     expect(filasHorario(h)[6]).toEqual({ dia: 'Domingo', texto: 'Cerrado' })
+  })
+})
+
+describe('resumenSemana', () => {
+  const f = { abre: '06:00', cierra: '19:00' }
+  it('junta los días seguidos con el mismo horario y saltea los cerrados', () => {
+    const h: Horarios = { lu: [f], ma: [f], mi: [f], ju: [f], vi: [f], sa: [{ abre: '06:00', cierra: '13:00' }] }
+    expect(resumenSemana(h)).toEqual(['Lunes a viernes: 6:00 a 19:00', 'Sábado: 6:00 a 13:00'])
+  })
+  it('dos días seguidos van con "y"; uno suelto, solo', () => {
+    expect(resumenSemana({ lu: [f], ma: [f], ju: [f] })).toEqual([
+      'Lunes y martes: 6:00 a 19:00',
+      'Jueves: 6:00 a 19:00'
+    ])
+  })
+  it('con cortes al mediodía', () => {
+    expect(
+      resumenSemana({
+        sa: [
+          { abre: '08:00', cierra: '12:00' },
+          { abre: '14:00', cierra: '18:30' }
+        ]
+      })
+    ).toEqual(['Sábado: 8:00 a 12:00 y 14:00 a 18:30'])
+  })
+  it('sin horarios, nada', () => {
+    expect(resumenSemana(undefined)).toEqual([])
+    expect(resumenSemana({ lu: [] })).toEqual([])
   })
 })

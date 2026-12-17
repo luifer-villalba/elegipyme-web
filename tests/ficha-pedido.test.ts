@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { urlWhatsApp } from '../src/lib/ficha/limpieza'
-import { linkWhatsApp, mensajePedido } from '../src/lib/ficha/pedido'
+import { guaranies, linkWhatsApp, mensajePedido } from '../src/lib/ficha/pedido'
 
 describe('mensajePedido', () => {
   it('sin items pregunta por los productos', () => {
@@ -30,5 +30,13 @@ describe('linkWhatsApp', () => {
   })
   it('urlWhatsApp de limpieza usa el mismo armado', () => {
     expect(urlWhatsApp('595981123456', 'Hola & chau')).toBe(linkWhatsApp('595981123456', 'Hola & chau'))
+  })
+})
+
+describe('guaranies', () => {
+  it('con punto de miles, como se escribe en Paraguay', () => {
+    expect(guaranies(18000)).toBe('Gs. 18.000')
+    expect(guaranies(1200000)).toBe('Gs. 1.200.000')
+    expect(guaranies(500)).toBe('Gs. 500')
   })
 })

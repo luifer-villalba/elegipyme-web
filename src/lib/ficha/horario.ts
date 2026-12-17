@@ -99,3 +99,23 @@ export function enLista(partes: string[]): string {
   if (partes.length <= 1) return partes.join('')
   return `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`
 }
+
+/**
+ * La semana en pocas líneas, para leer sin JS: "Lunes a viernes: 6:00 a 19:00".
+ * Junta los días seguidos con el mismo horario y no nombra los cerrados.
+ */
+export function resumenSemana(horarios: Horarios | undefined): string[] {
+  const filas = filasHorario(horarios)
+  const grupos: { desde: number; hasta: number; texto: string }[] = []
+  filas.forEach((f, i) => {
+    if (f.texto === 'Cerrado') return
+    const ultimo = grupos[grupos.length - 1]
+    if (ultimo && ultimo.hasta === i - 1 && ultimo.texto === f.texto) ultimo.hasta = i
+    else grupos.push({ desde: i, hasta: i, texto: f.texto })
+  })
+  return grupos.map(({ desde, hasta, texto }) => {
+    const dias =
+      desde === hasta ? filas[desde].dia : `${filas[desde].dia} ${hasta - desde === 1 ? 'y' : 'a'} ${NOMBRES[hasta]}`
+    return `${dias}: ${texto}`
+  })
+}
