@@ -5,6 +5,11 @@ import Base from '../../layouts/Base.astro'
 import { ciudadesConSocios } from '../../lib/ciudades'
 import { todosLosSocios } from '../../lib/datos'
 
+// /ciudad existe solo si hay alguna ciudad con pymes suficientes: nada de página vacía.
+export async function getStaticPaths() {
+  return ciudadesConSocios(await todosLosSocios()).length > 0 ? [{ params: { indice: undefined } }] : []
+}
+
 const ciudades = ciudadesConSocios(await todosLosSocios())
 const pymes = (n: number) => (n === 1 ? '1 pyme' : `${n} pymes`)
 ---

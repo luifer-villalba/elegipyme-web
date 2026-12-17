@@ -7,6 +7,8 @@ import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
 import { COLOR_PAPEL } from '../styles/colores'
 import { jsonEnHtml } from '../lib/json'
+import { ciudadesConSocios } from '../lib/ciudades'
+import { todosLosSocios } from '../lib/datos'
 
 interface Props {
   titulo?: string
@@ -27,6 +29,8 @@ const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'websi
   Astro.props
 const tituloCompleto = titulo ? `${titulo} · ${SITE_NAME}` : `${SITE_NAME}: encontrá la pyme y escribile directo`
 const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL).href
+// El link a /ciudad solo aparece si esa página existe (hay ciudades con pymes suficientes).
+const hayCiudades = ciudadesConSocios(await todosLosSocios()).length > 0
 const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
 ---
 
@@ -105,7 +109,7 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
               </div>
               <nav aria-label="Pie" class="flex flex-col items-start lg:items-end">
                 <a href="/rubro" class="pie-link">Todos los rubros</a>
-                <a href="/ciudad" class="pie-link">Por ciudad</a>
+                {hayCiudades && <a href="/ciudad" class="pie-link">Por ciudad</a>}
                 <a href="/buscar" class="pie-link">Buscar</a>
                 <a href="/sumate" class="pie-link">Sumá tu pyme. Es gratis</a>
                 <a href="/llms.txt" class="pie-link">Datos abiertos (CC BY 4.0)</a>

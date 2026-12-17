@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
     '/rubro',
     '/sumate',
     ...rubrosConSocios(socios).map((r) => `/rubro/${r.slug}`),
-    '/ciudad',
+    ...(ciudades.length > 0 ? ['/ciudad'] : []),
     ...ciudades.flatMap((c) => [`/ciudad/${c.slug}`, ...c.rubros.map((r) => `/ciudad/${c.slug}/${r.slug}`)]),
     ...socios.map((s) => `/${s.slug}`)
   ]

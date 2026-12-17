@@ -14,6 +14,11 @@ function socio(ciudad: string | undefined, rubro = 'alimentos', { muestra = fals
 }
 
 describe('ciudadesConSocios', () => {
+  it('sin pymes, o sin ninguna ciudad con 3, no hay ciudades', () => {
+    expect(ciudadesConSocios([])).toEqual([])
+    expect(ciudadesConSocios([socio('Luque'), socio('Luque'), socio('Itá')])).toEqual([])
+  })
+
   it('el umbral es 3', () => {
     expect(MINIMO_CIUDAD).toBe(3)
   })

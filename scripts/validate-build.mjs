@@ -270,12 +270,29 @@ let paginasCiudad = 0
 for (const archivo of paginas) {
   const ruta = rel(archivo)
   if (!/^\/ciudad\/[^/]+\/(?:[^/]+\/)?index\.html$/.test(ruta)) continue
-  paginasCiudad++
+  if (/^\/ciudad\/[^/]+\/index\.html$/.test(ruta)) paginasCiudad++
   const tarjetas = (readFileSync(archivo, 'utf8').match(/<article\b[^>]*\bdata-tarjeta-socio\b/g) ?? []).length
   if (tarjetas < MINIMO_CIUDAD) error(`${ruta}: lista ${tarjetas} tarjetas (mínimo ${MINIMO_CIUDAD})`)
 }
 
-if (paginasCiudad === 0) error('No hay ninguna página /ciudad/<c>/ en dist/')
+// /ciudad y sus páginas existen solo si hay ciudades: dist y sitemap tienen que coincidir.
+const indiceCiudad = existsSync(join(dist, 'ciudad', 'index.html'))
+if (indiceCiudad && paginasCiudad === 0) error('/ciudad existe pero no hay ninguna página /ciudad/<c>/')
+if (!indiceCiudad && paginasCiudad > 0) error('Hay páginas /ciudad/<c>/ pero falta /ciudad')
+
+const urlsCiudadSitemap = new Set()
+for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const camino = new URL(m[1]).pathname.replace(/\/+$/, '')
+  if (camino !== '/ciudad' && !camino.startsWith('/ciudad/')) continue
+  urlsCiudadSitemap.add(camino)
+  if (!existe(camino)) error(`sitemap.xml: ${camino} no existe en dist/`)
+}
+for (const archivo of paginas) {
+  const ruta = rel(archivo)
+  if (!/^\/ciudad(?:\/|\/index\.html$)/.test(ruta)) continue
+  const camino = ruta.replace(/\/index\.html$/, '') || '/'
+  if (!urlsCiudadSitemap.has(camino)) error(`${ruta}: página de ciudad fuera del sitemap`)
+}
 
 // ---------- datos privados ----------
 const camposPrivados = JSON.parse(
