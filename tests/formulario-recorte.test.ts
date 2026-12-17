@@ -40,3 +40,11 @@ describe('recorte del logo', () => {
     expect(nitidez(199)).toBe('chica')
   })
 })
+
+describe('recorte de imágenes diminutas', () => {
+  it('el lado nunca da 0, aunque la imagen tenga 1 px y el zoom esté al máximo', () => {
+    let r = recorteInicial(1, 1)
+    for (let i = 0; i < 20; i++) r = acercar(r, 1, 1)
+    expect(region(r, 1, 1).lado).toBeGreaterThanOrEqual(1)
+  })
+})

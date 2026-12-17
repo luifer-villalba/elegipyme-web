@@ -39,7 +39,8 @@ export function mover(r: Recorte, dx: -1 | 0 | 1, dy: -1 | 0 | 1, ancho: number,
 /** El cuadrado a recortar, siempre dentro de la imagen. */
 export function region(r: Recorte, ancho: number, alto: number): { sx: number; sy: number; lado: number } {
   const e = encajar(r, ancho, alto)
-  const lado = Math.round(ladoDe(e.zoom, ancho, alto))
+  // Con imágenes diminutas y mucho zoom, redondear daría 0.
+  const lado = Math.max(1, Math.round(ladoDe(e.zoom, ancho, alto)))
   const sx = Math.min(ancho - lado, Math.max(0, Math.round(e.x - lado / 2)))
   const sy = Math.min(alto - lado, Math.max(0, Math.round(e.y - lado / 2)))
   return { sx, sy, lado }

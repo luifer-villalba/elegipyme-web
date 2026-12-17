@@ -55,7 +55,7 @@ const SUGERENCIAS: { campo: string; texto: string; falta: (f: Ficha, fotos: numb
   {
     campo: 'horarios',
     texto: 'Agregá tus horarios y la gente va a ver "Abierto ahora".',
-    falta: (f) => !tieneHorarios(f)
+    falta: (f) => pideHorarios(f) && !tieneHorarios(f)
   },
   {
     campo: 'fotos',

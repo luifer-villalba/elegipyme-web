@@ -61,3 +61,15 @@ describe('sugerencias', () => {
     }
   })
 })
+
+describe('sugerencias de horarios', () => {
+  it('no pide horarios a quien solo atiende a domicilio u online', () => {
+    const f = { ...fichaValida(), atencion: ['domicilio'], horarios: undefined } as Record<string, unknown>
+    expect(sugerencias(f, 3).map((s) => s.campo)).not.toContain('horarios')
+  })
+
+  it('pide horarios a quien atiende en local y no los cargó', () => {
+    const f = { ...fichaValida(), atencion: ['local'], horarios: undefined } as Record<string, unknown>
+    expect(sugerencias(f, 3).map((s) => s.campo)).toContain('horarios')
+  })
+})
