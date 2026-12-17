@@ -18,6 +18,28 @@ describe('sugerenciasDe', () => {
     expect(ron?.slug).toBe(motor.documento(motor.buscar('joyas').resultados[0].id)?.id)
   })
 
+  it('acepta pedazos de la última palabra: "joy" sugiere Ronmariel Joyas', () => {
+    expect(motor.buscar('joy').resultados).toHaveLength(0)
+    expect(sugerenciasDe(motor, 'joy').map((x) => x.nombre)).toContain('Ronmariel Joyas')
+  })
+
+  it('primero van los resultados de la palabra completa', () => {
+    const exactos = motor
+      .buscar('pan')
+      .resultados.slice(0, 3)
+      .map((h) => h.id)
+    expect(
+      sugerenciasDe(motor, 'pan')
+        .slice(0, 3)
+        .map((x) => x.slug)
+    ).toEqual(exactos)
+  })
+
+  it('no repite pymes', () => {
+    const s = sugerenciasDe(motor, 'ro').map((x) => x.slug)
+    expect(new Set(s).size).toBe(s.length)
+  })
+
   it('con menos de 2 letras no sugiere nada', () => {
     expect(sugerenciasDe(motor, '')).toEqual([])
     expect(sugerenciasDe(motor, ' j ')).toEqual([])
