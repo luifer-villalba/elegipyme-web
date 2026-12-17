@@ -85,9 +85,19 @@ describe('solicitudSchema', () => {
     ).toBe(true)
   })
 
-  it('un horario que cierra antes de abrir no pasa', () => {
-    const r = fichaSchema.safeParse({ ...solicitudValida, horarios: { lu: [{ abre: '19:00', cierra: '06:00' }] } })
+  it('un horario que abre y cierra a la misma hora no pasa', () => {
+    const r = fichaSchema.safeParse({ ...solicitudValida, horarios: { lu: [{ abre: '19:00', cierra: '19:00' }] } })
     expect(r.success).toBe(false)
+  })
+
+  it('un horario que cierra después de la medianoche (18:00 a 02:00) pasa', () => {
+    const r = fichaSchema.safeParse({ ...solicitudValida, horarios: { vi: [{ abre: '18:00', cierra: '02:00' }] } })
+    expect(r.success).toBe(true)
+  })
+
+  it('un horario común (08:00 a 17:00) sigue pasando', () => {
+    const r = fichaSchema.safeParse({ ...solicitudValida, horarios: { lu: [{ abre: '08:00', cierra: '17:00' }] } })
+    expect(r.success).toBe(true)
   })
 
   it('los rubros secundarios no repiten el principal y son como mucho 2', () => {

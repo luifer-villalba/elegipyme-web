@@ -32,7 +32,8 @@ const corto = (max: number) => z.string().trim().min(1).max(max, `Como mucho ${m
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/
 const horarioSchema = z
   .object({ abre: z.string().regex(HORA), cierra: z.string().regex(HORA) })
-  .refine((h) => h.abre < h.cierra, 'La hora de cierre tiene que ser después de la de apertura.')
+  // Si cierra antes de abrir (18:00 a 02:00), cierra al día siguiente. Abrir y cerrar a la misma hora no sirve.
+  .refine((h) => h.abre !== h.cierra, 'La hora de cierre tiene que ser distinta de la de apertura.')
 
 const DIAS = ['lu', 'ma', 'mi', 'ju', 'vi', 'sa', 'do'] as const
 
