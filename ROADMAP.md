@@ -27,6 +27,8 @@ En producción: directorio estático de ~200 socias de Asomipymes desde un CSV, 
 
 En la rama `alta-de-pymes` (sin mergear): **fase 0 terminada**. El CSV se fue: el build lee las fichas aprobadas de D1 y, sin D1, usa `src/data/fichas-ejemplo.json`. Esquema único en `src/lib/ficha/`, migraciones de D1 y `validate:build` frena datos privados. Nada visible cambió salvo que se fueron los bloques de beneficio y de ficha en Asomipymes.
 
+En la rama `ficha-genial` (sin mergear): **fase 2 adelantada** (D-014). Ficha nueva por bloques, "abierto ahora", "llega a tu ciudad", pedido por WhatsApp, JSON-LD ampliado y cuatro fichas de muestra (`src/data/fichas-muestra.json`) que nunca salen en producción. `validate:build` frena secciones con el título y nada más.
+
 ---
 
 ## Siguiente sesión
@@ -47,6 +49,22 @@ Nada visible todavía.
 - [x] EP-004 · Migraciones D1: `fichas`, `privados`, `eventos` (hecho el 2026-12-16)
 - [x] EP-005 · El build lee de D1 solo fichas publicadas; si D1 no responde, el build falla. Se va el CSV (hecho el 2026-12-16)
 - [x] EP-006 · `validate:build`: ningún campo privado en `dist/` (hecho el 2026-12-16)
+
+## Fase 2 · La ficha genial (adelantada, D-014)
+
+Se hace antes de la fase 1, con cuatro fichas de muestra inventadas que nunca salen en producción. Plan: `docs/superpowers/plans/2026-12-16-fase-2-ficha-genial.md`.
+
+Una ficha que den ganas de compartir.
+
+- [x] EP-030 · Ficha nueva con los bloques A a F del spec; nada de relleno (hecho el 2026-12-16)
+- [x] EP-031 · "Abierto ahora" desde los horarios (isla chica) (hecho el 2026-12-16)
+- [x] EP-032 · "Llega a tu ciudad" desde la cobertura (hecho el 2026-12-16)
+- [x] EP-033 · WhatsApp con el pedido ya escrito (elegir productos/precios) (hecho el 2026-12-16)
+- [ ] EP-034 · Bloque pyme a pyme: le vendo a, lo que busco, factura, pedido mínimo (parcial, 2026-12-16: el bloque está; falta el cruce con otras pymes, que va con EP-060)
+- [x] EP-035 · Marcas "Socia de Asomipymes" y "Verificada" (hecho el 2026-12-16)
+- [ ] EP-036 · Kit al aprobar: cartel con QR, imagen para Instagram y estado (Satori)
+- [ ] EP-037 · Buscador con los campos nuevos; desempate por ficha más completa (D-009)
+- [x] EP-038 · JSON-LD LocalBusiness ampliado (horarios, pagos, área) (hecho el 2026-12-16)
 
 ## Fase 1 · Formulario y panel
 
@@ -72,20 +90,6 @@ Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 - El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
 - Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).
 - Textos generales "pymes socias de Asomipymes" (inicio, rubros, buscar, pie): revisarlos cuando entren pymes no socias.
-
-## Fase 2 · La ficha genial
-
-Una ficha que den ganas de compartir.
-
-- [ ] EP-030 · Ficha nueva con los bloques A a F del spec; nada de relleno
-- [ ] EP-031 · "Abierto ahora" desde los horarios (isla chica)
-- [ ] EP-032 · "Llega a tu ciudad" desde la cobertura
-- [ ] EP-033 · WhatsApp con el pedido ya escrito (elegir productos/precios)
-- [ ] EP-034 · Bloque pyme a pyme: le vendo a, lo que busco, factura, pedido mínimo
-- [ ] EP-035 · Marcas "Socia de Asomipymes" y "Verificada"
-- [ ] EP-036 · Kit al aprobar: cartel con QR, imagen para Instagram y estado (Satori)
-- [ ] EP-037 · Buscador con los campos nuevos; desempate por ficha más completa (D-009)
-- [ ] EP-038 · JSON-LD LocalBusiness ampliado (horarios, pagos, área)
 
 ## Fase 3 · Siembra silenciosa
 

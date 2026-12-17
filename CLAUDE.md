@@ -40,9 +40,12 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 ## Dónde está cada cosa
 
 - `src/config.ts`: variables de entorno (se leen solo ahí) y constantes.
-- `src/lib/ficha/`: el contrato único de la ficha. `esquema.ts` (Zod: ficha pública, solicitud del formulario, datos privados), `limpieza.ts` (teléfonos, mayúsculas, links), `d1.ts` y `cargar.ts` (lectura de D1 en el build), `vista.ts` (lo que usan las páginas).
+- `src/lib/ficha/`: el contrato único de la ficha. `esquema.ts` (Zod: ficha pública, solicitud del formulario, datos privados), `limpieza.ts` (teléfonos, mayúsculas, links), `d1.ts` y `cargar.ts` (lectura de D1 en el build), `vista.ts` (lo que usan las páginas). Para la ficha: `horario.ts` (filas y "abierto ahora"), `cobertura.ts` ("llega a tu ciudad"), `pedido.ts` (mensaje de WhatsApp), `textos.ts` (etiquetas de cada opción) y `nombre.ts` (nombre corto).
+- `src/components/ficha/`: un componente por bloque de la ficha (`section[aria-labelledby]`). Si no hay dato, no hay sección.
+- `src/islands/ahora.ts` (abierto ahora y el día de hoy), `pedido.ts` (armá tu pedido) y `barra-whatsapp.ts` (la barra de abajo): islas de la ficha.
 - `migrations/`: tablas de D1. `docs/cloudflare-alta.md`: cómo crear los recursos en Cloudflare.
 - `src/data/fichas-ejemplo.json`: fichas de prueba cuando no hay D1.
+- `src/data/fichas-muestra.json` y `public/muestra/`: cuatro fichas de muestra inventadas con sus imágenes (D-014). Nunca salen en producción.
 - `src/lib/busqueda/motor.ts`: buscador (Orama + sinónimos + corrector). `campos.ts` no importa nada de Node: lo usa el navegador.
 - `src/lib/portadas/`: portadas con Satori + resvg.
 - `src/data/rubros.ts`, `sinonimos.json`, `redes.ts`: lo que más se toca.

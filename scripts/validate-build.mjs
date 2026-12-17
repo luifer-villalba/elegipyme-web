@@ -5,6 +5,8 @@
 // - Links internos: todo href/src que empieza con / existe en dist/ o en _redirects.
 // - Fichas sin campos vacíos visibles: nada de "—", "Sin datos", "undefined",
 //   elementos vacíos ni links a medio armar.
+// - Ninguna sección section[aria-labelledby] con el título y nada más
+//   (scripts/secciones-vacias.mjs).
 // - Slugs únicos y ninguno reservado.
 // - Un solo canonical por página, JSON-LD válido y LocalBusiness completo en
 //   cada ficha, og:image que existe.
@@ -18,6 +20,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { seccionesVacias } from './secciones-vacias.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 if (!existsSync(dist)) {
@@ -128,6 +131,8 @@ for (const archivo of paginas) {
   const t = readFileSync(archivo, 'utf8')
   const visible = sinScripts(t)
   const slug = ruta.match(/^\/([^/]+)\/index\.html$/)?.[1]
+  // En todas las páginas, no solo en las fichas.
+  for (const id of seccionesVacias(visible)) error(`${ruta}: la sección "${id}" tiene el título y nada más`)
 
   // Fichas de muestra: pymes inventadas que nunca se publican ni se indexan.
   const muestra = /<[^>]+\sdata-muestra(?=[\s=>])/.test(visible)

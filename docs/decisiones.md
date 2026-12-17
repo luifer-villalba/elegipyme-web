@@ -21,3 +21,4 @@ Spec: `docs/superpowers/specs/2026-12-16-alta-de-pymes-design.md`.
 | D-011 | **Dos marcas separadas**: "Socia de Asomipymes" (es socia) y "Verificada" (el dueño confirmó RUC/cédula y que existe; para cualquier pyme). | Que el sello de socia no prometa calidad. |
 | D-012 | **Todo en Cloudflare** (Pages, Functions, D1, R2, Turnstile, Access) + Resend para emails. Aprobación con panel propio y avisos. | Un solo proveedor, gratis, aguanta un pico de lanzamiento. |
 | D-013 | **Siembra silenciosa** antes del lanzamiento: formulario por invitación (socias primero) hasta ~200 fichas aprobadas. Recién ahí prensa. | Lanzar con pocas fichas mata la nota. |
+| D-014 | **Se adelanta la fase 2 (la ficha genial) antes del formulario**, con cuatro fichas de muestra inventadas que nunca salen en producción. | El dueño quiere ver y mostrar la cara del sitio antes; las 200 fichas actuales tienen muy pocos datos para lucirlo. |

@@ -1,5 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { beforeAll, describe, expect, it } from 'vitest'
+import { seccionesVacias } from '../scripts/secciones-vacias.mjs'
 import AhoraMismo from '../src/components/ficha/AhoraMismo.astro'
 import ArmaTuPedido from '../src/components/ficha/ArmaTuPedido.astro'
 import ComoComprar from '../src/components/ficha/ComoComprar.astro'
@@ -162,15 +163,6 @@ const fichaEntera = async (ficha: Partial<Ficha>) =>
   (await donde(ficha)) +
   (await confianza(ficha))
 
-/** Títulos de sección sin nada entre uno y el siguiente: solo etiquetas y espacios. */
-function titulosVacios(html: string): string[] {
-  const partes = html.split(/<h2[\s>]/).slice(1)
-  return partes.slice(0, -1).filter((p) => {
-    const despues = p.slice(p.indexOf('</h2>') + 5)
-    return !/<(img|input|select|table|svg)/.test(despues) && despues.replace(/<[^>]*>/g, '').trim() === ''
-  })
-}
-
 describe('Cómo comprar, horarios y dónde, confianza', () => {
   it('ficha con solo horarios del lunes: 7 filas y 6 dicen "Cerrado"', async () => {
     const html = await donde({ horarios: { lu: [{ abre: '08:00', cierra: '12:00' }] } })
@@ -266,12 +258,12 @@ describe('Cómo comprar, horarios y dónde, confianza', () => {
     expect(html).not.toContain('Envío')
     expect(await comprar({})).not.toContain('<section')
   })
-  it('a-y-l-novedades: ningún h2 seguido directamente de otro h2', async () => {
+  it('a-y-l-novedades: ninguna sección con título y nada más', async () => {
     const ayl = ejemplo.find((f) => f.slug === 'a-y-l-novedades')
     expect(ayl).toBeDefined()
     const html = await fichaEntera(ayl?.datos as Partial<Ficha>)
     expect(html).toContain('<h2')
-    expect(titulosVacios(html)).toEqual([])
+    expect(seccionesVacias(html)).toEqual([])
   })
   it('ficha con un solo dato opcional: ningún título vacío', async () => {
     for (const ficha of [
@@ -279,7 +271,7 @@ describe('Cómo comprar, horarios y dónde, confianza', () => {
       { emailPublico: 'a@example.com' },
       { certificaciones: ['X'] }
     ] as Partial<Ficha>[]) {
-      expect(titulosVacios(await fichaEntera(ficha))).toEqual([])
+      expect(seccionesVacias(await fichaEntera(ficha))).toEqual([])
     }
   })
   it('el día de hoy, con la hora de Asunción (0 = lunes)', () => {
