@@ -12,6 +12,8 @@ export interface DocBusqueda {
   logo: string
   iniciales: string
   avatar: string
+  /** Socia de Asomipymes (marca pública de la ficha): la tarjeta lleva el sello. */
+  socia: boolean
 }
 
 /** Campos indexados y su peso. */

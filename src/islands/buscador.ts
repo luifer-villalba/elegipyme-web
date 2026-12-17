@@ -5,7 +5,7 @@
 import { cancelarBusquedaPendiente, registrarBusquedaSinResultados } from '../lib/analitica'
 import type { DocBusqueda } from '../lib/busqueda/campos'
 import type { Motor, Respuesta } from '../lib/busqueda/motor'
-import { esc, tarjetaHtml } from './tarjeta-html'
+import { esc, tarjetaHtml, textoTarjeta } from './tarjeta-html'
 
 interface Estado {
   motor?: Promise<{ motor: Motor; resaltar: typeof import('../lib/busqueda/motor').resaltar }>
@@ -52,8 +52,8 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const tarjeta = (id: string, terminos: string[], titulo: 'h2' | 'h3') => {
     const d = motorListo?.motor.documento(id)
     if (!d || !motorListo) return ''
-    const texto = d.descripcion || d.especialidad || d.servicios
-    const descripcionHtml = texto
+    const texto = textoTarjeta(d)
+    const fraseHtml = texto
       ? motorListo
           .resaltar(texto, terminos)
           .map((t) => (t.marcado ? `<mark>${esc(t.texto)}</mark>` : esc(t.texto)))
@@ -64,11 +64,12 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
         slug: d.id,
         nombre: d.nombre,
         meta: [d.rubro, d.ciudad].filter(Boolean).join(' · '),
-        descripcionHtml,
+        fraseHtml,
         whatsapp: d.whatsapp || undefined,
         logo: d.logo || undefined,
         iniciales: d.iniciales,
-        avatar: d.avatar
+        avatar: d.avatar,
+        socia: d.socia
       },
       { iconoWa, mensaje, origen: 'busqueda', titulo }
     )}</li>`

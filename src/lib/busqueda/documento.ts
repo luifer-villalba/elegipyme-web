@@ -24,6 +24,7 @@ export function aDocumento(s: Socio): DocBusqueda {
     whatsapp: s.telefono?.whatsapp ?? '',
     logo: s.logo ?? '',
     iniciales: iniciales(s.nombre),
-    avatar: claseAvatar(s.slug)
+    avatar: claseAvatar(s.slug),
+    socia: s.socia
   }
 }

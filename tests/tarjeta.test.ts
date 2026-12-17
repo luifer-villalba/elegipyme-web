@@ -1,0 +1,107 @@
+import { experimental_AstroContainer as AstroContainer } from 'astro/container'
+import { beforeAll, describe, expect, it } from 'vitest'
+import TarjetaSocio from '../src/components/TarjetaSocio.astro'
+import { MENSAJE_WHATSAPP } from '../src/config'
+import ejemplo from '../src/data/fichas-ejemplo.json'
+import muestra from '../src/data/fichas-muestra.json'
+import { aDocumento } from '../src/lib/busqueda/documento'
+import { type FichaGuardada, fichaGuardadaSchema } from '../src/lib/ficha/esquema'
+import { aVista, type Socio } from '../src/lib/ficha/vista'
+import { claseAvatar, rubroYCiudad } from '../src/lib/presentacion'
+import { iniciales } from '../src/lib/texto'
+import { esc, tarjetaHtml, textoTarjeta } from '../src/islands/tarjeta-html'
+
+let container: AstroContainer
+beforeAll(async () => {
+  container = await AstroContainer.create()
+})
+
+const aSocio = (f: unknown, esMuestra = false): Socio =>
+  aVista(fichaGuardadaSchema.parse(f) as FichaGuardada, 2026, { muestra: esMuestra })
+
+/** Mismo HTML salvo espacios entre etiquetas y saltos de línea. */
+const normalizar = (html: string) =>
+  html
+    .replace(/<!--.*?-->/gs, '')
+    .replace(/>\s+</g, '><')
+    .replace(/\s+/g, ' ')
+    .replace(/>\s+/g, '>')
+    .replace(/\s+</g, '<')
+    .trim()
+
+const astro = (socio: Socio) => container.renderToString(TarjetaSocio, { props: { socio, origen: 'inicio' } })
+
+/** La tarjeta del navegador con los mismos datos que le llegan a la isla. */
+function navegador(s: Socio, iconoWa: string): string {
+  const texto = textoTarjeta(s)
+  return tarjetaHtml(
+    {
+      slug: s.slug,
+      nombre: s.nombre,
+      meta: rubroYCiudad(s),
+      fraseHtml: texto ? esc(texto) : undefined,
+      whatsapp: s.telefono?.whatsapp,
+      logo: s.logo,
+      iniciales: iniciales(s.nombre),
+      avatar: claseAvatar(s.slug),
+      socia: s.socia
+    },
+    { iconoWa, mensaje: MENSAJE_WHATSAPP, origen: 'inicio' }
+  )
+}
+
+const icono = (html: string) => html.match(/<svg.*?<\/svg>/s)?.[0] ?? ''
+
+describe('tarjeta de socio', () => {
+  const rosa = aSocio(muestra[0], true)
+  const benitez = aSocio(muestra[1], true)
+
+  it('muestra logo, nombre, frase, rubro y ciudad y el sello de socia', async () => {
+    const html = await astro(rosa)
+    expect(html).toContain('src="/muestra/panificados-dona-rosa-logo.svg"')
+    expect(html).toContain('Panificados Doña Rosa')
+    expect(html).toContain('Pan de horno de barro, tortas y bocaditos')
+    expect(html).toContain(rubroYCiudad(rosa))
+    expect(html).toContain('Socio Asomipymes')
+    expect(html).toContain('Ver ficha')
+    expect(html).toContain('wa.me/595981000001')
+  })
+
+  it('sin socia no hay sello', async () => {
+    expect(await astro(benitez)).not.toContain('Socio Asomipymes')
+  })
+
+  it('la frase va antes que la descripción; sin frase, la descripción', () => {
+    expect(textoTarjeta({ especialidad: 'Frase', descripcion: 'Desc' })).toBe('Frase')
+    expect(textoTarjeta({ descripcion: 'Desc' })).toBe('Desc')
+    expect(textoTarjeta({})).toBeUndefined()
+  })
+
+  it('sin logo, frase, descripción ni WhatsApp: iniciales y solo "Ver ficha", sin párrafos vacíos', async () => {
+    const base = fichaGuardadaSchema.parse(ejemplo[0])
+    const pelada = aSocio({
+      ...base,
+      socia: false,
+      datos: { ...base.datos, logo: undefined, frase: undefined, descripcion: undefined, whatsapp: undefined }
+    })
+    const html = await astro(pelada)
+    expect(html).not.toContain('<img')
+    expect(html).not.toContain('recorte-2')
+    expect(html).not.toContain('boton-whatsapp')
+    expect(html).toContain(iniciales(pelada.nombre))
+    expect(html).not.toMatch(/<p[^>]*>\s*<\/p>/)
+  })
+
+  it('la del navegador da el mismo HTML que la de Astro', async () => {
+    for (const s of [rosa, benitez, aSocio(ejemplo[0]), aSocio(ejemplo[1])]) {
+      const html = await astro(s)
+      expect(normalizar(navegador(s, icono(html)))).toBe(normalizar(html))
+    }
+  })
+
+  it('el índice del buscador lleva el sello y la frase, nada privado', () => {
+    const d = aDocumento(rosa)
+    expect(d.socia).toBe(true)
+    expect(d.especialidad).toBe(rosa.ficha.frase)
+  })
+})

@@ -6,6 +6,7 @@ import { ICONOS } from '../components/iconos'
 import LlamadoPedido from '../components/LlamadoPedido.astro'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
+import { textoTarjeta } from '../islands/tarjeta-html'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
 import { rubroPorSlug } from '../data/rubros'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
@@ -30,11 +31,12 @@ const datosAzar = {
     s: s.slug,
     n: s.nombre,
     r: rubroYCiudad(s),
-    d: s.descripcion,
+    d: textoTarjeta(s),
     w: s.telefono?.whatsapp,
     l: s.logo,
     i: iniciales(s.nombre),
     a: claseAvatar(s.slug),
+    o: s.socia || undefined,
     p: s.fichaCompleta ? PESO_FICHA_COMPLETA : 1
   }))
 }
@@ -45,9 +47,9 @@ const datosAzar = {
     <div class="contenedor max-w-3xl">
       <p class="volanta suave">{socios.length} pymes socias de Asomipymes</p>
       <h1 id="titulo-inicio" class="mt-3 text-4xl font-extrabold tracking-tight md:text-5xl">
-        Encontrá la pyme que lo tiene. Pedíselo directo.
+        Las pymes de Paraguay, comprándose entre ellas.
       </h1>
-      <p class="suave mt-4 text-lg">Escribí qué necesitás: pan, un contador, una imprenta. Te mostramos qué socio lo tiene y le escribís por WhatsApp, sin intermediarios.</p>
+      <p class="suave mt-4 text-lg">Encontrá quién lo hace, mirá qué ofrece y escribile directo por WhatsApp. Sin intermediarios.</p>
       <div class="mt-6">
         <Buscador grande id="q-inicio" />
       </div>

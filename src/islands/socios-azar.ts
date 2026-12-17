@@ -14,6 +14,8 @@ export interface SocioAzar {
   l?: string
   i: string
   a: string
+  /** Socia: lleva el sello. */
+  o?: true
   p: number
 }
 
@@ -58,11 +60,12 @@ export function iniciar(raiz: HTMLElement): void {
               slug: x.s,
               nombre: x.n,
               meta: x.r,
-              descripcionHtml: x.d ? esc(x.d) : undefined,
+              fraseHtml: x.d ? esc(x.d) : undefined,
               whatsapp: x.w,
               logo: x.l,
               iniciales: x.i,
-              avatar: x.a
+              avatar: x.a,
+              socia: x.o
             },
             { iconoWa, mensaje, origen: 'inicio' }
           )}</li>`
