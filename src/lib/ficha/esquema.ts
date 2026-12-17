@@ -177,3 +177,6 @@ export const privadoSchema = z
 export type Ficha = z.infer<typeof fichaSchema>
 export type FichaGuardada = z.infer<typeof fichaGuardadaSchema>
 export type Privado = z.infer<typeof privadoSchema>
+/** Horarios por día (lu a do), cada uno con sus franjas. */
+export type Horarios = NonNullable<Ficha['horarios']>
+export type Cobertura = NonNullable<Ficha['cobertura']>

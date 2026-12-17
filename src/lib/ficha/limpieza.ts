@@ -4,6 +4,7 @@
  */
 import { z } from 'astro/zod'
 import { MENSAJE_WHATSAPP } from '../../config'
+import { linkWhatsApp } from './pedido'
 
 export const telefonoSchema = z
   .object({
@@ -112,5 +113,5 @@ export function parsearTelefono(valor: string | undefined): Telefono | undefined
 }
 
 export function urlWhatsApp(numero: string, mensaje = MENSAJE_WHATSAPP): string {
-  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
+  return linkWhatsApp(numero, mensaje)
 }
