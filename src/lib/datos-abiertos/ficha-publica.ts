@@ -4,7 +4,7 @@
  * Solo lo que la ficha tiene: un campo sin dato no aparece (ni null, ni "", ni []).
  * Nunca el email ni nada de campos-privados.json. Las fichas de muestra las filtra quien llama.
  */
-import { SITE_HOST } from '../../config'
+import { GRATIS, SITE_HOST } from '../../config'
 import { rubroPorSlug } from '../../data/rubros'
 import { textoCobertura } from '../ficha/cobertura'
 import { filasHorario } from '../ficha/horario'
@@ -17,6 +17,7 @@ export const LICENCIA = { nombre: 'CC BY 4.0', url: 'https://creativecommons.org
 
 export interface FichaPublica {
   nombre: string
+  slug: string
   url: string
   rubro: string
   rubros_secundarios?: string[]
@@ -46,11 +47,12 @@ export interface FichaPublica {
 
 /** Paraguay está en UTC−3 todo el año (ver horario.ts): la fecha del build en Asunción. */
 const DESFASE_PARAGUAY_MS = -3 * 60 * 60_000
-const fechaIso = (fecha: Date): string => new Date(fecha.getTime() + DESFASE_PARAGUAY_MS).toISOString().slice(0, 10)
+export const fechaIso = (fecha: Date): string =>
+  new Date(fecha.getTime() + DESFASE_PARAGUAY_MS).toISOString().slice(0, 10)
 
 /** La línea con la que abre cada archivo de datos abiertos. */
 export function cabeceraCita(fecha: Date): string {
-  return `Fuente: Elegí Pyme (${SITE_HOST}) · Licencia ${LICENCIA.nombre} · Gratis para siempre, para cualquier pyme · Actualizado: ${fechaIso(fecha)}`
+  return `Fuente: Elegí Pyme (${SITE_HOST}) · Licencia ${LICENCIA.nombre} · ${GRATIS} · Actualizado: ${fechaIso(fecha)}`
 }
 
 /** Una lista con algo, o undefined. */
@@ -66,6 +68,7 @@ export function fichaPublica(s: Socio): FichaPublica {
   const wa = f.whatsapp?.whatsapp
   return sinVacios({
     nombre: f.nombre,
+    slug: s.slug,
     url: urlFicha(s.slug),
     rubro: rubroPorSlug(f.rubro).nombre,
     rubros_secundarios: lista(f.rubrosSecundarios?.map((r) => rubroPorSlug(r).nombre)),

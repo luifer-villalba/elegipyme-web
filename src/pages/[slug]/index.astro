@@ -43,6 +43,7 @@ const descripcion =
   tipo="profile"
   jsonLd={datosEstructurados(socio, portadaOg)}
   noindex={socio.muestra}
+  markdown={socio.muestra ? undefined : `/${socio.slug}.md`}
 >
   <article class="contenedor max-w-3xl px-0 sm:px-4">
     {

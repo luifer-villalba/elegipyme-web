@@ -50,6 +50,9 @@ export const D1_TOKEN_LECTURA = leer(env.D1_TOKEN_LECTURA)
 export const EN_PRODUCCION = env.CF_PAGES === '1' && env.CF_PAGES_BRANCH === 'main'
 export const PERMITIR_EJEMPLO = leer(env.PERMITIR_EJEMPLO) === '1'
 
+/** La promesa de D-015 (docs/claims.md): la misma frase en el sitio y en los datos abiertos. */
+export const GRATIS = 'Gratis para siempre, para cualquier pyme'
+
 /** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
 export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'
 
@@ -89,6 +92,9 @@ export const SLUGS_RESERVADOS = [
   'cartel',
   'contacto',
   'admin',
+  'ciudad',
+  'datos',
+  'llms',
   '404',
   '_astro'
 ]
