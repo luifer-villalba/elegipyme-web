@@ -50,3 +50,17 @@ export function dominio(url: string): string {
     return url
   }
 }
+
+/** Lugar de la cabecera de la ficha: "Barrio, Ciudad", o lo que haya, o undefined. */
+export function lugarCabecera(s: { barrio?: string; ciudad?: string }): string | undefined {
+  const partes = [s.barrio, s.ciudad].filter(Boolean)
+  return partes.length > 0 ? partes.join(', ') : undefined
+}
+
+/**
+ * Imagen de la portada en la ficha. Las imágenes locales (las de muestra) van
+ * tal cual; las fotos externas pasan por la portada generada, que ya las recorta.
+ */
+export function portadaCabecera(foto: string | undefined, generada: string): string {
+  return foto?.startsWith('/') ? foto : generada
+}

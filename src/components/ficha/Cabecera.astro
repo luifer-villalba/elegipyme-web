@@ -1,0 +1,95 @@
+---
+import { rubroPorSlug } from '../../data/rubros'
+import type { Socio } from '../../lib/ficha/vista'
+import { lugarCabecera, urlMaps } from '../../lib/presentacion'
+import Avatar from '../Avatar.astro'
+import BotonWhatsApp from '../BotonWhatsApp.astro'
+import Icono from '../Icono.astro'
+import { ICONOS } from '../iconos'
+import Marcas from './Marcas.astro'
+
+/**
+ * Bloque A de la ficha: portada con el logo encima (o las iniciales), rubro,
+ * nombre, frase, marcas, "Desde" y lugar; abajo, WhatsApp y la fila de acciones.
+ * Cada dato que falta no deja ni su fila.
+ */
+interface Props {
+  socio: Socio
+  /** Imagen de la portada: la foto local o la generada. */
+  portada: string
+}
+const { socio, portada } = Astro.props
+const rubro = rubroPorSlug(socio.rubro)
+const frase = socio.ficha.frase
+const desde = socio.ficha.desde
+const lugar = lugarCabecera(socio)
+const maps = urlMaps(socio)
+const tel = socio.telefono
+const puedeGuardar = Boolean(tel || socio.email)
+---
+
+<header>
+  <div class="sm:mt-6">
+    <img src={portada} alt="" width="1200" height="480" class="aspect-[5/2] w-full bg-gris object-cover sm:rounded-lg" fetchpriority="high" />
+  </div>
+
+  <div class="px-4 sm:px-0">
+    <div class="relative -mt-12 inline-flex rounded-lg bg-superficie p-1 sm:ml-6 lg:-mt-16">
+      <Avatar slug={socio.slug} nombre={socio.nombre} logo={socio.logo} tamano={104} />
+    </div>
+
+    <div class="pt-3">
+      <a href={`/rubro/${rubro.slug}`} class="volanta inline-flex min-h-11 items-center text-secundario underline">{rubro.nombre}</a>
+      <h1 class="text-3xl font-extrabold tracking-tight break-words md:text-4xl">{socio.nombre}</h1>
+      {frase && <p class="mt-2 text-lg text-secundario">{frase}</p>}
+      <Marcas socia={socio.socia} verificada={socio.verificada} />
+      {
+        (desde || lugar) && (
+          <p class="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-secundario">
+            {desde && <b class="font-bold text-texto">Desde {desde}</b>}
+            {lugar && <span>{lugar}</span>}
+          </p>
+        )
+      }
+    </div>
+
+    {
+      tel?.whatsapp && (
+        <div class="mt-6" data-wa-principal>
+          <BotonWhatsApp numero={tel.whatsapp} slug={socio.slug} origen="ficha" texto="Escribile por WhatsApp" clase="w-full text-lg" />
+        </div>
+      )
+    }
+
+    {
+      (tel || maps || puedeGuardar) && (
+        <ul class="mt-3 grid grid-cols-3 gap-2">
+          {tel && (
+            <li>
+              <a href={`tel:${tel.llamar}`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" data-evento="llamar" data-socio={socio.slug}>
+                <Icono paths={ICONOS.telefono} />
+                Llamar
+              </a>
+            </li>
+          )}
+          {maps && (
+            <li>
+              <a href={maps} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" target="_blank" rel="noopener">
+                <Icono paths={ICONOS.mapa} />
+                Cómo llegar
+              </a>
+            </li>
+          )}
+          {puedeGuardar && (
+            <li>
+              <a href={`/${socio.slug}/contacto.vcf`} download={`${socio.slug}.vcf`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm">
+                <Icono paths={ICONOS.contacto} />
+                Guardar contacto
+              </a>
+            </li>
+          )}
+        </ul>
+      )
+    }
+  </div>
+</header>
