@@ -121,13 +121,13 @@ Lo que diferencia al sitio.
 
 Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
 
-- [ ] EP-090 · "Gratis para siempre, para cualquier pyme" en el inicio, `/sumate`, el pie y el JSON-LD del sitio
-- [ ] EP-091 · `/datos/fichas.json` con licencia CC BY 4.0, fuente y fecha
-- [ ] EP-092 · `/<ficha>.md` enlazado desde cada ficha
-- [ ] EP-093 · `/llms.txt` y `/llms-full.txt`
-- [ ] EP-094 · Páginas por ciudad y por rubro en ciudad (3 pymes o más), en el sitemap
-- [ ] EP-095 · `robots.txt` que nombra a los robots de IA y apunta a `llms.txt`
-- [ ] EP-096 · Controles en `validate:build` para los archivos nuevos y medición de descargas
+- [x] EP-090 · "Gratis para siempre, para cualquier pyme" en el inicio, `/sumate`, el pie y el JSON-LD del sitio (hecho el 2026-12-17)
+- [x] EP-091 · `/datos/fichas.json` con licencia CC BY 4.0, fuente y fecha (hecho el 2026-12-17)
+- [x] EP-092 · `/<ficha>.md` enlazado desde cada ficha (hecho el 2026-12-17)
+- [x] EP-093 · `/llms.txt` y `/llms-full.txt` (hecho el 2026-12-17)
+- [x] EP-094 · Páginas por ciudad y por rubro en ciudad (3 pymes o más), en el sitemap (hecho el 2026-12-17)
+- [x] EP-095 · `robots.txt` que nombra a los robots de IA y apunta a `llms.txt` (hecho el 2026-12-17)
+- [x] EP-096 · Controles en `validate:build` para los archivos nuevos y medición de descargas (hecho el 2026-12-17)
 
 ## Después
 
