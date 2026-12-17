@@ -90,7 +90,7 @@ Tiene que terminar con `0002_solicitudes.sql ✅`. Suma lo que revisa la Functio
    - `SAL_IP`: un texto largo al azar (por ejemplo, el que da `openssl rand -hex 32`). Marcala como **Encrypt**. Sirve para que el registro de envíos no permita volver a la IP. Si la cambiás, se reinicia el límite de envíos.
 3. Nuevo deploy (**Deployments → Retry deployment**).
 
-Cada IP puede mandar hasta 5 altas por hora. Las imágenes pueden pesar hasta 10 MB y tienen que ser JPG, PNG o WebP.
+Cada IP puede mandar hasta 5 altas por hora. Las imágenes pueden pesar hasta 10 MB cada una (40 MB todo el envío) y tienen que ser JPG, PNG o WebP.
 
 ## Medir las descargas de los datos abiertos
 

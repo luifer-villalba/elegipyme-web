@@ -17,4 +17,5 @@ export interface BaseD1 {
 
 export interface CajaR2 {
   put(clave: string, valor: Uint8Array, opciones?: { httpMetadata?: { contentType?: string } }): Promise<unknown>
+  delete(claves: string | string[]): Promise<unknown>
 }

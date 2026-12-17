@@ -8,7 +8,7 @@ const pedido = () => {
   form.set('privado', '{}')
   return new Request('https://elegipyme.test/api/solicitudes', { method: 'POST', body: form })
 }
-const caja = { put: async () => undefined }
+const caja = { put: async () => undefined, delete: async () => undefined }
 
 describe('Function /api/solicitudes', () => {
   it('sin base responde 503', async () => {

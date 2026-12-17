@@ -190,3 +190,17 @@ Orden y respuestas (todas JSON, `content-type: application/json; charset=utf-8`)
 - [x] **Step 4:** ROADMAP: tildar EP-014 y EP-015, "Estado actual" al 2026-12-17.
 - [x] **Step 5:** Cadena completa con build y `validate:build`.
 - [x] **Step 6:** Commit "Function de solicitudes y guía para R2, Turnstile y variables".
+
+---
+
+## Revisión final (2026-12-17)
+
+Revisor aparte sobre `main..fase-1a-solicitudes`, más un hallazgo propio. Todo arreglado con prueba:
+
+- **`process.env` en el Worker**: la Function llegaba a `config.ts` por `limpieza.ts`. En Cloudflare, sin `nodejs_compat`, cada pedido daba 500. `MENSAJE_WHATSAPP` pasó a `src/lib/mensaje.ts`; `tests/function-sin-config.test.ts` frena si vuelve.
+- **Turnstile antes de leer el cuerpo**: el token viaja en el encabezado `cf-turnstile-response` (el formulario de 1B lo manda ahí).
+- **Tope del pedido**: 40 MB (`MAX_BYTES_PEDIDO`), por `content-length` y contando mientras se lee → 413. Los archivos de más de 10 MB no se leen.
+- **Límite por IP**: el envío se anota apenas pasa Turnstile y después se cuenta; los rechazados también cuentan.
+- **Fotos vacías** (campo sin elegir) se ignoran.
+- **`portada` y `detras.foto`** se descartan mientras no se suban por este endpoint.
+- **Huérfanos en R2**: los chequeos se calculan antes de subir; si falla una subida o el guardado, se borra todo lo subido (`CajaR2.delete`).

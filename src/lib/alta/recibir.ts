@@ -1,18 +1,27 @@
 /**
  * POST /api/solicitudes: recibe el alta de una pyme (spec §7).
- * Turnstile → límite por IP → validación → imágenes a R2 → chequeos → D1, en ese orden:
- * nada se guarda hasta que todo es válido. Las dependencias se inyectan para probarlo sin Cloudflare.
+ * Tamaño → Turnstile → límite por IP → lectura → validación → chequeos → imágenes a R2 → D1, en ese orden:
+ * el cuerpo se lee recién con Turnstile aprobado y nada se guarda hasta que todo es válido.
+ * Si falla el guardado, se borran las imágenes ya subidas.
+ * Las dependencias se inyectan para probarlo sin Cloudflare.
  */
 import { REDES } from '../../data/redes'
 import { CAMPOS_PRIVADOS, type Ficha, privadoSchema, solicitudSchema } from '../ficha/esquema'
 import { buscarCandidatas, contarEnvios, cruzarPadron, guardarSolicitud, registrarEnvio } from './base'
 import { armarChequeos } from './chequeos'
-import { type ImagenRevisada, revisarImagen } from './imagen'
+import { type ImagenRevisada, MAX_BYTES_IMAGEN, revisarImagen } from './imagen'
 import { calcularNivel } from './nivel'
 import type { BaseD1, CajaR2 } from './tipos'
 
 export const MAX_ENVIOS_POR_HORA = 5
 const MAX_FOTOS = 8
+/**
+ * Tope del pedido entero. El formulario achica las imágenes en el navegador antes de subirlas,
+ * así que nueve imágenes reales entran de sobra; el tope cuida la memoria del Worker.
+ */
+export const MAX_BYTES_PEDIDO = 40 * 1024 * 1024
+/** El formulario manda el token de Turnstile en este encabezado, para verificarlo antes de leer el cuerpo. */
+export const ENCABEZADO_TURNSTILE = 'cf-turnstile-response'
 
 export interface Dependencias {
   db?: BaseD1
@@ -36,6 +45,11 @@ const responder = (estado: number, cuerpo: object) =>
     status: estado,
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
   })
+
+const DEMASIADO_GRANDE = {
+  ok: false,
+  errores: [{ campo: 'fotos', mensaje: 'Las imágenes pesan demasiado juntas. Probá con menos fotos.' }]
+}
 
 const NO_SE_PUDO_LEER: ErrorDeCampo = {
   campo: 'formulario',
@@ -62,20 +76,33 @@ const esObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 interface Pedido {
   ficha: Record<string, unknown>
   privado: Record<string, unknown>
-  token: string
   logo?: Archivo
   fotos: Archivo[]
 }
 
-/** Lee el multipart. undefined si no se puede: falta algo o no es JSON. */
-async function leerPedido(pedido: Request): Promise<Pedido | undefined> {
-  if (!pedido.headers.get('content-type')?.startsWith('multipart/form-data')) return undefined
-  let form: FormData
+const GRANDE = 'grande'
+
+/** Lee el multipart cortando apenas pasa el tope, aunque el pedido no diga su largo. */
+async function leerFormulario(pedido: Request): Promise<FormData | typeof GRANDE | undefined> {
+  const tipo = pedido.headers.get('content-type')
+  if (!tipo?.startsWith('multipart/form-data') || !pedido.body) return undefined
+  let total = 0
+  const contador = new TransformStream<Uint8Array, Uint8Array>({
+    transform(trozo, salida) {
+      total += trozo.byteLength
+      if (total > MAX_BYTES_PEDIDO) salida.error(new Error(GRANDE))
+      else salida.enqueue(trozo)
+    }
+  })
   try {
-    form = await pedido.formData()
+    return await new Response(pedido.body.pipeThrough(contador), { headers: { 'content-type': tipo } }).formData()
   } catch {
-    return undefined
+    return total > MAX_BYTES_PEDIDO ? GRANDE : undefined
   }
+}
+
+/** Arma el pedido. undefined si falta algo o no es JSON. */
+function leerPedido(form: FormData): Pedido | undefined {
   const json = (clave: string) => {
     const v = form.get(clave)
     if (typeof v !== 'string') return undefined
@@ -89,14 +116,13 @@ async function leerPedido(pedido: Request): Promise<Pedido | undefined> {
   const ficha = json('ficha')
   const privado = json('privado')
   if (!ficha || !privado) return undefined
-  const token = form.get('cf-turnstile-response')
   const logo = form.get('logo')
   return {
     ficha,
     privado,
-    token: typeof token === 'string' ? token : '',
     logo: esArchivo(logo) && logo.size > 0 ? logo : undefined,
-    fotos: form.getAll('fotos').filter(esArchivo)
+    // Un campo de archivo sin elegir llega como un archivo vacío.
+    fotos: form.getAll('fotos').filter((f) => esArchivo(f) && f.size > 0) as Archivo[]
   }
 }
 
@@ -107,7 +133,8 @@ interface Imagen {
 }
 
 async function revisar(archivo: Archivo): Promise<Imagen> {
-  const bytes = new Uint8Array(await archivo.arrayBuffer())
+  // Un archivo de más de 10 MB no se lee: revisarImagen lo rechaza por el tamaño.
+  const bytes = archivo.size > MAX_BYTES_IMAGEN ? new Uint8Array() : new Uint8Array(await archivo.arrayBuffer())
   return { archivo, bytes, revisada: revisarImagen(archivo, bytes) }
 }
 
@@ -117,17 +144,24 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
   const { db, imagenes, urlImagenes } = d
   if (!db || !imagenes || !urlImagenes) return responder(503, { ok: false, error: 'sin-base' })
   try {
-    const leido = await leerPedido(pedido)
-    if (!leido) return responder(400, { ok: false, errores: [NO_SE_PUDO_LEER] })
+    if (Number(pedido.headers.get('content-length')) > MAX_BYTES_PEDIDO) return responder(413, DEMASIADO_GRANDE)
 
     const ip = pedido.headers.get('CF-Connecting-IP') ?? 'desconocida'
-    if (!(await d.verificarTurnstile(leido.token, ip))) return responder(403, { ok: false, error: 'turnstile' })
+    const token = pedido.headers.get(ENCABEZADO_TURNSTILE) ?? ''
+    if (!(await d.verificarTurnstile(token, ip))) return responder(403, { ok: false, error: 'turnstile' })
 
+    // Se anota antes de contar: así cuentan también los rechazados y los que llegan juntos.
     const hash = await hashIp(d.sal, ip)
+    await registrarEnvio(db, hash)
     const haceUnaHora = comoSqlite(new Date(d.ahora().getTime() - 60 * 60 * 1000))
-    if ((await contarEnvios(db, hash, haceUnaHora)) >= MAX_ENVIOS_POR_HORA) {
+    if ((await contarEnvios(db, hash, haceUnaHora)) > MAX_ENVIOS_POR_HORA) {
       return responder(429, { ok: false, error: 'limite' })
     }
+
+    const form = await leerFormulario(pedido)
+    if (form === GRANDE) return responder(413, DEMASIADO_GRANDE)
+    const leido = form && leerPedido(form)
+    if (!leido) return responder(400, { ok: false, errores: [NO_SE_PUDO_LEER] })
 
     // Un dato privado mandado dentro de la ficha no llega nunca a fichas.datos.
     const ficha = { ...leido.ficha }
@@ -155,6 +189,9 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
     const clavesFotos = fotos.map((f, n) => `fotos/${id}/${n + 1}.${extension(f)}`)
     delete ficha.logo
     delete ficha.fotos
+    // La portada y la foto de quién está detrás todavía no se suben acá: un link de afuera no entra.
+    delete ficha.portada
+    if (esObjeto(ficha.detras)) ficha.detras = { ...ficha.detras, foto: undefined }
     if (claveLogo) ficha.logo = `${urlImagenes}/${claveLogo}`
     if (fotos.length) {
       ficha.fotos = clavesFotos.map((clave, n) => {
@@ -173,12 +210,7 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       return responder(400, { ok: false, errores })
     }
 
-    // Todo válido: recién ahora se guarda.
-    const subir = (clave: string, i: Imagen) =>
-      imagenes.put(clave, i.bytes, { httpMetadata: { contentType: i.archivo.type } })
-    await Promise.all([subir(claveLogo as string, logo), ...fotos.map((f, n) => subir(clavesFotos[n], f))])
-    await registrarEnvio(db, hash)
-
+    // Todo válido. Primero lo que solo lee; después se sube y se guarda.
     const fichaFinal: Ficha = fichaOk.data
     const chequeos = armarChequeos({
       ficha: fichaFinal,
@@ -187,13 +219,28 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       candidatas: await buscarCandidatas(db),
       padron: await cruzarPadron(db, privadoOk.data, fichaFinal.nombre)
     })
-    await guardarSolicitud(db, {
-      id,
-      ficha: fichaFinal,
-      privado: privadoOk.data,
-      nivel: calcularNivel(fichaFinal),
-      chequeos
-    })
+    const subidas: [string, Imagen][] = [
+      [claveLogo as string, logo],
+      ...fotos.map((f, n): [string, Imagen] => [clavesFotos[n], f])
+    ]
+    try {
+      const resultados = await Promise.allSettled(
+        subidas.map(([clave, i]) => imagenes.put(clave, i.bytes, { httpMetadata: { contentType: i.archivo.type } }))
+      )
+      const falla = resultados.find((r) => r.status === 'rejected')
+      if (falla) throw falla.reason
+      await guardarSolicitud(db, {
+        id,
+        ficha: fichaFinal,
+        privado: privadoOk.data,
+        nivel: calcularNivel(fichaFinal),
+        chequeos
+      })
+    } catch (error) {
+      // Sin ficha guardada no quedan imágenes sueltas en R2.
+      await imagenes.delete(subidas.map(([clave]) => clave)).catch(() => undefined)
+      throw error
+    }
     return responder(201, { ok: true, id })
   } catch (error) {
     console.error('[solicitudes]', error instanceof Error ? error.message : 'error desconocido')

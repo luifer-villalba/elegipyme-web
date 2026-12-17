@@ -1,6 +1,6 @@
 import sharp from 'sharp'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { type Dependencias, hashIp, recibirSolicitud } from '../src/lib/alta/recibir'
+import { type Dependencias, hashIp, MAX_BYTES_PEDIDO, recibirSolicitud } from '../src/lib/alta/recibir'
 import type { CajaR2 } from '../src/lib/alta/tipos'
 import { crearD1 } from './apoyo/d1-sqlite'
 import { fichaValida, privadoValido } from './apoyo/solicitud'
@@ -18,10 +18,18 @@ let db: ReturnType<typeof crearD1>
 let r2: Map<string, { bytes: Uint8Array; tipo?: string }>
 let turnstile: boolean
 let ids: number
+/** Número de subida que falla (1 = la primera); 0 = ninguna. */
+let r2Falla: number
+let subidas: number
 
 const caja: CajaR2 = {
   async put(clave, valor, opciones) {
+    subidas++
+    if (subidas === r2Falla) throw new Error('R2 no responde')
     r2.set(clave, { bytes: valor, tipo: opciones?.httpMetadata?.contentType })
+  },
+  async delete(claves) {
+    for (const clave of [claves].flat()) r2.delete(clave)
   }
 }
 
@@ -30,6 +38,8 @@ beforeEach(() => {
   r2 = new Map()
   turnstile = true
   ids = 0
+  r2Falla = 0
+  subidas = 0
 })
 
 const deps = (extra: Partial<Dependencias> = {}): Dependencias => ({
@@ -43,6 +53,10 @@ const deps = (extra: Partial<Dependencias> = {}): Dependencias => ({
   ...extra
 })
 
+const fichaSinLogo = () => {
+  const { logo: _, ...resto } = fichaValida()
+  return resto
+}
 const archivo = (bytes: Uint8Array, tipo = 'image/png') => new File([new Uint8Array(bytes)], 'imagen', { type: tipo })
 
 function armar(
@@ -58,13 +72,12 @@ function armar(
   const ficha = o.ficha ?? sinLogo
   form.set('ficha', typeof ficha === 'string' ? ficha : JSON.stringify(ficha))
   form.set('privado', JSON.stringify(o.privado ?? privadoValido()))
-  form.set('cf-turnstile-response', 'token')
   if (o.logo !== null) form.set('logo', o.logo ?? archivo(png))
   for (const f of o.fotos ?? []) form.append('fotos', f)
   return new Request('https://elegipyme.test/api/solicitudes', {
     method: 'POST',
     body: form,
-    headers: { 'CF-Connecting-IP': '203.0.113.7' }
+    headers: { 'CF-Connecting-IP': '203.0.113.7', 'cf-turnstile-response': 'token' }
   })
 }
 
@@ -155,7 +168,8 @@ describe('recibirSolicitud', () => {
     expect(await campos(res)).toEqual(['logo'])
     expect(r2.size).toBe(0)
     expect(contar('fichas')).toBe(0)
-    expect(contar('envios')).toBe(0)
+    // Los rechazados también cuentan para el límite por IP.
+    expect(contar('envios')).toBe(1)
   })
 
   it('sin logo pide el logo', async () => {
@@ -189,6 +203,80 @@ describe('recibirSolicitud', () => {
     const { cedula: _, ...sinDocumento } = privadoValido()
     const res = await recibirSolicitud(armar({ privado: sinDocumento }), deps())
     expect(await campos(res)).toEqual(['ruc'])
+  })
+
+  it('un campo de fotos sin elegir no cuenta como foto', async () => {
+    const res = await recibirSolicitud(
+      armar({ fotos: [new File([], '', { type: 'application/octet-stream' })] }),
+      deps()
+    )
+    expect(res.status).toBe(201)
+    expect(datosGuardados()).not.toHaveProperty('fotos')
+  })
+
+  it('una portada o una foto de afuera no se guardan', async () => {
+    const { logo: _, ...sinLogo } = fichaValida()
+    const ficha = {
+      ...sinLogo,
+      portada: 'https://otro.test/p.png',
+      detras: { nombre: 'Rosa', foto: 'https://otro.test/r.png' }
+    }
+    const res = await recibirSolicitud(armar({ ficha }), deps())
+    expect(res.status).toBe(201)
+    const datos = datosGuardados()
+    expect(datos).not.toHaveProperty('portada')
+    expect(datos.detras).toEqual({ nombre: 'Rosa' })
+  })
+
+  it('si falla el guardado no quedan imágenes en R2', async () => {
+    db.sqlite.exec('PRAGMA foreign_keys = OFF')
+    db.sqlite.prepare("INSERT INTO privados (ficha_id, datos) VALUES ('id-1', '{}')").run()
+    db.sqlite.exec('PRAGMA foreign_keys = ON')
+    const res = await recibirSolicitud(armar(), deps())
+    expect(res.status).toBe(500)
+    expect(r2.size).toBe(0)
+    expect(contar('fichas')).toBe(0)
+  })
+
+  it('si R2 falla a mitad de camino, borra lo que alcanzó a subir', async () => {
+    r2Falla = 2
+    const res = await recibirSolicitud(
+      armar({ ficha: { ...fichaSinLogo(), fotos: [{}, {}] }, fotos: [archivo(png), archivo(png)] }),
+      deps()
+    )
+    expect(res.status).toBe(500)
+    expect(subidas).toBe(3)
+    expect(r2.size).toBe(0)
+    expect(contar('fichas')).toBe(0)
+  })
+
+  it('sin token de Turnstile no lee el cuerpo', async () => {
+    turnstile = false
+    const pedido = armar()
+    const res = await recibirSolicitud(pedido, deps())
+    expect(res.status).toBe(403)
+    expect(pedido.bodyUsed).toBe(false)
+  })
+
+  it('un pedido que dice pesar más del tope es un 413 sin leerlo', async () => {
+    const pedido = new Request('https://elegipyme.test/api/solicitudes', {
+      method: 'POST',
+      body: 'x',
+      headers: { 'content-length': String(MAX_BYTES_PEDIDO + 1), 'content-type': 'multipart/form-data; boundary=x' }
+    })
+    const res = await recibirSolicitud(pedido, deps())
+    expect(res.status).toBe(413)
+    expect(contar('envios')).toBe(0)
+  })
+
+  it('un pedido que pesa más del tope sin decirlo se corta mientras se lee', async () => {
+    const enorme = new Uint8Array(MAX_BYTES_PEDIDO + 1024)
+    const res = await recibirSolicitud(
+      armar({ fotos: [archivo(enorme)], ficha: { ...fichaSinLogo(), fotos: [{}] } }),
+      deps()
+    )
+    expect(res.status).toBe(413)
+    expect(r2.size).toBe(0)
   })
 
   it('la respuesta no trae datos privados', async () => {
