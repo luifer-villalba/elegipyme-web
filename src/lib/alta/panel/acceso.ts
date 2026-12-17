@@ -28,6 +28,15 @@ function clavesDe(equipo: string): JWTVerifyGetKey {
   return c
 }
 
+/** Un POST del panel: mismo origen y cuerpo JSON (lo que manda src/islands/panel/api.ts). */
+function delPanel(request: Request): boolean {
+  const tipo = request.headers.get('Content-Type') ?? ''
+  if (!/^application\/json\b/i.test(tipo)) return false
+  const origen = request.headers.get('Origin')
+  if (origen) return origen === new URL(request.url).origin
+  return request.headers.get('Sec-Fetch-Site') === 'same-origin'
+}
+
 export async function verificarAcceso(
   request: Request,
   env: EntornoAcceso,
@@ -40,6 +49,10 @@ export async function verificarAcceso(
     .map((e) => e.trim().toLowerCase())
     .filter(Boolean)
   if (!equipo || !aud || permitidos.length === 0) return json(503, 'El panel todavía no está configurado.')
+
+  // CSRF: un formulario de otro sitio no puede mandar JSON ni poner nuestro Origin.
+  if (request.method !== 'GET' && request.method !== 'HEAD' && !delPanel(request))
+    return json(403, 'Este pedido no salió del panel.')
 
   const jwt = request.headers.get('Cf-Access-Jwt-Assertion')
   if (!jwt) return json(401, 'Entrá de nuevo al panel.')

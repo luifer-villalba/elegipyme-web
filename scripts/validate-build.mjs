@@ -337,10 +337,10 @@ else {
   if (t.includes('data-abrir=')) error('/admin: trae filas de la cola en el HTML')
   for (const clave of ['"datos"', '"privado"', '"chequeos"', 'wa.me/'])
     if (t.includes(clave)) error(`/admin: trae datos de fichas en el HTML (${clave})`)
-  const fichas = JSON.parse(readFileSync(join(dist, 'datos', 'fichas.json'), 'utf8'))
-  for (const f of Array.isArray(fichas) ? fichas : (fichas.fichas ?? [])) {
-    if (f?.slug && t.includes(`/${f.slug}"`)) error(`/admin: trae un link a la ficha ${f.slug}`)
-  }
+  // Los slugs de slugs.json, ya leídos arriba: si la lista viniera vacía este control no controlaría nada.
+  if (slugs.length === 0) error('/admin: no hay slugs para controlar los links')
+  for (const slug of slugs) if (t.includes(`/${slug}"`)) error(`/admin: trae un link a la ficha ${slug}`)
+  if (t.includes('cloudflareinsights')) error('/admin: carga el beacon de analítica (muestra datos privados)')
   const mapa = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
   if (mapa.includes('/admin')) error('/admin aparece en el sitemap')
   if (!readFileSync(join(dist, 'robots.txt'), 'utf8').includes('Disallow: /admin')) error('robots.txt no cierra /admin')

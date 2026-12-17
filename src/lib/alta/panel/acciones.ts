@@ -7,6 +7,7 @@ import { type Ficha, fichaSchema } from '../../ficha/esquema'
 import { calcularNivel } from '../nivel'
 import type { BaseD1, Sentencia } from '../tipos'
 import { ACCIONES, type Accion, type Estado, ESTADOS, MOTIVOS_CORRECCION, MOTIVOS_RECHAZO, puede } from './estados'
+import { CAMPOS_EDITABLES } from './edicion'
 import { slugLibre } from './slug'
 
 export interface Resultado {
@@ -192,9 +193,11 @@ export async function ejecutarAccion(
           evento(db, id, email, accion, { slug })
         ])
         if (cambios(r) !== 1) return mal(409, 'La ficha ya cambió. Recargá para ver cómo quedó.')
-      } catch {
-        // Otra ficha tomó el mismo slug en el mismo instante (UNIQUE).
-        return mal(409, 'No se pudo aprobar en este momento. Probá de nuevo.')
+      } catch (e) {
+        // Otra ficha tomó el mismo slug en el mismo instante (UNIQUE). Cualquier otra cosa es una falla de D1.
+        if (String(e).includes('UNIQUE')) return mal(409, 'No se pudo aprobar en este momento. Probá de nuevo.')
+        console.error('aprobar: falló D1')
+        return mal(500, 'No se pudo guardar. Probá de nuevo en un rato.')
       }
       return ok({ slug }, true)
     }
@@ -235,7 +238,7 @@ export async function ejecutarAccion(
       const crudo = cuerpo.datos && typeof cuerpo.datos === 'object' ? cuerpo.datos : null
       if (!crudo) return mal(400, 'Faltan los datos de la ficha.')
       const base = viejo.success ? viejo.data : (leerJson(f.datos) as Ficha)
-      const nuevo = fichaSchema.safeParse(conImagenesDe(base, crudo as Ficha))
+      const nuevo = fichaSchema.safeParse(conImagenesDe(base, soloEditables(base, crudo as Record<string, unknown>)))
       if (!nuevo.success) return mal(422, 'Hay datos que no se pueden guardar.', { errores: deZod(nuevo.error.issues) })
       const antes = (base ?? {}) as Record<string, unknown>
       const despues = nuevo.data as Record<string, unknown>
@@ -255,4 +258,17 @@ export async function ejecutarAccion(
       return ok({ campos }, publicada)
     }
   }
+}
+
+/**
+ * La edición del panel (D-024) solo cambia los campos de su formulario: el resto de la ficha
+ * (WhatsApp, rubro, imágenes, horario…) queda como lo mandó la pyme, aunque el pedido traiga otra cosa.
+ */
+function soloEditables(base: Ficha, crudo: Record<string, unknown>): Ficha {
+  const r: Record<string, unknown> = { ...base }
+  for (const { clave } of CAMPOS_EDITABLES) {
+    if (crudo[clave] === undefined || crudo[clave] === null) delete r[clave]
+    else r[clave] = crudo[clave]
+  }
+  return r as Ficha
 }

@@ -52,6 +52,18 @@ export function armarRevision(
   alCambiar: () => void
 ): Revision {
   let actual: Detalle | undefined
+  // Cada abrir() numera su pedido: si la dueña ya pasó a otra ficha, la respuesta vieja se descarta.
+  let pedido = 0
+  let ocupada = false
+  const contenido = $(raiz, '[data-revision-contenido]')
+
+  /** Mientras corre una acción no se puede mandar otra (evita el doble clic y el 409). */
+  function trabando(si: boolean): void {
+    ocupada = si
+    raiz.setAttribute('aria-busy', String(si))
+    const sel = '[data-accion], [data-verificada], [data-form-motivo] button, [data-form-editar] button'
+    for (const el of raiz.querySelectorAll<HTMLButtonElement | HTMLInputElement>(sel)) el.disabled = si
+  }
 
   function pintar(d: Detalle): void {
     actual = d
@@ -109,13 +121,15 @@ export function armarRevision(
     if (escribirle) {
       escribirle.hidden = !wa
       if (wa) {
-        const ultimo = [...d.eventos].reverse().find((e) => e.accion === 'correccion')
+        const motivoDe = d.estado === 'rechazada' ? 'rechazar' : 'correccion'
+        const ultimo = [...d.eventos].reverse().find((e) => e.accion === motivoDe)
         const mensaje = mensajeParaPyme(
           {
             contacto: typeof d.privado?.contactoNombre === 'string' ? d.privado.contactoNombre : undefined,
             negocio: nombre,
             estado: d.estado,
             slug: d.slug,
+            pendiente: d.pendiente,
             motivo: ultimo?.detalle?.motivo,
             nota: ultimo?.detalle?.nota
           },
@@ -159,22 +173,55 @@ export function armarRevision(
     }
   }
 
-  async function abrir(id: string): Promise<void> {
+  async function abrir(id: string, recargar = false): Promise<void> {
+    const n = ++pedido
+    if (!recargar) {
+      // Nada de la ficha anterior queda a la vista ni a mano de un botón.
+      actual = undefined
+      if (contenido) contenido.hidden = true
+      const titulo = $(raiz, '[data-revision-titulo]')
+      if (titulo) titulo.textContent = 'Abriendo la ficha.'
+      const estado = $(raiz, '[data-revision-estado]')
+      if (estado) estado.textContent = ''
+    }
     const r = await llamar<{ ficha: Detalle }>(`/api/admin/fichas/${encodeURIComponent(id)}`)
-    if (!r.ok) return avisar(r.cuerpo.error ?? 'No se pudo abrir la ficha.')
+    if (n !== pedido) return
+    if (!r.ok) {
+      const titulo = $(raiz, '[data-revision-titulo]')
+      if (titulo && !recargar) titulo.textContent = 'No se pudo abrir la ficha.'
+      return avisar(r.cuerpo.error ?? 'No se pudo abrir la ficha.')
+    }
     pintar(r.cuerpo.ficha)
+    if (contenido) contenido.hidden = false
   }
 
-  async function accion(nombre: string, extra: object = {}): Promise<boolean> {
-    if (!actual) return false
+  async function accion(nombre: string, extra: object = {}, lista?: HTMLElement | null): Promise<boolean> {
+    if (!actual || ocupada) return false
+    trabando(true)
     const r = await llamar(`/api/admin/fichas/${encodeURIComponent(actual.id)}`, { accion: nombre, ...extra })
+    trabando(false)
+    lista?.replaceChildren()
     if (!r.ok) {
-      const errores = r.cuerpo.errores?.map((e) => `${e.campo}: ${e.mensaje}`).join(' · ')
-      avisar([r.cuerpo.error ?? 'No se pudo guardar.', errores].filter(Boolean).join(' '))
+      const errores = r.cuerpo.errores ?? []
+      if (lista && errores.length > 0) {
+        lista.replaceChildren(
+          ...errores.map((e) => {
+            const li = document.createElement('li')
+            li.textContent = `${e.campo}: ${e.mensaje}`
+            return li
+          })
+        )
+        lista.tabIndex = -1
+        lista.focus()
+        avisar(r.cuerpo.error ?? 'Revisá lo marcado en el formulario.')
+      } else {
+        const texto = errores.map((e) => `${e.campo}: ${e.mensaje}`).join(' · ')
+        avisar([r.cuerpo.error ?? 'No se pudo guardar.', texto].filter(Boolean).join(' '))
+      }
       return false
     }
     avisar('Listo.')
-    await abrir(actual.id)
+    await abrir(actual.id, true)
     alCambiar()
     return true
   }
@@ -183,7 +230,10 @@ export function armarRevision(
     b.addEventListener('click', () => void accion(b.dataset.accion ?? ''))
   }
   $<HTMLInputElement>(raiz, '[data-verificada]')?.addEventListener('change', (e) => {
-    void accion((e.target as HTMLInputElement).checked ? 'verificar' : 'quitar-verificada')
+    const casilla = e.target as HTMLInputElement
+    void accion(casilla.checked ? 'verificar' : 'quitar-verificada').then((ok) => {
+      if (!ok) casilla.checked = !casilla.checked
+    })
   })
   for (const f of raiz.querySelectorAll<HTMLFormElement>('[data-form-motivo]')) {
     f.addEventListener('submit', (e) => {
@@ -201,7 +251,11 @@ export function armarRevision(
     if (!actual) return
     const valores: Record<string, string> = {}
     for (const [k, v] of new FormData(editar)) valores[k] = String(v)
-    void accion('editar', { datos: aplicarEdicion(actual.datos, valores) })
+    void accion(
+      'editar',
+      { datos: aplicarEdicion(actual.datos, valores) },
+      $<HTMLElement>(raiz, '[data-errores-editar]')
+    )
   })
 
   return { abrir }

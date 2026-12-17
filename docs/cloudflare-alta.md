@@ -116,13 +116,15 @@ Tiene que terminar con `0003_panel.sql ✅`. Suma la marca "pendiente de publica
    - Policy: **Allow**, regla **Emails**, con tu email (y el de quien te ayude a revisar).
    - Login: **One-time PIN** (te llega un código al email; no hace falta cuenta de Google).
 3. Guardá y copiá el **Application Audience (AUD) Tag** de la aplicación: es `ACCESS_AUD`.
+4. En la aplicación, **Settings → Cookies**: dejá **SameSite** en `Lax` y **HttpOnly** prendido (vienen así). Además, la Function rechaza todo POST a `/api/admin/*` que no venga del mismo dominio (`Origin`) con cuerpo JSON: un formulario de otro sitio no puede aprobar ni editar fichas aunque tengas la sesión abierta.
+5. Si usás **Zaraz**, en **Zaraz → Settings → Blocked URLs** sumá `/admin*`. El panel ya no carga el contador de Web Analytics (muestra datos privados).
 
 ### 7.3 La publicación automática (Deploy Hook)
 
 1. **Workers & Pages →** el proyecto **→ Settings → Builds → Deploy hooks → Add deploy hook**. Nombre: `panel`, rama: `main`.
 2. Copiá la dirección que da: es `DEPLOY_HOOK_URL`. Es secreta (quien la tenga puede recompilar el sitio).
 
-Cada vez que aprobás o editás una ficha publicada, el panel llama al hook y el sitio se recompila en unos minutos. Si el hook falla, la ficha queda "Pendiente de publicar" y el panel muestra el botón **Reintentar**.
+Cada vez que aprobás o editás una ficha publicada, el panel llama al hook y el sitio se recompila en unos minutos. Si el hook falla, la ficha queda "Pendiente de publicar" y el panel muestra el botón **Reintentar**. "Pendiente de publicar" se borra cuando Cloudflare acepta el pedido, no cuando termina el build: si un build falla, mirá **Deployments** y usá Reintentar.
 
 ### 7.4 Las variables
 

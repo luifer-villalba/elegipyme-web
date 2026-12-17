@@ -25,6 +25,10 @@ export const SLUGS_RESERVADOS = [
   'cartel',
   'contacto',
   'admin',
+  // Rutas que ya tienen dueño en el dominio: /muestra/ (imágenes de muestra) y /cdn-cgi/ (Cloudflare).
+  'muestra',
+  'cdn-cgi',
+  'index',
   'ciudad',
   'datos',
   'llms',

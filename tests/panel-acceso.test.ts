@@ -65,4 +65,46 @@ describe('verificarAcceso', () => {
     const jwt = await firmar(buena, { email: 'otro@ejemplo.com' })
     expect(await verificarAcceso(pedido(jwt), ENV, jwks)).toEqual({ email: 'otro@ejemplo.com' })
   })
+
+  describe('POST (CSRF)', () => {
+    const post = async (headers: Record<string, string>) =>
+      new Request('https://x.local/api/admin/fichas/a1', {
+        method: 'POST',
+        body: '{"accion":"aprobar-socia","x":"="}',
+        headers: { 'Cf-Access-Jwt-Assertion': await firmar(buena), ...headers }
+      })
+    it('formulario de otro sitio (text/plain) → 403', async () => {
+      const r = await verificarAcceso(
+        await post({ 'Content-Type': 'text/plain', Origin: 'https://malo.test' }),
+        ENV,
+        jwks
+      )
+      expect(estado(r)).toBe(403)
+    })
+    it('JSON con Origin ajeno → 403', async () => {
+      const r = await verificarAcceso(
+        await post({ 'Content-Type': 'application/json', Origin: 'https://malo.test' }),
+        ENV,
+        jwks
+      )
+      expect(estado(r)).toBe(403)
+    })
+    it('JSON sin Origin ni Sec-Fetch-Site → 403', async () => {
+      expect(estado(await verificarAcceso(await post({ 'Content-Type': 'application/json' }), ENV, jwks))).toBe(403)
+    })
+    it('JSON desde el panel → pasa', async () => {
+      const r = await verificarAcceso(
+        await post({ 'Content-Type': 'application/json', Origin: 'https://x.local' }),
+        ENV,
+        jwks
+      )
+      expect(r).toEqual({ email: 'duena@ejemplo.com' })
+      const r2 = await verificarAcceso(
+        await post({ 'Content-Type': 'application/json; charset=utf-8', 'Sec-Fetch-Site': 'same-origin' }),
+        ENV,
+        jwks
+      )
+      expect(r2).toEqual({ email: 'duena@ejemplo.com' })
+    })
+  })
 })

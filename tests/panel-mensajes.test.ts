@@ -37,6 +37,18 @@ describe('mensajeParaPyme', () => {
       'Ya está publicada: https://elegipyme.org/dona-rosa'
     )
   })
+  it('aprobada pero pendiente de publicar: no manda un link que todavía no anda', () => {
+    const m = mensajeParaPyme({ negocio: 'X', estado: 'aprobada', slug: 'dona-rosa', pendiente: true }, SITIO)
+    expect(m).toContain('Ya está aprobada. En unos minutos sale en https://elegipyme.org/dona-rosa')
+    expect(m).not.toContain('Ya está publicada')
+  })
+  it('rechazada: lleva el motivo', () => {
+    const m = mensajeParaPyme(
+      { negocio: 'X', estado: 'rechazada', motivo: 'No es una pyme', nota: 'Es una cadena.' },
+      SITIO
+    )
+    expect(m).toContain('No la vamos a publicar: No es una pyme. Es una cadena.')
+  })
   it('wa.me con todo codificado', () => {
     expect(linkEscribirle('595981234567', 'Hola & chau\nsí')).toBe(
       'https://wa.me/595981234567?text=Hola%20%26%20chau%0As%C3%AD'

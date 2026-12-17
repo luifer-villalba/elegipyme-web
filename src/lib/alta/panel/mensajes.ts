@@ -15,6 +15,8 @@ export interface DatosMensaje {
   slug?: string | null
   motivo?: string
   nota?: string
+  /** Aprobada pero el sitio todavía no se publicó: el link aún da 404. */
+  pendiente?: boolean
 }
 
 const primerNombre = (n?: string) => n?.trim().split(/\s+/)[0]
@@ -24,14 +26,18 @@ export function mensajeParaPyme(d: DatosMensaje, sitio: Sitio): string {
   const quien = `Te escribo de ${sitio.nombre} por la ficha de ${d.negocio}.`
   const base = sitio.url.replace(/\/+$/, '')
   switch (d.estado) {
-    case 'correccion': {
-      const motivo = d.motivo && d.motivo !== 'Otro' ? `${d.motivo}.` : ''
-      return [hola, quien, 'Antes de publicarla hay que corregir algo:', [motivo, d.nota].filter(Boolean).join(' ')]
-        .filter(Boolean)
-        .join(' ')
+    case 'correccion':
+    case 'rechazada': {
+      const motivo = d.motivo && d.motivo !== 'Otro' ? `${d.motivo.replace(/\.$/, '')}.` : ''
+      const que = [motivo, d.nota].filter(Boolean).join(' ')
+      const intro = d.estado === 'correccion' ? 'Antes de publicarla hay que corregir algo:' : 'No la vamos a publicar:'
+      return [hola, quien, que ? `${intro} ${que}` : ''].filter(Boolean).join(' ')
     }
     case 'aprobada':
-      return d.slug ? `${hola} ${quien} Ya está publicada: ${base}/${d.slug}` : `${hola} ${quien} Ya está aprobada.`
+      if (!d.slug) return `${hola} ${quien} Ya está aprobada.`
+      return d.pendiente
+        ? `${hola} ${quien} Ya está aprobada. En unos minutos sale en ${base}/${d.slug}`
+        : `${hola} ${quien} Ya está publicada: ${base}/${d.slug}`
     default:
       return `${hola} ${quien}`
   }

@@ -47,8 +47,10 @@ export function iniciarPanel(): void {
   const refrescar = () => Promise.all([cargarCola(), cargarPendientes()])
   const rev = revision ? armarRevision(revision, sitio, avisar, () => void refrescar()) : undefined
 
+  let abrióDesdeLista = false
   function mostrar(): void {
     const id = new URLSearchParams(location.hash.slice(1)).get('ficha')
+    if (!id) abrióDesdeLista = false
     if (cola) cola.hidden = Boolean(id)
     if (revision) revision.hidden = !id
     avisar('')
@@ -66,10 +68,13 @@ export function iniciarPanel(): void {
   }
   lista?.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-abrir]')
-    if (b?.dataset.abrir) location.hash = `ficha=${encodeURIComponent(b.dataset.abrir)}`
+    if (!b?.dataset.abrir) return
+    abrióDesdeLista = true
+    location.hash = `ficha=${encodeURIComponent(b.dataset.abrir)}`
   })
   raiz.querySelector('[data-volver]')?.addEventListener('click', () => {
-    if (history.length > 1 && location.hash) history.back()
+    // history.back() solo si se llegó desde la lista; con un link directo a #ficha=… volvería fuera del panel.
+    if (abrióDesdeLista && location.hash) history.back()
     else location.hash = ''
   })
   raiz.querySelector<HTMLButtonElement>('[data-reintentar]')?.addEventListener('click', async (e) => {

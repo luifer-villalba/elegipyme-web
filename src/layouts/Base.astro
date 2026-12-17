@@ -23,9 +23,11 @@ interface Props {
   desnudo?: boolean
   /** Ruta de la misma página en Markdown (/<slug>.md), para quien lee texto. */
   markdown?: string
+  /** La página muestra datos privados (el panel): sin beacon de analítica. */
+  privada?: boolean
 }
 
-const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'website', jsonLd, noindex = false, desnudo = false, markdown } =
+const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'website', jsonLd, noindex = false, desnudo = false, markdown, privada = false } =
   Astro.props
 const tituloCompleto = titulo ? `${titulo} · ${SITE_NAME}` : `${SITE_NAME}: encontrá la pyme y escribile directo`
 const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL).href
@@ -59,7 +61,7 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
     <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
     {jsonLd && <script type="application/ld+json" set:html={jsonEnHtml(jsonLd)} />}
     {
-      CF_ANALYTICS_TOKEN && (
+      CF_ANALYTICS_TOKEN && !privada && (
         <script
           defer
           src="https://static.cloudflareinsights.com/beacon.min.js"

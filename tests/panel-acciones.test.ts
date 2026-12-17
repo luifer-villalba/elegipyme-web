@@ -113,6 +113,21 @@ describe('verificar y editar', () => {
     expect(datos.logo).toBe(fichaValida().logo)
     expect(JSON.parse(eventos(db, 'a')[0].detalle ?? '{}')).toEqual({ campos: ['frase'] })
   })
+  it('editar solo toca los campos del formulario (D-024): el WhatsApp y el rubro quedan', async () => {
+    const db = base([{ id: 'a' }])
+    const sinFrase: Record<string, unknown> = {
+      ...fichaValida(),
+      rubro: 'servicios',
+      whatsapp: { mostrar: '0991 000 000', wa: '595991000000' }
+    }
+    delete sinFrase.frase
+    const r = await ejecutarAccion(db, 'a', 'editar', { datos: sinFrase }, EMAIL)
+    expect(r.estado).toBe(200)
+    const datos = JSON.parse(fila(db, 'a').datos as string)
+    expect(datos.rubro).toBe('alimentos')
+    expect(datos.whatsapp).toEqual(fichaValida().whatsapp)
+    expect(datos.frase).toBeUndefined()
+  })
   it('editar con datos rotos da 422 y no guarda', async () => {
     const db = base([{ id: 'a' }])
     const r = await ejecutarAccion(db, 'a', 'editar', { datos: { ...fichaValida(), nombre: '' } }, EMAIL)
