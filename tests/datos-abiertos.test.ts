@@ -235,6 +235,10 @@ describe('textoLlmsCompleto', () => {
   const texto = textoLlmsCompleto(socios, FECHA)
   const lineas = texto.split('\n')
 
+  it('lleva la URL de la licencia una sola vez', () => {
+    expect(texto.split(LICENCIA.url)).toHaveLength(2)
+  })
+
   it('abre con título y cabecera de cita, una sola vez', () => {
     expect(lineas[0]).toMatch(/^# Elegí Pyme/)
     expect(lineas.filter((l) => l.startsWith('# '))).toHaveLength(1)

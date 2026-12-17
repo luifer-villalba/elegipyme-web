@@ -82,6 +82,7 @@ export function textoLlmsCompleto(socios: Socio[], fecha: Date): string {
     RESUMEN,
     '',
     cabeceraCita(fecha),
+    lineaLicencia,
     '',
     `${pymes(fichas.length)}. Cada ficha también está sola en ${SITE_URL}/<slug>.md, y todas juntas en ${SITE_URL}/datos/fichas.json.`,
     '',
