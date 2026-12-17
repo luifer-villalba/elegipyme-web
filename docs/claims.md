@@ -11,7 +11,7 @@ Para sumar un hecho, primero va acá con su fuente.
 | Se le escribe a la pyme directo por WhatsApp, sin intermediarios | Hero, pasos, franja de hechos | El botón abre `wa.me/<número del socio>` |
 | No hace falta registrarse | Pasos, franja de hechos | El sitio no tiene cuentas |
 | El mensaje llega con "Hola, te encontré en Elegí Pyme" | `/sumate` | `MENSAJE_WHATSAPP` en `src/config.ts` |
-| La ficha es gratis para los socios | Llamado a socios, `/sumate` | Texto original del sitio |
+| Reemplazada por la fila de D-015 (gratis para siempre, para cualquier pyme): «La ficha es gratis para los socios» ya no se usa | — | D-015 |
 | Link corto, QR y cartel A5 para imprimir | `/sumate`, ficha | `/[slug]`, `/[slug]/qr.*`, `/[slug]/cartel` |
 | El buscador entiende sinónimos y sugiere si le errás a una letra | Pasos, `/sumate` | `src/lib/busqueda/motor.ts`, `sinonimos.json` |
 | Elegí Pyme es gratis para siempre, para cualquier pyme | Inicio, `/sumate`, pie, `llms.txt`, datos abiertos, JSON-LD del sitio | D-015 (decisión del dueño, 2026-12-17) |
