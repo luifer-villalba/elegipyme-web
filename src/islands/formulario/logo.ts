@@ -52,6 +52,8 @@ export function iniciarLogo(
   let url: string | undefined
   let reloj: ReturnType<typeof setTimeout> | undefined
   let tanda = 0
+  // Cuenta los logos elegidos: si la persona elige uno mientras se restaura el guardado, gana el suyo.
+  let elegidos = 0
 
   function pintarRecorte(): void {
     if (!img || !lienzo) return
@@ -104,6 +106,7 @@ export function iniciarLogo(
   }
 
   input?.addEventListener('change', async () => {
+    elegidos++
     const archivo = input.files?.[0]
     input.value = ''
     if (!archivo) return
@@ -133,6 +136,24 @@ export function iniciarLogo(
     }
   })
 
+  // Con el teclado: flechas para mover, + y - para acercar y alejar.
+  taller?.addEventListener('keydown', (e) => {
+    if (!img) return
+    const { width: an, height: al } = img
+    const flechas: Record<string, [-1 | 0 | 1, -1 | 0 | 1]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1]
+    }
+    const flecha = flechas[e.key]
+    if (flecha) cambiar(mover(r, flecha[0], flecha[1], an, al))
+    else if (e.key === '+') cambiar(acercar(r, an, al))
+    else if (e.key === '-') cambiar(alejar(r, an, al))
+    else return
+    e.preventDefault()
+  })
+
   // El texto para la IA se arma al abrir la guía, con lo último que cargó.
   uno<HTMLDetailsElement>('[data-sin-logo]')?.addEventListener('toggle', () => {
     const { nombre, rubro } = datos()
@@ -152,12 +173,18 @@ export function iniciarLogo(
 
   return {
     async restaurar() {
+      const antes = elegidos
       const guardado = await caja.sacar('logo').catch(() => undefined)
-      if (!guardado) return
+      if (!guardado || elegidos !== antes) return
       try {
+        const abierto = await createImageBitmap(guardado)
+        if (elegidos !== antes) {
+          abierto.close()
+          return
+        }
         actual = guardado
         mostrarLogo(guardado)
-        img = await createImageBitmap(guardado)
+        img = abierto
         r = recorteInicial(img.width, img.height)
         if (taller) taller.hidden = false
         pintarRecorte()

@@ -38,6 +38,9 @@ export function iniciarFotos(
   const lista = raiz.querySelector<HTMLOListElement>('[data-lista-fotos]')
   const elegir = raiz.querySelector<HTMLElement>('[data-elegir-fotos]')
   let fotos: Foto[] = []
+  // Cuenta los cambios de la persona: si cambia algo mientras se restauran las guardadas, gana lo suyo.
+  let cambios = 0
+  let cola: Promise<void> = Promise.resolve()
 
   const avisar = (aviso?: string) =>
     alCambiar(
@@ -45,8 +48,12 @@ export function iniciarFotos(
       aviso
     )
 
-  /** Reescribe la caja entera: así el orden de las claves es el de la lista. */
-  async function guardar(): Promise<void> {
+  /** Reescribe la caja entera, de a una vez: así el orden de las claves es el de la lista. */
+  function guardar(): Promise<void> {
+    cola = cola.then(escribir)
+    return cola
+  }
+  async function escribir(): Promise<void> {
     try {
       for (const [i, f] of fotos.entries()) await caja.poner(`foto-${i}`, f.blob)
       for (let i = fotos.length; i < MAX_FOTOS; i++) await caja.quitar(`foto-${i}`)
@@ -114,11 +121,17 @@ export function iniciarFotos(
   }
 
   input?.addEventListener('change', async () => {
+    cambios++
     const archivos = [...(input.files ?? [])]
     input.value = ''
-    const lugar = MAX_FOTOS - fotos.length
     const errores: string[] = []
-    for (const archivo of archivos.slice(0, lugar)) {
+    let sobran = false
+    for (const archivo of archivos) {
+      // El lugar se mira en cada vuelta: otra tanda o un "Sacar" pueden cambiarlo mientras se achica.
+      if (fotos.length >= MAX_FOTOS) {
+        sobran = true
+        break
+      }
       const abierta = await abrirImagen(archivo)
       if ('error' in abierta) {
         errores.push(abierta.error)
@@ -126,9 +139,13 @@ export function iniciarFotos(
       }
       const blob = await achicarFoto(abierta)
       abierta.close()
+      if (fotos.length >= MAX_FOTOS) {
+        sobran = true
+        break
+      }
       fotos.push({ blob, url: URL.createObjectURL(blob) })
     }
-    if (archivos.length > lugar) errores.push(`Entran hasta ${MAX_FOTOS} fotos. Sacá una para sumar otra.`)
+    if (sobran) errores.push(`Entran hasta ${MAX_FOTOS} fotos. Sacá una para sumar otra.`)
     pintar()
     await guardar()
     avisar([...new Set(errores)].join(' ') || undefined)
@@ -150,6 +167,7 @@ export function iniciarFotos(
   lista?.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-accion]')
     if (!b) return
+    cambios++
     const i = Number(b.dataset.i)
     const orden = fotos.map((_, k) => k)
     let foco: number | undefined
@@ -180,6 +198,7 @@ export function iniciarFotos(
 
   return {
     async restaurar() {
+      const antes = cambios
       const vueltas: Foto[] = []
       for (let i = 0; i < MAX_FOTOS; i++) {
         const blob = await caja.sacar(`foto-${i}`).catch(() => undefined)
@@ -187,6 +206,10 @@ export function iniciarFotos(
         vueltas.push({ blob, url: URL.createObjectURL(blob) })
       }
       if (!vueltas.length) return
+      if (cambios !== antes) {
+        for (const f of vueltas) URL.revokeObjectURL(f.url)
+        return
+      }
       fotos = vueltas
       pintar()
       avisar()

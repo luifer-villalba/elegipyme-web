@@ -155,10 +155,11 @@ export function iniciar(): void {
       b.paso = n
       if (Object.keys(b.ficha).length) guardarBorrador(almacen, b, new Date())
     }
-    // Si arranca sin elegir en el aviso de reanudar, empieza de cero (el borrador viejo se pisa al primer cambio).
+    // Si arranca sin elegir en el aviso de reanudar, empieza de cero: se borra el borrador viejo con sus imágenes.
     const avisoReanudar = document.querySelector<HTMLElement>('[data-reanudar]')
     if (paso !== '0' && avisoReanudar && !avisoReanudar.hidden) {
       avisoReanudar.hidden = true
+      borrarBorrador(almacen)
       void caja.vaciar().catch(() => undefined)
     }
     if (!enfocar) return
