@@ -38,6 +38,7 @@ Las pymes se cargan por el formulario de alta (fase 1) y quedan en la base D1 de
 
 - Sin `CF_ACCOUNT_ID`, `D1_DATABASE_ID` ni `D1_TOKEN_LECTURA`, el build usa `src/data/fichas-ejemplo.json` (200 fichas de prueba).
 - Con las tres, lee D1. Con algunas sí y otras no, **el build falla** y dice cuál falta.
+- En el build de producción de Cloudflare (rama `main`), sin D1 **el build falla** en vez de publicar las de ejemplo. Si es a propósito, cargá `PERMITIR_EJEMPLO=1`.
 - Si D1 no responde, devuelve un error o una ficha no pasa el esquema, **el build falla** y queda publicado el sitio anterior. Nunca se publican las fichas de ejemplo en su lugar.
 
 Cómo crear la base y el token: [`docs/cloudflare-alta.md`](docs/cloudflare-alta.md). La forma de la ficha está en `src/lib/ficha/esquema.ts`.

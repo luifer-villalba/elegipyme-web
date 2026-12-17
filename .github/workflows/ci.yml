@@ -1,5 +1,5 @@
-# Controles de cada push y PR. Compila con el CSV de ejemplo (sin SHEET_CSV_URL),
-# así el CI no depende de la planilla ni de que esté publicada.
+# Controles de cada push y PR. Compila con las fichas de ejemplo (sin variables
+# de D1), así el CI no depende de Cloudflare.
 name: CI
 
 on:

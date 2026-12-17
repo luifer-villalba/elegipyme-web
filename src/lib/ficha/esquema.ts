@@ -19,7 +19,8 @@ const SLUGS_DE_RUBRO = RUBROS.map((r) => r.slug)
 const ANIO_ACTUAL = new Date().getFullYear()
 
 const rubroSchema = z.string().refine((r) => SLUGS_DE_RUBRO.includes(r), 'Elegí un rubro de la lista.')
-const urlSchema = z.url('Tiene que ser un link que empiece con https://')
+/** Solo https: un javascript: o data: en un href sería una puerta abierta. */
+export const urlSchema = z.url({ protocol: /^https$/, error: 'Tiene que ser un link que empiece con https://' })
 const corto = (max: number) => z.string().trim().min(1).max(max, `Como mucho ${max} letras.`)
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/

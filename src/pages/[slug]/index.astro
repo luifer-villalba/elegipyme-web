@@ -32,7 +32,7 @@ const ofrece = Boolean(socio.web || socio.catalogo || socio.servicios.length > 0
 const hayContacto = Boolean(lugar || tel || socio.email || socio.web || socio.redes.length > 0)
 const descripcion =
   socio.descripcion ??
-  `${rubro.nombre}${socio.ciudad ? ` en ${socio.ciudad}` : ''}. Pyme socia de Asomipymes${tel?.whatsapp ? ': escribile directo por WhatsApp' : ''}.`
+  `${rubro.nombre}${socio.ciudad ? ` en ${socio.ciudad}` : ''}.${socio.socia ? ' Pyme socia de Asomipymes.' : ''}${tel?.whatsapp ? ' Escribile directo por WhatsApp.' : ''}`
 const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono ?? ICONOS.web
 ---
 
@@ -61,7 +61,7 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
 
     <div class="px-4 pt-14 sm:px-0">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Sello />
+        {socio.socia && <Sello />}
         <a href={`/rubro/${rubro.slug}`} class="inline-flex min-h-11 items-center text-sm font-bold text-secundario underline">
           {rubro.nombre}
         </a>

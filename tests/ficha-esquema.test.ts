@@ -97,6 +97,14 @@ describe('solicitudSchema', () => {
 })
 
 describe('fichaSchema', () => {
+  it('los links son solo https: ni javascript:, ni data:, ni http:', () => {
+    const con = (web: string) => fichaSchema.safeParse({ nombre: 'Algo', rubro: 'alimentos', web }).success
+    expect(con('https://algo.com.py')).toBe(true)
+    expect(con('javascript:alert(1)')).toBe(false)
+    expect(con('data:text/html,hola')).toBe(false)
+    expect(con('http://algo.com.py')).toBe(false)
+  })
+
   it('solo exige nombre y rubro', () => {
     expect(fichaSchema.safeParse({ nombre: 'Algo', rubro: 'alimentos' }).success).toBe(true)
     expect(fichaSchema.safeParse({ nombre: 'Algo' }).success).toBe(false)

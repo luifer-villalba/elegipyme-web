@@ -39,7 +39,9 @@ export async function consultarD1<T>(
   const respuesta = await f(url, {
     method: 'POST',
     headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ sql, params })
+    body: JSON.stringify({ sql, params }),
+    // Si D1 se cuelga, que el build falle en 30 s y no al límite de Pages.
+    signal: AbortSignal.timeout(30_000)
   })
   if (!respuesta.ok) throw new Error(`D1 contestó ${respuesta.status} ${respuesta.statusText}.`)
   const json = (await respuesta.json()) as RespuestaD1<T>

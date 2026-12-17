@@ -1,6 +1,8 @@
 # Cloudflare Pages + D1. Ver docs/cloudflare-alta.md.
 name = "elegipyme"
-pages_build_output_dir = "dist"
+# Sin pages_build_output_dir a propósito: así Pages sigue tomando la
+# configuración del panel (docs/cloudflare-alta.md) y este archivo solo lo usa
+# wrangler para las migraciones. Las Functions de la fase 1 lo van a necesitar.
 
 [[d1_databases]]
 binding = "DB"

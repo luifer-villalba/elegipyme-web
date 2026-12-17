@@ -5,17 +5,27 @@
 import { z } from 'astro/zod'
 import { MENSAJE_WHATSAPP } from '../../config'
 
-export const telefonoSchema = z.object({
-  /** 5959XXXXXXXX, para wa.me. Solo celulares. */
-  whatsapp: z
-    .string()
-    .regex(/^5959\d{8}$/)
-    .optional(),
-  /** +595…, para tel:. */
-  llamar: z.string().regex(/^\+595\d{8,10}$/),
-  /** Como se lee en Paraguay: 0981 234 567. */
-  mostrar: z.string()
-})
+export const telefonoSchema = z
+  .object({
+    /** 5959XXXXXXXX, para wa.me. Solo celulares. */
+    whatsapp: z
+      .string()
+      .regex(/^5959\d{8}$/)
+      .optional(),
+    /** +595…, para tel:. */
+    llamar: z.string().regex(/^\+595\d{7,10}$/),
+    /** Como se lee en Paraguay: 0981 234 567. */
+    mostrar: z.string().trim().min(1)
+  })
+  // Los tres tienen que ser el mismo número: lo que se lee es a donde llaman los botones.
+  .refine((t) => t.whatsapp === undefined || t.llamar === `+${t.whatsapp}`, {
+    message: 'El WhatsApp y el número para llamar no coinciden.',
+    path: ['llamar']
+  })
+  .refine((t) => t.mostrar.replace(/\D/g, '') === `0${t.llamar.slice(4)}`, {
+    message: 'El número que se muestra no es el mismo que el de llamar.',
+    path: ['mostrar']
+  })
 
 export type Telefono = z.infer<typeof telefonoSchema>
 

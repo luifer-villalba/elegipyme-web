@@ -43,6 +43,12 @@ export const CF_ANALYTICS_TOKEN = leer(env.PUBLIC_CF_ANALYTICS_TOKEN)
 export const CF_ACCOUNT_ID = leer(env.CF_ACCOUNT_ID)
 export const D1_DATABASE_ID = leer(env.D1_DATABASE_ID)
 export const D1_TOKEN_LECTURA = leer(env.D1_TOKEN_LECTURA)
+/**
+ * Build de producción en Cloudflare Pages (rama main). Ahí, sin D1, el build
+ * falla en vez de publicar las fichas de ejemplo, salvo PERMITIR_EJEMPLO=1.
+ */
+export const EN_PRODUCCION = env.CF_PAGES === '1' && env.CF_PAGES_BRANCH === 'main'
+export const PERMITIR_EJEMPLO = leer(env.PERMITIR_EJEMPLO) === '1'
 
 /** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
 export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'

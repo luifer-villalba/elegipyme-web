@@ -41,6 +41,7 @@ describe('migración 0001', () => {
 
   it('datos tiene que ser JSON', () => {
     expect(() => insertar('a', { datos: 'no es json' })).toThrow(/CHECK/)
+    expect(() => insertar('b', { datos: '[]' })).toThrow(/CHECK/)
   })
 
   it('borrar la ficha borra sus datos privados y sus eventos', () => {

@@ -86,3 +86,21 @@ describe('cargarFichas', () => {
     await expect(cargarFichas({ cfg, f: d1Falso([]).f })).rejects.toThrow(/ninguna ficha/)
   })
 })
+
+describe('en producción', () => {
+  it('sin D1 frena el build en vez de publicar las fichas de ejemplo', async () => {
+    await expect(cargarFichas({ cfg: null, produccion: true })).rejects.toThrow(/PERMITIR_EJEMPLO/)
+  })
+
+  it('fuera de producción usa las de ejemplo', async () => {
+    expect((await cargarFichas({ cfg: null, produccion: false })).fuente).toBe('ejemplo')
+  })
+})
+
+describe('consultarD1', () => {
+  it('corta el pedido si D1 no contesta', async () => {
+    const { f, pedidos } = d1Falso([fila('una')])
+    await cargarFichas({ cfg, f })
+    expect(pedidos[0].init.signal).toBeInstanceOf(AbortSignal)
+  })
+})

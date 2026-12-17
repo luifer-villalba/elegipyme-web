@@ -12,9 +12,9 @@ export function datosEstructurados(s: Socio, portada: string): Record<string, un
     name: s.nombre,
     url: urlFicha(s.slug),
     image: new URL(portada, SITE_URL).href,
-    knowsAbout: rubroPorSlug(s.rubro).nombre,
-    memberOf: { '@type': 'Organization', name: 'Asomipymes', url: 'https://asomipymes.org.py' }
+    knowsAbout: rubroPorSlug(s.rubro).nombre
   }
+  if (s.socia) datos.memberOf = { '@type': 'Organization', name: 'Asomipymes', url: 'https://asomipymes.org.py' }
   if (s.descripcion) datos.description = s.descripcion
   if (s.logo) datos.logo = s.logo
   if (s.telefono) datos.telephone = s.telefono.llamar

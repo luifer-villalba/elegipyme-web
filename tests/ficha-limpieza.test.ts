@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { limpiarEmail, limpiarUrl, parsearTelefono, suavizarMayusculas, texto } from '../src/lib/ficha/limpieza'
+import {
+  limpiarEmail,
+  limpiarUrl,
+  parsearTelefono,
+  suavizarMayusculas,
+  telefonoSchema,
+  texto
+} from '../src/lib/ficha/limpieza'
 
 describe('teléfonos', () => {
   it('celular con apóstrofo', () => {
@@ -41,5 +48,21 @@ describe('texto, url y email', () => {
   })
   it('limpiarEmail descarta lo que no es email', () => {
     expect(limpiarEmail('no es email')).toBeUndefined()
+  })
+})
+
+describe('telefonoSchema', () => {
+  it('los tres campos son del mismo número y se muestra algo', () => {
+    const bien = parsearTelefono('0981 123 456')
+    expect(telefonoSchema.safeParse(bien).success).toBe(true)
+    expect(telefonoSchema.safeParse({ ...bien, llamar: '+595982999888' }).success).toBe(false)
+    expect(telefonoSchema.safeParse({ ...bien, mostrar: '' }).success).toBe(false)
+  })
+
+  it('todo lo que devuelve parsearTelefono pasa el esquema, también un fijo corto', () => {
+    for (const n of ['021 234 567', '02112345', '061 512 345', '0981 123 456']) {
+      const t = parsearTelefono(n)
+      if (t) expect(telefonoSchema.safeParse(t).success, n).toBe(true)
+    }
   })
 })

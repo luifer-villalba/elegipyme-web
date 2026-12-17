@@ -8,7 +8,7 @@ CREATE TABLE fichas (
   socia INTEGER NOT NULL DEFAULT 0 CHECK (socia IN (0, 1)),
   verificada INTEGER NOT NULL DEFAULT 0 CHECK (verificada IN (0, 1)),
   nivel TEXT CHECK (nivel IN ('lista', 'completa', 'destacable')),
-  datos TEXT NOT NULL CHECK (json_valid(datos)),
+  datos TEXT NOT NULL CHECK (json_valid(datos) AND json_type(datos) = 'object'),
   creada TEXT NOT NULL DEFAULT (datetime('now')),
   actualizada TEXT NOT NULL DEFAULT (datetime('now')),
   CHECK (estado <> 'aprobada' OR slug IS NOT NULL)

@@ -59,3 +59,24 @@ describe('aVista', () => {
     }
   })
 })
+
+describe('aVista: marcas', () => {
+  const base: FichaGuardada = {
+    id: 'x',
+    slug: 'x',
+    socia: false,
+    verificada: false,
+    nivel: null,
+    datos: { nombre: 'X', rubro: 'alimentos', descripcion: 'Una descripción bastante larga para pasar los cuarenta.' }
+  }
+
+  it('lleva la marca de socia tal como está guardada', () => {
+    expect(aVista(base, 2026).socia).toBe(false)
+    expect(aVista({ ...base, socia: true }, 2026).socia).toBe(true)
+  })
+
+  it('con solo un teléfono fijo no cuenta como ficha completa', () => {
+    const fijo = { whatsapp: undefined, llamar: '+59521234567', mostrar: '021 234 567' }
+    expect(aVista({ ...base, datos: { ...base.datos, whatsapp: fijo } }, 2026).fichaCompleta).toBe(false)
+  })
+})

@@ -39,6 +39,6 @@ export function vcard(s: Socio): string {
   if (s.email) lineas.push(`EMAIL;TYPE=WORK:${s.email}`)
   if (s.web) lineas.push(`URL:${s.web}`)
   if (s.ciudad) lineas.push(`ADR;TYPE=WORK:;;${escapar(s.barrio ?? '')};${escapar(s.ciudad)};;;Paraguay`)
-  lineas.push(`NOTE:${escapar(`Socio Asomipymes. ${urlFicha(s.slug)}`)}`, 'END:VCARD')
+  lineas.push(`NOTE:${escapar(`${s.socia ? 'Socio Asomipymes. ' : ''}${urlFicha(s.slug)}`)}`, 'END:VCARD')
   return `${lineas.join('\r\n')}\r\n`
 }

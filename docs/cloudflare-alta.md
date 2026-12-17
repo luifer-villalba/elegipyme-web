@@ -48,6 +48,8 @@ El build usa este token para leer las fichas aprobadas. Es de **solo lectura**: 
 
 Las tres van juntas. Si falta una, el build falla y dice cuál.
 
+En producción (rama `main`), sin estas tres el build también falla: así nunca se publican las fichas de ejemplo por error. Si necesitás publicar sin D1 a propósito, agregá `PERMITIR_EJEMPLO` con el valor `1`.
+
 ## 5. Comprobar
 
 Mientras no haya ninguna ficha aprobada, **el build falla** con "No hay ninguna ficha aprobada para publicar" y queda publicado el sitio anterior. Es a propósito: nunca se publica un directorio vacío.

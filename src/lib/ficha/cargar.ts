@@ -8,7 +8,7 @@
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { SLUGS_RESERVADOS } from '../../config'
+import { EN_PRODUCCION, PERMITIR_EJEMPLO, SLUGS_RESERVADOS } from '../../config'
 import { type ConfigD1, configD1, consultarD1, SQL_PUBLICADAS } from './d1'
 import { type FichaGuardada, fichaGuardadaSchema } from './esquema'
 
@@ -33,6 +33,8 @@ interface Opciones {
   /** null: sin D1 aunque haya variables (pruebas). undefined: lo que diga la configuración. */
   cfg?: ConfigD1 | null
   f?: typeof fetch
+  /** true: sin D1 el build falla. Por defecto, producción sin PERMITIR_EJEMPLO. */
+  produccion?: boolean
   ejemplo?: string
 }
 
@@ -55,8 +57,18 @@ function validar(crudas: unknown[]): FichaGuardada[] {
   return fichas
 }
 
-async function leer({ cfg, f = fetch, ejemplo = EJEMPLO }: Opciones): Promise<Fichas> {
+async function leer({
+  cfg,
+  f = fetch,
+  ejemplo = EJEMPLO,
+  produccion = EN_PRODUCCION && !PERMITIR_EJEMPLO
+}: Opciones): Promise<Fichas> {
   const config = cfg === undefined ? configD1() : (cfg ?? undefined)
+  if (!config && produccion) {
+    throw new Error(
+      'Build de producción sin D1: no se publican las fichas de ejemplo. Cargá CF_ACCOUNT_ID, D1_DATABASE_ID y D1_TOKEN_LECTURA (docs/cloudflare-alta.md), o PERMITIR_EJEMPLO=1 si es a propósito.'
+    )
+  }
   if (!config) return { fichas: validar(JSON.parse(await readFile(ejemplo, 'utf8'))), fuente: 'ejemplo' }
   const filas = await consultarD1<FilaD1>(SQL_PUBLICADAS, [], config, f)
   const crudas = filas.map((fila) => {
