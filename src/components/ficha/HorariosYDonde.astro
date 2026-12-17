@@ -12,14 +12,16 @@ import { ICONOS } from '../iconos'
  * Cada parte aparece solo si tiene dato; el título nombra solo lo que hay.
  */
 interface Props {
-  ficha: Pick<Ficha, 'horarios' | 'direccion' | 'fijo' | 'emailPublico' | 'web' | 'redes'>
+  ficha: Pick<Ficha, 'horarios' | 'direccion' | 'fijo' | 'whatsapp' | 'emailPublico' | 'web' | 'redes'>
   slug: string
 }
 const { ficha, slug } = Astro.props
 const filas = filasHorario(ficha.horarios)
 const direccion = ficha.direccion
 const redes = ficha.redes ?? []
-const hayContacto = Boolean(ficha.fijo || ficha.emailPublico || ficha.web || redes.length > 0)
+/** El fijo va en su fila solo si no es el mismo número que el WhatsApp. */
+const fijo = ficha.fijo && ficha.fijo.llamar !== ficha.whatsapp?.llamar ? ficha.fijo : undefined
+const hayContacto = Boolean(fijo || ficha.emailPublico || ficha.web || redes.length > 0)
 /** El título nombra solo lo que hay: horarios, dónde estamos y contacto. */
 function tituloDe(horarios: boolean, donde: boolean, contacto: boolean): string {
   if (horarios && donde) return 'Horarios y dónde estamos'
@@ -67,12 +69,12 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
             )}
             {hayContacto && (
               <dl class:list={['tarjeta divide-y divide-borde', direccion && 'mt-4']}>
-                {ficha.fijo && (
+                {fijo && (
                   <div class="flex items-center gap-3 px-4 py-1">
                     <dt class="w-20 shrink-0 text-sm font-bold text-meta">Teléfono</dt>
                     <dd>
-                      <a href={`tel:${ficha.fijo.llamar}`} class="inline-flex min-h-11 items-center underline" data-evento="llamar" data-socio={slug}>
-                        {ficha.fijo.mostrar}
+                      <a href={`tel:${fijo.llamar}`} class="inline-flex min-h-11 items-center underline" data-evento="llamar" data-socio={slug}>
+                        {fijo.mostrar}
                       </a>
                     </dd>
                   </div>

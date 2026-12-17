@@ -54,7 +54,8 @@ export function aVista(f: FichaGuardada, anioActual: number, { muestra = false }
     servicios: d.productos ?? [],
     ciudad: d.ciudad,
     barrio: d.barrio,
-    telefono: d.whatsapp,
+    // Sin WhatsApp, el fijo: así hay "Llamar", vCard y telephone igual.
+    telefono: d.whatsapp ?? d.fijo,
     email: d.emailPublico,
     web: d.web,
     redes: d.redes ?? [],

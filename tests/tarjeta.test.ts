@@ -9,7 +9,9 @@ import { type FichaGuardada, fichaGuardadaSchema } from '../src/lib/ficha/esquem
 import { aVista, type Socio } from '../src/lib/ficha/vista'
 import { claseAvatar, rubroYCiudad } from '../src/lib/presentacion'
 import { iniciales } from '../src/lib/texto'
-import { esc, tarjetaHtml, textoTarjeta } from '../src/islands/tarjeta-html'
+import { esc, fraseBusquedaHtml, tarjetaHtml, textoTarjeta } from '../src/islands/tarjeta-html'
+import { crearMotor, resaltar } from '../src/lib/busqueda/motor'
+import sinonimos from '../src/data/sinonimos.json'
 
 let container: AstroContainer
 beforeAll(async () => {
@@ -103,5 +105,41 @@ describe('tarjeta de socio', () => {
     const d = aDocumento(rosa)
     expect(d.socia).toBe(true)
     expect(d.especialidad).toBe(rosa.ficha.frase)
+  })
+
+  describe('texto de la tarjeta en la búsqueda', () => {
+    const motor = crearMotor(
+      (ejemplo as FichaGuardada[]).map((f) => aDocumento(aVista(f, 2026))),
+      sinonimos
+    )
+    const marcas = (q: string) => motor.buscar(q).resaltar
+    const doc = { especialidad: 'Trabajos a pedido', descripcion: 'Taller familiar', servicios: 'joyas, anillos' }
+
+    it('muestra el campo donde está la coincidencia, con <mark>', () => {
+      const html = fraseBusquedaHtml(doc, marcas('joyas'), resaltar)
+      expect(html).toContain('<mark>joyas</mark>')
+      expect(html).not.toContain('Trabajos a pedido')
+    })
+
+    it('si la coincidencia está en la descripción, muestra la descripción', () => {
+      const html = fraseBusquedaHtml(doc, marcas('taller'), resaltar)
+      expect(html).toBe('<mark>Taller</mark> familiar')
+    })
+
+    it('la frase gana si también coincide', () => {
+      const html = fraseBusquedaHtml({ ...doc, especialidad: 'Joyas de plata' }, marcas('joyas'), resaltar)
+      expect(html).toBe('<mark>Joyas</mark> de plata')
+    })
+
+    it('sin coincidencia, el primero que haya: frase, descripción o servicios', () => {
+      expect(fraseBusquedaHtml(doc, [], resaltar)).toBe('Trabajos a pedido')
+      expect(fraseBusquedaHtml({ ...doc, especialidad: '' }, [], resaltar)).toBe('Taller familiar')
+      expect(fraseBusquedaHtml({ servicios: 'joyas, anillos' }, [], resaltar)).toBe('joyas, anillos')
+      expect(fraseBusquedaHtml({ especialidad: '', descripcion: '', servicios: '' }, [], resaltar)).toBeUndefined()
+    })
+
+    it('escapa el texto', () => {
+      expect(fraseBusquedaHtml({ servicios: 'Arte & <diseño>' }, [], resaltar)).toBe('Arte &amp; &lt;diseño&gt;')
+    })
   })
 })

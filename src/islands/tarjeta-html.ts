@@ -25,6 +25,25 @@ export function textoTarjeta(s: { especialidad?: string; descripcion?: string })
   return s.especialidad || s.descripcion || undefined
 }
 
+type Resaltar = (texto: string, terminos: string[]) => { texto: string; marcado: boolean }[]
+
+/**
+ * Texto de la tarjeta en los resultados: entre frase, descripción y servicios,
+ * el primero donde está lo que buscaste (con <mark>), para que se vea por qué
+ * salió. Si ninguno coincide, el primero que haya. HTML ya escapado.
+ */
+export function fraseBusquedaHtml(
+  d: { especialidad?: string; descripcion?: string; servicios?: string },
+  terminos: string[],
+  resaltar: Resaltar
+): string | undefined {
+  const candidatos = [d.especialidad, d.descripcion, d.servicios].filter((t): t is string => Boolean(t))
+  if (candidatos.length === 0) return undefined
+  const tramos = candidatos.map((t) => resaltar(t, terminos))
+  const elegido = tramos.find((p) => p.some((x) => x.marcado)) ?? tramos[0]
+  return elegido.map((t) => (t.marcado ? `<mark>${esc(t.texto)}</mark>` : esc(t.texto))).join('')
+}
+
 /** Igual que Sello.astro. */
 const SELLO =
   '<span class="inline-flex items-center rounded-sm border-2 border-marca bg-superficie px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-sello">Socio Asomipymes</span>'

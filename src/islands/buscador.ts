@@ -5,7 +5,7 @@
 import { cancelarBusquedaPendiente, registrarBusquedaSinResultados } from '../lib/analitica'
 import type { DocBusqueda } from '../lib/busqueda/campos'
 import type { Motor, Respuesta } from '../lib/busqueda/motor'
-import { esc, tarjetaHtml, textoTarjeta } from './tarjeta-html'
+import { esc, fraseBusquedaHtml, tarjetaHtml } from './tarjeta-html'
 
 interface Estado {
   motor?: Promise<{ motor: Motor; resaltar: typeof import('../lib/busqueda/motor').resaltar }>
@@ -52,13 +52,7 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const tarjeta = (id: string, terminos: string[], titulo: 'h2' | 'h3') => {
     const d = motorListo?.motor.documento(id)
     if (!d || !motorListo) return ''
-    const texto = textoTarjeta(d)
-    const fraseHtml = texto
-      ? motorListo
-          .resaltar(texto, terminos)
-          .map((t) => (t.marcado ? `<mark>${esc(t.texto)}</mark>` : esc(t.texto)))
-          .join('')
-      : undefined
+    const fraseHtml = fraseBusquedaHtml(d, terminos, motorListo.resaltar)
     return `<li>${tarjetaHtml(
       {
         slug: d.id,
