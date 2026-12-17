@@ -298,17 +298,72 @@ for (const archivo of paginas) {
 const camposPrivados = JSON.parse(
   readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')
 )
+// Claves que puede traer una ficha en dist/datos/fichas.json: las de FichaPublica
+// (src/lib/datos-abiertos/ficha-publica.ts) más las de sus objetos anidados
+// (precios: que/desde_gs; redes: nombre/url). Si FichaPublica crece, sumá la clave acá.
+const CLAVES_FICHA_PUBLICA = new Set([
+  'nombre',
+  'slug',
+  'url',
+  'rubro',
+  'rubros_secundarios',
+  'ciudad',
+  'barrio',
+  'frase',
+  'descripcion',
+  'productos',
+  'mas_pedido',
+  'precios',
+  'que',
+  'desde_gs',
+  'horarios',
+  'cobertura',
+  'pagos',
+  'vende_a',
+  'factura',
+  'desde',
+  'socia_asomipymes',
+  'verificada',
+  'whatsapp',
+  'telefono',
+  'web',
+  'redes'
+])
+// Etiquetas en negrita (**Etiqueta:**) que emiten fichaEnMarkdown y llms.ts: hoy ninguna
+// (las filas son "- Etiqueta: valor"). Todo "**X:**" es dato de más y se rechaza.
+const ETIQUETAS_NEGRITA = new Set([])
+
 for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt', '.md'])) {
   const t = readFileSync(ruta, 'utf8')
   const esTexto = ruta.endsWith('.md') || ruta.endsWith('.txt')
+  if (esTexto) {
+    for (const m of t.matchAll(/\*\*([^*\n]{1,40}):\*\*/g)) {
+      if (!ETIQUETAS_NEGRITA.has(m[1])) error(`${rel(ruta)}: etiqueta en negrita fuera de la lista blanca "${m[1]}"`)
+    }
+  }
   for (const clave of camposPrivados) {
-    // En Markdown y texto plano la clave aparece como etiqueta ("RUC: 123", "- ruc: 123", "**Ruc:** 123").
-    const comoEtiqueta =
-      esTexto && new RegExp(`(?:^|\\*\\*|- )${clave.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*{0,2}:`, 'im').test(t)
-    if (comoEtiqueta || t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
+    if (t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
       error(`${rel(ruta)}: aparece el dato privado "${clave}"`)
     }
   }
+}
+
+// Lista blanca de claves de cada ficha en datos/fichas.json (anidadas incluidas).
+{
+  const datos = JSON.parse(readFileSync(join(dist, 'datos', 'fichas.json'), 'utf8'))
+  const revisar = (o, ficha) => {
+    if (Array.isArray(o)) {
+      for (const x of o) revisar(x, ficha)
+      return
+    }
+    if (o === null || typeof o !== 'object') return
+    for (const [k, v] of Object.entries(o)) {
+      if (!CLAVES_FICHA_PUBLICA.has(k))
+        error(`datos/fichas.json: clave fuera de la lista blanca "${k}" (ficha ${ficha})`)
+      revisar(v, ficha)
+    }
+  }
+  for (const f of datos.fichas ?? []) revisar(f, f?.slug ?? '?')
 }
 
 if (errores.length > 0) {

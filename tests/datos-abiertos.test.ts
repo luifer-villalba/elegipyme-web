@@ -107,6 +107,7 @@ describe('fichaEnMarkdown', () => {
     const titulos = md.split('\n').filter((l) => l.startsWith('# '))
     expect(titulos).toEqual(['# Pyme X'])
     expect(md).toContain(cabeceraCita(FECHA))
+    expect(md).toContain(LICENCIA.url)
     expect(md).toContain('\\# Hola \\*oferta\\*')
     sinSeccionesVacias(md)
   })

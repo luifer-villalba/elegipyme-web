@@ -45,6 +45,9 @@ export interface FichaPublica {
   redes?: { nombre: string; url: string }[]
 }
 
+/** La línea de licencia de cada .md: la cabecera de cita sola no lleva el enlace que pide CC BY. */
+export const lineaLicencia = `Licencia ${LICENCIA.nombre}: ${LICENCIA.url}`
+
 /** Paraguay está en UTC−3 todo el año (ver horario.ts): la fecha del build en Asunción. */
 const DESFASE_PARAGUAY_MS = -3 * 60 * 60_000
 export const fechaIso = (fecha: Date): string =>
@@ -127,6 +130,7 @@ export function fichaEnMarkdown(f: FichaPublica, fecha: Date): string {
     `# ${md(f.nombre)}`,
     '',
     cabeceraCita(fecha),
+    lineaLicencia,
     '',
     ...(f.frase ? [md(f.frase), ''] : []),
     fila('Rubro', md(f.rubro)),

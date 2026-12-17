@@ -5,7 +5,7 @@
 import { GRATIS, SITE_NAME, SITE_URL } from '../../config'
 import { rubrosConSocios } from '../datos'
 import type { Socio } from '../ficha/vista'
-import { cabeceraCita, fichaEnMarkdown, fichaPublica, LICENCIA } from './ficha-publica'
+import { cabeceraCita, fichaEnMarkdown, fichaPublica, LICENCIA, lineaLicencia } from './ficha-publica'
 
 export interface CiudadLlms {
   slug: string
@@ -61,12 +61,12 @@ export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha:
   return `${lineas.join('\n')}\n`
 }
 
-/** Una ficha dentro de llms-full.txt: sin su cabecera de cita y un nivel más abajo. */
+/** Una ficha dentro de llms-full.txt: sin su cabecera de cita ni su línea de licencia (van una vez arriba) y un nivel más abajo. */
 function fichaEnSeccion(s: Socio, fecha: Date): string {
   const cabecera = cabeceraCita(fecha)
   return fichaEnMarkdown(fichaPublica(s), fecha)
     .split('\n')
-    .filter((l) => l !== cabecera)
+    .filter((l) => l !== cabecera && l !== lineaLicencia)
     .map((l) => (/^#{1,6} /.test(l) ? `#${l}` : l))
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
