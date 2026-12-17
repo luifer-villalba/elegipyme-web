@@ -63,10 +63,11 @@ const slugs = socios.map((s) => s.slug)
 const repetidos = slugs.filter((s, i) => slugs.indexOf(s) !== i)
 if (repetidos.length > 0) error(`Slugs repetidos: ${[...new Set(repetidos)].join(', ')}`)
 const config = readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8')
-const reservados = [...(config.match(/SLUGS_RESERVADOS = \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map(
-  (m) => m[1]
-)
-if (reservados.length === 0) error('No se pudo leer SLUGS_RESERVADOS de src/config.ts')
+const fuenteReservados = readFileSync(new URL('../src/data/slugs-reservados.ts', import.meta.url), 'utf8')
+const reservados = [
+  ...(fuenteReservados.match(/SLUGS_RESERVADOS = \[([\s\S]*?)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)
+].map((m) => m[1])
+if (reservados.length === 0) error('No se pudo leer SLUGS_RESERVADOS de src/data/slugs-reservados.ts')
 for (const s of slugs) if (reservados.includes(s)) error(`El slug "${s}" está reservado`)
 for (const s of slugs) if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s)) error(`Slug inválido: "${s}"`)
 

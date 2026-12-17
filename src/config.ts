@@ -69,35 +69,4 @@ export const RUBROS_INICIO = ['alimentos', 'gastronomia', 'ropa', 'construccion'
 export const SOCIOS_AL_AZAR = 4
 export const PESO_FICHA_COMPLETA = 3
 
-/**
- * Slugs que no puede usar un socio porque chocan con rutas del sitio. Si un
- * nombre genera uno de estos, el build falla y hay que fijar otro en la
- * columna Slug.
- */
-export const SLUGS_RESERVADOS = [
-  'buscar',
-  'rubro',
-  'rubros',
-  'sumate',
-  'pedido',
-  'pedidos',
-  'api',
-  'portadas',
-  'qr',
-  'build-info',
-  'indice-busqueda',
-  'socios-azar',
-  'slugs',
-  'sitemap',
-  'robots',
-  'favicon',
-  'fonts',
-  'cartel',
-  'contacto',
-  'admin',
-  'ciudad',
-  'datos',
-  'llms',
-  '404',
-  '_astro'
-]
+export { SLUGS_RESERVADOS } from './data/slugs-reservados'
