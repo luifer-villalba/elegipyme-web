@@ -3,8 +3,9 @@
  * configurado, las de ejemplo (src/data/fichas-ejemplo.json).
  *
  * Si D1 está configurado y falla, el build falla. Las fichas de ejemplo nunca
- * son un plan B: publicar datos de mentira sin que nadie se entere es peor que
- * un build rojo (el sitio anterior sigue publicado).
+ * son un plan B: publicar datos congelados sin que nadie se entere es peor que
+ * un build rojo (el sitio anterior sigue publicado). Por eso, en producción
+ * (rama main) sin D1 también falla, salvo PERMITIR_EJEMPLO=1.
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

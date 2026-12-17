@@ -40,7 +40,7 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
   titulo={socio.nombre}
   descripcion={descripcion}
   imagen={portadaOg}
-  imagenAlt={`${socio.nombre}, socio de Asomipymes`}
+  imagenAlt={socio.socia ? `${socio.nombre}, socio de Asomipymes` : socio.nombre}
   tipo="profile"
   jsonLd={datosEstructurados(socio, portadaOg)}
 >
