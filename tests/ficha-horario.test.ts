@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Horarios } from '../src/lib/ficha/esquema'
-import { estadoAhora, filasHorario, resumenSemana } from '../src/lib/ficha/horario'
+import { diaDeHoy, estadoAhora, filasHorario, resumenSemana } from '../src/lib/ficha/horario'
 
 /** Miércoles 16/12/2026 a las 13:00 en Asunción. */
 const MIERCOLES_13 = new Date('2026-12-16T13:00:00-03:00')
@@ -55,6 +55,20 @@ describe('estadoAhora', () => {
     expect(estadoAhora(panaderia, new Date('2026-12-16T22:30:00Z'))?.abierto).toBe(false)
     // 21:59 UTC = 18:59 en Asunción: todavía abierto.
     expect(estadoAhora(panaderia, new Date('2026-12-16T21:59:00Z'))?.abierto).toBe(true)
+  })
+  it('en junio también es UTC−3 (sin horario de invierno desde octubre de 2024)', () => {
+    // 09:00 UTC del miércoles 17/6 = 6:00 en Asunción: recién abrió (con UTC−4 serían las 5:00).
+    expect(estadoAhora(panaderia, new Date('2026-06-17T09:00:00Z'))).toEqual({
+      abierto: true,
+      texto: 'Abierto · cierra a las 19:00'
+    })
+    // 02:30 UTC del jueves 18/6 = miércoles 23:30 en Asunción.
+    expect(diaDeHoy(new Date('2026-06-18T02:30:00Z'))).toBe(2)
+    expect(estadoAhora(panaderia, new Date('2026-06-18T02:30:00Z'))?.texto).toBe('Cerrado · abre mañana a las 6:00')
+  })
+  it('con una fecha inválida no dice nada', () => {
+    expect(estadoAhora(panaderia, new Date('no es fecha'))).toBeUndefined()
+    expect(diaDeHoy(new Date('no es fecha'))).toBeUndefined()
   })
   it('justo a la hora de cierre ya está cerrado; justo a la de apertura, abierto', () => {
     expect(estadoAhora(panaderia, new Date('2026-12-16T19:00:00-03:00'))?.abierto).toBe(false)

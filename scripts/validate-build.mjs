@@ -179,12 +179,14 @@ for (const archivo of paginas) {
 }
 
 if (fichas !== slugs.length) error(`Hay ${slugs.length} socios y ${fichas} fichas`)
-// En producción no se mira solo el marcador data-muestra: nada con nombre muestra*
-// en dist/ (páginas muestra-* ni las imágenes de public/muestra/).
+// En producción no se mira solo el marcador data-muestra: nada llamado `muestra`
+// ni `muestra-…` en la raíz de dist/ (páginas muestra-* ni las imágenes de
+// public/muestra/). Un socio real "Muestrario X" (muestrario-x) no frena el build.
 if (info.produccion) {
   if (info.muestras !== 0) error(`build-info.json: build de producción con ${info.muestras} fichas de muestra`)
   for (const nombre of readdirSync(dist)) {
-    if (nombre.startsWith('muestra')) error(`/${nombre}: contenido de muestra en un build de producción`)
+    if (nombre === 'muestra' || nombre.startsWith('muestra-'))
+      error(`/${nombre}: contenido de muestra en un build de producción`)
   }
 }
 if (typeof info.muestras === 'number' && muestras !== info.muestras) {

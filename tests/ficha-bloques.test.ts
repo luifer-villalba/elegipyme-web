@@ -106,6 +106,16 @@ describe('Qué ofrece, trabajos y pyme a pyme', () => {
     expect(html.match(/loading="lazy"/g)).toHaveLength(2)
     expect(html).toMatch(/<img[^>]*width="\d+"[^>]*height="\d+"/)
   })
+  it('trabajos: con pie, alt vacío (el pie ya lo dice); sin pie, alt propio', async () => {
+    const html = await trabajos({
+      nombre: 'Panificados Doña Rosa',
+      fotos: [{ url: '/muestra/a.svg', pie: 'Torta de dos pisos' }, { url: '/muestra/b.svg' }]
+    })
+    // Astro escribe alt="" como `alt` a secas: es lo mismo en HTML.
+    expect(html).toMatch(/<img src="\/muestra\/a.svg" alt(="")?[ >]/)
+    expect(html.match(/Torta de dos pisos/g)).toHaveLength(1)
+    expect(html).toContain('alt="Trabajo 2 de Panificados Doña Rosa"')
+  })
   it('factura: false no imprime nada sobre factura', async () => {
     const html = await p2p({ factura: false, capacidad: '2-5' })
     expect(html).toContain('t-p2p')

@@ -32,26 +32,24 @@ function franjasDeLaSemana(horarios: Horarios): { desde: number; hasta: number }
   )
 }
 
-const formato = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Asuncion',
-  weekday: 'short',
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23'
-})
-const INGLES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+/**
+ * Paraguay quedó en UTC−3 todo el año desde octubre de 2024 (sin horario de invierno).
+ * Se calcula con ese desfase fijo y no con Intl: un navegador o WebView con datos de
+ * zona horaria viejos todavía pondría UTC−4 de marzo a octubre y erraría una hora.
+ */
+const DESFASE_PARAGUAY = -3 * 60
 
-/** Minutos desde el lunes 0:00 en la hora de Asunción, o undefined si el navegador no la sabe. */
+/** Minutos desde el lunes 0:00 en la hora de Asunción, o undefined si la fecha no sirve. */
 function minutoDeLaSemana(ahora: Date): number | undefined {
-  const partes = Object.fromEntries(formato.formatToParts(ahora).map((p) => [p.type, p.value]))
-  const dia = INGLES.indexOf(partes.weekday ?? '')
-  const h = Number(partes.hour)
-  const m = Number(partes.minute)
-  if (dia < 0 || !Number.isFinite(h) || !Number.isFinite(m)) return undefined
-  return dia * DIA + (h % 24) * 60 + m
+  const ms = ahora.getTime()
+  if (!Number.isFinite(ms)) return undefined
+  const local = new Date(ms + DESFASE_PARAGUAY * 60_000)
+  // getUTCDay: 0 es domingo; acá 0 es lunes.
+  const dia = (local.getUTCDay() + 6) % 7
+  return dia * DIA + local.getUTCHours() * 60 + local.getUTCMinutes()
 }
 
-/** El día de hoy en Asunción, de 0 (lunes) a 6 (domingo), o undefined si el navegador no lo sabe. */
+/** El día de hoy en Asunción, de 0 (lunes) a 6 (domingo), o undefined si la fecha no sirve. */
 export function diaDeHoy(ahora: Date): number | undefined {
   const m = minutoDeLaSemana(ahora)
   return m === undefined ? undefined : Math.floor(m / DIA)

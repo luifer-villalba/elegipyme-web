@@ -14,7 +14,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Colores solo por tokens** (`pnpm lint:tokens` → `scripts/check-tokens.mjs`). Ningún hex, rgb, paleta de Tailwind (`text-gray-500`), `black`/`white` ni color arbitrario fuera de `src/styles/tokens.css`, `src/styles/colores.ts` (para Satori y el QR, iguales a los tokens) y `src/data/rubros.ts`.
 - **Texto mínimo 12 px** (`text-xs` es el más chico; nada de `text-[10px]`).
 - **Contraste AA** (`scripts/check-contrast.mjs`): todo par texto/fondo ≥ 4,5:1, bordes de controles ≥ 3:1, cada color de rubro ≥ 4,5:1 con blanco, sin hex repetidos en los tokens.
-- **Sitio compilado** (`pnpm validate:build`): ningún dato privado en `dist/`; sin links internos rotos, ninguna ficha con "—", "Sin datos", "undefined", elementos vacíos o links a medio armar; slugs únicos y no reservados; og:image existe; JSON-LD LocalBusiness con name, url e image.
+- **Sitio compilado** (`pnpm validate:build`): ningún dato privado en `dist/`; sin links internos rotos, ninguna ficha con "—", "Sin datos", "undefined", elementos vacíos o links a medio armar; slugs únicos y no reservados; og:image existe; JSON-LD LocalBusiness con name, url e image; ninguna sección con solo el título y nada después.
 - **Buscador** (`pnpm test`): "joyas" trae Ronmariel, Rincón de Paz y La Victoria; "aro" no trae Aromita; "plata" no trae LPSoft; "jollas" sugiere "joyas".
 - **Slugs reservados**: un socio que genera `buscar`, `rubro`, etc. rompe el build.
 
