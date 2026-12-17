@@ -1,13 +1,13 @@
 ---
 import Encabezado from '../components/Encabezado.astro'
 import Sello from '../components/Sello.astro'
-import { MENSAJE_WHATSAPP, SIGNUP_FORM_URL, SITE_HOST } from '../config'
+import { GRATIS, MENSAJE_WHATSAPP, SIGNUP_FORM_URL, SITE_HOST } from '../config'
 import Base from '../layouts/Base.astro'
 ---
 
 <Base
   titulo="Tu ficha gratis"
-  descripcion="Si tu pyme es socia de Asomipymes, tu ficha en Elegí Pyme es gratis: link corto, botón de WhatsApp y cartel con QR."
+  descripcion={`${GRATIS}: link corto, botón de WhatsApp y cartel con QR.`}
 >
   <section class="banda-oscura" aria-labelledby="titulo-sumate">
     <div class="contenedor seccion">
@@ -20,7 +20,7 @@ import Base from '../layouts/Base.astro'
         titulo="Que te encuentren"
         fuerte="por lo que vendés."
         filete
-        bajada="Alguien escribe “joyas” o “contador”. Aparece tu ficha. Te escribe por WhatsApp. Si sos socio, es gratis."
+        bajada={`Alguien escribe “joyas” o “contador”. Aparece tu ficha. Te escribe por WhatsApp. ${GRATIS}.`}
       />
       {
         SIGNUP_FORM_URL && (

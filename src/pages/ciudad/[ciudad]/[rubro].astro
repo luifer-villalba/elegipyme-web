@@ -1,0 +1,78 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Encabezado from '../../../components/Encabezado.astro'
+import LlamadoPedido from '../../../components/LlamadoPedido.astro'
+import Migas from '../../../components/Migas.astro'
+import TarjetaSocio from '../../../components/TarjetaSocio.astro'
+import { RUBROS } from '../../../data/rubros'
+import Base from '../../../layouts/Base.astro'
+import { type Ciudad, ciudadesConSocios, slugCiudad } from '../../../lib/ciudades'
+import { todosLosSocios } from '../../../lib/datos'
+import type { Socio } from '../../../lib/ficha/vista'
+
+export const getStaticPaths = (async () => {
+  const socios = (await todosLosSocios()).filter((s) => !s.muestra)
+  return ciudadesConSocios(socios).flatMap((ciudad) =>
+    ciudad.rubros.flatMap((r) => {
+      const rubro = RUBROS.find((x) => x.slug === r.slug)
+      if (!rubro) return []
+      return [
+        {
+          params: { ciudad: ciudad.slug, rubro: rubro.slug },
+          props: {
+            ciudad,
+            rubro,
+            // Primero las fichas completas, como en /rubro/<rubro>.
+            socios: socios
+              .filter((s) => slugCiudad(s) === ciudad.slug && s.rubro === rubro.slug)
+              .sort(
+                (a, b) => Number(b.fichaCompleta) - Number(a.fichaCompleta) || a.nombre.localeCompare(b.nombre, 'es')
+              )
+          }
+        }
+      ]
+    })
+  )
+}) satisfies GetStaticPaths
+
+const { ciudad, rubro, socios } = Astro.props as { ciudad: Ciudad; rubro: (typeof RUBROS)[number]; socios: Socio[] }
+---
+
+<Base
+  titulo={`${rubro.nombre} en ${ciudad.nombre}`}
+  descripcion={`${rubro.nombre} en ${ciudad.nombre}: ${socios.length} pymes. Elegí una y escribile directo por WhatsApp.`}
+>
+  <div class="contenedor seccion pb-0">
+    <Migas
+      migas={[
+        { texto: 'Inicio', href: '/' },
+        { texto: 'Ciudades', href: '/ciudad' },
+        { texto: ciudad.nombre, href: `/ciudad/${ciudad.slug}` },
+        { texto: rubro.nombre }
+      ]}
+    />
+    <Encabezado
+      nivel="h1"
+      clase="mt-3"
+      titulo={`${rubro.nombre} en`}
+      fuerte={`${ciudad.nombre}.`}
+      bajada={`${socios.length} pymes. Elegí una y escribile directo.`}
+    >
+      <a href={`/rubro/${rubro.slug}`} class="enlace mt-2 inline-flex min-h-11 items-center">
+        Todas las pymes de {rubro.nombre}
+      </a>
+    </Encabezado>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        socios.map((s) => (
+          <li>
+            <TarjetaSocio socio={s} origen="ciudad" titulo="h2" />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-12">
+      <LlamadoPedido />
+    </div>
+  </div>
+</Base>

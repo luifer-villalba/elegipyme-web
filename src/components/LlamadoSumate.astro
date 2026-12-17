@@ -1,17 +1,18 @@
 ---
+import { GRATIS } from '../config'
 import Encabezado from './Encabezado.astro'
 
-/** "¿Tu pyme es socia de Asomipymes?" → /sumate. Banda oscura: cierra el inicio. */
+/** "Sumá tu pyme, es gratis" → /sumate. Banda oscura: cierra el inicio. */
 ---
 
 <section class="banda-oscura rounded-lg p-6 md:p-10" aria-labelledby="llamado-sumate">
   <Encabezado
     id="llamado-sumate"
-    volanta="Para socios de Asomipymes"
+    volanta="Tu ficha, sin costo"
     titulo="Que te encuentren"
     fuerte="por lo que vendés."
     filete
-    bajada="Tu ficha es gratis: link corto, botón de WhatsApp y un cartel con QR para el mostrador."
+    bajada={`${GRATIS}: link corto, botón de WhatsApp y un cartel con QR para el mostrador.`}
   />
   <a href="/sumate" class="boton boton-principal mt-6">Quiero mi ficha gratis</a>
 </section>

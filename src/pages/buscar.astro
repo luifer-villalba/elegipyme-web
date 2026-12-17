@@ -11,7 +11,7 @@ import Base from '../layouts/Base.astro'
   <div class="contenedor mt-6" data-busqueda data-mensaje={MENSAJE_WHATSAPP}>
     <h1 class="solo-lectores">Buscá la pyme que lo tiene</h1>
     <div class="max-w-2xl">
-      <Buscador id="q-buscar" />
+      <Buscador id="q-buscar" sugerencias={false} />
     </div>
 
     <noscript>

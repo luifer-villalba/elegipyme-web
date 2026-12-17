@@ -1,5 +1,5 @@
 /** Datos estructurados schema.org LocalBusiness de la ficha. Solo lo que existe: nada vacío. */
-import { SITE_URL } from '../config'
+import { GRATIS, SITE_NAME, SITE_URL } from '../config'
 import { rubroPorSlug } from '../data/rubros'
 import type { Cobertura, Horarios } from './ficha/esquema'
 import { TEXTO_PAGOS } from './ficha/textos'
@@ -87,4 +87,34 @@ export function datosEstructurados(s: Socio, portada: string): Record<string, un
   const mismos = [s.web, ...s.redes.map((r) => r.url)].filter(Boolean)
   if (mismos.length > 0) datos.sameAs = mismos
   return datos
+}
+
+/** JSON-LD del sitio (solo el inicio): Organization + WebSite con búsqueda. */
+export function jsonLdSitio(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organizacion`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/favicon.svg`,
+        description: `Directorio de pymes de Paraguay. ${GRATIS}.`
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#sitio`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        inLanguage: 'es-PY',
+        publisher: { '@id': `${SITE_URL}/#organizacion` },
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/buscar?q={search_term_string}` },
+          'query-input': 'required name=search_term_string'
+        }
+      }
+    ]
+  }
 }

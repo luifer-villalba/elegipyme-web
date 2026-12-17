@@ -117,6 +117,18 @@ Lo que diferencia al sitio.
 - [ ] EP-082 · Abrir el formulario a todos; plan de picos de altas (cola, respuestas armadas)
 - [ ] EP-083 · Campaña: stickers "Elegí Pyme" para vidrieras con QR a la ficha
 
+## SEO y agentes IA (D-015, D-016)
+
+Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
+
+- [x] EP-090 · "Gratis para siempre, para cualquier pyme" en el inicio, `/sumate`, el pie y el JSON-LD del sitio (hecho el 2026-12-17)
+- [x] EP-091 · `/datos/fichas.json` con licencia CC BY 4.0, fuente y fecha (hecho el 2026-12-17)
+- [x] EP-092 · `/<ficha>.md` enlazado desde cada ficha (hecho el 2026-12-17)
+- [x] EP-093 · `/llms.txt` y `/llms-full.txt` (hecho el 2026-12-17)
+- [x] EP-094 · Páginas por ciudad y por rubro en ciudad (3 pymes o más), en el sitemap (hecho el 2026-12-17)
+- [x] EP-095 · `robots.txt` que nombra a los robots de IA y apunta a `llms.txt` (hecho el 2026-12-17)
+- [x] EP-096 · Controles en `validate:build` para los archivos nuevos y medición de descargas (hecho el 2026-12-17)
+
 ## Después
 
 - [ ] EP-100 · Edición propia por link al email (vence en 1 día; vuelve a la cola)

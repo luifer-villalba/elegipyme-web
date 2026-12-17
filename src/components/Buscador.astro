@@ -2,16 +2,28 @@
 import Icono from './Icono.astro'
 import { ICONOS } from './iconos'
 
-/** Formulario de búsqueda. Sin JavaScript manda a /buscar?q=…; en /buscar lo toma la isla. */
+/**
+ * Formulario de búsqueda. Sin JavaScript manda a /buscar?q=…; en /buscar lo toma la isla.
+ * Fuera de /buscar muestra sugerencias mientras escribís (`sugerencias`).
+ */
 interface Props {
   valor?: string
   grande?: boolean
   id?: string
+  sugerencias?: boolean
 }
-const { valor = '', grande = false, id = 'q' } = Astro.props
+const { valor = '', grande = false, id = 'q', sugerencias = true } = Astro.props
+const idLista = `${id}-sugerencias`
 ---
 
-<form action="/buscar" method="get" role="search" class="flex w-full gap-2" data-buscador>
+<form
+  action="/buscar"
+  method="get"
+  role="search"
+  class="relative flex w-full gap-2"
+  data-buscador
+  data-sugerencias={sugerencias ? '' : undefined}
+>
   <label for={id} class="solo-lectores">Qué estás buscando</label>
   <input
     id={id}
@@ -23,9 +35,66 @@ const { valor = '', grande = false, id = 'q' } = Astro.props
     placeholder="Pan, abogado…"
     autocomplete="off"
     enterkeyhint="search"
+    role={sugerencias ? 'combobox' : undefined}
+    aria-autocomplete={sugerencias ? 'list' : undefined}
+    aria-expanded={sugerencias ? 'false' : undefined}
+    aria-controls={sugerencias ? idLista : undefined}
   />
   <button type="submit" class="boton boton-principal shrink-0" style={grande ? 'min-height:3.25rem' : undefined}>
     <Icono paths={ICONOS.buscar} />
     <span>Buscar</span>
   </button>
+  {sugerencias && <ul id={idLista} role="listbox" aria-label="Sugerencias" class="lista-sugerencias" hidden data-lista-sugerencias />}
 </form>
+
+<script>
+  import { iniciarSugerencias } from '../islands/sugerencias'
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-buscador][data-sugerencias]')) {
+    iniciarSugerencias(form)
+  }
+</script>
+
+<style>
+  .lista-sugerencias {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: 22rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-texto) 15%, transparent);
+    text-align: left;
+  }
+  .lista-sugerencias :global(.sugerencia) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    color: var(--color-texto);
+    text-decoration: none;
+  }
+  .lista-sugerencias :global(.sugerencia[aria-selected='true']),
+  .lista-sugerencias :global(.sugerencia:hover) {
+    background: var(--color-gris);
+  }
+  .lista-sugerencias :global(.sugerencia-nombre) {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .lista-sugerencias :global(.sugerencia-detalle) {
+    font-size: 0.875rem;
+    color: var(--color-secundario);
+  }
+  .lista-sugerencias :global(.sugerencia-todos) {
+    border-top: 1px solid var(--color-borde);
+    color: var(--color-accion);
+  }
+</style>

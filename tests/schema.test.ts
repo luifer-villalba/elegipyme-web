@@ -3,7 +3,8 @@ import muestras from '../src/data/fichas-muestra.json'
 import camposPrivados from '../src/lib/ficha/campos-privados.json'
 import type { Ficha, FichaGuardada } from '../src/lib/ficha/esquema'
 import { aVista } from '../src/lib/ficha/vista'
-import { datosEstructurados } from '../src/lib/schema'
+import { GRATIS, SITE_URL } from '../src/config'
+import { datosEstructurados, jsonLdSitio } from '../src/lib/schema'
 
 const PORTADA = '/portadas/og/x.png'
 
@@ -87,5 +88,27 @@ describe('JSON-LD de la ficha', () => {
       expect(texto).not.toContain('"/muestra/')
       expect(texto).not.toContain('[]')
     }
+  })
+})
+
+describe('JSON-LD del sitio', () => {
+  type Nodo = {
+    '@type': string
+    description?: string
+    potentialAction?: { target: { urlTemplate: string } }
+  }
+  const grafo = jsonLdSitio()['@graph'] as Nodo[]
+  const nodo = (tipo: string) => grafo.find((n) => n['@type'] === tipo)
+
+  it('tiene Organization y WebSite', () => {
+    expect(grafo.map((n) => n['@type'])).toEqual(expect.arrayContaining(['Organization', 'WebSite']))
+  })
+
+  it('la Organization dice que es gratis para siempre', () => {
+    expect(nodo('Organization')?.description).toContain(GRATIS)
+  })
+
+  it('el WebSite tiene SearchAction hacia /buscar', () => {
+    expect(nodo('WebSite')?.potentialAction?.target.urlTemplate).toBe(`${SITE_URL}/buscar?q={search_term_string}`)
   })
 })

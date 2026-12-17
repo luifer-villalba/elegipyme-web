@@ -1,100 +1,97 @@
-# Reporte del modo nocturno: la ficha genial (fase 2 adelantada)
+# Reporte del modo nocturno: SEO y agentes IA
 
-Fecha: 16/12/2026. Rama: `ficha-genial` (sale de `alta-de-pymes`). Plan: `docs/superpowers/plans/2026-12-16-fase-2-ficha-genial.md`. No se hizo push, merge ni deploy.
+Fecha: 17/12/2026.
+
+- Rama: `seo-agentes`. Sale de `main` en el commit 6a098a6 y existe solo en esta máquina.
+- Plan: `docs/superpowers/plans/2026-12-17-seo-y-agentes-ia.md`.
+- Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
+- **No se hizo push, merge ni deploy.**
+- El reporte de la noche anterior (ficha genial) sigue en el historial de git, en el commit 67651e8.
 
 ## 1. Resumen en 3 líneas
 
-- La ficha nueva quedó completa. Arriba van el logo, la frase y las marcas, con "Escribile por WhatsApp" a la vista. Después vienen las secciones: Ahora mismo (abierto o cerrado y hasta dónde llega), Armá tu pedido (te arma el mensaje de WhatsApp), Qué ofrece, Trabajos, Pyme a pyme, Cómo comprar, Horarios y dónde, y Confianza. El inicio y las tarjetas también se renovaron.
-- Para mostrarla hay 4 fichas de muestra inventadas: Doña Rosa, Benítez, San Roque y Mburucuyá. Nunca salen en producción y hay tres controles que lo frenan.
-- La revisión fue tarea por tarea y después sobre toda la rama, con una tanda final de arreglos. Pasan 213 pruebas, la cadena completa está verde y la compilación de producción tiene 0 páginas de muestra.
+- El directorio ahora se puede leer como datos abiertos (CC BY 4.0): `/datos/fichas.json`, un `.md` por ficha, `/llms.txt` y `/llms-full.txt`. robots.txt nombra a los bots de IA.
+- Hay páginas por ciudad y por rubro dentro de cada ciudad, y el sitio dice "Gratis para siempre, para cualquier pyme". El inicio tiene JSON-LD del sitio, con el buscador.
+- `validate:build` controla lo nuevo: que no salgan muestras ni datos privados, que coincidan los slugs y que el sitemap esté completo. La cadena completa está en verde: 279 tests y 461 páginas.
 
 ## 2. Qué se hizo, por paso
 
-| Paso | Commits |
-|---|---|
-| Plan | e011839 |
-| T1–T2: el esquema acepta imágenes locales de muestra (el formulario no) y la vista lleva la ficha entera | deb091a, 2e79750, f15667d |
-| T3a: las 4 fichas de muestra y sus 18 imágenes SVG | a59b262 |
-| T3b: carga fuera de producción, aviso "Ficha de muestra", noindex y fuera del sitemap | 75fbbd3 |
-| T3b: candados de producción (validate:build y borrado de `dist/muestra*`) | 3ba5244 |
-| T4: abierto ahora, cobertura, mensaje del pedido y ciudades | 9838aa3 |
-| T5: cabecera, marcas y barra de WhatsApp | c0fd28c |
-| T6: Ahora mismo y Armá tu pedido (islas chicas) | 59a752b |
-| T7: Qué ofrece, Trabajos y Pyme a pyme | ef79206 |
-| T8: Cómo comprar, Horarios y dónde y Confianza, más arreglo de revisión | 006afd3, a796852 |
-| T9: tarjeta con logo y frase, inicio "pyme a pyme" | d9d3aa4 |
-| T10: JSON-LD ampliado (horarios, pagos, zona, año, logo), control de secciones vacías, D-014, ROADMAP y CLAUDE.md | d9ced0a |
-| Arreglos de la revisión final | d1ae770, cfc828b |
+| Paso | Commits | Qué |
+|---|---|---|
+| Spec y plan | 3454312, 25f291c | Diseño, D-015 (gratis para siempre), D-016 (datos abiertos CC BY 4.0), claims y ROADMAP EP-090…096 |
+| 1. Ficha pública | 1243604, 1ccead6 | `src/lib/datos-abiertos/ficha-publica.ts`: qué campos salen, la cabecera de cita y el Markdown con escape (el texto de la pyme no rompe el formato) |
+| 2. Archivos de datos | 5499564, cc36ced | `fichas.json`, `/<slug>.md`, `llms.txt`, `llms-full.txt`, constante `GRATIS`, slugs reservados `ciudad`, `datos` y `llms`; el resumen ya no dice que todas son socias |
+| 3. Ciudades | c0f320a | `/ciudad`, `/ciudad/<c>` y `/ciudad/<c>/<rubro>` (mínimo 3 pymes), sitemap y pie |
+| 4. Gratis, JSON-LD y robots | 19c7ef3, 6409be5 | Textos de gratis, Organization + WebSite con SearchAction, robots.txt para IA (con `/*/cartel` bloqueado también para ellos) |
+| 5. Validación | 536d1fc, a23ba72 | `validate:build` revisa los datos abiertos; cómo medir las descargas en `docs/cloudflare-alta.md` |
+| Revisión final | f483d5e, a094a90, 71f5b0b | `/ciudad` aparece solo si hay ciudades; listas blancas en vez de regex para datos privados; URL de la licencia en cada `.md` y en `llms-full.txt` |
 
-## 3. Decisiones tomadas y por qué (con el costo si me equivoqué)
+Cada paso tuvo su revisión de spec y de calidad. Al final, opus revisó la rama completa, y los arreglos pasaron por una segunda revisión.
 
-1. Tomé el `/modo-nocturno` como aprobación del plan. Si no lo era, se descarta la rama `ficha-genial` y `alta-de-pymes` queda intacta.
-2. La sección "Ahora mismo" muestra el horario de hoy aunque no haya JS, para que nunca quede vacía. El costo es una línea.
-3. Las tareas 1 y 2 fueron en un solo despacho, y la 3 se partió en 3a y 3b. El costo, un despacho más.
-4. **Implementadores en opus.** `~/.claude/settings.json` tiene `autoCompactWindow: 100000` para todo menos opus, y los subagentes sonnet morían compactando. No toqué tu configuración. Si querés que sonnet rinda con tareas así, subí ese número. Los revisores de diffs grandes también fueron opus o leyeron por partes.
-5. Las imágenes de muestra usan solo los 3 colores de `colores.ts`. Si querés más color, son 18 SVG chicos para rehacer.
-6. Doña Rosa tiene 4 fotos y no 6 como la maqueta. Agregar 2 es fácil.
-7. **El esquema sigue rechazando horarios que cruzan la medianoche** (por ejemplo 18:00–02:00). El cálculo de "abierto ahora" ya los soporta, pero cambiar el contrato del formulario te toca a vos. Hasta entonces, un bar nocturno no puede cargar su horario.
-8. **El sello sigue diciendo "Socio Asomipymes"**, no "Socia de Asomipymes" como en la maqueta. No cambié texto de marca sin vos; es una sola cadena.
-9. "Ahora mismo" lleva un resumen corto y "Horarios y dónde" la tabla completa, así que el horario se repite en parte. Si molesta, se saca el resumen.
-10. "Pyme a pyme" no aparece si el negocio vende solo a consumidores y no tiene otro dato para empresas.
-11. "Lo que busca" es una lista simple, sin casillas ni botón "Ofrecéselo por WhatsApp". Si después lo querés, es una isla chica.
-12. Un hallazgo de revisión de T8 ("se perdió la ciudad y el barrio") resultó falso: la cabecera los muestra. Lo verifiqué con grep.
-13. "Abierto ahora" calcula la hora con UTC−3 fijo, porque Paraguay tiene UTC−3 permanente desde octubre de 2024. Si volviera el horario de verano, se cambia una constante.
-14. Benítez tenía una pregunta frecuente que decía "Tu RUC…" y `validate:build` frena la palabra "RUC". La cambié por "Los datos de tu empresa…".
+## 3. Decisiones tomadas y por qué
 
-Las decisiones del dueño quedaron en `docs/decisiones.md` como D-014.
+1. Tomé `/modo-nocturno`, que llegó justo después de "¿lo apruebo así?", como aprobación del spec y del plan. **Vale para trabajar en la rama, no para mergear.** Ver 6.1.
+2. `emailPublico` no sale en los datos abiertos, porque el spec dice "nunca email". El fijo sí sale, como `telefono` en formato +595, y solo cuando no hay WhatsApp; si no, esa pyme quedaría sin contacto.
+3. Medir las descargas no lleva código, porque Zaraz no corre en archivos estáticos. Se lee en las analíticas de Cloudflare del dominio.
+4. No hay fecha de publicación por ficha, porque los datos guardados no la tienen. Se usa el `actualizado` del archivo.
+5. "Verificada" queda en el `.md` como campo, igual que en la página. Ver 6.2.
+6. "Central" (un departamento) queda como viene en los datos. Hoy genera la página `/ciudad/central`.
+7. El copy que dice "socias de Asomipymes" (SITE_DESCRIPTION, pie, /rubro, volanta del inicio) queda como está, porque hoy es cierto. Ver 6.3.
+8. Agregué dos textos sin que me los pidieras: la volanta "Tu ficha, sin costo" y "Sumá tu pyme. Es gratis" en el menú. Salen de D-015. Si no te gustan, se sacan en dos líneas.
+9. En los `.md`, la lista blanca controla las etiquetas en negrita, no las filas "- X: valor". Esas filas chocan con precios reales, como "- RUC: desde Gs. 150.000" de un contador. La protección de fondo es otra:
+   - `fichaPublica()` elige los campos uno por uno.
+   - `fichas.json` se controla con una lista blanca de claves.
+10. `/ciudad`, su link en el pie y su entrada en el sitemap aparecen solo si alguna ciudad llega a 3 pymes. Así, con la base D1 vacía (D-013, siembra de a una), el sitio igual se publica.
 
 ## 4. Hallazgos del código existente
 
-- **Ninguna de las 200 fichas reales tiene horarios, cobertura ni precios.** Las secciones nuevas solo se lucen en las fichas de muestra; en las reales aparecen la cabecera, Qué ofrece y el contacto. Se van a llenar cuando entre el formulario (fase 1).
-- Las 200 fichas de ejemplo son todas socias, así que el sello aparece en todas las tarjetas. Con altas abiertas a cualquier pyme eso cambia solo.
-- Antes, el JSON-LD publicaba el logo con una ruta local. Ahora solo va si es https.
+- `FichaGuardada` no tiene fecha de publicación ni de modificación.
+- Las ciudades están escritas a mano y con variantes. Las páginas de ciudad usan la grafía más usada, pero `fichas.json` lleva la de cada ficha.
+- `docs/claims.md` choca con D-011: "verificado" está entre las palabras prohibidas, pero la ficha muestra la marca "Verificada".
+- Un slug viejo de `src/data/redirecciones.json` no tiene `.md`. Está bien, porque redirige.
 
 ## 5. Qué falló y cómo quedó
 
-- Varios subagentes sonnet murieron por autocompactación (punto 3.4). Se resolvió cambiando de modelo y no se perdió trabajo.
-- **La revisión final encontró 2 problemas importantes. Los dos están arreglados y re-revisados:**
-  - el buscador había dejado de mostrar dónde aparece lo buscado en casi todas las tarjetas;
-  - una ficha con solo teléfono fijo perdía "Llamar", "Guardar contacto" y el teléfono para Google.
-- Antes de eso, T3b tenía un control de producción débil (arreglado en 3ba5244) y T8 no tenía la prueba del día de hoy (arreglado en a796852).
+- Tres agentes se quedaron sin memoria por leer archivos grandes de `dist/`. Ninguno perdió trabajo commiteado. El último dejó una edición sin comillas, que corregí a mano. Desde ahí, `dist/` se lee solo por conteos.
+- Cada revisión encontró algo importante, y todo quedó arreglado:
+  - Paso 1: el escape del Markdown.
+  - Paso 2: el resumen decía que todas eran socias.
+  - Paso 4: faltaba bloquear el cartel para los bots de IA.
+  - Paso 5: el control de datos privados no miraba el texto de los `.md`.
+  - Revisión final: con D1 vacía se trababa el deploy, y "RUC" en un precio daba falsa alarma.
 
-## 6. Pendientes y decisiones que esperan al usuario
+## 6. Pendientes y decisiones que esperan al dueño
 
-1. **Qué hacer con las ramas** `alta-de-pymes` (fase 0) y `ficha-genial` (encima de la anterior): juntarlas en main localmente, abrir PR o dejarlas.
-2. **Crear D1 en Cloudflare.** wrangler no está autenticado. Corré `! cd /home/villa/projects/elegipyme-web && export PATH=$HOME/.nvm/versions/node/v22.24.0/bin:$PATH && pnpm exec wrangler login` y seguí `docs/cloudflare-alta.md`.
-3. Decidir el texto del sello ("Socio" o "Socia") y si se aceptan horarios que cruzan la medianoche.
-4. Si `autoCompactWindow` sigue en 100 000 en tu configuración global es decisión tuya (punto 3.4).
-5. **Detalles menores anotados, que pueden esperar:**
-   - "abre el miércoles" es ambiguo cuando hoy es miércoles y abre recién la semana que viene;
-   - hay dos "Cómo llegar" que llevan a lugares distintos;
-   - sin JS, las casillas del pedido no hacen nada;
-   - la ciudad de la propia pyme no cuenta como cobertura;
-   - el cartel, el QR y la vCard de muestra no tienen marca, aunque igual nunca salen en producción;
-   - conviene revisar que los teléfonos de muestra no sean de alguien real;
-   - el script de las islas se carga en todas las fichas;
-   - faltan pruebas de las islas contra un DOM real y del logo http omitido;
-   - la regla de secciones vacías deja pasar una sección oculta (`hidden`) vacía.
-6. Lo que sigue en el ROADMAP: la fase 1 (formulario de alta con Turnstile, panel de aprobación y aviso).
+1. **Antes de mergear, confirmá D-015, D-016 y el texto exacto "Gratis para siempre, para cualquier pyme".** Es una promesa pública, y la revisión final pidió que la confirmes explícitamente.
+2. **"Verificada"**: ¿se mantiene la marca (D-011) o se cambia la palabra por la regla de `claims.md`? Cambiarla toca dos lugares.
+3. **El copy "socias de Asomipymes"** hay que cambiarlo cuando entre la primera pyme que no sea socia. Ojo con dos cosas:
+   - el pie dice "Las pymes socias…" justo arriba de "para cualquier pyme";
+   - `/sumate` promete gratis para cualquiera, pero el formulario sigue siendo por invitación (D-013).
+4. **Rubros en ciudades grandes**: en Asunción los rubros quedan debajo de 87 tarjetas. Conviene subirlos.
+5. **Logo del JSON-LD**: el de Organization es un SVG. Para Google conviene sumar uno en PNG.
+6. **Cloudflare**:
+   - Cuando haya fichas reales en D1, sacá el secreto `PERMITIR_EJEMPLO` de Pages.
+   - El token de lectura de D1 y las variables se explican en `docs/cloudflare-alta.md`.
+   - Si el `cf` CLI pide login, corré `! cf auth login`.
+7. **Al aprobar fichas**: ninguna puede usar los slugs nuevos reservados `ciudad`, `datos` o `llms`. Si pasa, `cargar.ts` frena el build.
+8. **Menores que quedaron para después**:
+   - validar `fichas.json` contra un esquema;
+   - que el "gratis" del JSON-LD dependa de `claims.md`;
+   - un test de un slug de ciudad que choque con uno reservado;
+   - "Razón social:" como etiqueta;
+   - un test de que el JSON-LD del sitio va solo en el inicio.
+9. **Integrar la rama**: decidí si mergear `seo-agentes` en `main` y hacer push, que publica, o abrir un PR. No hice ninguna de las dos.
 
-## 7. Cómo verificar y qué quedó sin verificar
+## 7. Cómo verificar
 
 ```bash
-cd /home/villa/projects/elegipyme-web && git checkout ficha-genial
-export PATH=$HOME/.nvm/versions/node/v22.24.0/bin:$HOME/.local/bin:$PATH
+export PATH=$HOME/.nvm/versions/node/v22.24.0/bin:$PATH
+git switch seo-agentes
 pnpm lint && pnpm lint:tokens && pnpm check && pnpm test && pnpm build && pnpm validate:build
-# Resultado: 213 pruebas; validate:build OK con 431 páginas, 200 fichas y 4 de muestra
-CF_PAGES=1 CF_PAGES_BRANCH=main PERMITIR_EJEMPLO=1 pnpm build && CF_PAGES=1 CF_PAGES_BRANCH=main PERMITIR_EJEMPLO=1 pnpm validate:build
-# Resultado: 423 páginas y 0 de muestra (así queda producción)
-pnpm build && pnpm exec astro preview --port 4329
-# Abrí http://localhost:4329/muestra-panificados-dona-rosa, /muestra-estudio-contable-benitez,
-# /muestra-metalurgica-san-roque y /muestra-confecciones-mburucuya
+pnpm exec astro preview   # abrí /llms.txt, /datos/fichas.json, /ciudad, /<slug>.md, /robots.txt
 ```
 
-Capturas a 360 y 1366 px de las fichas, el inicio, la búsqueda y un rubro: no hay desbordes, ni texto de menos de 12 px, ni botones de menos de 44 px.
-
-**Sin verificar:**
-- nada se probó contra D1 real (no existe todavía);
-- no se probó en un celular físico ni con lector de pantalla;
-- el comportamiento con un navegador de zona horaria desactualizada está cubierto por diseño, no reproducido;
-- la regla nueva de `validate-build` para `muestra-` se probó a mano, sin prueba automática.
+Sin verificar:
+- Cómo leen el sitio los buscadores y las IA reales: eso se ve recién después de publicar.
+- El Rich Results Test de Google.
+- El comportamiento con D1 real (hoy vacía). Lo cubren la lógica condicional y `validate:build`, no una corrida real.

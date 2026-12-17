@@ -56,6 +56,10 @@ Mientras no haya ninguna ficha aprobada, **el build falla** con "No hay ninguna 
 
 Cuando haya fichas aprobadas, abrí `https://elegipyme.org/build-info.json`: tiene que decir `"fuente": "d1"`.
 
+## Medir las descargas de los datos abiertos
+
+Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y `llms-full.txt`) no ejecutan JavaScript, así que Zaraz no los cuenta. Una vez que elegipyme.org esté en Cloudflare, mirá las descargas en Cloudflare → el dominio → Analytics → rutas más solicitadas. Ahí vas a ver cuánto se baja cada archivo, incluidas las visitas de agentes y rastreadores.
+
 ## Pendiente para las fases siguientes
 
 Todavía no hace falta configurarlos; cada fase suma sus pasos acá.

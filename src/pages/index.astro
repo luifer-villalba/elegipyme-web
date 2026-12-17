@@ -6,6 +6,7 @@ import FranjaHechos from '../components/FranjaHechos.astro'
 import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
 import LlamadoPedido from '../components/LlamadoPedido.astro'
+import { jsonLdSitio } from '../lib/schema'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
 import TileRubro from '../components/TileRubro.astro'
@@ -49,7 +50,7 @@ const datosAzar = {
 }
 ---
 
-<Base>
+<Base jsonLd={jsonLdSitio()}>
   <section class="banda-oscura" aria-labelledby="titulo-inicio">
     <div class="contenedor seccion">
       <Encabezado

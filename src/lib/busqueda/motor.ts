@@ -83,6 +83,8 @@ interface Grupo {
 export interface Motor {
   buscar(consulta: string): Respuesta
   documento(id: string): DocBusqueda | undefined
+  /** Palabras conocidas que empiezan con `inicio`, las más usadas primero. Para las sugerencias al escribir. */
+  completar(inicio: string, max?: number): string[]
   total: number
 }
 
@@ -290,7 +292,17 @@ export function crearMotor(docs: DocBusqueda[], dic: Sinonimos): Motor {
     return { terminos, resultados, parcial, relacionados, correccion, sugerencias, resaltar: [...usados] }
   }
 
-  return { buscar, documento: (id) => porId.get(id), total: docs.length }
+  const completar = (inicio: string, max = 3): string[] => {
+    const n = normalizar(inicio).trim()
+    if (!n) return []
+    return [...superficies]
+      .filter(([p]) => p.startsWith(n) && p !== n)
+      .sort((a, b) => b[1].veces - a[1].veces || a[0].length - b[0].length)
+      .slice(0, max)
+      .map(([p]) => p)
+  }
+
+  return { buscar, documento: (id) => porId.get(id), completar, total: docs.length }
 }
 
 export interface Tramo {

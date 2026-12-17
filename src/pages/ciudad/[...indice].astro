@@ -1,0 +1,37 @@
+---
+import Encabezado from '../../components/Encabezado.astro'
+import Migas from '../../components/Migas.astro'
+import Base from '../../layouts/Base.astro'
+import { ciudadesConSocios } from '../../lib/ciudades'
+import { todosLosSocios } from '../../lib/datos'
+
+// /ciudad existe solo si hay alguna ciudad con pymes suficientes: nada de página vacía.
+export async function getStaticPaths() {
+  return ciudadesConSocios(await todosLosSocios()).length > 0 ? [{ params: { indice: undefined } }] : []
+}
+
+const ciudades = ciudadesConSocios(await todosLosSocios())
+const pymes = (n: number) => (n === 1 ? '1 pyme' : `${n} pymes`)
+---
+
+<Base titulo="Pymes por ciudad" descripcion="Pymes por ciudad. Elegí la tuya y escribile directo por WhatsApp a la pyme que te sirve.">
+  <div class="contenedor seccion pb-0">
+    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Ciudades' }]} />
+    <Encabezado nivel="h1" clase="mt-3" titulo="Pymes" fuerte="por ciudad." bajada="Elegí tu ciudad y mirá qué pymes hay cerca." />
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ciudades.map((c) => (
+          <li>
+            <a
+              href={`/ciudad/${c.slug}`}
+              class="flex min-h-11 items-baseline justify-between gap-3 rounded-lg bg-superficie px-4 py-4 hover:bg-gris"
+            >
+              <span class="text-lg font-extrabold">{c.nombre}</span>
+              <span class="shrink-0 text-sm text-secundario">{pymes(c.cantidad)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

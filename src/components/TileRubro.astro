@@ -11,12 +11,14 @@ interface Props {
   rubro: Rubro
   nombre?: string
   detalle?: string
+  /** Adónde lleva. Por defecto, la página del rubro. */
+  href?: string
 }
-const { rubro, nombre = rubro.corto, detalle } = Astro.props
+const { rubro, nombre = rubro.corto, detalle, href = `/rubro/${rubro.slug}` } = Astro.props
 ---
 
 <a
-  href={`/rubro/${rubro.slug}`}
+  href={href}
   class="tile-rubro relative flex h-full min-h-32 flex-col justify-end gap-1 overflow-hidden rounded-lg p-4 text-sobre-color"
   style={`background-color:${rubro.color}`}
 >

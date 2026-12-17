@@ -14,7 +14,10 @@
 // - Fichas de muestra (data-muestra): con noindex, fuera del sitemap y de
 //   slugs.json, y ninguna en un build de producción (build-info.json).
 // - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
-//   aparece en el HTML, JSON, XML, vCard ni texto de dist/.
+//   aparece en el HTML, JSON, XML, vCard, texto ni Markdown de dist/.
+// - Datos abiertos: datos/fichas.json coherente (cantidad, sin muestras, sin
+//   null ni ""), un .md por socio, llms*.txt con links que existen y páginas de
+//   ciudad con al menos 3 tarjetas.
 //
 // Uso: node scripts/validate-build.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
@@ -126,6 +129,7 @@ function jsonLd(t, ruta) {
 const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : ''
 let fichas = 0
 let muestras = 0
+const slugsMuestra = new Set()
 for (const archivo of paginas) {
   const ruta = rel(archivo)
   const t = readFileSync(archivo, 'utf8')
@@ -160,8 +164,10 @@ for (const archivo of paginas) {
   }
 
   if (slug && (slugs.includes(slug) || muestra)) {
-    if (muestra) muestras++
-    else fichas++
+    if (muestra) {
+      muestras++
+      slugsMuestra.add(slug)
+    } else fichas++
     for (const [re, que] of visibleVacio) {
       const m = visible.match(re)
       if (m) error(`${ruta}: ${que} → ${m[0].slice(0, 80)}`)
@@ -193,17 +199,171 @@ if (typeof info.muestras === 'number' && muestras !== info.muestras) {
   error(`build-info.json dice ${info.muestras} fichas de muestra y hay ${muestras}`)
 }
 
+// ---------- datos abiertos (fichas.json, .md por ficha, llms*.txt, ciudades) ----------
+const MINIMO_CIUDAD = 3
+let origenSitio = null
+if (!existe('/datos/fichas.json')) error('Falta /datos/fichas.json')
+else {
+  let datos = null
+  try {
+    datos = JSON.parse(readFileSync(join(dist, 'datos/fichas.json'), 'utf8'))
+  } catch (e) {
+    error(`datos/fichas.json: ${e.message}`)
+  }
+  if (datos) {
+    try {
+      origenSitio = new URL(datos.url).origin
+    } catch {
+      error('datos/fichas.json: url inválida')
+    }
+    const lista = Array.isArray(datos.fichas) ? datos.fichas : []
+    if (datos.cantidad !== lista.length || lista.length !== slugs.length) {
+      error(
+        `datos/fichas.json: cantidad=${datos.cantidad}, fichas=${lista.length}, slugs.json=${slugs.length} (tienen que coincidir)`
+      )
+    }
+    const enDatos = new Set(lista.map((f) => f.slug))
+    for (const s of slugs) if (!enDatos.has(s)) error(`datos/fichas.json: falta el socio "${s}"`)
+    for (const s of enDatos) if (!slugs.includes(s)) error(`datos/fichas.json: "${s}" no está en slugs.json`)
+    for (const f of lista) {
+      if (slugsMuestra.has(f.slug)) error(`datos/fichas.json: ficha de muestra "${f.slug}"`)
+    }
+    const vacios = (v, camino) => {
+      if (v === null || v === '') error(`datos/fichas.json: valor vacío en ${camino}`)
+      else if (Array.isArray(v)) {
+        for (const [i, x] of v.entries()) vacios(x, `${camino}[${i}]`)
+      } else if (typeof v === 'object') for (const [k, x] of Object.entries(v)) vacios(x, `${camino}.${k}`)
+    }
+    vacios(datos, 'fichas.json')
+  }
+}
+
+const mdEnDist = readdirSync(dist)
+  .filter((n) => n.endsWith('.md'))
+  .map((n) => n.slice(0, -3))
+const setMd = new Set(mdEnDist)
+for (const s of slugs) if (!setMd.has(s)) error(`Falta /${s}.md`)
+for (const s of mdEnDist) {
+  if (!slugs.includes(s)) error(`/${s}.md no corresponde a ningún socio de slugs.json`)
+  if (slugsMuestra.has(s)) error(`/${s}.md es de una ficha de muestra`)
+}
+
+const siteUrl = origenSitio ?? (config.match(/'(https:\/\/[^']+)'/)?.[1] ?? '').replace(/\/+$/, '')
+if (!siteUrl) error('No se pudo determinar la URL del sitio: no se puede revisar los links de llms*.txt')
+for (const nombre of ['llms.txt', 'llms-full.txt']) {
+  if (!existe(`/${nombre}`)) {
+    error(`Falta /${nombre}`)
+    continue
+  }
+  const t = readFileSync(join(dist, nombre), 'utf8')
+  const vistos = new Set()
+  for (const m of t.matchAll(/https?:\/\/[^\s)<>\]"']+/g)) {
+    const url = m[0].replace(/[.,;:]+$/, '')
+    if (!siteUrl || !url.startsWith(siteUrl) || vistos.has(url)) continue
+    vistos.add(url)
+    const camino = url.slice(siteUrl.length) || '/'
+    if (!existe(camino)) error(`${nombre}: el link ${url} no existe en dist/`)
+  }
+}
+
+let paginasCiudad = 0
+for (const archivo of paginas) {
+  const ruta = rel(archivo)
+  if (!/^\/ciudad\/[^/]+\/(?:[^/]+\/)?index\.html$/.test(ruta)) continue
+  if (/^\/ciudad\/[^/]+\/index\.html$/.test(ruta)) paginasCiudad++
+  const tarjetas = (readFileSync(archivo, 'utf8').match(/<article\b[^>]*\bdata-tarjeta-socio\b/g) ?? []).length
+  if (tarjetas < MINIMO_CIUDAD) error(`${ruta}: lista ${tarjetas} tarjetas (mínimo ${MINIMO_CIUDAD})`)
+}
+
+// /ciudad y sus páginas existen solo si hay ciudades: dist y sitemap tienen que coincidir.
+const indiceCiudad = existsSync(join(dist, 'ciudad', 'index.html'))
+if (indiceCiudad && paginasCiudad === 0) error('/ciudad existe pero no hay ninguna página /ciudad/<c>/')
+if (!indiceCiudad && paginasCiudad > 0) error('Hay páginas /ciudad/<c>/ pero falta /ciudad')
+
+const urlsCiudadSitemap = new Set()
+for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const camino = new URL(m[1]).pathname.replace(/\/+$/, '')
+  if (camino !== '/ciudad' && !camino.startsWith('/ciudad/')) continue
+  urlsCiudadSitemap.add(camino)
+  if (!existe(camino)) error(`sitemap.xml: ${camino} no existe en dist/`)
+}
+for (const archivo of paginas) {
+  const ruta = rel(archivo)
+  if (!/^\/ciudad(?:\/|\/index\.html$)/.test(ruta)) continue
+  const camino = ruta.replace(/\/index\.html$/, '') || '/'
+  if (!urlsCiudadSitemap.has(camino)) error(`${ruta}: página de ciudad fuera del sitemap`)
+}
+
 // ---------- datos privados ----------
 const camposPrivados = JSON.parse(
   readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')
 )
-for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt'])) {
+// Claves que puede traer una ficha en dist/datos/fichas.json: las de FichaPublica
+// (src/lib/datos-abiertos/ficha-publica.ts) más las de sus objetos anidados
+// (precios: que/desde_gs; redes: nombre/url). Si FichaPublica crece, sumá la clave acá.
+const CLAVES_FICHA_PUBLICA = new Set([
+  'nombre',
+  'slug',
+  'url',
+  'rubro',
+  'rubros_secundarios',
+  'ciudad',
+  'barrio',
+  'frase',
+  'descripcion',
+  'productos',
+  'mas_pedido',
+  'precios',
+  'que',
+  'desde_gs',
+  'horarios',
+  'cobertura',
+  'pagos',
+  'vende_a',
+  'factura',
+  'desde',
+  'socia_asomipymes',
+  'verificada',
+  'whatsapp',
+  'telefono',
+  'web',
+  'redes'
+])
+// Etiquetas en negrita (**Etiqueta:**) que emiten fichaEnMarkdown y llms.ts: hoy ninguna
+// (las filas son "- Etiqueta: valor"). Todo "**X:**" es dato de más y se rechaza.
+const ETIQUETAS_NEGRITA = new Set([])
+
+for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt', '.md'])) {
   const t = readFileSync(ruta, 'utf8')
+  const esTexto = ruta.endsWith('.md') || ruta.endsWith('.txt')
+  if (esTexto) {
+    for (const m of t.matchAll(/\*\*([^*\n]{1,40}):\*\*/g)) {
+      if (!ETIQUETAS_NEGRITA.has(m[1])) error(`${rel(ruta)}: etiqueta en negrita fuera de la lista blanca "${m[1]}"`)
+    }
+  }
   for (const clave of camposPrivados) {
     if (t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
       error(`${rel(ruta)}: aparece el dato privado "${clave}"`)
     }
   }
+}
+
+// Lista blanca de claves de cada ficha en datos/fichas.json (anidadas incluidas).
+{
+  const datos = JSON.parse(readFileSync(join(dist, 'datos', 'fichas.json'), 'utf8'))
+  const revisar = (o, ficha) => {
+    if (Array.isArray(o)) {
+      for (const x of o) revisar(x, ficha)
+      return
+    }
+    if (o === null || typeof o !== 'object') return
+    for (const [k, v] of Object.entries(o)) {
+      if (!CLAVES_FICHA_PUBLICA.has(k))
+        error(`datos/fichas.json: clave fuera de la lista blanca "${k}" (ficha ${ficha})`)
+      revisar(v, ficha)
+    }
+  }
+  for (const f of datos.fichas ?? []) revisar(f, f?.slug ?? '?')
 }
 
 if (errores.length > 0) {
