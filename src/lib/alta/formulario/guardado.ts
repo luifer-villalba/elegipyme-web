@@ -50,6 +50,7 @@ export function borrarBorrador(almacen: Almacen | undefined): void {
 export interface CajaImagenes {
   poner(clave: 'logo' | `foto-${number}`, b: Blob): Promise<void>
   sacar(clave: string): Promise<Blob | undefined>
+  quitar(clave: string): Promise<void>
   vaciar(): Promise<void>
 }
 
@@ -102,6 +103,11 @@ export function abrirCajaImagenes(idb: IDBFactory | undefined): Promise<CajaImag
           const { store } = tienda('readonly')
           const v = await promesa(store.get(clave))
           return v instanceof Blob ? v : undefined
+        },
+        async quitar(clave) {
+          const { tx, store } = tienda('readwrite')
+          store.delete(clave)
+          await terminada(tx)
         },
         async vaciar() {
           const { tx, store } = tienda('readwrite')

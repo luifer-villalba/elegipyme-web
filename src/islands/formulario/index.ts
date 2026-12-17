@@ -1,15 +1,26 @@
 /**
  * Isla del formulario /sumate/cargar. Muestra un paso a la vez, valida al salir de
  * cada campo y al tocar "Seguir", guarda el borrador en este navegador y arma la
- * vista previa. Los pasos 3 a 6 los completan las tareas siguientes.
+ * vista previa. El logo y las fotos van aparte, en la caja de imágenes (IndexedDB).
  */
-import { borrarBorrador, guardarBorrador, leerBorrador, type Almacen } from '../../lib/alta/formulario/guardado'
+import {
+  type Almacen,
+  abrirCajaImagenes,
+  borrarBorrador,
+  type CajaImagenes,
+  guardarBorrador,
+  leerBorrador
+} from '../../lib/alta/formulario/guardado'
 import { borradorVacio, type Borrador, type Imagenes } from '../../lib/alta/formulario/borrador'
 import { corregirTexto } from '../../lib/alta/formulario/correcciones'
 import { erroresDelPaso, PASOS } from '../../lib/alta/formulario/pasos'
-import { vistaPreviaHtml } from '../../lib/alta/formulario/vista-previa'
+import { type ImagenesVista, vistaPreviaHtml } from '../../lib/alta/formulario/vista-previa'
+import { RUBROS } from '../../data/rubros'
 import type { Ficha } from '../../lib/ficha/esquema'
 import { avisoDelPaso, preciosDeFilas, sumarEtiquetas, textoQuedan, textoReanudar } from './campos'
+import { iniciarFotos } from './fotos'
+import { cajaEnMemoria } from './imagenes'
+import { iniciarLogo } from './logo'
 
 type Opcion = NonNullable<Ficha['vendeA']>[number]
 const LISTAS = { productos: { max: 12, largo: 40 }, busca: { max: 5, largo: 60 } } as const
@@ -18,6 +29,23 @@ const TEXTOS = { nombre: 80, frase: 90, descripcion: 600 } as const
 type ClaveTexto = keyof typeof TEXTOS
 
 const raiz = (campo: string): string => campo.split('.')[0]
+
+/** La caja abre en segundo plano; mientras tanto, cada pedido la espera. Sin IndexedDB, en memoria. */
+function cajaSegura(): CajaImagenes {
+  let idb: IDBFactory | undefined
+  try {
+    idb = window.indexedDB
+  } catch {
+    idb = undefined
+  }
+  const lista = abrirCajaImagenes(idb).then((c) => c ?? cajaEnMemoria())
+  return {
+    poner: async (clave, blob) => (await lista).poner(clave, blob),
+    sacar: async (clave) => (await lista).sacar(clave),
+    quitar: async (clave) => (await lista).quitar(clave),
+    vaciar: async () => (await lista).vaciar()
+  }
+}
 
 function almacenSeguro(): Almacen | undefined {
   try {
@@ -32,6 +60,8 @@ export function iniciar(): void {
   if (!form) return
   const almacen = almacenSeguro()
   const imagenes: Imagenes = { logo: false, fotos: 0 }
+  const vistaImagenes: ImagenesVista = { fotos: [] }
+  const caja = cajaSegura()
   let b: Borrador = borradorVacio()
   let actual = '0'
   let ultimoSello = ''
@@ -86,12 +116,15 @@ export function iniciar(): void {
     return f
   }
   function pintarVista(): void {
-    const html = vistaPreviaHtml(datosVista(), { fotos: [] })
+    const html = vistaPreviaHtml(datosVista(), vistaImagenes)
     if (vista) vista.innerHTML = html
     if (vistaDialogo) vistaDialogo.innerHTML = html
   }
   function cambio(campo?: string): void {
     if (campo && conError.has(campo)) validarCampo(campo)
+    // El aviso de arriba del botón se va cuando el paso ya no tiene nada que corregir.
+    const aviso = uno(`[data-paso="${actual}"] [data-aviso]`)
+    if (aviso?.textContent && erroresDe(Number(actual)).length === 0) aviso.textContent = ''
     const n = Number(actual)
     if (n >= 1 && n <= 6) b.paso = n
     const hora = guardarBorrador(almacen, b, new Date())
@@ -120,7 +153,11 @@ export function iniciar(): void {
       if (Object.keys(b.ficha).length) guardarBorrador(almacen, b, new Date())
     }
     // Si arranca sin elegir en el aviso de reanudar, empieza de cero (el borrador viejo se pisa al primer cambio).
-    if (paso !== '0') document.querySelector<HTMLElement>('[data-reanudar]')?.setAttribute('hidden', '')
+    const avisoReanudar = document.querySelector<HTMLElement>('[data-reanudar]')
+    if (paso !== '0' && avisoReanudar && !avisoReanudar.hidden) {
+      avisoReanudar.hidden = true
+      void caja.vaciar().catch(() => undefined)
+    }
     if (!enfocar) return
     window.scrollTo({ top: 0 })
     uno(`[data-paso="${paso}"] [tabindex="-1"]`)?.focus()
@@ -298,6 +335,44 @@ export function iniciar(): void {
     })
   }
 
+  // ---------- paso 3: logo y fotos ----------
+  const paso3 = uno('[data-paso="3"]')
+  const logo = paso3
+    ? iniciarLogo(
+        paso3,
+        caja,
+        () => ({
+          nombre: b.ficha.nombre ?? '',
+          rubro: RUBROS.find((r) => r.slug === b.ficha.rubro)?.nombre ?? ''
+        }),
+        (url, error) => {
+          if (error) return mostrarError('logo', error)
+          imagenes.logo = Boolean(url)
+          vistaImagenes.logo = url
+          mostrarError('logo', '')
+          cambio('logo')
+        }
+      )
+    : undefined
+  const fotos = paso3
+    ? iniciarFotos(
+        paso3,
+        caja,
+        {
+          leer: () => b.pies,
+          poner: (p) => {
+            b.pies = p
+          }
+        },
+        (lista, aviso) => {
+          imagenes.fotos = lista.length
+          vistaImagenes.fotos = lista
+          cambio('fotos')
+          mostrarError('fotos', aviso ?? '')
+        }
+      )
+    : undefined
+
   // ---------- volcar un borrador en los campos ----------
   function pintarCampos(): void {
     for (const clave of Object.keys(TEXTOS) as ClaveTexto[]) {
@@ -339,10 +414,13 @@ export function iniciar(): void {
       b = guardado
       reanudar.hidden = true
       pintarCampos()
+      void logo?.restaurar()
+      void fotos?.restaurar()
       mostrar(String(b.paso >= 1 && b.paso <= 6 ? b.paso : 1))
     })
     uno('[data-empezar-de-nuevo]', reanudar)?.addEventListener('click', () => {
       borrarBorrador(almacen)
+      void caja.vaciar().catch(() => undefined)
       b = borradorVacio()
       reanudar.hidden = true
       pintarCampos()

@@ -24,6 +24,13 @@ const etiqueta = 'block font-bold'
 const ayuda = 'mt-1 text-sm text-secundario'
 const error = 'error mt-1 text-sm font-bold text-accion'
 const paso = (n: number) => PASOS[n - 1]
+const zona =
+  'flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-borde-control bg-superficie p-4 text-center has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-texto'
+const TAMANOS = [
+  [56, 'h-14 w-14', 'En el buscador'],
+  [96, 'h-24 w-24', 'En tu ficha'],
+  [160, 'h-40 w-40', 'En el cartel con QR']
+] as const
 ---
 
 <Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex>
@@ -126,7 +133,7 @@ const paso = (n: number) => PASOS[n - 1]
 
           <details data-campo="rubrosSecundarios" class="tarjeta px-4 py-1 open:pb-4">
             <summary class="cursor-pointer py-2.5 font-bold">Sumá hasta 2 rubros más (opcional)</summary>
-            <div class="mt-3 flex flex-wrap gap-2">
+            <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Rubros más" aria-describedby="error-rubrosSecundarios">
               {
                 RUBROS.map((r) => (
                   <button type="button" class="chip" data-rubro-secundario={r.slug} aria-pressed="false">
@@ -251,8 +258,127 @@ const paso = (n: number) => PASOS[n - 1]
           </div>
         </section>
 
+        <section data-paso="3" aria-labelledby="t-paso-3" class="grid gap-6" hidden>
+          <div>
+            <h2 id="t-paso-3" class="h2" tabindex="-1">{paso(3).titulo}</h2>
+            <p class="mt-1 text-secundario">El logo es obligatorio. Las fotos ayudan a mostrar lo que hacés.</p>
+          </div>
+
+          <div data-campo="logo" class="grid gap-4">
+            <h3 class="font-bold">Tu logo</h3>
+            <label class={zona}>
+              <span class="font-bold">Tocá acá para elegir tu logo</span>
+              <span class="text-sm text-secundario">Una imagen JPG, PNG, WebP o HEIC (la del iPhone).</span>
+              <input
+                id="i-logo"
+                type="file"
+                class="sr-only"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                aria-describedby="error-logo nitidez-logo"
+              />
+            </label>
+            <p class={error} data-error="logo" id="error-logo" aria-live="polite"></p>
+
+            <div data-taller class="grid gap-4" hidden>
+              <div class="grid gap-3 sm:grid-cols-[15rem_minmax(0,1fr)] sm:items-start">
+                <canvas
+                  data-recorte
+                  width="480"
+                  height="480"
+                  class="h-60 w-60 rounded border border-borde-control bg-papel"
+                  role="img"
+                  aria-label="Así queda recortado tu logo"></canvas>
+                <div class="grid gap-3">
+                  <p class="text-sm text-secundario">Dejá el logo entero adentro del cuadrado. Usá los botones para acercar y mover.</p>
+                  <div class="flex flex-wrap gap-2" role="group" aria-label="Acercar o alejar">
+                    <button type="button" class="boton boton-secundario" data-zoom="mas">+ Acercar</button>
+                    <button type="button" class="boton boton-secundario" data-zoom="menos">− Alejar</button>
+                  </div>
+                  <div class="grid w-max grid-cols-3 gap-1" role="group" aria-label="Mover el recorte">
+                    <span></span>
+                    <button type="button" class="boton boton-secundario" data-mover="0,-1" aria-label="Mover arriba">↑</button>
+                    <span></span>
+                    <button type="button" class="boton boton-secundario" data-mover="-1,0" aria-label="Mover a la izquierda">←</button>
+                    <span></span>
+                    <button type="button" class="boton boton-secundario" data-mover="1,0" aria-label="Mover a la derecha">→</button>
+                    <span></span>
+                    <button type="button" class="boton boton-secundario" data-mover="0,1" aria-label="Mover abajo">↓</button>
+                    <span></span>
+                  </div>
+                  <button type="button" class="boton boton-secundario w-max" data-fondo-blanco aria-pressed="false">Poner fondo blanco</button>
+                </div>
+              </div>
+              <p id="nitidez-logo" class="font-semibold" data-nitidez aria-live="polite"></p>
+              <div>
+                <p class="font-bold">Así se va a ver</p>
+                <ul class="mt-2 flex flex-wrap items-end gap-4">
+                  {
+                    TAMANOS.map(([px, clase, texto]) => (
+                      <li class="grid justify-items-center gap-1 text-center text-sm text-secundario">
+                        <img data-tamano alt="" width={px} height={px} class={`${clase} rounded border border-borde bg-superficie object-contain`} />
+                        {texto}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+
+            <details class="tarjeta px-4 py-1 open:pb-4">
+              <summary class="cursor-pointer py-2.5 font-bold">Qué no sirve como logo</summary>
+              <ul class="mt-2 list-disc pl-5">
+                <li>Una foto tuya o de tu familia.</li>
+                <li>Una foto de un producto.</li>
+                <li>Una captura de pantalla con otras cosas alrededor.</li>
+              </ul>
+            </details>
+
+            <details data-sin-logo class="tarjeta px-4 py-1 open:pb-4">
+              <summary class="cursor-pointer py-2.5 font-bold">¿No tenés logo? Tres formas de conseguirlo</summary>
+              <ol class="mt-2 grid list-decimal gap-4 pl-5">
+                <li>
+                  <p class="font-semibold">Armalo en Canva.</p>
+                  <p class="text-secundario">Elegí una plantilla de logo, poné el nombre de tu negocio y bajalo como PNG.</p>
+                  <a class="boton boton-secundario mt-2" href="https://www.canva.com/es_419/crear/logos/" target="_blank" rel="noopener">Abrir Canva</a>
+                </li>
+                <li>
+                  <p class="font-semibold">Pedíselo a una IA, como ChatGPT o Gemini.</p>
+                  <label for="i-texto-ia" class="mt-1 block text-secundario">Copiá este texto y pegalo ahí:</label>
+                  <textarea id="i-texto-ia" class="campo mt-1.5 min-h-28" readonly data-texto-ia></textarea>
+                  <button type="button" class="boton boton-secundario mt-2" data-copiar-ia>Copiar el texto</button>
+                  <p class="mt-1 text-sm font-semibold" data-copiado aria-live="polite"></p>
+                </li>
+                <li>
+                  <p class="font-semibold">Sacale una foto al cartel o a tu tarjeta.</p>
+                  <p class="text-secundario">De frente, con buena luz y sin nada alrededor. Después recortala acá arriba.</p>
+                </li>
+              </ol>
+            </details>
+          </div>
+
+          <div data-campo="fotos" class="grid gap-3">
+            <h3 class="font-bold">Fotos de tus trabajos (opcional, hasta 8)</h3>
+            <p class="text-secundario">Tus productos, tu local o un trabajo terminado. Escribí abajo de cada una qué se ve.</p>
+            <ol class="grid gap-3" data-lista-fotos aria-label="Fotos cargadas"></ol>
+            <div data-elegir-fotos>
+              <label class={zona}>
+                <span class="font-bold">Elegir fotos</span>
+                <span class="text-sm text-secundario">Podés elegir varias juntas.</span>
+                <input id="i-fotos" type="file" class="sr-only" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-describedby="error-fotos" />
+              </label>
+            </div>
+            <p class={error} data-error="fotos" id="error-fotos" aria-live="polite"></p>
+          </div>
+
+          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+            <button type="button" class="boton boton-secundario" data-ir="2">{paso(3).volver}</button>
+            <button type="button" class="boton boton-principal" data-sig>{paso(3).seguir}</button>
+          </div>
+        </section>
+
         {
-          [3, 4, 5, 6].map((n) => (
+          [4, 5, 6].map((n) => (
             <section data-paso={String(n)} aria-labelledby={`t-paso-${n}`} class="grid gap-6" hidden>
               <h2 id={`t-paso-${n}`} class="h2" tabindex="-1">
                 {paso(n).titulo}
