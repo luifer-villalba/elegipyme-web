@@ -85,7 +85,7 @@ Entran las primeras fichas reales.
 Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 
 - El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).
-- Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).
+- ~~Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).~~ Hecho el 2026-12-17: el esquema acepta que cierre antes de abrir (cierra al día siguiente) y la fila dice "(del día siguiente)".
 - `redes[].clave` como lista cerrada de `REDES` (EP-014).
 - El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
 - Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).
