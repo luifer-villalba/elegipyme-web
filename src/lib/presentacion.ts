@@ -25,6 +25,12 @@ export function urlMaps(s: Socio): string | undefined {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 }
 
+/** "Cómo llegar" a una dirección: con el punto del mapa si está, si no con el texto. */
+export function urlComoLlegar(d: { texto: string; lat?: number; lng?: number }): string {
+  const q = d.lat !== undefined && d.lng !== undefined ? `${d.lat},${d.lng}` : `${d.texto}, Paraguay`
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+}
+
 export const rutaFicha = (slug: string) => `/${slug}`
 export const urlFicha = (slug: string) => `${SITE_URL}/${slug}`
 /** Link corto tal como se muestra y se copia: elegipyme.org/slug */

@@ -4,18 +4,20 @@ import AhoraMismo from '../../components/ficha/AhoraMismo.astro'
 import ArmaTuPedido from '../../components/ficha/ArmaTuPedido.astro'
 import BarraWhatsApp from '../../components/ficha/BarraWhatsApp.astro'
 import Cabecera from '../../components/ficha/Cabecera.astro'
+import ComoComprar from '../../components/ficha/ComoComprar.astro'
+import Confianza from '../../components/ficha/Confianza.astro'
+import HorariosYDonde from '../../components/ficha/HorariosYDonde.astro'
 import PymeAPyme from '../../components/ficha/PymeAPyme.astro'
 import QueOfrece from '../../components/ficha/QueOfrece.astro'
 import Trabajos from '../../components/ficha/Trabajos.astro'
 import Icono from '../../components/Icono.astro'
 import { ICONOS } from '../../components/iconos'
-import { REDES } from '../../data/redes'
 import { rubroPorSlug } from '../../data/rubros'
 import Base from '../../layouts/Base.astro'
 import { qrSvg } from '../../lib/compartir'
 import { todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
-import { dominio, linkCorto, portadaCabecera, ubicacion, urlFicha } from '../../lib/presentacion'
+import { linkCorto, portadaCabecera, urlFicha } from '../../lib/presentacion'
 import { datosEstructurados } from '../../lib/schema'
 import type { Socio } from '../../lib/ficha/vista'
 
@@ -26,14 +28,11 @@ const { socio } = Astro.props as { socio: Socio }
 const rubro = rubroPorSlug(socio.rubro)
 const portadaOg = await rutaPortada(socio, 'og')
 const portadaFicha = await rutaPortada(socio, 'ficha')
-const lugar = ubicacion(socio)
 const qr = await qrSvg(socio.slug)
 const tel = socio.telefono
-const hayContacto = Boolean(lugar || tel || socio.email || socio.web || socio.redes.length > 0)
 const descripcion =
   socio.descripcion ??
   `${rubro.nombre}${socio.ciudad ? ` en ${socio.ciudad}` : ''}.${socio.socia ? ' Pyme socia de Asomipymes.' : ''}${tel?.whatsapp ? ' Escribile directo por WhatsApp.' : ''}`
-const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono ?? ICONOS.web
 ---
 
 <Base
@@ -62,70 +61,9 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
       <Trabajos ficha={socio.ficha} />
       <PymeAPyme ficha={socio.ficha} />
 
-      {
-        hayContacto && (
-          <section class="mt-10" aria-labelledby="contacto">
-            <h2 id="contacto" class="titulo-seccion">
-              Contacto
-            </h2>
-            <dl class="tarjeta mt-3 divide-y divide-borde">
-              {lugar && (
-                <div class="flex gap-3 p-4">
-                  <dt class="w-24 shrink-0 text-sm font-bold text-meta">Dirección</dt>
-                  <dd>{lugar}</dd>
-                </div>
-              )}
-              {tel && (
-                <div class="flex items-center gap-3 px-4 py-1">
-                  <dt class="w-24 shrink-0 text-sm font-bold text-meta">Teléfono</dt>
-                  <dd>
-                    <a href={`tel:${tel.llamar}`} class="inline-flex min-h-11 items-center underline">
-                      {tel.mostrar}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {socio.email && (
-                <div class="flex items-center gap-3 px-4 py-1">
-                  <dt class="w-24 shrink-0 text-sm font-bold text-meta">Email</dt>
-                  <dd class="min-w-0 break-all">
-                    <a href={`mailto:${socio.email}`} class="inline-flex min-h-11 items-center underline">
-                      {socio.email}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {socio.web && (
-                <div class="flex items-center gap-3 px-4 py-1">
-                  <dt class="w-24 shrink-0 text-sm font-bold text-meta">Sitio web</dt>
-                  <dd class="min-w-0 break-all">
-                    <a href={socio.web} class="inline-flex min-h-11 items-center underline" target="_blank" rel="noopener">
-                      {dominio(socio.web)}
-                    </a>
-                  </dd>
-                </div>
-              )}
-              {socio.redes.length > 0 && (
-                <div class="flex items-center gap-3 px-4 py-2">
-                  <dt class="w-24 shrink-0 text-sm font-bold text-meta">Redes</dt>
-                  <dd>
-                    <ul class="flex flex-wrap gap-2">
-                      {socio.redes.map((r) => (
-                        <li>
-                          <a href={r.url} class="boton boton-secundario px-3" target="_blank" rel="noopener" data-evento="red" data-socio={socio.slug} data-origen={r.clave}>
-                            <Icono paths={iconoRed(r.clave)} />
-                            <span>{r.nombre}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              )}
-            </dl>
-          </section>
-        )
-      }
+      <ComoComprar ficha={socio.ficha} />
+      <HorariosYDonde ficha={socio.ficha} slug={socio.slug} />
+      <Confianza ficha={socio.ficha} />
 
       <section class="mt-10" aria-labelledby="compartir" data-compartir>
         <h2 id="compartir" class="titulo-seccion">Pasá el dato</h2>

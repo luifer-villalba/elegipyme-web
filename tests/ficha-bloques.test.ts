@@ -2,10 +2,15 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { beforeAll, describe, expect, it } from 'vitest'
 import AhoraMismo from '../src/components/ficha/AhoraMismo.astro'
 import ArmaTuPedido from '../src/components/ficha/ArmaTuPedido.astro'
+import ComoComprar from '../src/components/ficha/ComoComprar.astro'
+import Confianza from '../src/components/ficha/Confianza.astro'
+import HorariosYDonde from '../src/components/ficha/HorariosYDonde.astro'
 import PymeAPyme from '../src/components/ficha/PymeAPyme.astro'
 import QueOfrece from '../src/components/ficha/QueOfrece.astro'
 import Trabajos from '../src/components/ficha/Trabajos.astro'
+import ejemplo from '../src/data/fichas-ejemplo.json'
 import type { Ficha } from '../src/lib/ficha/esquema'
+import { diaDeHoy } from '../src/lib/ficha/horario'
 import { nombreCorto } from '../src/lib/ficha/nombre'
 
 let container: AstroContainer
@@ -139,5 +144,144 @@ describe('Nombre corto', () => {
   })
   it('saca la sociedad del final', () => {
     expect(nombreCorto('Ferretería El Clavo S.A.')).toBe('El Clavo')
+  })
+})
+
+const comprar = (ficha: Partial<Ficha>) => container.renderToString(ComoComprar, { props: { ficha } })
+const donde = (ficha: Partial<Ficha>) => container.renderToString(HorariosYDonde, { props: { ficha, slug: 'x' } })
+const confianza = (ficha: Partial<Ficha>) => container.renderToString(Confianza, { props: { ficha } })
+/** Todos los bloques de la ficha, en el orden de la página. */
+const fichaEntera = async (ficha: Partial<Ficha>) =>
+  (await ofrece(ficha)) +
+  (await ahora(ficha)) +
+  (await pedido(ficha)) +
+  (await trabajos(ficha)) +
+  (await p2p(ficha)) +
+  (await comprar(ficha)) +
+  (await donde(ficha)) +
+  (await confianza(ficha))
+
+/** Títulos de sección sin nada entre uno y el siguiente: solo etiquetas y espacios. */
+function titulosVacios(html: string): string[] {
+  const partes = html.split(/<h2[\s>]/).slice(1)
+  return partes.slice(0, -1).filter((p) => {
+    const despues = p.slice(p.indexOf('</h2>') + 5)
+    return !/<(img|input|select|table|svg)/.test(despues) && despues.replace(/<[^>]*>/g, '').trim() === ''
+  })
+}
+
+describe('Cómo comprar, horarios y dónde, confianza', () => {
+  it('ficha con solo horarios del lunes: 7 filas y 6 dicen "Cerrado"', async () => {
+    const html = await donde({ horarios: { lu: [{ abre: '08:00', cierra: '12:00' }] } })
+    expect(html).toContain('aria-labelledby="t-donde"')
+    expect(html.match(/<tr/g)).toHaveLength(7)
+    expect(html.match(/>Cerrado</g)).toHaveLength(6)
+    expect(html).toContain('8:00 a 12:00')
+    expect(html).toMatch(/<tr[^>]*data-dia="0"/)
+  })
+  it('horario cortado: las dos franjas en la misma fila', async () => {
+    const html = await donde({
+      horarios: {
+        lu: [
+          { abre: '08:00', cierra: '12:00' },
+          { abre: '14:00', cierra: '18:30' }
+        ]
+      }
+    })
+    expect(html).toContain('8:00 a 12:00 y 14:00 a 18:30')
+  })
+  it('sin horarios ni dónde ni contacto: no hay sección', async () => {
+    expect(await donde({})).not.toContain('<section')
+    expect(await donde({ horarios: {} })).not.toContain('<section')
+  })
+  it('sin horarios no hay tabla; la dirección trae referencia y "Cómo llegar"', async () => {
+    const html = await donde({
+      direccion: { texto: 'Calle 1 & 2, Luque', referencia: 'Frente a la plaza', lat: -25.2, lng: -57.4 }
+    })
+    expect(html).not.toContain('<table')
+    expect(html).toContain('Calle 1 &amp; 2, Luque')
+    expect(html).toContain('Frente a la plaza')
+    expect(html).toContain('Cómo llegar')
+    expect(html).toContain('query=-25.2%2C-57.4')
+  })
+  it('fijo, email, web y redes, cada uno solo si está', async () => {
+    const solo = await donde({ emailPublico: 'a@example.com' })
+    expect(solo).toContain('mailto:a@example.com')
+    expect(solo).not.toContain('tel:')
+    expect(solo).not.toContain('Redes')
+    const todo = await donde({
+      fijo: FIJO,
+      web: 'https://example.com',
+      redes: [{ clave: 'instagram', nombre: 'Instagram', url: 'https://example.com/ig' }]
+    })
+    expect(todo).toContain('tel:+59521000000')
+    expect(todo).toContain('021 000 000')
+    expect(todo).toContain('example.com')
+    expect(todo).toContain('Instagram')
+  })
+  it('sin preguntas, detrás ni certificaciones: no hay confianza', async () => {
+    expect(await confianza({})).not.toContain('t-confianza')
+    expect(await confianza({ preguntas: [], certificaciones: [] })).not.toContain('t-confianza')
+  })
+  it('confianza: quién está detrás, preguntas con details y certificaciones', async () => {
+    const html = await confianza({
+      detras: { nombre: 'Rosa', foto: '/muestra/x.svg' },
+      preguntas: [{ p: '¿Dan factura?', r: 'Sí.' }],
+      certificaciones: ['Registro INAN']
+    })
+    expect(html).toContain('aria-labelledby="t-confianza"')
+    expect(html).toContain('Rosa')
+    expect(html).toMatch(/<img[^>]*src="\/muestra\/x.svg"/)
+    expect(html).toMatch(/<details[^>]*>\s*<summary[^>]*>¿Dan factura\?<\/summary>/)
+    expect(html).toContain('Registro INAN')
+  })
+  it('confianza con solo preguntas: el título es "Preguntas frecuentes", una sola vez', async () => {
+    const html = await confianza({ preguntas: [{ p: '¿Dan factura?', r: 'Sí.' }] })
+    expect(html.match(/Preguntas frecuentes/g)).toHaveLength(1)
+    expect(html).not.toContain('Quién está detrás')
+  })
+  it('cómo comprar: atención, envío, pagos, pasos numerados y entrega', async () => {
+    const html = await comprar({
+      atencion: ['local', 'envios'],
+      envio: ['propio', 'retiro'],
+      pagos: ['efectivo', 'qr'],
+      comoPedir: ['Escribinos.', 'Pagás.'],
+      entrega: 'En el día'
+    })
+    expect(html).toContain('aria-labelledby="t-comprar"')
+    expect(html).toContain('En el local y con envíos')
+    expect(html).toContain('Envío propio y retiro en el local')
+    expect(html).toContain('Efectivo y pago con QR')
+    expect(html.match(/<li/g)).toHaveLength(2)
+    expect(html).toContain('<ol')
+    expect(html).toContain('En el día')
+  })
+  it('cómo comprar con un solo dato: solo esa fila, y sin datos no hay sección', async () => {
+    const html = await comprar({ pagos: ['efectivo'] })
+    expect(html).toContain('Medios de pago')
+    expect(html).not.toContain('Cómo pedir')
+    expect(html).not.toContain('Envío')
+    expect(await comprar({})).not.toContain('<section')
+  })
+  it('a-y-l-novedades: ningún h2 seguido directamente de otro h2', async () => {
+    const ayl = ejemplo.find((f) => f.slug === 'a-y-l-novedades')
+    expect(ayl).toBeDefined()
+    const html = await fichaEntera(ayl?.datos as Partial<Ficha>)
+    expect(html).toContain('<h2')
+    expect(titulosVacios(html)).toEqual([])
+  })
+  it('ficha con un solo dato opcional: ningún título vacío', async () => {
+    for (const ficha of [
+      { pagos: ['efectivo'] },
+      { emailPublico: 'a@example.com' },
+      { certificaciones: ['X'] }
+    ] as Partial<Ficha>[]) {
+      expect(titulosVacios(await fichaEntera(ficha))).toEqual([])
+    }
+  })
+  it('el día de hoy, con la hora de Asunción (0 = lunes)', () => {
+    // Lunes 15/12/2025 a las 23:30 en Asunción (UTC-3) ya es martes en UTC.
+    expect(diaDeHoy(new Date('2025-12-16T02:30:00Z'))).toBe(0)
+    expect(diaDeHoy(new Date('2025-12-21T15:00:00Z'))).toBe(6)
   })
 })

@@ -1,10 +1,11 @@
 /**
  * "Ahora mismo": el abierto/cerrado con la hora de Asunción y el "¿Hace envíos a tu ciudad?".
+ * También pone en negrita el día de hoy en la tabla de "Horarios y dónde estamos".
  * Lo que se lee sin JS (horario y cobertura) ya está en la página; esto solo suma.
  */
 import { llegaA } from '../lib/ficha/cobertura'
 import type { Cobertura, Horarios } from '../lib/ficha/esquema'
-import { estadoAhora } from '../lib/ficha/horario'
+import { diaDeHoy, estadoAhora } from '../lib/ficha/horario'
 
 function leer<T>(json: string | undefined): T | undefined {
   if (!json) return undefined
@@ -48,4 +49,15 @@ function activarCiudad(raiz: HTMLElement): void {
 export function iniciarAhora(raiz: HTMLElement): void {
   mostrarEstado(raiz)
   activarCiudad(raiz)
+}
+
+/** En la tabla de horarios, el día de hoy en Asunción va en negrita. Si no se sabe qué día es, queda igual. */
+export function resaltarHoy(tabla: HTMLElement): void {
+  const hoy = diaDeHoy(new Date())
+  if (hoy === undefined) return
+  const fila = tabla.querySelector<HTMLElement>(`tr[data-dia="${hoy}"]`)
+  if (!fila) return
+  fila.classList.add('font-extrabold')
+  fila.querySelector('th')?.classList.replace('font-semibold', 'font-extrabold')
+  fila.setAttribute('aria-current', 'date')
 }

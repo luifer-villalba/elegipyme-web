@@ -1,0 +1,64 @@
+---
+import type { Ficha } from '../../lib/ficha/esquema'
+import { enLista } from '../../lib/ficha/horario'
+import { TEXTO_ATENCION, TEXTO_ENVIO, TEXTO_PAGOS } from '../../lib/ficha/textos'
+
+/**
+ * "Cómo comprar": cómo atiende, envío, medios de pago y tiempo de entrega como datos,
+ * y "Cómo pedir" en pasos numerados. Cada fila aparece solo si tiene dato; sin ninguno, no hay sección.
+ */
+interface Props {
+  ficha: Pick<Ficha, 'atencion' | 'envio' | 'pagos' | 'comoPedir' | 'entrega'>
+}
+const { ficha } = Astro.props
+
+/** ["En el local", "Con envíos"] → "En el local y con envíos". */
+function frase<K extends string>(claves: K[] | undefined, textos: Record<K, string>): string | undefined {
+  if (!claves?.length) return undefined
+  const partes = claves.map((c, i) => (i === 0 ? textos[c] : textos[c].charAt(0).toLowerCase() + textos[c].slice(1)))
+  return enLista(partes)
+}
+
+const filas = [
+  { dt: 'Cómo atiende', dd: frase(ficha.atencion, TEXTO_ATENCION) },
+  { dt: 'Envío', dd: frase(ficha.envio, TEXTO_ENVIO) },
+  { dt: 'Medios de pago', dd: frase(ficha.pagos, TEXTO_PAGOS) },
+  { dt: 'Tiempo de entrega', dd: ficha.entrega }
+].filter((f): f is { dt: string; dd: string } => Boolean(f.dd))
+const pasos = ficha.comoPedir ?? []
+---
+
+{
+  (filas.length > 0 || pasos.length > 0) && (
+    <section class="mt-10" aria-labelledby="t-comprar">
+      <h2 id="t-comprar" class="titulo-seccion">
+        Cómo comprar
+      </h2>
+      {filas.length > 0 && (
+        <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+          {filas.map((f) => (
+            <div class="tarjeta p-3">
+              <dt class="text-sm font-bold text-secundario">{f.dt}</dt>
+              <dd class="mt-0.5 font-semibold">{f.dd}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {pasos.length > 0 && (
+        <>
+          <h3 class="mt-5 text-lg font-extrabold">Cómo pedir</h3>
+          <ol class="mt-3 grid gap-2.5">
+            {pasos.map((p, i) => (
+              <li class="flex items-start gap-3">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-texto font-extrabold text-superficie" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span class="pt-1">{p}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+  )
+}

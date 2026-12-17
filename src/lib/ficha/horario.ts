@@ -51,6 +51,12 @@ function minutoDeLaSemana(ahora: Date): number | undefined {
   return dia * DIA + (h % 24) * 60 + m
 }
 
+/** El día de hoy en Asunción, de 0 (lunes) a 6 (domingo), o undefined si el navegador no lo sabe. */
+export function diaDeHoy(ahora: Date): number | undefined {
+  const m = minutoDeLaSemana(ahora)
+  return m === undefined ? undefined : Math.floor(m / DIA)
+}
+
 /**
  * ¿Está abierto ahora, en Asunción? undefined si no hay horarios o no se puede decidir:
  * mejor no decir nada que mentir.
