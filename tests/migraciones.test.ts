@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { beforeEach, describe, expect, it } from 'vitest'
 
-const SQL = readFileSync('migrations/0001_alta.sql', 'utf8')
+const SQL = ['0001_alta.sql', '0002_solicitudes.sql'].map((m) => readFileSync(`migrations/${m}`, 'utf8')).join('\n')
 let db: DatabaseSync
 
 beforeEach(() => {
@@ -51,5 +51,25 @@ describe('migración 0001', () => {
     db.prepare('DELETE FROM fichas WHERE id = ?').run('a')
     expect(db.prepare('SELECT count(*) AS n FROM privados').get()).toEqual({ n: 0 })
     expect(db.prepare('SELECT count(*) AS n FROM eventos').get()).toEqual({ n: 0 })
+  })
+})
+
+describe('migración 0002', () => {
+  it('chequeos acepta JSON o nada, y rechaza lo que no es JSON', () => {
+    insertar('a', { chequeos: '{"celular":true}' })
+    insertar('b')
+    expect(db.prepare('SELECT chequeos FROM fichas WHERE id = ?').get('b')).toEqual({ chequeos: null })
+    expect(() => insertar('c', { chequeos: 'no es json' })).toThrow(/CHECK/)
+  })
+
+  it('envios guarda la hora sola', () => {
+    db.prepare('INSERT INTO envios (ip) VALUES (?)').run('abc')
+    const fila = db.prepare('SELECT cuando FROM envios').get() as { cuando: string }
+    expect(fila.cuando).toMatch(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/)
+  })
+
+  it('padron acepta una socia sin RUC', () => {
+    db.prepare('INSERT INTO padron (nombre) VALUES (?)').run('dulces mirta')
+    expect(db.prepare('SELECT ruc FROM padron').get()).toEqual({ ruc: null })
   })
 })
