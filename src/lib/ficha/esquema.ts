@@ -115,6 +115,25 @@ export const fichaSchema = z
       ctx.addIssue({ code: 'custom', path: ['rubrosSecundarios'], message: 'Ya es tu rubro principal.' })
   })
 
+/**
+ * Los obligatorios del formulario (spec, sección 3). Aparte del esquema porque Zod no corre
+ * los refinamientos mientras falle la forma, y el formulario necesita saber qué falta en cada paso.
+ */
+export function faltantesDeSolicitud(f: Partial<Ficha>): { campo: string; mensaje: string }[] {
+  const faltan: { campo: string; mensaje: string }[] = []
+  const falta = (campo: string, mensaje: string) => faltan.push({ campo, mensaje })
+  if (!f.logo) falta('logo', 'Subí el logo de tu pyme.')
+  if (!f.frase) falta('frase', 'Escribí una frase que cuente qué hacés.')
+  if ((f.productos?.length ?? 0) < 3) falta('productos', 'Escribí al menos 3 productos o servicios.')
+  if ((f.descripcion?.length ?? 0) < 80) falta('descripcion', 'Contá un poco más: al menos 80 letras.')
+  if (!f.vendeA?.length) falta('vendeA', 'Elegí a quién le vendés.')
+  if (!f.whatsapp?.whatsapp) falta('whatsapp', 'Tiene que ser un celular, como 0981 234 567.')
+  if (!f.atencion?.length) falta('atencion', 'Elegí cómo atendés.')
+  if (!f.ciudad) falta('ciudad', 'Escribí tu ciudad.')
+  if (!f.cobertura) falta('cobertura', 'Elegí hasta dónde llegás.')
+  return faltan
+}
+
 /** Lo que pide el formulario de alta además de la forma (obligatorios del spec, sección 3). */
 export const solicitudSchema = fichaSchema.superRefine((f, ctx) => {
   const falta = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message })
@@ -128,16 +147,7 @@ export const solicitudSchema = fichaSchema.superRefine((f, ctx) => {
     reSubir(['fotos', i, 'url'], foto.url)
   })
   reSubir(['detras', 'foto'], f.detras?.foto)
-  if (!f.logo) falta('logo', 'Subí el logo de tu pyme.')
-  if (!f.frase) falta('frase', 'Escribí una frase que cuente qué hacés.')
-  const productos = f.productos?.length ?? 0
-  if (productos < 3) falta('productos', 'Escribí al menos 3 productos o servicios.')
-  if ((f.descripcion?.length ?? 0) < 80) falta('descripcion', 'Contá un poco más: al menos 80 letras.')
-  if (!f.vendeA?.length) falta('vendeA', 'Elegí a quién le vendés.')
-  if (!f.whatsapp?.whatsapp) falta('whatsapp', 'Tiene que ser un celular, como 0981 234 567.')
-  if (!f.atencion?.length) falta('atencion', 'Elegí cómo atendés.')
-  if (!f.ciudad) falta('ciudad', 'Escribí tu ciudad.')
-  if (!f.cobertura) falta('cobertura', 'Elegí hasta dónde llegás.')
+  for (const e of faltantesDeSolicitud(f)) falta(e.campo, e.mensaje)
 })
 
 export const fichaGuardadaSchema = z.object({
@@ -148,6 +158,8 @@ export const fichaGuardadaSchema = z.object({
   nivel: z.enum(['lista', 'completa', 'destacable']).nullable(),
   datos: fichaSchema
 })
+
+export const FALTA_DOCUMENTO = 'Escribí el RUC o la cédula de quien firma.'
 
 export const privadoSchema = z
   .object({
@@ -171,8 +183,7 @@ export const privadoSchema = z
     aceptaPublicacion: z.literal(true, 'Marcá la casilla para seguir.')
   })
   .superRefine((p, ctx) => {
-    if (!p.ruc && !p.cedula)
-      ctx.addIssue({ code: 'custom', path: ['ruc'], message: 'Escribí el RUC o la cédula de quien firma.' })
+    if (!p.ruc && !p.cedula) ctx.addIssue({ code: 'custom', path: ['ruc'], message: FALTA_DOCUMENTO })
   })
 
 export type Ficha = z.infer<typeof fichaSchema>

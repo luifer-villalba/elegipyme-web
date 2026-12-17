@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest'
+import { armarFicha, armarPrivado, borradorVacio } from '../src/lib/alta/formulario/borrador'
+import { PASOS, CAMPOS_POR_PASO, erroresDelPaso, pasoDelCampo } from '../src/lib/alta/formulario/pasos'
+import { parsearTelefono } from '../src/lib/ficha/limpieza'
+import { privadoValido } from './apoyo/solicitud'
+
+const sinImagenes = { logo: false, fotos: 0 }
+const campos = (paso: number, b = borradorVacio(), img = sinImagenes) =>
+  erroresDelPaso(paso, b, img).map((e) => e.campo)
+
+describe('pasos del formulario', () => {
+  it('define seis pasos con sus campos', () => {
+    expect(PASOS.map((p) => p.numero)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(CAMPOS_POR_PASO[3]).toEqual(['logo', 'fotos'])
+  })
+
+  it('el paso 1 vacío pide nombre y frase, pero no productos', () => {
+    const c = campos(1)
+    expect(c).toContain('nombre')
+    expect(c).toContain('frase')
+    expect(c).not.toContain('productos')
+  })
+
+  it('el paso 1 completo no tiene errores', () => {
+    const b = borradorVacio()
+    b.ficha = { nombre: 'Panadería Don Luis', rubro: 'alimentos', frase: 'Pan casero para almacenes' }
+    expect(erroresDelPaso(1, b, sinImagenes)).toEqual([])
+  })
+
+  it('el paso 3 pide el logo hasta que se sube', () => {
+    expect(erroresDelPaso(3, borradorVacio(), sinImagenes)).toEqual([
+      { campo: 'logo', mensaje: 'Subí el logo de tu pyme.' }
+    ])
+    expect(erroresDelPaso(3, borradorVacio(), { logo: true, fotos: 0 })).toEqual([])
+  })
+
+  it('armarFicha no deja vacíos', () => {
+    const b = borradorVacio()
+    b.ficha = { nombre: 'X', barrio: '', busca: [] }
+    const f = armarFicha(b, sinImagenes)
+    expect(f).not.toHaveProperty('barrio')
+    expect(f).not.toHaveProperty('busca')
+    expect(f).not.toHaveProperty('logo')
+    expect(armarFicha(b, { logo: true, fotos: 2 })).toHaveProperty('logo')
+  })
+
+  it('el paso 6 convierte el documento en ruc', () => {
+    const b = borradorVacio()
+    b.privado = { ...privadoValido(), cedula: undefined, documento: '80012345-6' }
+    expect(campos(6, b)).not.toContain('documento')
+    const p = armarPrivado(b)
+    expect(p.ruc).toBe('80012345-6')
+    expect(p).not.toHaveProperty('cedula')
+  })
+
+  it('un documento ilegible da un solo error en documento', () => {
+    const b = borradorVacio()
+    b.privado = { ...privadoValido(), cedula: undefined, documento: 'abc' }
+    const e = erroresDelPaso(6, b, sinImagenes).filter((x) => x.campo === 'documento')
+    expect(e).toHaveLength(1)
+    expect(e[0].mensaje).toContain('RUC')
+  })
+
+  it('el paso 6 sin documento lo pide una sola vez', () => {
+    const b = borradorVacio()
+    b.privado = { ...privadoValido(), cedula: undefined, ruc: undefined }
+    expect(erroresDelPaso(6, b, sinImagenes)).toEqual([
+      { campo: 'documento', mensaje: 'Escribí el RUC o la cédula de quien firma.' }
+    ])
+  })
+
+  it('mismoWhatsapp copia el whatsapp de la ficha', () => {
+    const w = parsearTelefono('0981 234 567')
+    if (!w) throw new Error('teléfono inválido')
+    const b = borradorVacio()
+    b.ficha = { whatsapp: w }
+    b.privado = { mismoWhatsapp: true }
+    expect(armarPrivado(b).contactoWhatsapp).toBe(w)
+  })
+
+  it('pasoDelCampo ubica cada campo', () => {
+    expect(pasoDelCampo('fotos.2')).toBe(3)
+    expect(pasoDelCampo('ruc')).toBe(6)
+    expect(pasoDelCampo('nada')).toBeUndefined()
+  })
+})
