@@ -1,0 +1,133 @@
+---
+/**
+ * /admin: el panel del dueño (fase 1C). Lo protege Cloudflare Access (docs/cloudflare-alta.md).
+ * La página es una cáscara vacía: la cola, la revisión y los datos privados los trae la isla
+ * desde /api/admin/*. Nada de fichas ni de datos privados en este HTML (lo controla validate:build).
+ */
+import { SITE_NAME, SITE_URL } from '../../config'
+import Base from '../../layouts/Base.astro'
+import { CAMPOS_EDITABLES } from '../../lib/alta/panel/edicion'
+import { MOTIVOS_CORRECCION, MOTIVOS_RECHAZO } from '../../lib/alta/panel/estados'
+import { FILTROS } from '../../lib/alta/panel/vista-panel'
+
+const etiqueta = 'block font-bold'
+const motivos = [
+  { accion: 'correccion', titulo: 'Pedir corrección', lista: MOTIVOS_CORRECCION, boton: 'Pedir corrección' },
+  { accion: 'rechazar', titulo: 'Rechazar', lista: MOTIVOS_RECHAZO, boton: 'Rechazar' }
+]
+---
+
+<Base titulo="Panel" descripcion="Panel para revisar las fichas." noindex desnudo>
+  <div class="contenedor py-6" data-panel data-sitio-nombre={SITE_NAME} data-sitio-url={SITE_URL}>
+    <h1 class="h2">Panel</h1>
+
+    <p data-aviso role="status" class="mt-4 font-semibold" hidden></p>
+
+    <div data-pendientes class="tarjeta mt-4 p-4" hidden>
+      <p class="font-semibold" data-pendientes-texto></p>
+      <button type="button" class="boton boton-principal mt-3" data-reintentar>Reintentar</button>
+    </div>
+
+    <section data-cola aria-labelledby="titulo-cola" class="mt-6">
+      <h2 id="titulo-cola" class="titulo-seccion">Fichas</h2>
+      <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Mostrar">
+        {
+          FILTROS.map((f, i) => (
+            <button type="button" class="chip" data-filtro={f.clave} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f.etiqueta}
+            </button>
+          ))
+        }
+      </div>
+      <p data-cola-vacia class="mt-4 text-secundario" hidden>No hay fichas en esta lista.</p>
+      <ul data-lista class="mt-4 flex flex-col gap-2"></ul>
+    </section>
+
+    <section data-revision aria-labelledby="titulo-revision" class="mt-6" hidden>
+      <button type="button" class="boton boton-secundario" data-volver>Volver a la lista</button>
+      <h2 id="titulo-revision" class="h2 mt-4" data-revision-titulo></h2>
+      <p class="mt-1 font-semibold text-secundario" data-revision-estado></p>
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div class="rounded-lg border border-borde bg-papel p-4">
+          <p class="volanta text-secundario">Así queda la ficha</p>
+          <div data-vista class="mt-3"></div>
+        </div>
+
+        <div class="flex flex-col gap-8">
+          <div>
+            <h3 class="titulo-seccion">Chequeos</h3>
+            <ul data-chequeos class="mt-2 flex flex-col gap-1"></ul>
+          </div>
+
+          <div>
+            <h3 class="titulo-seccion">Datos de quien la cargó</h3>
+            <p class="text-sm text-secundario">No se publican.</p>
+            <dl data-privados class="mt-2 flex flex-col gap-2"></dl>
+            <a data-escribirle class="boton boton-whatsapp mt-3" target="_blank" rel="noopener" hidden>Escribirle</a>
+          </div>
+
+          <div>
+            <h3 class="titulo-seccion">Qué hacés</h3>
+            <div class="mt-3 flex flex-col gap-2">
+              <button type="button" class="boton boton-principal" data-accion="aprobar">Aprobar</button>
+              <button type="button" class="boton boton-secundario" data-accion="aprobar-socia">Aprobar con sello de socia</button>
+              <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                <input type="checkbox" class="h-5 w-5" data-verificada />
+                Verificada
+              </label>
+            </div>
+            {
+              motivos.map((m) => (
+                <details class="tarjeta mt-3 p-3" data-motivo-de={m.accion}>
+                  <summary class="flex min-h-11 cursor-pointer items-center font-bold">{m.titulo}</summary>
+                  <form class="mt-3 flex flex-col gap-3" data-form-motivo={m.accion}>
+                    <label class={etiqueta} for={`motivo-${m.accion}`}>Motivo</label>
+                    <select id={`motivo-${m.accion}`} name="motivo" class="campo" required>
+                      {m.lista.map((x) => (
+                        <option value={x}>{x}</option>
+                      ))}
+                    </select>
+                    <label class={etiqueta} for={`nota-${m.accion}`}>Nota (con "Otro" es obligatoria)</label>
+                    <textarea id={`nota-${m.accion}`} name="nota" class="campo" rows="3" maxlength="500" />
+                    <button type="submit" class="boton boton-secundario">{m.boton}</button>
+                  </form>
+                </details>
+              ))
+            }
+          </div>
+
+          <details class="tarjeta p-3" data-editar>
+            <summary class="flex min-h-11 cursor-pointer items-center font-bold">Editar textos</summary>
+            <form class="mt-3 flex flex-col gap-3" data-form-editar>
+              {
+                CAMPOS_EDITABLES.map((c) => (
+                  <div>
+                    <label class={etiqueta} for={`editar-${c.clave}`}>{c.etiqueta}</label>
+                    {c.tipo === 'texto' ? (
+                      <input id={`editar-${c.clave}`} name={c.clave} class="campo mt-1 w-full" />
+                    ) : (
+                      <textarea id={`editar-${c.clave}`} name={c.clave} class="campo mt-1 w-full" rows={c.tipo === 'lista' ? 4 : 5} />
+                    )}
+                  </div>
+                ))
+              }
+              <ul data-errores-editar class="flex flex-col gap-1 text-sm font-bold text-accion"></ul>
+              <button type="submit" class="boton boton-principal">Guardar cambios</button>
+            </form>
+          </details>
+
+          <div>
+            <h3 class="titulo-seccion">Historia</h3>
+            <ol data-eventos class="mt-2 flex flex-col gap-1 text-sm"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { iniciarPanel } from '../../islands/panel/index'
+  iniciarPanel()
+</script>

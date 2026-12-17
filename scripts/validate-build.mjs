@@ -327,6 +327,24 @@ else {
   if (t.includes('challenges.cloudflare.com')) error('/sumate/cargar: Turnstile viene en el HTML; se carga al enviar')
   if (t.includes('Esto no se publica')) error('/sumate/cargar: el bloque de datos privados viene en el HTML')
 }
+// ---------- panel /admin ----------
+// Es una cáscara: la cola, las fichas y los privados llegan por /api/admin/* con Access.
+const panel = join(dist, 'admin', 'index.html')
+if (!existsSync(panel)) error('Falta /admin')
+else {
+  const t = readFileSync(panel, 'utf8')
+  if (!t.includes('<meta name="robots" content="noindex"')) error('/admin: sin noindex')
+  if (t.includes('data-abrir=')) error('/admin: trae filas de la cola en el HTML')
+  for (const clave of ['"datos"', '"privado"', '"chequeos"', 'wa.me/'])
+    if (t.includes(clave)) error(`/admin: trae datos de fichas en el HTML (${clave})`)
+  const fichas = JSON.parse(readFileSync(join(dist, 'datos', 'fichas.json'), 'utf8'))
+  for (const f of Array.isArray(fichas) ? fichas : (fichas.fichas ?? [])) {
+    if (f?.slug && t.includes(`/${f.slug}"`)) error(`/admin: trae un link a la ficha ${f.slug}`)
+  }
+  const mapa = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
+  if (mapa.includes('/admin')) error('/admin aparece en el sitemap')
+  if (!readFileSync(join(dist, 'robots.txt'), 'utf8').includes('Disallow: /admin')) error('robots.txt no cierra /admin')
+}
 function camposPrivadosForm() {
   return JSON.parse(readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8'))
 }

@@ -4,7 +4,8 @@ import { SITE_URL } from '../config'
 /** Rastreadores de IA nombrados a propósito: el directorio es abierto (CC BY 4.0). */
 const BOTS_IA = ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'CCBot']
 
-const CARTEL = 'Disallow: /*/cartel'
+// El panel no tiene nada que rastrear (y Access lo cierra igual).
+const CARTEL = 'Disallow: /*/cartel\nDisallow: /admin'
 
 export const GET: APIRoute = () => {
   const ia = BOTS_IA.map((b) => `User-agent: ${b}\nAllow: /\n${CARTEL}\n`).join('\n')
