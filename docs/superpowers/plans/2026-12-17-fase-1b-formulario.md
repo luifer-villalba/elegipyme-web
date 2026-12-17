@@ -275,6 +275,6 @@
 - Modify: `ROADMAP.md` (EP-010 a EP-013 hechos, con lo que se postergó), `docs/decisiones.md` (Rulings 1, 2, 5 y 6 como propuestas al dueño), `docs/cloudflare-alta.md` (variables `PUBLIC_TURNSTILE_SITE_KEY` y `PUBLIC_WHATSAPP_AYUDA`), `README.md` (árbol), este plan (casillas).
 
 - [x] **Step 1:** Medí el peso de la isla (`ls -l dist/_astro/*.js` y gzip); anotalo en el ROADMAP. Si pasa de 100 KB comprimido, anotalo como pendiente.
-- [ ] **Step 2:** Cadena completa y `wrangler pages functions build`. Expected: todo en verde.
-- [ ] **Step 3:** Revisión de toda la rama con un revisor aparte (opus), arreglos y commit.
-- [ ] **Step 4: Commit** "Fase 1B: formulario hecho; EP-010 a EP-013".
+- [x] **Step 2:** Cadena completa y `wrangler pages functions build`. Expected: todo en verde.
+- [x] **Step 3:** Revisión de toda la rama con un revisor aparte (opus), arreglos y commit.
+- [x] **Step 4: Commit** "Fase 1B: formulario hecho; EP-010 a EP-013".
