@@ -21,6 +21,13 @@ const ANIO_ACTUAL = new Date().getFullYear()
 const rubroSchema = z.string().refine((r) => SLUGS_DE_RUBRO.includes(r), 'Elegí un rubro de la lista.')
 /** Solo https: un javascript: o data: en un href sería una puerta abierta. */
 export const urlSchema = z.url({ protocol: /^https$/, error: 'Tiene que ser un link que empiece con https://' })
+/** Ruta local de las imágenes de las fichas de muestra (viven en public/muestra/). */
+const RUTA_MUESTRA = /^\/muestra\/[a-z0-9-]+\.(svg|png|webp)$/
+/** Una imagen: link https o ruta local de muestra. Solo las imágenes aceptan rutas locales. */
+export const imagenSchema = z.union([
+  urlSchema,
+  z.string().regex(RUTA_MUESTRA, 'Tiene que ser un link que empiece con https://')
+])
 const corto = (max: number) => z.string().trim().min(1).max(max, `Como mucho ${max} letras.`)
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/
@@ -46,16 +53,16 @@ export const fichaSchema = z
   .object({
     // A. Identidad
     nombre: corto(80),
-    logo: urlSchema.optional(),
+    logo: imagenSchema.optional(),
     frase: corto(90).optional(),
     rubro: rubroSchema,
     rubrosSecundarios: z.array(rubroSchema).max(2, 'Como mucho 2 rubros más.').optional(),
-    portada: urlSchema.optional(),
+    portada: imagenSchema.optional(),
     // B. Qué ofrece
     productos: z.array(corto(40)).max(12, 'Como mucho 12 productos.').optional(),
     descripcion: z.string().trim().min(1).max(600, 'Como mucho 600 letras.').optional(),
     fotos: z
-      .array(z.object({ url: urlSchema, pie: corto(80).optional() }))
+      .array(z.object({ url: imagenSchema, pie: corto(80).optional() }))
       .max(8)
       .optional(),
     precios: z
@@ -83,7 +90,7 @@ export const fichaSchema = z
     entrega: corto(80).optional(),
     // E. Confianza
     desde: z.number().int().min(1900).max(ANIO_ACTUAL).optional(),
-    detras: z.object({ nombre: corto(40), foto: urlSchema.optional() }).optional(),
+    detras: z.object({ nombre: corto(40), foto: imagenSchema.optional() }).optional(),
     preguntas: z
       .array(z.object({ p: corto(120), r: corto(400) }))
       .max(4)
@@ -111,6 +118,16 @@ export const fichaSchema = z
 /** Lo que pide el formulario de alta además de la forma (obligatorios del spec, sección 3). */
 export const solicitudSchema = fichaSchema.superRefine((f, ctx) => {
   const falta = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message })
+  // Las rutas locales son de las fichas de muestra: un formulario real nunca las acepta.
+  const reSubir = (path: (string | number)[], v: string | undefined) => {
+    if (v?.startsWith('/')) ctx.addIssue({ code: 'custom', path, message: 'Subí la imagen de nuevo.' })
+  }
+  reSubir(['logo'], f.logo)
+  reSubir(['portada'], f.portada)
+  f.fotos?.forEach((foto, i) => {
+    reSubir(['fotos', i, 'url'], foto.url)
+  })
+  reSubir(['detras', 'foto'], f.detras?.foto)
   if (!f.logo) falta('logo', 'Subí el logo de tu pyme.')
   if (!f.frase) falta('frase', 'Escribí una frase que cuente qué hacés.')
   const productos = f.productos?.length ?? 0

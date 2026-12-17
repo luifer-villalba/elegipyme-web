@@ -143,3 +143,24 @@ describe('privadoSchema', () => {
     for (const clave of CAMPOS_PRIVADOS) expect(Object.keys(fichaSchema.shape)).not.toContain(clave)
   })
 })
+
+describe('imágenes locales de muestra', () => {
+  const local = '/muestra/dona-rosa-logo.svg'
+
+  it('fichaSchema acepta una ruta de muestra y rechaza otras', () => {
+    expect(fichaSchema.safeParse({ ...solicitudValida, logo: local }).success).toBe(true)
+    expect(fichaSchema.safeParse({ ...solicitudValida, logo: '/otra/x.svg' }).success).toBe(false)
+    expect(fichaSchema.safeParse({ ...solicitudValida, logo: '/muestra/../x.svg' }).success).toBe(false)
+  })
+
+  it('solicitudSchema pide subir de nuevo la imagen local', () => {
+    const logo = solicitudSchema.safeParse({ ...solicitudValida, logo: local })
+    expect(logo.error?.issues.find((i) => i.path.join('.') === 'logo')?.message).toBe('Subí la imagen de nuevo.')
+    const foto = solicitudSchema.safeParse({ ...solicitudValida, fotos: [{ url: local }] })
+    expect(foto.error?.issues.find((i) => i.path.join('.') === 'fotos.0.url')?.message).toBe('Subí la imagen de nuevo.')
+  })
+
+  it('web sigue aceptando solo https', () => {
+    expect(fichaSchema.safeParse({ ...solicitudValida, web: '/muestra/x.svg' }).success).toBe(false)
+  })
+})
