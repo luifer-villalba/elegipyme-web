@@ -14,6 +14,8 @@ Para sumar un hecho, primero va acá con su fuente.
 | La ficha es gratis para los socios | Llamado a socios, `/sumate` | Texto original del sitio |
 | Link corto, QR y cartel A5 para imprimir | `/sumate`, ficha | `/[slug]`, `/[slug]/qr.*`, `/[slug]/cartel` |
 | El buscador entiende sinónimos y sugiere si le errás a una letra | Pasos, `/sumate` | `src/lib/busqueda/motor.ts`, `sinonimos.json` |
+| Elegí Pyme es gratis para siempre, para cualquier pyme | Inicio, `/sumate`, pie, `llms.txt`, datos abiertos, JSON-LD del sitio | D-015 (decisión del dueño, 2026-12-17) |
+| Los datos públicos del directorio son abiertos (CC BY 4.0) | `llms.txt`, `/datos/fichas.json`, pie | D-016 |
 | Cantidad de socios y de pymes por rubro | Volanta del inicio, rubros | Se cuenta en el build |
 
 ## A confirmar (no se publica)

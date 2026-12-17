@@ -22,3 +22,12 @@ Spec: `docs/superpowers/specs/2026-12-16-alta-de-pymes-design.md`.
 | D-012 | **Todo en Cloudflare** (Pages, Functions, D1, R2, Turnstile, Access) + Resend para emails. Aprobación con panel propio y avisos. | Un solo proveedor, gratis, aguanta un pico de lanzamiento. |
 | D-013 | **Siembra silenciosa** antes del lanzamiento: formulario por invitación (socias primero) hasta ~200 fichas aprobadas. Recién ahí prensa. | Lanzar con pocas fichas mata la nota. |
 | D-014 | **Se adelanta la fase 2 (la ficha genial) antes del formulario**, con cuatro fichas de muestra inventadas que nunca salen en producción. | El dueño quiere ver y mostrar la cara del sitio antes; las 200 fichas actuales tienen muy pocos datos para lucirlo. |
+
+## 2026-12-17 · SEO y agentes IA
+
+Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
+
+| # | Decisión | Por qué |
+|---|---|---|
+| D-015 | Elegí Pyme es **gratis para siempre, para cualquier pyme**. Se afirma en el sitio y en los datos. | Que sea *el* directorio; lo repiten Google, las IA y la prensa. |
+| D-016 | **Datos abiertos con licencia CC BY 4.0** y, por ahora, solo "que nos lean": archivos estáticos (`llms.txt`, `fichas.json`, `.md` por ficha) y páginas por ciudad. El servidor MCP y la carga por agentes, después. | Cada cita es difusión para las pymes; todo estático, gratis y sin servidor. |
