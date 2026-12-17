@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Encabezado from '../../../components/Encabezado.astro'
+import LlamadoPedido from '../../../components/LlamadoPedido.astro'
+import Migas from '../../../components/Migas.astro'
+import TarjetaSocio from '../../../components/TarjetaSocio.astro'
+import TileRubro from '../../../components/TileRubro.astro'
+import { RUBROS } from '../../../data/rubros'
+import Base from '../../../layouts/Base.astro'
+import { type Ciudad, ciudadesConSocios, slugCiudad } from '../../../lib/ciudades'
+import { todosLosSocios } from '../../../lib/datos'
+import type { Socio } from '../../../lib/ficha/vista'
+
+export const getStaticPaths = (async () => {
+  const socios = (await todosLosSocios()).filter((s) => !s.muestra)
+  return ciudadesConSocios(socios).map((ciudad) => ({
+    params: { ciudad: ciudad.slug },
+    props: {
+      ciudad,
+      // Primero las fichas completas, como en /rubro/<rubro>.
+      socios: socios
+        .filter((s) => slugCiudad(s) === ciudad.slug)
+        .sort((a, b) => Number(b.fichaCompleta) - Number(a.fichaCompleta) || a.nombre.localeCompare(b.nombre, 'es'))
+    }
+  }))
+}) satisfies GetStaticPaths
+
+const { ciudad, socios } = Astro.props as { ciudad: Ciudad; socios: Socio[] }
+const rubros = ciudad.rubros.flatMap((r) => {
+  const rubro = RUBROS.find((x) => x.slug === r.slug)
+  return rubro ? [{ rubro, cantidad: r.cantidad }] : []
+})
+---
+
+<Base
+  titulo={`Pymes de ${ciudad.nombre}`}
+  descripcion={`${ciudad.nombre}: ${ciudad.cantidad} pymes. Elegí una y escribile directo por WhatsApp.`}
+>
+  <div class="contenedor seccion">
+    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Ciudades', href: '/ciudad' }, { texto: ciudad.nombre }]} />
+    <Encabezado
+      nivel="h1"
+      clase="mt-3"
+      titulo="Pymes de"
+      fuerte={`${ciudad.nombre}.`}
+      bajada={`${ciudad.cantidad} pymes. Elegí una y escribile directo.`}
+    />
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        socios.map((s) => (
+          <li>
+            <TarjetaSocio socio={s} origen="ciudad" titulo="h2" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    rubros.length > 0 && (
+      <section class="bg-superficie" aria-labelledby="titulo-rubros-ciudad">
+        <div class="contenedor seccion">
+          <Encabezado id="titulo-rubros-ciudad" titulo="Por rubro en" fuerte={`${ciudad.nombre}.`} />
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {rubros.map(({ rubro, cantidad }) => (
+              <li>
+                <TileRubro
+                  rubro={rubro}
+                  nombre={rubro.nombre}
+                  detalle={`${cantidad} pymes`}
+                  href={`/ciudad/${ciudad.slug}/${rubro.slug}`}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+  <div class="contenedor seccion pb-0">
+    <LlamadoPedido />
+  </div>
+</Base>
