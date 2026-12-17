@@ -96,8 +96,15 @@ export function fichaPublica(s: Socio): FichaPublica {
 const md = (t: string): string =>
   t
     .replace(/\s*\n\s*/g, ' ')
-    .replace(/[\\#*_[\]]/g, (c) => `\\${c}`)
     .trim()
+    // En cualquier lugar: énfasis, links, código, tablas y HTML.
+    .replace(/[\\*_[\]`|<]/g, (c) => `\\${c}`)
+    // Al principio: título, cita, lista, regla, subrayado o bloque ~~~.
+    .replace(/^[#>\-+=~]/, (c) => `\\${c}`)
+    // "1. uno" o "1) uno" al principio sería una lista numerada.
+    .replace(/^(\d+)([.)])/, '$1\\$2')
+    // Un # al final cerraría el título "# nombre".
+    .replace(/#+$/, (c) => `\\${c}`)
 
 const fila = (clave: string, valor: string | undefined): string | undefined =>
   valor === undefined ? undefined : `- ${clave}: ${valor}`

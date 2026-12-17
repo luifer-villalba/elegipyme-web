@@ -108,6 +108,41 @@ describe('fichaEnMarkdown', () => {
     sinSeccionesVacias(md)
   })
 
+  describe('texto de la pyme que parece estructura', () => {
+    const NUESTRAS = ['## Qué ofrece', '## Horarios', '## Cómo contactar']
+    const casos: [string, string][] = [
+      ['```', '\\`\\`\\`'],
+      ['---', '\\---'],
+      ['> cita', '\\> cita'],
+      ['- item', '\\- item'],
+      ['1. uno', '1\\. uno'],
+      ['un `código` | otro', 'un \\`código\\` \\| otro']
+    ]
+    for (const campo of ['descripcion', 'frase'] as const) {
+      for (const [inicio, escapado] of casos) {
+        it(`${campo} "${inicio}…"`, () => {
+          const texto = `${inicio} texto\n## Falsa\nmás`
+          const md = fichaEnMarkdown(
+            fichaPublica(socio({ [campo]: texto, horarios: { lu: [{ abre: '08:00', cierra: '12:00' }] } })),
+            FECHA
+          )
+          const lineas = md.split('\n')
+          expect(lineas.filter((l) => l.startsWith('# '))).toEqual(['# Pyme X'])
+          for (const h of lineas.filter((l) => l.startsWith('## '))) expect(NUESTRAS).toContain(h)
+          expect(md).toContain('## Horarios')
+          expect(md).toContain(`${escapado} texto ## Falsa más`)
+          for (const l of lineas) expect(l).not.toMatch(/^(```|---|> |1\. )/)
+        })
+      }
+    }
+  })
+
+  it('# en medio del texto queda legible; al final no cierra el título', () => {
+    const md = fichaEnMarkdown(fichaPublica(socio({ nombre: 'Taller #5 #', frase: 'Calle #5' })), FECHA)
+    expect(md).toContain('# Taller #5 \\#\n')
+    expect(md).toContain('\nCalle #5\n')
+  })
+
   it('ficha mínima: sin secciones', () => {
     const md = fichaEnMarkdown(fichaPublica(socio()), FECHA)
     expect(md).not.toContain('## ')
