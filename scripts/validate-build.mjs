@@ -222,6 +222,9 @@ else {
         `datos/fichas.json: cantidad=${datos.cantidad}, fichas=${lista.length}, slugs.json=${slugs.length} (tienen que coincidir)`
       )
     }
+    const enDatos = new Set(lista.map((f) => f.slug))
+    for (const s of slugs) if (!enDatos.has(s)) error(`datos/fichas.json: falta el socio "${s}"`)
+    for (const s of enDatos) if (!slugs.includes(s)) error(`datos/fichas.json: "${s}" no está en slugs.json`)
     for (const f of lista) {
       if (slugsMuestra.has(f.slug)) error(`datos/fichas.json: ficha de muestra "${f.slug}"`)
     }
@@ -238,13 +241,15 @@ else {
 const mdEnDist = readdirSync(dist)
   .filter((n) => n.endsWith('.md'))
   .map((n) => n.slice(0, -3))
-for (const s of slugs) if (!mdEnDist.includes(s)) error(`Falta /${s}.md`)
+const setMd = new Set(mdEnDist)
+for (const s of slugs) if (!setMd.has(s)) error(`Falta /${s}.md`)
 for (const s of mdEnDist) {
   if (!slugs.includes(s)) error(`/${s}.md no corresponde a ningún socio de slugs.json`)
   if (slugsMuestra.has(s)) error(`/${s}.md es de una ficha de muestra`)
 }
 
 const siteUrl = origenSitio ?? (config.match(/'(https:\/\/[^']+)'/)?.[1] ?? '').replace(/\/+$/, '')
+if (!siteUrl) error('No se pudo determinar la URL del sitio: no se puede revisar los links de llms*.txt')
 for (const nombre of ['llms.txt', 'llms-full.txt']) {
   if (!existe(`/${nombre}`)) {
     error(`Falta /${nombre}`)
@@ -261,12 +266,16 @@ for (const nombre of ['llms.txt', 'llms-full.txt']) {
   }
 }
 
+let paginasCiudad = 0
 for (const archivo of paginas) {
   const ruta = rel(archivo)
   if (!/^\/ciudad\/[^/]+\/(?:[^/]+\/)?index\.html$/.test(ruta)) continue
-  const tarjetas = (readFileSync(archivo, 'utf8').match(/data-tarjeta-socio/g) ?? []).length
+  paginasCiudad++
+  const tarjetas = (readFileSync(archivo, 'utf8').match(/<article\b[^>]*\bdata-tarjeta-socio\b/g) ?? []).length
   if (tarjetas < MINIMO_CIUDAD) error(`${ruta}: lista ${tarjetas} tarjetas (mínimo ${MINIMO_CIUDAD})`)
 }
+
+if (paginasCiudad === 0) error('No hay ninguna página /ciudad/<c>/ en dist/')
 
 // ---------- datos privados ----------
 const camposPrivados = JSON.parse(
@@ -274,8 +283,12 @@ const camposPrivados = JSON.parse(
 )
 for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt', '.md'])) {
   const t = readFileSync(ruta, 'utf8')
+  const esTexto = ruta.endsWith('.md') || ruta.endsWith('.txt')
   for (const clave of camposPrivados) {
-    if (t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
+    // En Markdown y texto plano la clave aparece como etiqueta ("RUC: 123", "- ruc: 123", "**Ruc:** 123").
+    const comoEtiqueta =
+      esTexto && new RegExp(`(?:^|\\*\\*|- )${clave.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*{0,2}:`, 'im').test(t)
+    if (comoEtiqueta || t.includes(`"${clave}"`) || t.includes(`data-${clave}=`) || t.includes(`name="${clave}"`)) {
       error(`${rel(ruta)}: aparece el dato privado "${clave}"`)
     }
   }
