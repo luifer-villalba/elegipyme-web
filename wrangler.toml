@@ -8,5 +8,5 @@ name = "elegipyme"
 binding = "DB"
 database_name = "elegipyme"
 # Lo completa el dueño (docs/cloudflare-alta.md).
-database_id = ""
+database_id = "91644225-ba1e-462e-9a87-50fc3f74e9fa"
 migrations_dir = "migrations"
