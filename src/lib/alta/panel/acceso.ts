@@ -13,8 +13,9 @@ export interface EntornoAcceso {
   ACCESS_EMAILS?: string
 }
 
-const json = (status: number, error: string) =>
-  new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json; charset=utf-8' } })
+import { responder } from './respuesta'
+
+const json = (status: number, error: string) => responder(status, { ok: false, error })
 
 // Una por equipo y por instancia del Worker: jose guarda las claves y las renueva solo.
 const remotos = new Map<string, JWTVerifyGetKey>()

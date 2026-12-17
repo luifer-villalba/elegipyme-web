@@ -39,4 +39,10 @@ export const MOTIVOS_CORRECCION = [
   'Otro'
 ] as const
 
-export const MOTIVOS_RECHAZO = ['No es una pyme', 'Está repetida', 'Los datos no son reales', 'Otro'] as const
+// Rechazar acepta además los de corrección (por si no tiene arreglo); "Otro" queda al final.
+export const MOTIVOS_RECHAZO = [
+  'No es una pyme',
+  'Está repetida',
+  'Los datos no son reales',
+  ...MOTIVOS_CORRECCION
+] as const
