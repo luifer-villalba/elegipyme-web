@@ -160,6 +160,29 @@ describe('imágenes locales de muestra', () => {
     expect(foto.error?.issues.find((i) => i.path.join('.') === 'fotos.0.url')?.message).toBe('Subí la imagen de nuevo.')
   })
 
+  it('un link de imagen mal escrito da el mensaje claro', () => {
+    const msg = 'Tiene que ser un link que empiece con https://'
+    for (const malo of ['foo', 'http://x.com']) {
+      const r = fichaSchema.safeParse({ ...solicitudValida, logo: malo })
+      expect(r.error?.issues.find((i) => i.path.join('.') === 'logo')?.message).toBe(msg)
+    }
+  })
+
+  it('portada y foto de detrás locales piden subir de nuevo; png y webp pasan', () => {
+    const portada = solicitudSchema.safeParse({ ...solicitudValida, portada: '/muestra/a-b.png' })
+    expect(portada.error?.issues.find((i) => i.path.join('.') === 'portada')?.message).toBe('Subí la imagen de nuevo.')
+    const detras = solicitudSchema.safeParse({
+      ...solicitudValida,
+      detras: { nombre: 'Ana', foto: '/muestra/a-b.webp' }
+    })
+    expect(detras.error?.issues.find((i) => i.path.join('.') === 'detras.foto')?.message).toBe(
+      'Subí la imagen de nuevo.'
+    )
+    for (const ext of ['png', 'webp']) {
+      expect(fichaSchema.safeParse({ ...solicitudValida, logo: `/muestra/a-b.${ext}` }).success).toBe(true)
+    }
+  })
+
   it('web sigue aceptando solo https', () => {
     expect(fichaSchema.safeParse({ ...solicitudValida, web: '/muestra/x.svg' }).success).toBe(false)
   })

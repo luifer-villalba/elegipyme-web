@@ -24,10 +24,9 @@ export const urlSchema = z.url({ protocol: /^https$/, error: 'Tiene que ser un l
 /** Ruta local de las imágenes de las fichas de muestra (viven en public/muestra/). */
 const RUTA_MUESTRA = /^\/muestra\/[a-z0-9-]+\.(svg|png|webp)$/
 /** Una imagen: link https o ruta local de muestra. Solo las imágenes aceptan rutas locales. */
-export const imagenSchema = z.union([
-  urlSchema,
-  z.string().regex(RUTA_MUESTRA, 'Tiene que ser un link que empiece con https://')
-])
+export const imagenSchema = z.string().refine((v) => urlSchema.safeParse(v).success || RUTA_MUESTRA.test(v), {
+  error: 'Tiene que ser un link que empiece con https://'
+})
 const corto = (max: number) => z.string().trim().min(1).max(max, `Como mucho ${max} letras.`)
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/
