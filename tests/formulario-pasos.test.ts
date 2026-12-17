@@ -21,6 +21,17 @@ describe('pasos del formulario', () => {
     expect(c).not.toContain('productos')
   })
 
+  it('los mensajes de un paso vacío están en castellano, nunca los de Zod', () => {
+    for (const paso of [1, 2, 4, 5, 6]) {
+      for (const e of erroresDelPaso(paso, borradorVacio(), sinImagenes)) {
+        expect(e.mensaje, `${paso} ${e.campo}`).not.toMatch(/Invalid|expected|Too small|Required/)
+      }
+    }
+    const [nombre, rubro] = erroresDelPaso(1, borradorVacio(), sinImagenes)
+    expect(nombre).toEqual({ campo: 'nombre', mensaje: 'Escribí el nombre de tu pyme.' })
+    expect(rubro).toEqual({ campo: 'rubro', mensaje: 'Elegí un rubro de la lista.' })
+  })
+
   it('el paso 1 completo no tiene errores', () => {
     const b = borradorVacio()
     b.ficha = { nombre: 'Panadería Don Luis', rubro: 'alimentos', frase: 'Pan casero para almacenes' }

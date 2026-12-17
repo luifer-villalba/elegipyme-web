@@ -43,6 +43,19 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
   ]
 }
 
+const FALTA: Record<string, string> = {
+  nombre: 'Escribí el nombre de tu pyme.',
+  rubro: 'Elegí un rubro de la lista.'
+}
+
+/** Los mensajes por defecto de Zod vienen en inglés: los que no son nuestros se cambian por uno en castellano. */
+function mensajeDe(i: { code: string; path: PropertyKey[]; message: string }): string {
+  const campo = String(i.path[0] ?? '')
+  if (i.code === 'invalid_type') return FALTA[campo] ?? 'Completá este dato.'
+  if (/^(Invalid|Too (small|big))/.test(i.message)) return 'Revisá este dato.'
+  return i.message
+}
+
 function primero(campo: string): string {
   const p = campo.split('.')[0] ?? ''
   return p === 'ruc' || p === 'cedula' ? 'documento' : p
@@ -61,16 +74,17 @@ export function erroresDelPaso(paso: number, b: Borrador, imagenes: Imagenes): E
   const todos: ErrorDeCampo[] = []
   const agregar = (campo: string, mensaje: string) => todos.push({ campo, mensaje })
   const ficha = armarFicha(b, imagenes)
-  const f = solicitudSchema.safeParse(ficha)
-  if (!f.success) for (const i of f.error.issues) agregar(i.path.map(String).join('.'), i.message)
-  // Zod no corre los refinamientos si falla la forma: los obligatorios se piden siempre.
+  // Zod no corre los refinamientos si falla la forma: los obligatorios se piden siempre, y primero,
+  // así su mensaje gana al de Zod (que viene en inglés).
   for (const e of faltantesDeSolicitud(ficha as Partial<Ficha>)) agregar(e.campo, e.mensaje)
+  const f = solicitudSchema.safeParse(ficha)
+  if (!f.success) for (const i of f.error.issues) agregar(i.path.map(String).join('.'), mensajeDe(i))
 
   const doc = b.privado.documento ? leerDocumento(b.privado.documento) : undefined
   if (doc && 'error' in doc) agregar('documento', doc.error)
   else if (!doc) agregar('documento', FALTA_DOCUMENTO)
   const p = privadoSchema.safeParse(armarPrivado(b))
-  if (!p.success) for (const i of p.error.issues) agregar(primero(i.path.map(String).join('.')), i.message)
+  if (!p.success) for (const i of p.error.issues) agregar(primero(i.path.map(String).join('.')), mensajeDe(i))
 
   const orden = CAMPOS_POR_PASO[paso] ?? []
   const vistos = new Set<string>()
