@@ -16,7 +16,8 @@ import { telefonoSchema } from './limpieza'
 export const CAMPOS_PRIVADOS: readonly string[] = camposPrivados
 
 const SLUGS_DE_RUBRO = RUBROS.map((r) => r.slug)
-const ANIO_ACTUAL = new Date().getFullYear()
+// El año tope se calcula al validar, no al cargar: en Workers la hora al cargar el módulo es 1970.
+const noEsFuturo = (anio: number): boolean => anio <= new Date().getFullYear()
 
 const rubroSchema = z.string().refine((r) => SLUGS_DE_RUBRO.includes(r), 'Elegí un rubro de la lista.')
 /** Solo https: un javascript: o data: en un href sería una puerta abierta. */
@@ -89,7 +90,7 @@ export const fichaSchema = z
     comoPedir: z.array(corto(120)).max(3).optional(),
     entrega: corto(80).optional(),
     // E. Confianza
-    desde: z.number().int().min(1900).max(ANIO_ACTUAL).optional(),
+    desde: z.number().int().min(1900).refine(noEsFuturo, 'Ese año todavía no llegó.').optional(),
     detras: z.object({ nombre: corto(40), foto: imagenSchema.optional() }).optional(),
     preguntas: z
       .array(z.object({ p: corto(120), r: corto(400) }))
