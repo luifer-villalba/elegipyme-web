@@ -3,7 +3,7 @@
  * Sirve para la planilla de antes y para el formulario de alta.
  */
 import { z } from 'astro/zod'
-import { MENSAJE_WHATSAPP } from '../../config'
+import { MENSAJE_WHATSAPP } from '../mensaje'
 import { linkWhatsApp } from './pedido'
 
 export const telefonoSchema = z

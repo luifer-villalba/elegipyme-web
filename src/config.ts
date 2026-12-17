@@ -53,8 +53,7 @@ export const PERMITIR_EJEMPLO = leer(env.PERMITIR_EJEMPLO) === '1'
 /** La promesa de D-015 (docs/claims.md): la misma frase en el sitio y en los datos abiertos. */
 export const GRATIS = 'Gratis para siempre, para cualquier pyme'
 
-/** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
-export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'
+export { MENSAJE_WHATSAPP } from './lib/mensaje'
 
 /** Chips de "Lo más buscado" en el inicio. Cada uno lleva a /buscar?q=… */
 export const LO_MAS_BUSCADO = ['Panadería', 'Ropa', 'Imprenta', 'Abogado', 'Contador', 'Muebles', 'Fumigación', 'Joyas']
