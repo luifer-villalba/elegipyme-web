@@ -97,6 +97,31 @@ describe('en producción', () => {
   })
 })
 
+describe('fichas de muestra', () => {
+  it('fuera de producción, con las de ejemplo, trae las 4 muestras aparte', async () => {
+    const r = await cargarFichas({ cfg: null, conMuestra: true })
+    expect(r.fuente).toBe('ejemplo')
+    expect(r.fichas).toHaveLength(200)
+    expect(r.muestras).toHaveLength(4)
+    for (const m of r.muestras) expect(m.slug).toMatch(/^muestra-/)
+  })
+
+  it('con conMuestra en false no trae ninguna', async () => {
+    expect((await cargarFichas({ cfg: null, conMuestra: false })).muestras).toHaveLength(0)
+  })
+
+  it('con D1 no trae ninguna aunque se pidan', async () => {
+    const r = await cargarFichas({ cfg, f: d1Falso([fila('pan-rosa')]).f, conMuestra: true })
+    expect(r.fuente).toBe('d1')
+    expect(r.muestras).toHaveLength(0)
+  })
+
+  it('fuera de producción las trae por defecto', async () => {
+    // conMuestra arranca en !EN_PRODUCCION; producción está en ficha-cargar-produccion.test.ts.
+    expect((await cargarFichas({ cfg: null, produccion: false })).muestras).toHaveLength(4)
+  })
+})
+
 describe('consultarD1', () => {
   it('corta el pedido si D1 no contesta', async () => {
     const { f, pedidos } = d1Falso([fila('una')])

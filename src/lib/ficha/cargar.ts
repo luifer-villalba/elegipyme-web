@@ -6,6 +6,10 @@
  * son un plan B: publicar datos congelados sin que nadie se entere es peor que
  * un build rojo (el sitio anterior sigue publicado). Por eso, en producción
  * (rama main) sin D1 también falla, salvo PERMITIR_EJEMPLO=1.
+ *
+ * Las fichas de muestra (src/data/fichas-muestra.json) son pymes inventadas
+ * para ver una ficha completa. Solo se cargan con las de ejemplo y fuera de
+ * producción: nunca se publican en elegipyme.org.
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -15,6 +19,7 @@ import { type FichaGuardada, fichaGuardadaSchema } from './esquema'
 
 // Desde la raíz del proyecto: en el build, import.meta.url apunta a dist/.
 const EJEMPLO = resolve(process.cwd(), 'src/data/fichas-ejemplo.json')
+const MUESTRA = resolve(process.cwd(), 'src/data/fichas-muestra.json')
 
 interface FilaD1 {
   id: string
@@ -28,6 +33,8 @@ interface FilaD1 {
 export interface Fichas {
   fichas: FichaGuardada[]
   fuente: 'd1' | 'ejemplo'
+  /** Fichas de muestra: vacío con D1 o en producción. */
+  muestras: FichaGuardada[]
 }
 
 interface Opciones {
@@ -37,11 +44,13 @@ interface Opciones {
   /** true: sin D1 el build falla. Por defecto, producción sin PERMITIR_EJEMPLO. */
   produccion?: boolean
   ejemplo?: string
+  /** true: suma las fichas de muestra (solo con las de ejemplo). Por defecto, fuera de producción. */
+  conMuestra?: boolean
+  muestra?: string
 }
 
-function validar(crudas: unknown[]): FichaGuardada[] {
+function validar(crudas: unknown[], vistos = new Set<string>()): FichaGuardada[] {
   const reservados: readonly string[] = SLUGS_RESERVADOS
-  const vistos = new Set<string>()
   const fichas = crudas.map((cruda) => {
     const r = fichaGuardadaSchema.safeParse(cruda)
     const slug = (cruda as { slug?: string }).slug ?? '(sin slug)'
@@ -62,7 +71,9 @@ async function leer({
   cfg,
   f = fetch,
   ejemplo = EJEMPLO,
-  produccion = EN_PRODUCCION && !PERMITIR_EJEMPLO
+  produccion = EN_PRODUCCION && !PERMITIR_EJEMPLO,
+  conMuestra = !EN_PRODUCCION,
+  muestra = MUESTRA
 }: Opciones): Promise<Fichas> {
   const config = cfg === undefined ? configD1() : (cfg ?? undefined)
   if (!config && produccion) {
@@ -70,7 +81,13 @@ async function leer({
       'Build de producción sin D1: no se publican las fichas de ejemplo. Cargá CF_ACCOUNT_ID, D1_DATABASE_ID y D1_TOKEN_LECTURA (docs/cloudflare-alta.md), o PERMITIR_EJEMPLO=1 si es a propósito.'
     )
   }
-  if (!config) return { fichas: validar(JSON.parse(await readFile(ejemplo, 'utf8'))), fuente: 'ejemplo' }
+  if (!config) {
+    const vistos = new Set<string>()
+    const fichas = validar(JSON.parse(await readFile(ejemplo, 'utf8')), vistos)
+    // Mismo Set: una muestra con el slug de una ficha de ejemplo frena el build.
+    const muestras = conMuestra ? validar(JSON.parse(await readFile(muestra, 'utf8')), vistos) : []
+    return { fichas, fuente: 'ejemplo', muestras }
+  }
   const filas = await consultarD1<FilaD1>(SQL_PUBLICADAS, [], config, f)
   const crudas = filas.map((fila) => {
     let datos: unknown
@@ -81,7 +98,7 @@ async function leer({
     }
     return { ...fila, socia: fila.socia === 1, verificada: fila.verificada === 1, datos }
   })
-  return { fichas: validar(crudas), fuente: 'd1' }
+  return { fichas: validar(crudas), fuente: 'd1', muestras: [] }
 }
 
 let cache: Promise<Fichas> | undefined

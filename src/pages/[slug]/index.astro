@@ -43,8 +43,16 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
   imagenAlt={socio.socia ? `${socio.nombre}, socio de Asomipymes` : socio.nombre}
   tipo="profile"
   jsonLd={datosEstructurados(socio, portadaOg)}
+  noindex={socio.muestra}
 >
   <article class="contenedor max-w-3xl px-0 sm:px-4">
+    {
+      socio.muestra && (
+        <p class="mx-4 mt-4 rounded-md border border-borde-control bg-superficie p-4 text-sm font-semibold sm:mx-0" data-muestra>
+          Ficha de muestra: este negocio no existe. Así se ve una ficha completa.
+        </p>
+      )
+    }
     <div class="relative sm:mt-6">
       <img
         src={portadaFicha}

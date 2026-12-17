@@ -3,7 +3,8 @@ import { SITE_URL } from '../config'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 
 export const GET: APIRoute = async () => {
-  const socios = await todosLosSocios()
+  // Las fichas de muestra no se indexan.
+  const socios = (await todosLosSocios()).filter((s) => !s.muestra)
   const rutas = [
     '/',
     '/rubro',

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { todosLosSocios } from '../lib/datos'
+import { EN_PRODUCCION } from '../config'
 import { cargarFichas } from '../lib/ficha/cargar'
 
 /**
@@ -13,8 +14,11 @@ export const GET: APIRoute = async () => {
     commit: process.env.CF_PAGES_COMMIT_SHA ?? process.env.GITHUB_SHA ?? 'local',
     rama: process.env.CF_PAGES_BRANCH ?? process.env.GITHUB_REF_NAME ?? 'local',
     fecha: new Date().toISOString(),
-    socios: socios.length,
-    fuente
+    socios: socios.filter((s) => !s.muestra).length,
+    fuente,
+    // validate:build frena si un build de producción trae fichas de muestra.
+    produccion: EN_PRODUCCION,
+    muestras: socios.filter((s) => s.muestra).length
   }
   return new Response(JSON.stringify(info, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } })
 }
