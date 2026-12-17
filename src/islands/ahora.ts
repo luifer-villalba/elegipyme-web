@@ -51,13 +51,28 @@ export function iniciarAhora(raiz: HTMLElement): void {
   activarCiudad(raiz)
 }
 
+/** Lo mínimo de una fila de la tabla de horarios: así se prueba sin navegador. */
+export interface FilaDia {
+  dataset: { dia?: string }
+  classList: Pick<DOMTokenList, 'add' | 'remove'>
+  setAttribute(nombre: string, valor: string): void
+  removeAttribute(nombre: string): void
+}
+
+/** Pone en negrita (y marca como hoy) solo la fila del día `hoy`, 0 = lunes. Con `hoy` undefined, ninguna. */
+export function marcarHoy(filas: Iterable<FilaDia>, hoy: number | undefined): void {
+  for (const fila of filas) {
+    if (hoy !== undefined && fila.dataset.dia === String(hoy)) {
+      fila.classList.add('font-extrabold')
+      fila.setAttribute('aria-current', 'date')
+    } else {
+      fila.classList.remove('font-extrabold')
+      fila.removeAttribute('aria-current')
+    }
+  }
+}
+
 /** En la tabla de horarios, el día de hoy en Asunción va en negrita. Si no se sabe qué día es, queda igual. */
 export function resaltarHoy(tabla: HTMLElement): void {
-  const hoy = diaDeHoy(new Date())
-  if (hoy === undefined) return
-  const fila = tabla.querySelector<HTMLElement>(`tr[data-dia="${hoy}"]`)
-  if (!fila) return
-  fila.classList.add('font-extrabold')
-  fila.querySelector('th')?.classList.replace('font-semibold', 'font-extrabold')
-  fila.setAttribute('aria-current', 'date')
+  marcarHoy(tabla.querySelectorAll<HTMLElement>('tr[data-dia]'), diaDeHoy(new Date()))
 }

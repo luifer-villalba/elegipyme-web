@@ -13,12 +13,6 @@ export function rubroYCiudad(s: Pick<Socio, 'rubro' | 'ciudad'>): string {
   return [rubroPorSlug(s.rubro).nombre, s.ciudad].filter(Boolean).join(' · ')
 }
 
-/** "Ciudad · Barrio", o undefined. */
-export function ubicacion(s: Socio): string | undefined {
-  const partes = [s.ciudad, s.barrio].filter(Boolean)
-  return partes.length > 0 ? partes.join(' · ') : undefined
-}
-
 export function urlMaps(s: Socio): string | undefined {
   if (!s.ciudad) return undefined
   const q = [s.nombre, s.barrio, s.ciudad, 'Paraguay'].filter(Boolean).join(', ')

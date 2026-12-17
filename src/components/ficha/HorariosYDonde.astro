@@ -20,18 +20,14 @@ const filas = filasHorario(ficha.horarios)
 const direccion = ficha.direccion
 const redes = ficha.redes ?? []
 const hayContacto = Boolean(ficha.fijo || ficha.emailPublico || ficha.web || redes.length > 0)
-const titulo =
-  filas.length > 0
-    ? direccion
-      ? 'Horarios y dónde estamos'
-      : hayContacto
-        ? 'Horarios y contacto'
-        : 'Horarios'
-    : direccion
-      ? hayContacto
-        ? 'Dónde estamos y contacto'
-        : 'Dónde estamos'
-      : 'Contacto'
+/** El título nombra solo lo que hay: horarios, dónde estamos y contacto. */
+function tituloDe(horarios: boolean, donde: boolean, contacto: boolean): string {
+  if (horarios && donde) return 'Horarios y dónde estamos'
+  if (horarios) return contacto ? 'Horarios y contacto' : 'Horarios'
+  if (donde) return contacto ? 'Dónde estamos y contacto' : 'Dónde estamos'
+  return 'Contacto'
+}
+const titulo = tituloDe(filas.length > 0, Boolean(direccion), hayContacto)
 const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono ?? ICONOS.web
 ---
 
@@ -48,7 +44,7 @@ const iconoRed = (clave: string) => REDES.find((r) => r.clave === clave)?.icono 
             <tbody class="divide-y divide-borde">
               {filas.map((f, i) => (
                 <tr data-dia={i}>
-                  <th scope="row" class="px-4 py-2.5 font-semibold">
+                  <th scope="row" class="px-4 py-2.5 font-semibold [tr.font-extrabold_&]:font-extrabold">
                     {f.dia}
                   </th>
                   <td class="px-4 py-2.5 text-right">{f.texto}</td>

@@ -9,6 +9,7 @@ import PymeAPyme from '../src/components/ficha/PymeAPyme.astro'
 import QueOfrece from '../src/components/ficha/QueOfrece.astro'
 import Trabajos from '../src/components/ficha/Trabajos.astro'
 import ejemplo from '../src/data/fichas-ejemplo.json'
+import { type FilaDia, marcarHoy } from '../src/islands/ahora'
 import type { Ficha } from '../src/lib/ficha/esquema'
 import { diaDeHoy } from '../src/lib/ficha/horario'
 import { nombreCorto } from '../src/lib/ficha/nombre'
@@ -178,6 +179,8 @@ describe('Cómo comprar, horarios y dónde, confianza', () => {
     expect(html.match(/>Cerrado</g)).toHaveLength(6)
     expect(html).toContain('8:00 a 12:00')
     expect(html).toMatch(/<tr[^>]*data-dia="0"/)
+    // El nombre del día sigue a la fila en negrita que marca la isla.
+    expect(html).toMatch(/<th[^>]*\[tr\.font-extrabold_&(amp;)?\]:font-extrabold/)
   })
   it('horario cortado: las dos franjas en la misma fila', async () => {
     const html = await donde({
@@ -283,5 +286,53 @@ describe('Cómo comprar, horarios y dónde, confianza', () => {
     // Lunes 15/12/2025 a las 23:30 en Asunción (UTC-3) ya es martes en UTC.
     expect(diaDeHoy(new Date('2025-12-16T02:30:00Z'))).toBe(0)
     expect(diaDeHoy(new Date('2025-12-21T15:00:00Z'))).toBe(6)
+  })
+})
+
+/** Una fila de mentira con lo mínimo que usa la isla. */
+function filaFalsa(dia: number) {
+  const clases = new Set<string>()
+  const atributos = new Map<string, string>()
+  const fila: FilaDia = {
+    dataset: { dia: String(dia) },
+    classList: {
+      add: (...c: string[]) => {
+        for (const x of c) clases.add(x)
+      },
+      remove: (...c: string[]) => {
+        for (const x of c) clases.delete(x)
+      }
+    },
+    setAttribute: (n, v) => void atributos.set(n, v),
+    removeAttribute: (n) => void atributos.delete(n)
+  }
+  return { fila, clases, atributos }
+}
+
+describe('Isla: el día de hoy en la tabla de horarios', () => {
+  it('solo la fila de hoy queda en negrita y con aria-current', () => {
+    const filas = [0, 1, 2, 3, 4, 5, 6].map(filaFalsa)
+    marcarHoy(
+      filas.map((f) => f.fila),
+      2
+    )
+    filas.forEach((f, i) => {
+      expect(f.clases.has('font-extrabold')).toBe(i === 2)
+      expect(f.atributos.get('aria-current')).toBe(i === 2 ? 'date' : undefined)
+    })
+    marcarHoy(
+      filas.map((f) => f.fila),
+      6
+    )
+    expect(filas[2].clases.has('font-extrabold')).toBe(false)
+    expect(filas[6].atributos.get('aria-current')).toBe('date')
+  })
+  it('si no se sabe qué día es, ninguna fila se marca', () => {
+    const filas = [0, 1, 2].map(filaFalsa)
+    marcarHoy(
+      filas.map((f) => f.fila),
+      undefined
+    )
+    expect(filas.some((f) => f.clases.size > 0 || f.atributos.size > 0)).toBe(false)
   })
 })
