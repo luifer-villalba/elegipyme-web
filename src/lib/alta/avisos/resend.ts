@@ -1,0 +1,40 @@
+/**
+ * Manda un email por la API de Resend. Nunca tira: un aviso que falla no puede frenar
+ * un alta ni una aprobación. En el log va solo el status, nunca el destinatario.
+ */
+import type { Email } from './plantillas'
+
+export interface EntornoAvisos {
+  RESEND_API_KEY?: string
+  /** Remitente verificado en Resend, como "Elegí Pyme <avisos@elegipyme.org>". */
+  AVISOS_DE?: string
+  /** Email del dueño, para el aviso de ficha nueva. */
+  AVISOS_DUENIO?: string
+}
+
+export type ResultadoEnvio = 'enviado' | 'sin-config' | 'fallo'
+
+export async function enviarEmail(
+  env: EntornoAvisos,
+  para: string | undefined,
+  email: Email,
+  f: typeof fetch = fetch
+): Promise<ResultadoEnvio> {
+  const clave = env.RESEND_API_KEY?.trim()
+  const de = env.AVISOS_DE?.trim()
+  const a = para?.trim()
+  if (!clave || !de || !a) return 'sin-config'
+  try {
+    const r = await f('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: de, to: [a], subject: email.asunto, text: email.texto, html: email.html })
+    })
+    if (r.ok) return 'enviado'
+    console.error('aviso: Resend respondió', r.status)
+    return 'fallo'
+  } catch {
+    console.error('aviso: no se pudo llegar a Resend')
+    return 'fallo'
+  }
+}
