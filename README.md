@@ -87,6 +87,8 @@ Para forzar un deploy: pestaña **Actions → Deploy diario → Run workflow**. 
 
 `PEDIDO_FORM_URL` y `SIGNUP_FORM_URL` son links a formularios (Google Forms, por ejemplo). Si falta uno, su llamado no se muestra.
 
+El formulario propio de alta (`/sumate/cargar`) se ofrece en `/sumate` cuando está `PUBLIC_TURNSTILE_SITE_KEY`; `PUBLIC_WHATSAPP_AYUDA` suma el botón de ayuda. Ver `docs/cloudflare-alta.md`.
+
 ## Agregar sinónimos
 
 Editá `src/data/sinonimos.json`:
@@ -126,8 +128,10 @@ src/
   data/             rubros, sinónimos, redes, fichas de ejemplo, redirecciones
   lib/ficha/        esquema de la ficha, limpieza, lectura de D1 y vista
   lib/alta/         recibir solicitudes: imágenes, chequeos, nivel y guardado en D1
+  lib/alta/formulario/  lógica del formulario de alta sin DOM: pasos, borrador, vista previa, envío
   lib/              buscador, portadas, QR, vCard
   islands/          el poco JS que corre en el navegador
+  islands/formulario/   la isla de /sumate/cargar (logo, fotos, horarios, captcha)
   components/ layouts/ pages/
   styles/           tokens.css (únicos colores del sitio) y global.css
 functions/          Cloudflare Pages Functions (POST /api/solicitudes)

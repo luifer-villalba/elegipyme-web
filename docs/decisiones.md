@@ -39,3 +39,15 @@ Confirmadas por el dueño el 2026-12-17, con la frase "Gratis para siempre, para
 | # | Decisión | Por qué |
 |---|---|---|
 | D-017 | Los buscadores del inicio, los rubros y la 404 muestran **sugerencias mientras escribís** (hasta 6 pymes, como mamiru-web) y aceptan **pedazos de la última palabra** ("joy" → joyas). `/buscar` sigue con palabras enteras ("aro" no trae Aromita). | Que no haya que tocar "Buscar"; el dueño lo pidió así. |
+
+## 2026-12-17 · Formulario de alta (fase 1B): propuestas al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-fase-1b-formulario.md`. Las tomó Claude al armar el formulario; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-018 | **"Seguir después" con link privado se posterga.** El borrador, el logo y las fotos quedan guardados en el navegador de la persona; si vuelve desde el mismo celular, sigue donde estaba. | El link pide guardar borradores en el servidor (tabla, vencimiento, otro endpoint). Se suma después sin rehacer nada. |
+| D-019 | **El formulario no pide** mapa, portada, foto de quién está detrás, preguntas frecuentes, certificaciones, catálogo, capacidad, pedido mínimo ni tiempo de entrega. La dirección va como texto. | Menos pasos, menos abandono. Se completan desde el panel o en una edición futura. |
+| D-020 | El botón **"¿Te trabaste? Escribinos por WhatsApp"** sale solo si el dueño carga el número del gremio (`PUBLIC_WHATSAPP_AYUDA`). | No mostrar un botón que no lleva a nadie. |
+| D-021 | **`/sumate` ofrece el formulario recién cuando está el captcha** (`PUBLIC_TURNSTILE_SITE_KEY`). Mientras tanto sigue el botón de siempre; `/sumate/cargar` existe con `noindex` para probarlo. | Prender el alta es cargar una clave, sin tocar código. |
+| D-022 | **El captcha no se ve** salvo que Cloudflare dude: ahí aparece un cuadrito arriba de "Enviar para revisión". Se carga recién al tocar Enviar. | Gratis y sin acertijos para gente grande; la página no carga nada de Cloudflare mientras se llena. |

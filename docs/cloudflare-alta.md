@@ -76,7 +76,7 @@ Tiene que terminar con `0002_solicitudes.sql ✅`. Suma lo que revisa la Functio
 
 ### 6.3 El captcha (Turnstile)
 
-1. **Turnstile → Add widget**. Nombre: `Elegí Pyme alta`. Dominios: `elegipyme.org` y `elegipyme-web.pages.dev`. Modo: **Invisible**.
+1. **Turnstile → Add widget**. Nombre: `Elegí Pyme alta`. Dominios: `elegipyme.org` y `elegipyme-web.pages.dev`. Modo: **Managed**. El formulario lo muestra solo si Cloudflare duda (`appearance: interaction-only`): casi todos no ven nada y, si hace falta, aparece un cuadrito para tocar arriba del botón Enviar. En modo Invisible no hay cuadrito y una persona que Cloudflare no reconoce queda afuera sin remedio.
 2. Te da dos claves. La **site key** es pública: la usa el formulario. La **secret key** es secreta: es `TURNSTILE_SECRET`.
 
 ### 6.4 Conectar todo en Pages
@@ -88,6 +88,9 @@ Tiene que terminar con `0002_solicitudes.sql ✅`. Suma lo que revisa la Functio
    - `IMAGENES_URL`: la dirección del paso 6.2.
    - `TURNSTILE_SECRET`: la secret key del paso 6.3. Marcala como **Encrypt**.
    - `SAL_IP`: un texto largo al azar (por ejemplo, el que da `openssl rand -hex 32`). Marcala como **Encrypt**. Sirve para que el registro de envíos no permita volver a la IP. Si la cambiás, se reinicia el límite de envíos.
+   - `PUBLIC_TURNSTILE_SITE_KEY`: la site key del paso 6.3. Es pública (va en la página). Mientras no esté, `/sumate` sigue con el botón de siempre y el formulario no se ofrece.
+   - `PUBLIC_WHATSAPP_AYUDA` (opcional): el WhatsApp del gremio para "¿Te trabaste? Escribinos por WhatsApp". Sin número, no hay botón.
+   Las dos `PUBLIC_` se leen al compilar: van también en **Production** y hacen falta para que el próximo deploy las tome.
 3. Nuevo deploy (**Deployments → Retry deployment**).
 
 Cada IP puede mandar hasta 5 altas por hora. Las imágenes pueden pesar hasta 10 MB cada una (40 MB todo el envío) y tienen que ser JPG, PNG o WebP.

@@ -68,10 +68,10 @@ Una ficha que den ganas de compartir.
 
 Entran las primeras fichas reales.
 
-- [ ] EP-010 · `/sumate/cargar`: entrada y pasos 1 a 6 con la ficha armándose al lado
-- [ ] EP-011 · Taller de logo: recorte, fondo blanco, nitidez, tres tamaños, guía sin logo
-- [ ] EP-012 · Fotos de trabajos: subida múltiple, achicar en el navegador, reordenar, pie
-- [ ] EP-013 · Borrador en el navegador + "Seguir después" por link privado (30 días)
+- [x] EP-010 · `/sumate/cargar`: entrada y pasos 1 a 6 con la ficha armándose al lado (hecho el 2026-12-17; se ofrece en `/sumate` cuando está `PUBLIC_TURNSTILE_SITE_KEY`; la isla pesa 149 KB, 46 KB comprimida)
+- [x] EP-011 · Taller de logo: recorte, fondo blanco, nitidez, tres tamaños, guía sin logo (hecho el 2026-12-17)
+- [x] EP-012 · Fotos de trabajos: subida múltiple, achicar en el navegador, reordenar, pie (hecho el 2026-12-17)
+- [ ] EP-013 · Borrador en el navegador + "Seguir después" por link privado (30 días) (parcial, 2026-12-17: el borrador, el logo y las fotos quedan en el navegador; el link privado se posterga, ver D-018)
 - [x] EP-014 · Function `POST /api/solicitudes`: Turnstile, validación con el esquema, límite por IP, D1 + R2
 - [x] EP-015 · Chequeos automáticos: duplicados, celular, logo, cruce con el padrón de socias
 - [ ] EP-016 · `/admin` detrás de Access: cola, filtros, revisión con vista previa
@@ -82,7 +82,7 @@ Entran las primeras fichas reales.
 
 Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 
-- El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).
+- ~~El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).~~ Hecho el 2026-12-17: los datos privados los dibuja la isla y `validate:build` frena si aparecen en el HTML.
 - ~~Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).~~ Hecho el 2026-12-17: el esquema acepta que cierre antes de abrir (cierra al día siguiente) y la fila dice "(del día siguiente)".
 - ~~`redes[].clave` como lista cerrada de `REDES` (EP-014).~~ Hecho el 2026-12-17: la Function rechaza una red que no está en `REDES`.
 - El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
