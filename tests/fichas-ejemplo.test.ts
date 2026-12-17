@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SLUGS_RESERVADOS } from '../src/config'
 import fichasJson from '../src/data/fichas-ejemplo.json'
 import { CAMPOS_PRIVADOS, type FichaGuardada, fichaGuardadaSchema } from '../src/lib/ficha/esquema'
-import { aVista } from '../src/lib/ficha/vista'
+import { aVista, socioSchema } from '../src/lib/ficha/vista'
 
 const fichas = fichasJson as FichaGuardada[]
 
@@ -78,5 +78,26 @@ describe('aVista: marcas', () => {
   it('con solo un teléfono fijo no cuenta como ficha completa', () => {
     const fijo = { whatsapp: undefined, llamar: '+59521234567', mostrar: '021 234 567' }
     expect(aVista({ ...base, datos: { ...base.datos, whatsapp: fijo } }, 2026).fichaCompleta).toBe(false)
+  })
+})
+
+describe('aVista: ficha entera, verificada y muestra', () => {
+  it('lleva la ficha tal cual y copia verificada', () => {
+    for (const f of fichas) {
+      const v = aVista(f, 2026)
+      expect(v.ficha).toEqual(f.datos)
+      expect(v.verificada).toBe(f.verificada)
+    }
+  })
+
+  it('muestra es false por defecto y true si se pide', () => {
+    expect(aVista(fichas[0], 2026).muestra).toBe(false)
+    expect(aVista(fichas[0], 2026, { muestra: true }).muestra).toBe(true)
+  })
+
+  it('la vista de las 200 fichas pasa socioSchema', () => {
+    for (const f of fichas) {
+      expect(() => socioSchema.parse(aVista(f, 2026))).not.toThrow()
+    }
   })
 })

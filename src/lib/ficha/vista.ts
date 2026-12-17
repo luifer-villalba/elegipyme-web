@@ -1,9 +1,11 @@
 /**
- * Lo que las páginas saben mostrar hoy, armado desde una ficha guardada.
- * En la fase 2 las páginas pasan a leer la ficha entera y esto se achica.
+ * Lo que las páginas saben mostrar, armado desde una ficha guardada.
+ * Además de los campos planos de siempre, lleva la ficha entera (`ficha`),
+ * si está verificada y si es una ficha de muestra, para que las páginas
+ * de la fase 2 lean todo de acá y los campos planos se vayan achicando.
  */
 import { z } from 'astro/zod'
-import { type FichaGuardada, urlSchema } from './esquema'
+import { type FichaGuardada, fichaSchema, imagenSchema, urlSchema } from './esquema'
 import { telefonoSchema } from './limpieza'
 
 const redSchema = z.object({ clave: z.string(), nombre: z.string(), url: urlSchema })
@@ -22,19 +24,25 @@ export const socioSchema = z.object({
   web: urlSchema.optional(),
   redes: z.array(redSchema),
   anios: z.number().int().positive().optional(),
-  logo: urlSchema.optional(),
-  foto: urlSchema.optional(),
+  logo: imagenSchema.optional(),
+  foto: imagenSchema.optional(),
   catalogo: urlSchema.optional(),
   /** Descripción de más de 40 caracteres y WhatsApp: pesa más en "Pymes que capaz no conocías". */
   fichaCompleta: z.boolean(),
   /** Socia de Asomipymes: solo entonces va el sello. */
-  socia: z.boolean()
+  socia: z.boolean(),
+  /** Los datos de la ficha, tal como están guardados. */
+  ficha: fichaSchema,
+  /** Si la ficha pasó la verificación. */
+  verificada: z.boolean(),
+  /** Si es una ficha de muestra (datos y fotos de ejemplo). */
+  muestra: z.boolean()
 })
 
 export type Socio = z.infer<typeof socioSchema>
 
 /** Una ficha guardada a lo que muestran las páginas. Lo que falta queda undefined. */
-export function aVista(f: FichaGuardada, anioActual: number): Socio {
+export function aVista(f: FichaGuardada, anioActual: number, { muestra = false }: { muestra?: boolean } = {}): Socio {
   const d = f.datos
   const anios = d.desde !== undefined ? anioActual - d.desde : undefined
   return {
@@ -55,6 +63,9 @@ export function aVista(f: FichaGuardada, anioActual: number): Socio {
     foto: d.portada,
     catalogo: d.catalogo,
     fichaCompleta: (d.descripcion?.length ?? 0) > 40 && d.whatsapp?.whatsapp !== undefined,
-    socia: f.socia
+    socia: f.socia,
+    ficha: d,
+    verificada: f.verificada,
+    muestra
   }
 }
