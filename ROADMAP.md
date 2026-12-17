@@ -64,6 +64,15 @@ Entran las primeras fichas reales.
 - [ ] EP-019 · Avisos por email (Resend): nueva al dueño; recibida, corrección y aprobada a la pyme
 - [ ] EP-020 · E2E a 360 px: alta completa, borrador, errores; aprobación en el panel
 
+Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
+
+- El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).
+- Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).
+- `redes[].clave` como lista cerrada de `REDES` (EP-014).
+- El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
+- Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).
+- Textos generales "pymes socias de Asomipymes" (inicio, rubros, buscar, pie): revisarlos cuando entren pymes no socias.
+
 ## Fase 2 · La ficha genial
 
 Una ficha que den ganas de compartir.
