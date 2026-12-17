@@ -5,6 +5,7 @@
  */
 import { ejecutarAccion, obtenerFicha } from '../../../../src/lib/alta/panel/acciones'
 import { type EntornoAcceso, verificarAcceso } from '../../../../src/lib/alta/panel/acceso'
+import { publicar } from '../../../../src/lib/alta/panel/publicar'
 import { responder } from '../../../../src/lib/alta/panel/respuesta'
 import type { BaseD1 } from '../../../../src/lib/alta/tipos'
 
@@ -30,7 +31,7 @@ export const onRequestGet = async ({ request, env, params }: Contexto): Promise<
   return ficha ? responder(200, { ok: true, ficha }) : responder(404, { ok: false, error: 'No encontramos esa ficha.' })
 }
 
-export const onRequestPost = async ({ request, env, params }: Contexto): Promise<Response> => {
+export const onRequestPost = async ({ request, env, params, waitUntil }: Contexto): Promise<Response> => {
   const acceso = await verificarAcceso(request, env)
   if (acceso instanceof Response) return acceso
   if (!env.DB) return responder(503, { ok: false, error: 'Falta la base de datos.' })
@@ -41,5 +42,7 @@ export const onRequestPost = async ({ request, env, params }: Contexto): Promise
     return responder(400, { ok: false, error: 'No pudimos leer el pedido.' })
   }
   const r = await ejecutarAccion(env.DB, idDe(params), String(cuerpo?.accion ?? ''), cuerpo, acceso.email)
+  // Se publica después de responder; si falla, queda pendiente y el panel muestra Reintentar.
+  if (r.publicar) waitUntil(publicar(env.DB, env.DEPLOY_HOOK_URL))
   return responder(r.estado, r.cuerpo)
 }
