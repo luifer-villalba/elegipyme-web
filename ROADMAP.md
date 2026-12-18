@@ -43,7 +43,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 Nada visible todavía.
 
 - [x] EP-001 · Spec y decisiones del alta de pymes (aprobado el 2026-12-16)
-- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md` (parcial, 2026-12-16: guía de D1 y `wrangler.toml` hechos; falta que el dueño la cree; el resto, en la fase 1)
+- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md` (parcial: D1 creada y con las migraciones 0001 a 0003 aplicadas el 2026-12-17; faltan R2, Turnstile, Access, Deploy Hook y Resend)
 - [x] EP-003 · Esquema único de la ficha en `src/lib/ficha/` (público + privado + limpieza), reemplaza `src/lib/socio.ts` (hecho el 2026-12-16)
 - [x] EP-004 · Migraciones D1: `fichas`, `privados`, `eventos` (hecho el 2026-12-16)
 - [x] EP-005 · El build lee de D1 solo fichas publicadas; si D1 no responde, el build falla. Se va el CSV (hecho el 2026-12-16)
