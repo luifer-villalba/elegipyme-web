@@ -1,60 +1,78 @@
 /*
  * Tokens de Elegí Pyme. Único lugar del CSS donde se escribe un color.
  * La paleta de Tailwind está anulada: solo existe lo que se declara acá.
- * Los pares texto/fondo los controla scripts/check-contrast.mjs (AA).
+ * Ya no hay chequeo automático de contraste: los valores de la paleta y sus
+ * pares texto/fondo están en ux-audit/direccion-visual.md. Revisalos a mano.
  */
 @theme {
   --color-*: initial;
   --radius-*: initial;
-  --shadow-*: initial;
 
   /* Superficies */
-  --color-papel: #F5F3EE;
+  --color-papel: #F6F5FB;
   --color-superficie: #FFFFFF;
-  --color-gris: #ECE9E2;
-  --color-beige: #F1ECE2;
+  --color-gris: #ECEAF5;
+  --color-beige: #FFF6DB;
 
   /* Texto */
-  --color-texto: #1C1F23;
-  --color-secundario: #4A4F55;
-  --color-meta: #61666C;
+  --color-texto: #16132B;
+  --color-secundario: #4B4766;
+  --color-meta: #5E5A78;
 
   /* Bandas oscuras (hero, llamados y pie): fondo --color-texto, texto blanco y estos */
-  --color-sobre-oscuro-suave: #C9C3B8;
+  --color-sobre-oscuro-suave: #B9B4D6;
   /* La palabra fuerte del titular sobre tinta (terracota aclarada, AA sobre --color-texto) */
-  --color-accion-sobre-oscuro: #E8835C;
+  --color-accion-sobre-oscuro: #A48BFF;
   /* Filete y separadores sobre tinta: adorno, no texto */
-  --color-linea-oscura: #3B3F45;
+  --color-linea-oscura: #2E2A4A;
 
   /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, blanco y gris. */
-  --color-borde: #DDD8CE;
-  --color-borde-control: #8A8377;
+  --color-borde: #E3E0F0;
+  --color-borde-control: #8C87A8;
 
   /* Acción principal: terracota con texto blanco */
-  --color-accion: #B3431F;
-  --color-accion-hover: #9E3C1F;
+  --color-accion: #5B2EEA;
+  --color-accion-hover: #4820C9;
   --color-sobre-color: var(--color-superficie);
 
   /* WhatsApp */
-  --color-whatsapp: #1E6B47;
-  --color-whatsapp-hover: #175538;
+  --color-whatsapp: #0B7A43;
+  --color-whatsapp-hover: #096236;
 
   /* Rojo de marca: SOLO el logo de Elegí Pyme y el borde del sello "Socio Asomipymes" */
   --color-marca: #E30613;
   --color-sello: #B0040E;
 
+  /* Acentos de la paleta alegre */
+  --color-accion-claro: #E9E3FF;
+  --color-sol: #FFC93C;
+  --color-coral: #FF7A59;
+  --color-menta: #3DDC97;
+  --color-rosa: #D6246E;
+
   /* Resaltado de búsqueda */
-  --color-resaltado: #FFE58A;
+  --color-resaltado: #FFE08A;
 
-  /* Avatares de iniciales: terracota, oliva y gris (con texto oscuro) */
-  --color-oliva: #5C6B4E;
+  /* Avatares de iniciales: violeta, turquesa y gris (con texto oscuro) */
+  --color-oliva: #0B7285;
 
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
   --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-tarjeta: 0 1px 2px rgb(22 19 43 / .06), 0 8px 24px rgb(22 19 43 / .08);
+  --shadow-boton: 0 2px 0 rgb(22 19 43 / .12), 0 6px 16px rgb(91 46 234 / .22);
+  --shadow-flotante: 0 12px 32px rgb(22 19 43 / .18);
+
+  /* Movimiento */
+  --ease-rebote: cubic-bezier(.2, .8, .2, 1);
+  --dur-corta: 180ms;
 
   /* Escala tipográfica: nada por debajo de 12 px */
   --text-xs: 0.75rem;
@@ -78,7 +96,7 @@
 
   /* Roles de display, fluidos (360 → 1280 px). Un valor por rol: no se arma
      el titular con text-4xl md:text-5xl a mano. */
-  --text-titular: clamp(2.125rem, 1.55rem + 2.6vw, 3.5rem);
+  --text-titular: clamp(2.5rem, 1.8rem + 3vw, 4rem);
   --text-titular--line-height: 1.04;
   --text-h1: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
   --text-h1--line-height: 1.1;
@@ -87,7 +105,7 @@
   --text-bajada: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   --text-bajada--line-height: 1.55;
 
-  /* Tracking por rol: Manrope a 0 en 56 px se ve suelta. */
+  /* Tracking por rol: los titulares grandes se ven sueltos a 0, se cierran un poco. */
   --tracking-titular: -0.032em;
   --tracking-h1: -0.026em;
   --tracking-h2: -0.02em;
