@@ -33,7 +33,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 
 ## Siguiente sesión
 
-0. El dueño mira la parte 1 del rediseño (`REPORTE.md`) y aprueba la spec de la parte 2 (inicio y búsqueda).
+0. Rediseño: partes 1 (base visual) y 2 (inicio y búsqueda) hechas el 18/12 (`REPORTE.md`). Sigue la parte 3, la ficha.
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).

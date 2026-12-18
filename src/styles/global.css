@@ -280,6 +280,10 @@
     flex-direction: column;
     gap: 0.75rem;
   }
+  /* La volanta es una píldora: no se estira a todo el ancho. */
+  .encabezado > .volanta {
+    align-self: flex-start;
+  }
 
   /* Banda oscura: el hero y el llamado a socios. Tinta plena, texto blanco. */
   .banda-oscura {

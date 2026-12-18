@@ -21,6 +21,14 @@
 | T5 Verificación | — | Cadena completa en verde. Capturas del primer pliegue a 390 y 1440 px en `ux-audit/capturas/despues-parte-1/` (inicio, buscar, rubros, alimentos, una ficha y sumate). Revisé a mano el inicio, la ficha y la portada de Instagram, y se ven bien. |
 | T6 Cierre | (este commit) | ROADMAP, este reporte y la memoria. |
 
+### Parte 2 · Inicio y búsqueda, "buscá de una"
+
+| Paso | Commit | Qué |
+|---|---|---|
+| Spec y plan | 3e7537f | `docs/superpowers/specs/2026-12-18-rediseno-parte-2-inicio-busqueda-design.md` y su plan. |
+| T1 y T2 | 5415500 | Inicio: hero con degradé violeta y manchas de color, titular "¿Qué estás **buscando?**", buscador en píldora blanca, fila "O elegí un rubro" con `PildoraRubro` ordenada por cantidad (en el celular se desliza de costado) y "Probá con" más chico. Pymes al azar suben debajo del hero y los pasos pasan a tarjetas. `/buscar` sin búsqueda muestra todos los rubros y "Probá con", y la isla los oculta al escribir. Sugerencias con radio grande y sombra. |
+| T3 Verificación | (cierre) | Lint, check, 548 tests, build de 669 páginas y validate:build en verde. En 390×844 el buscador arranca en y=256 (objetivo: menos de 300) y la fila de rubros en y=437, adentro del primer pliegue. Capturas en `ux-audit/capturas/despues-parte-2/`. Corrección: la volanta ya no se estira a todo el ancho. |
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -28,6 +36,10 @@
 - **El alto mínimo de 44 px queda** en `.boton`, `.campo` y `.chip`, aunque ahora sea solo una recomendación: no cuesta nada y sirve en el celular.
 - **La guía visual va en `docs/direccion-visual.md`** y no en `ux-audit/`, porque `ux-audit/` no se commitea y CLAUDE.md la cita.
 - **Los titulares van en un solo peso (800):** se dejó el estilo 300 + 800.
+
+- **Parte 2 dada por aprobada** por "arrancá y hacelo de manera autónoma"; desde el 18/12 el dueño pidió que decida yo lo que falte aprobar y lo cuente al final.
+- **Sin punto de color en las sugerencias:** el dato de rubro de la sugerencia es texto, y sumar el color agrandaba el índice. Quedó solo el estilo nuevo de la lista.
+- **El subagente de T1 se cayó por contexto**, así que T1 y T2 las hice en la sesión principal en vez de lanzar otro.
 
 ## 4. Hallazgos
 
@@ -41,9 +53,9 @@
 
 ## 6. Pendientes que esperan al dueño
 
-1. **El merge programado todavía corre `pnpm lint:tokens`, que ya no existe**, así que va a fallar y no va a mergear. Hay que sacar ese paso del prompt programado: `pnpm lint && pnpm check && pnpm test && pnpm build && node scripts/validate-build.mjs`.
+1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Partes 2 a 8 del rediseño: falta aprobar la spec de cada una. La siguiente es la 2, inicio y búsqueda "buscá de una".
+3. Mirar la parte 2 (inicio y `/buscar`). Siguen las partes 3 a 8; la próxima es la ficha.
 4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar
