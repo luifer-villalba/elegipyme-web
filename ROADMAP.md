@@ -32,7 +32,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 ## Siguiente sesión
 
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
-2. El dueño confirma o cambia D-018 a D-038.
+2. El dueño confirma o cambia D-018 a D-039.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).
 4. Lo que queda de la fase 1: el link privado de "Seguir después" (EP-013, D-018).
 
@@ -111,8 +111,8 @@ Lo que diferencia al sitio.
 
 ## Fase 5 · Lanzamiento y prensa
 
-- [ ] EP-080 · Contador público real: pymes, ciudades, rubros
-- [ ] EP-081 · `/prensa`: números reales, historia, kit para medios (logos, capturas, contacto)
+- [x] EP-080 · Contador público real: pymes, ciudades, rubros (2026-12-17, D-039)
+- [x] EP-081 · `/prensa`: números reales, historia, kit para medios (2026-12-17, D-039; falta contacto para medios y capturas, del dueño)
 - [ ] EP-082 · Abrir el formulario a todos; plan de picos de altas (cola, respuestas armadas)
 - [ ] EP-083 · Campaña: stickers "Elegí Pyme" para vidrieras con QR a la ficha
 

@@ -16,7 +16,7 @@ Para sumar un hecho, primero va acá con su fuente.
 | El buscador entiende sinónimos y sugiere si le errás a una letra | Pasos, `/sumate` | `src/lib/busqueda/motor.ts`, `sinonimos.json` |
 | Elegí Pyme es gratis para siempre, para cualquier pyme | Inicio, `/sumate`, pie, `llms.txt`, datos abiertos, JSON-LD del sitio | D-015 (decisión del dueño, 2026-12-17) |
 | Los datos públicos del directorio son abiertos (CC BY 4.0) | `llms.txt`, `/datos/fichas.json`, pie | D-016 |
-| Cantidad de socios y de pymes por rubro y por ciudad | Volanta del inicio, rubros, ciudades | Se cuenta en el build |
+| Cantidad de socios y de pymes por rubro y por ciudad | Volanta y contador del inicio, rubros, ciudades, `/prensa` | Se cuenta en el build |
 | Lo que carga la pyme se revisa antes de publicarse | `/sumate/cargar` | Spec de alta (2026-12-16): toda solicitud queda pendiente hasta que el dueño la aprueba |
 | La cédula o el RUC no se publican | `/sumate/cargar` | Viven en la tabla `privados` de D1; `validate:build` frena si aparecen en `dist/` |
 | Cargar la ficha lleva unos 10 minutos | `/sumate/cargar` | Spec de alta (2026-12-16), estimación del formulario de 6 pasos |

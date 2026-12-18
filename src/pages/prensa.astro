@@ -1,0 +1,111 @@
+---
+import Encabezado from '../components/Encabezado.astro'
+import Migas from '../components/Migas.astro'
+import Base from '../layouts/Base.astro'
+import { contarDirectorio, plural } from '../lib/contador'
+import { rubrosConSocios, todosLosSocios } from '../lib/datos'
+
+/**
+ * EP-081: /prensa. Solo números del build y hechos de docs/claims.md.
+ * TODO: contacto para medios (no está confirmado; no se muestra hasta que el dueño lo pase).
+ */
+const reales = (await todosLosSocios()).filter((s) => !s.muestra)
+const cuenta = contarDirectorio(reales)
+const rubros = rubrosConSocios(reales).sort((a, b) => b.cantidad - a.cantidad)
+const fecha = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())
+
+const numeros = [
+  { valor: cuenta.pymes, una: 'pyme', varias: 'pymes', detalle: 'con ficha publicada' },
+  { valor: cuenta.socias, una: 'socia', varias: 'socias', detalle: 'de Asomipymes' },
+  { valor: cuenta.ciudades, una: 'ciudad', varias: 'ciudades', detalle: 'con al menos una pyme' },
+  { valor: cuenta.rubros, una: 'rubro', varias: 'rubros', detalle: 'distintos' }
+].filter((n) => n.valor > 0)
+
+const hechos = [
+  'Es gratis para siempre, para cualquier pyme.',
+  'Se le escribe a la pyme directo por WhatsApp, sin intermediarios.',
+  'No hace falta registrarse para buscar ni para escribir.',
+  'Lo que carga una pyme se revisa antes de publicarse.',
+  'Los datos públicos del directorio son abiertos (CC BY 4.0).'
+]
+---
+
+<Base
+  titulo="Prensa"
+  descripcion="Elegí Pyme en números: cuántas pymes, ciudades y rubros tiene el directorio, qué es y qué podés descargar."
+>
+  <div class="contenedor seccion">
+    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Prensa' }]} />
+    <Encabezado
+      nivel="h1"
+      clase="mt-3"
+      volanta="Prensa"
+      titulo="Elegí Pyme"
+      fuerte="en números."
+      bajada={`Datos del directorio al ${fecha}. Podés usarlos citando a Elegí Pyme como fuente.`}
+    />
+
+    {
+      numeros.length > 0 && (
+        <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4" data-contador>
+          {numeros.map((n) => (
+            <div class="tarjeta p-4">
+              <dt class="sr-only">{n.varias}</dt>
+              <dd>
+                <span class="block text-2xl font-extrabold sm:text-3xl">{plural(n.valor, n.una, n.varias)}</span>
+                <span class="text-sm text-secundario">{n.detalle}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+  </div>
+
+  <section class="bg-superficie" aria-labelledby="titulo-que-es">
+    <div class="contenedor seccion">
+      <Encabezado id="titulo-que-es" volanta="Qué es" titulo="Un directorio de pymes," fuerte="directo a la pyme." />
+      <ul class="mt-6 grid max-w-2xl gap-3">
+        {
+          hechos.map((h) => (
+            <li class="flex gap-3">
+              <span class="mt-2 h-2 w-2 shrink-0 rounded-sm bg-texto" aria-hidden="true" />
+              {h}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    rubros.length > 0 && (
+      <section aria-labelledby="titulo-rubros-prensa">
+        <div class="contenedor seccion">
+          <Encabezado id="titulo-rubros-prensa" volanta="Por rubro" titulo="Cuántas pymes" fuerte="hay en cada rubro." />
+          <ul class="mt-6 grid max-w-2xl gap-2">
+            {rubros.map((r) => (
+              <li class="flex items-baseline justify-between gap-4 border-b border-borde py-2">
+                <a href={`/rubro/${r.slug}`} class="enlace min-h-11 inline-flex items-center font-semibold">
+                  {r.nombre}
+                </a>
+                <span class="shrink-0 whitespace-nowrap text-secundario">{plural(r.cantidad, 'pyme', 'pymes')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bg-gris" aria-labelledby="titulo-kit">
+    <div class="contenedor seccion">
+      <Encabezado id="titulo-kit" volanta="Kit para medios" titulo="Para" fuerte="descargar." />
+      <ul class="mt-6 flex flex-wrap gap-3">
+        <li><a class="boton boton-secundario" href="/favicon.svg" download="elegi-pyme-logo.svg">Logo (SVG)</a></li>
+        <li><a class="boton boton-secundario" href="/datos/fichas.json">Datos abiertos (JSON)</a></li>
+        <li><a class="boton boton-secundario" href="/llms.txt">Resumen en texto</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -13,12 +13,14 @@ import TileRubro from '../components/TileRubro.astro'
 import { textoTarjeta } from '../islands/tarjeta-html'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
 import { rubroPorSlug } from '../data/rubros'
+import { contarDirectorio, plural, volantaInicio } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 import { claseAvatar, rubroYCiudad } from '../lib/presentacion'
 import { iniciales } from '../lib/texto'
 import { jsonEnHtml } from '../lib/json'
 
 const socios = await todosLosSocios()
+const cuenta = contarDirectorio(socios)
 const conSocios = new Map(rubrosConSocios(socios).map((r) => [r.slug, r.cantidad]))
 const rubrosInicio = RUBROS_INICIO.filter((s) => conSocios.has(s)).map(rubroPorSlug)
 const cantidadPymes = (slug: string) => {
@@ -57,7 +59,7 @@ const datosAzar = {
         nivel="h1"
         tamano="titular"
         id="titulo-inicio"
-        volanta={`${socios.length} pymes socias de Asomipymes`}
+        volanta={volantaInicio(cuenta)}
         titulo="Las pymes de Paraguay,"
         fuerte="comprándose entre ellas."
         filete
@@ -83,6 +85,26 @@ const datosAzar = {
     </div>
     <div class="border-t border-linea-oscura">
       <div class="contenedor py-4">
+        {
+          cuenta.pymes > 0 && (
+            <dl class="mb-4 flex flex-wrap gap-x-8 gap-y-2" data-contador>
+              <div class="flex items-baseline gap-2">
+                <dt class="sr-only">Pymes</dt>
+                <dd class="text-2xl font-extrabold">{plural(cuenta.pymes, 'pyme', 'pymes')}</dd>
+              </div>
+              {cuenta.ciudades > 0 && (
+                <div class="flex items-baseline gap-2">
+                  <dt class="sr-only">Ciudades</dt>
+                  <dd class="text-2xl font-extrabold">{plural(cuenta.ciudades, 'ciudad', 'ciudades')}</dd>
+                </div>
+              )}
+              <div class="flex items-baseline gap-2">
+                <dt class="sr-only">Rubros</dt>
+                <dd class="text-2xl font-extrabold">{plural(cuenta.rubros, 'rubro', 'rubros')}</dd>
+              </div>
+            </dl>
+          )
+        }
         <FranjaHechos clase="suave" />
       </div>
     </div>
