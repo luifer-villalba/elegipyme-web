@@ -21,16 +21,19 @@ Prefijo de tickets: `EP-`. Rama de trabajo: `alta-de-pymes`.
 
 ## Estado actual
 
-Actualizado: 2026-12-17.
+Actualizado: 2026-12-18.
 
 En producción (`main`): fase 0 (fichas desde D1, o las de ejemplo sin D1), fase 2 adelantada (ficha por bloques), SEO y agentes IA (D-015, D-016) y la búsqueda al escribir (D-017).
 
 En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014, EP-015: `POST /api/solicitudes`), fase 1B (EP-010 a EP-013: el formulario `/sumate/cargar`) fase 1C (EP-016 a EP-018: el panel `/admin`) y **fase 1D (EP-019, EP-020: los emails de aviso y las pruebas E2E)**. Sin los recursos de Cloudflare, cada Function responde 503 y no guarda nada.
 
+**Rediseño (D-043)**, en 8 partes: 1 base visual · 2 inicio y búsqueda "buscá de una" · 3 ficha nueva · 4 "Qué es Elegí Pyme" y fuentes para IA · 5 factura por defecto · 6 listados · 7 blog · 8 alta y panel. Después, modo oscuro. La **parte 1 está hecha en `dev`** (paleta, Bricolage Grotesque, componentes, rubros vivos y sin chequeos automáticos de diseño). Plan: `docs/superpowers/plans/2026-12-18-rediseno-parte-1-base.md`.
+
 ---
 
 ## Siguiente sesión
 
+0. El dueño mira la parte 1 del rediseño (`REPORTE.md`) y aprueba la spec de la parte 2 (inicio y búsqueda).
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).

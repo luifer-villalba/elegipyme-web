@@ -24,13 +24,14 @@ Cadena antes de cada commit (cuando ya no exista `lint:tokens`, sin ese paso):
   - Actualiza CLAUDE.md y README §rubros (spec §5).
   - Agrega el aviso en REBRAND.md y la decisión D-043 en `docs/decisiones.md`, marcando la parte visual reemplazada en las decisiones que correspondan.
   - Busca con grep otras menciones a "sobrio", "apagado" o "terracota" en docs vivos (no en planes ni specs viejos).
-- [ ] **T5 Verificación.**
+- [x] **T5 Verificación.**
   - Cadena completa y build.
   - Capturas del primer pliegue a 390 y 1440 px de inicio, buscar?q=joyas, una ficha de muestra, rubro/alimentos y sumate, en `ux-audit/capturas/despues-parte-1/`.
   - Revisar a ojo y arreglar lo que se vea roto (texto ilegible, desbordes).
   - Generar una portada y mirarla.
-- [ ] **T6 Cierre.** ROADMAP (nota de la parte 1), REPORTE.md y memoria.
+- [x] **T6 Cierre.** ROADMAP (nota de la parte 1), REPORTE.md y memoria.
 
 ## Avance
 (se completa al cerrar cada tarea: commit y nota corta)
 - T1 1188501 · T3 cb2abe1 · T2 3086641 · T4 (este commit). Node: usar ~/.nvm/versions/node/v22.24.0 (Astro rechaza 22.23.3).
+- T5 verificación en verde (669 páginas, 548 tests), capturas en ux-audit/capturas/despues-parte-1/. T6 cierre: ROADMAP y REPORTE.md. Parte 1 completa.

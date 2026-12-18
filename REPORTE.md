@@ -1,97 +1,57 @@
-# Reporte del modo nocturno: SEO y agentes IA
+# Reporte del modo nocturno · 18/12/2026
 
-Fecha: 17/12/2026.
+(El reporte anterior quedó en la historia de git.)
 
-- Rama: `seo-agentes`. Sale de `main` en el commit 6a098a6 y existe solo en esta máquina.
-- Plan: `docs/superpowers/plans/2026-12-17-seo-y-agentes-ia.md`.
-- Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
-- **No se hizo push, merge ni deploy.**
-- El reporte de la noche anterior (ficha genial) sigue en el historial de git, en el commit 67651e8.
+## 1. Resumen
 
-## 1. Resumen en 3 líneas
+- La parte 1 del rediseño (base visual colorida y alegre) quedó hecha en `dev`: paleta violeta, amarilla y coral; Bricolage Grotesque en los titulares; botones, tarjetas y chips con sombras y radios grandes; rubros con colores vivos.
+- Se sacaron las reglas automáticas de diseño (colores solo por tokens, contraste AA, 12 px). CLAUDE.md, README y D-043 ya hablan del rumbo nuevo.
+- La cadena completa pasa: lint, check, 548 tests, build de 669 páginas y validate:build.
 
-- El directorio ahora se puede leer como datos abiertos (CC BY 4.0): `/datos/fichas.json`, un `.md` por ficha, `/llms.txt` y `/llms-full.txt`. robots.txt nombra a los bots de IA.
-- Hay páginas por ciudad y por rubro dentro de cada ciudad, y el sitio dice "Gratis para siempre, para cualquier pyme". El inicio tiene JSON-LD del sitio, con el buscador.
-- `validate:build` controla lo nuevo: que no salgan muestras ni datos privados, que coincidan los slugs y que el sitemap esté completo. La cadena completa está en verde: 279 tests y 461 páginas.
+## 2. Qué se hizo
 
-## 2. Qué se hizo, por paso
-
-| Paso | Commits | Qué |
+| Paso | Commit | Qué |
 |---|---|---|
-| Spec y plan | 3454312, 25f291c | Diseño, D-015 (gratis para siempre), D-016 (datos abiertos CC BY 4.0), claims y ROADMAP EP-090…096 |
-| 1. Ficha pública | 1243604, 1ccead6 | `src/lib/datos-abiertos/ficha-publica.ts`: qué campos salen, la cabecera de cita y el Markdown con escape (el texto de la pyme no rompe el formato) |
-| 2. Archivos de datos | 5499564, cc36ced | `fichas.json`, `/<slug>.md`, `llms.txt`, `llms-full.txt`, constante `GRATIS`, slugs reservados `ciudad`, `datos` y `llms`; el resumen ya no dice que todas son socias |
-| 3. Ciudades | c0f320a | `/ciudad`, `/ciudad/<c>` y `/ciudad/<c>/<rubro>` (mínimo 3 pymes), sitemap y pie |
-| 4. Gratis, JSON-LD y robots | 19c7ef3, 6409be5 | Textos de gratis, Organization + WebSite con SearchAction, robots.txt para IA (con `/*/cartel` bloqueado también para ellos) |
-| 5. Validación | 536d1fc, a23ba72 | `validate:build` revisa los datos abiertos; cómo medir las descargas en `docs/cloudflare-alta.md` |
-| Revisión final | f483d5e, a094a90, 71f5b0b | `/ciudad` aparece solo si hay ciudades; listas blancas en vez de regex para datos privados; URL de la licencia en cada `.md` y en `llms-full.txt` |
+| Spec | 7aaf25c | `docs/superpowers/specs/2026-12-18-rediseno-parte-1-base-design.md` |
+| Merge programado | — | La cadena pasó en un checkout limpio de dev, así que main pasó a 7aaf25c y se subieron main y dev. Fue un fast-forward con `git fetch . dev:main`, porque había trabajo sin commitear. |
+| T1 Tokens y fuentes | 1188501 | Valores nuevos en `tokens.css`, tokens nuevos (`accion-claro`, `sol`, `coral`, `menta`, `rosa`), radios de 8 a 28 px, sombras y `@fontsource-variable/bricolage-grotesque`. |
+| T3 Rubros | cb2abe1 | 18 colores vivos más su `claro` en `rubros.ts`. `colores.ts` y los SVG de muestra quedaron con la paleta nueva. |
+| T2 Componentes | 3086641 | `.boton`, `.campo`, `.tarjeta`, `.chip`, titulares en 800 con `<b>` violeta y subrayado `sol`, volanta en píldora y filete amarillo. |
+| T4 Reglas y docs | ada630a | Se borraron `check-tokens` y `check-contrast`, el script `lint:tokens` y su paso del CI. Se actualizaron CLAUDE.md, README, ROADMAP, el aviso en REBRAND y D-043. La guía visual pasó a `docs/direccion-visual.md`. |
+| T5 Verificación | — | Cadena completa en verde. Capturas del primer pliegue a 390 y 1440 px en `ux-audit/capturas/despues-parte-1/` (inicio, buscar, rubros, alimentos, una ficha y sumate). Revisé a mano el inicio, la ficha y la portada de Instagram, y se ven bien. |
+| T6 Cierre | (este commit) | ROADMAP, este reporte y la memoria. |
 
-Cada paso tuvo su revisión de spec y de calidad. Al final, opus revisó la rama completa, y los arreglos pasaron por una segunda revisión.
+## 3. Decisiones
 
-## 3. Decisiones tomadas y por qué
+- **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
+- **Se mantienen los nombres de los tokens** (`accion`, `oliva`, `beige`…) aunque el color ya no coincida con el nombre. Cambiarlos obligaba a tocar cientos de archivos; se puede renombrar después.
+- **El alto mínimo de 44 px queda** en `.boton`, `.campo` y `.chip`, aunque ahora sea solo una recomendación: no cuesta nada y sirve en el celular.
+- **La guía visual va en `docs/direccion-visual.md`** y no en `ux-audit/`, porque `ux-audit/` no se commitea y CLAUDE.md la cita.
+- **Los titulares van en un solo peso (800):** se dejó el estilo 300 + 800.
 
-1. Tomé `/modo-nocturno`, que llegó justo después de "¿lo apruebo así?", como aprobación del spec y del plan. **Vale para trabajar en la rama, no para mergear.** Ver 6.1.
-2. `emailPublico` no sale en los datos abiertos, porque el spec dice "nunca email". El fijo sí sale, como `telefono` en formato +595, y solo cuando no hay WhatsApp; si no, esa pyme quedaría sin contacto.
-3. Medir las descargas no lleva código, porque Zaraz no corre en archivos estáticos. Se lee en las analíticas de Cloudflare del dominio.
-4. No hay fecha de publicación por ficha, porque los datos guardados no la tienen. Se usa el `actualizado` del archivo.
-5. "Verificada" queda en el `.md` como campo, igual que en la página. Ver 6.2.
-6. "Central" (un departamento) queda como viene en los datos. Hoy genera la página `/ciudad/central`.
-7. El copy que dice "socias de Asomipymes" (SITE_DESCRIPTION, pie, /rubro, volanta del inicio) queda como está, porque hoy es cierto. Ver 6.3.
-8. Agregué dos textos sin que me los pidieras: la volanta "Tu ficha, sin costo" y "Sumá tu pyme. Es gratis" en el menú. Salen de D-015. Si no te gustan, se sacan en dos líneas.
-9. En los `.md`, la lista blanca controla las etiquetas en negrita, no las filas "- X: valor". Esas filas chocan con precios reales, como "- RUC: desde Gs. 150.000" de un contador. La protección de fondo es otra:
-   - `fichaPublica()` elige los campos uno por uno.
-   - `fichas.json` se controla con una lista blanca de claves.
-10. `/ciudad`, su link en el pie y su entrada en el sitemap aparecen solo si alguna ciudad llega a 3 pymes. Así, con la base D1 vacía (D-013, siembra de a una), el sitio igual se publica.
+## 4. Hallazgos
 
-## 4. Hallazgos del código existente
+- Astro 7 no arranca con el Node por defecto (22.23.3): pide 22.23.4 o más. Uso `~/.nvm/versions/node/v22.24.0/bin`.
+- `tests/fichas-muestra.test.ts` compara los SVG de muestra con `colores.ts`. Se actualizaron los SVG; la aserción no se tocó.
+- Los auditores de UX se caían porque leían capturas de página entera. Ahora se usan solo capturas del primer pliegue (quedó anotado en la memoria).
 
-- `FichaGuardada` no tiene fecha de publicación ni de modificación.
-- Las ciudades están escritas a mano y con variantes. Las páginas de ciudad usan la grafía más usada, pero `fichas.json` lleva la de cada ficha.
-- `docs/claims.md` choca con D-011: "verificado" está entre las palabras prohibidas, pero la ficha muestra la marca "Verificada".
-- Un slug viejo de `src/data/redirecciones.json` no tiene `.md`. Está bien, porque redirige.
+## 5. Qué falló
 
-## 5. Qué falló y cómo quedó
+- La auditoría de UX se cortó a mitad (los 5 auditores se quedaron sin contexto) y la reemplazó el plan de rediseño.
 
-- Tres agentes se quedaron sin memoria por leer archivos grandes de `dist/`. Ninguno perdió trabajo commiteado. El último dejó una edición sin comillas, que corregí a mano. Desde ahí, `dist/` se lee solo por conteos.
-- Cada revisión encontró algo importante, y todo quedó arreglado:
-  - Paso 1: el escape del Markdown.
-  - Paso 2: el resumen decía que todas eran socias.
-  - Paso 4: faltaba bloquear el cartel para los bots de IA.
-  - Paso 5: el control de datos privados no miraba el texto de los `.md`.
-  - Revisión final: con D1 vacía se trababa el deploy, y "RUC" en un precio daba falsa alarma.
+## 6. Pendientes que esperan al dueño
 
-## 6. Pendientes y decisiones que esperan al dueño
-
-1. **Antes de mergear, confirmá D-015, D-016 y el texto exacto "Gratis para siempre, para cualquier pyme".** Es una promesa pública, y la revisión final pidió que la confirmes explícitamente.
-2. **"Verificada"**: ¿se mantiene la marca (D-011) o se cambia la palabra por la regla de `claims.md`? Cambiarla toca dos lugares.
-3. **El copy "socias de Asomipymes"** hay que cambiarlo cuando entre la primera pyme que no sea socia. Ojo con dos cosas:
-   - el pie dice "Las pymes socias…" justo arriba de "para cualquier pyme";
-   - `/sumate` promete gratis para cualquiera, pero el formulario sigue siendo por invitación (D-013).
-4. **Rubros en ciudades grandes**: en Asunción los rubros quedan debajo de 87 tarjetas. Conviene subirlos.
-5. **Logo del JSON-LD**: el de Organization es un SVG. Para Google conviene sumar uno en PNG.
-6. **Cloudflare**:
-   - Cuando haya fichas reales en D1, sacá el secreto `PERMITIR_EJEMPLO` de Pages.
-   - El token de lectura de D1 y las variables se explican en `docs/cloudflare-alta.md`.
-   - Si el `cf` CLI pide login, corré `! cf auth login`.
-7. **Al aprobar fichas**: ninguna puede usar los slugs nuevos reservados `ciudad`, `datos` o `llms`. Si pasa, `cargar.ts` frena el build.
-8. **Menores que quedaron para después**:
-   - validar `fichas.json` contra un esquema;
-   - que el "gratis" del JSON-LD dependa de `claims.md`;
-   - un test de un slug de ciudad que choque con uno reservado;
-   - "Razón social:" como etiqueta;
-   - un test de que el JSON-LD del sitio va solo en el inicio.
-9. **Integrar la rama**: decidí si mergear `seo-agentes` en `main` y hacer push, que publica, o abrir un PR. No hice ninguna de las dos.
+1. **El merge programado todavía corre `pnpm lint:tokens`, que ya no existe**, así que va a fallar y no va a mergear. Hay que sacar ese paso del prompt programado: `pnpm lint && pnpm check && pnpm test && pnpm build && node scripts/validate-build.mjs`.
+2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
+3. Partes 2 a 8 del rediseño: falta aprobar la spec de cada una. La siguiente es la 2, inicio y búsqueda "buscá de una".
+4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar
 
-```bash
+```sh
 export PATH=$HOME/.nvm/versions/node/v22.24.0/bin:$PATH
-git switch seo-agentes
-pnpm lint && pnpm lint:tokens && pnpm check && pnpm test && pnpm build && pnpm validate:build
-pnpm exec astro preview   # abrí /llms.txt, /datos/fichas.json, /ciudad, /<slug>.md, /robots.txt
+pnpm lint && pnpm check && pnpm test && pnpm build && node scripts/validate-build.mjs
+pnpm preview   # mirar /, /buscar/?q=joyas, /avans/ y /sumate/
 ```
 
-Sin verificar:
-- Cómo leen el sitio los buscadores y las IA reales: eso se ve recién después de publicar.
-- El Rich Results Test de Google.
-- El comportamiento con D1 real (hoy vacía). Lo cubren la lógica condicional y `validate:build`, no una corrida real.
+Sin verificar: el modo oscuro (no existe todavía), las pantallas de `/admin` y `/sumate/cargar` con el estilo nuevo (no se miraron) y lectores de pantalla.
