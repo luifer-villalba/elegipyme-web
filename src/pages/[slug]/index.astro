@@ -15,7 +15,7 @@ import { ICONOS } from '../../components/iconos'
 import { rubroPorSlug } from '../../data/rubros'
 import Base from '../../layouts/Base.astro'
 import { qrSvg } from '../../lib/compartir'
-import { todosLosSocios } from '../../lib/datos'
+import { crucesDe, todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
 import { linkCorto, portadaCabecera, urlFicha } from '../../lib/presentacion'
 import { datosEstructurados } from '../../lib/schema'
@@ -29,6 +29,7 @@ const rubro = rubroPorSlug(socio.rubro)
 const portadaOg = await rutaPortada(socio, 'og')
 const portadaFicha = await rutaPortada(socio, 'ficha')
 const qr = await qrSvg(socio.slug)
+const cruces = await crucesDe(socio.slug)
 const tel = socio.telefono
 const descripcion =
   socio.descripcion ??
@@ -60,7 +61,7 @@ const descripcion =
       <AhoraMismo ficha={socio.ficha} />
       <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
       <Trabajos ficha={socio.ficha} />
-      <PymeAPyme ficha={socio.ficha} />
+      <PymeAPyme ficha={socio.ficha} cruces={cruces} />
 
       <ComoComprar ficha={socio.ficha} />
       <HorariosYDonde ficha={socio.ficha} slug={socio.slug} />

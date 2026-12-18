@@ -83,3 +83,12 @@ Plan: `docs/superpowers/plans/2026-12-17-ep-036-kit-al-aprobar.md`. La tomó Cla
 | # | Propuesta | Por qué |
 |---|---|---|
 | D-033 | **Cada ficha tiene dos imágenes para compartir en direcciones fijas**: `/<slug>/instagram.png` (1080×1080) y `/<slug>/estado.png` (1080×1920, para el estado de WhatsApp), con el color y la trama del rubro, el nombre, el QR y el link corto. Se generan siempre en el build; el email de aprobada y la página del cartel las enlazan. Completa lo que dejó pendiente D-029. | Con una dirección fija el email las puede nombrar sin conocer el build, y la persona las baja desde el celular sin pedir nada. |
+
+## 2026-12-17 · Cruce pyme a pyme (EP-060): propuesta al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-ep-060-cruce-pyme-a-pyme.md`. La tomó Claude; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-034 | **En "Lo que busca" de cada ficha aparecen hasta 3 pymes que lo venden**, con link a su ficha. Se buscan con el buscador del sitio y solo cuentan las que tienen todas las palabras; si no hay ninguna, no se muestra nada. Nunca la misma pyme, y las fichas de muestra no se mezclan con las reales. | Una sugerencia equivocada hace quedar mal a las dos pymes; mejor mostrar menos y que lo que aparece venga al caso. |
+

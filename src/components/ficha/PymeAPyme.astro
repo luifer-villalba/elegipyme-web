@@ -1,17 +1,21 @@
 ---
+import type { Cruce } from '../../lib/busqueda/cruce'
 import type { Ficha } from '../../lib/ficha/esquema'
 import { nombreCorto } from '../../lib/ficha/nombre'
 import { TEXTO_CAPACIDAD, TEXTO_VENDE_A } from '../../lib/ficha/textos'
 
 /**
  * "Pyme a pyme": lo que otra empresa necesita saber para comprarle (a quién le vende, factura,
- * pedido mínimo, capacidad) y lo que esta pyme busca comprar. Si solo le vende al consumidor
- * final y no hay nada más, no hay sección. La factura aparece solo si la emite.
+ * pedido mínimo, capacidad) y lo que esta pyme busca comprar, con las pymes del directorio
+ * que lo venden (EP-060). Si solo le vende al consumidor final y no hay nada más, no hay
+ * sección. La factura aparece solo si la emite.
  */
 interface Props {
   ficha: Pick<Ficha, 'nombre' | 'vendeA' | 'busca' | 'factura' | 'pedidoMinimo' | 'capacidad'>
+  cruces?: Cruce[]
 }
-const { ficha } = Astro.props
+const { ficha, cruces = [] } = Astro.props
+const vendedoresDe = new Map(cruces.map((c) => [c.busca, c.vendedores]))
 const busca = ficha.busca ?? []
 const vendeA = ficha.vendeA ?? []
 const vendeAEmpresas = vendeA.some((v) => v !== 'consumidor')
@@ -50,9 +54,24 @@ const titulo = busca.length > 0 ? `${nombreCorto(ficha.nombre)} vende y también
         <div class="mt-5 rounded-md bg-superficie p-4 text-texto">
           <h3 class="volanta text-secundario">Lo que busca</h3>
           <ul class="mt-2 grid list-disc gap-1.5 pl-5 marker:text-meta">
-            {busca.map((b) => (
-              <li class="font-semibold">{b}</li>
-            ))}
+            {busca.map((b) => {
+              const vendedores = vendedoresDe.get(b) ?? []
+              return (
+                <li class="font-semibold">
+                  {b}
+                  {vendedores.length > 0 && (
+                    <div class="mt-1 mb-2 flex flex-wrap items-center gap-2 font-normal" data-cruce>
+                      <span class="text-sm text-secundario">Lo vende:</span>
+                      {vendedores.map((v) => (
+                        <a href={`/${v.slug}`} class="chip text-sm font-semibold">
+                          {v.nombre}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </div>
       )}

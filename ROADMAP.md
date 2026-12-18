@@ -32,7 +32,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 ## Siguiente sesión
 
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
-2. El dueño confirma o cambia D-018 a D-033.
+2. El dueño confirma o cambia D-018 a D-034.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).
 4. Lo que queda de la fase 1: el link privado de "Seguir después" (EP-013, D-018).
 
@@ -59,7 +59,7 @@ Una ficha que den ganas de compartir.
 - [x] EP-031 · "Abierto ahora" desde los horarios (isla chica) (hecho el 2026-12-16)
 - [x] EP-032 · "Llega a tu ciudad" desde la cobertura (hecho el 2026-12-16)
 - [x] EP-033 · WhatsApp con el pedido ya escrito (elegir productos/precios) (hecho el 2026-12-16)
-- [ ] EP-034 · Bloque pyme a pyme: le vendo a, lo que busco, factura, pedido mínimo (parcial, 2026-12-16: el bloque está; falta el cruce con otras pymes, que va con EP-060)
+- [x] EP-034 · Bloque pyme a pyme: le vendo a, lo que busco, factura, pedido mínimo (2026-12-17: el cruce con otras pymes quedó con EP-060)
 - [x] EP-035 · Marcas "Socia de Asomipymes" y "Verificada" (hecho el 2026-12-16)
 - [x] EP-036 · Kit al aprobar: cartel con QR, imagen para Instagram y estado (Satori). Imágenes en `/<slug>/instagram.png` y `/<slug>/estado.png`, enlazadas desde el cartel y el email de aprobada (D-033).
 - [x] EP-037 · Buscador con los campos nuevos; desempate por ficha más completa (D-009) (2026-12-17: lo más pedido, precios, certificaciones y rubros secundarios; lo que busca comprar no, va con EP-061)
@@ -103,7 +103,7 @@ No lanzar vacío (D-013).
 
 Lo que diferencia al sitio.
 
-- [ ] EP-060 · "Pymes que venden lo que esta pyme busca" en cada ficha
+- [x] EP-060 · "Pymes que venden lo que esta pyme busca" en cada ficha (2026-12-17: hasta 3 por cosa buscada, solo coincidencias completas, D-034)
 - [ ] EP-061 · "Pymes que buscan lo que vendés" (página por producto buscado)
 - [ ] EP-062 · Filtros: vende a empresas, emite factura, por mayor, llega a mi ciudad
 - [ ] EP-063 · Mapa de pymes por ciudad

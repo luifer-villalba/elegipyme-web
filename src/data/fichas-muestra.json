@@ -100,6 +100,7 @@
       "logo": "/muestra/estudio-contable-benitez-logo.svg",
       "frase": "Contabilidad, impuestos y sueldos para pymes, sin que pierdas un vencimiento.",
       "rubro": "legal",
+      "busca": ["Uniformes", "Bocaditos para eventos"],
       "rubrosSecundarios": ["consultoria"],
       "portada": "/muestra/estudio-contable-benitez-portada.svg",
       "productos": [
