@@ -44,7 +44,7 @@ export const onRequestPost = async ({ request, env, params, waitUntil }: Context
     return responder(400, { ok: false, error: 'No pudimos leer el pedido.' })
   }
   const r = await ejecutarAccion(env.DB, idDe(params), String(cuerpo?.accion ?? ''), cuerpo, acceso.email)
-  // Se publica después de responder; si falla, queda pendiente y el panel muestra Reintentar.
+  // Se publica después de responder; si falla, queda pendiente y el panel muestra Publicar ahora (D-040).
   if (r.publicar) waitUntil(publicar(env.DB, env.DEPLOY_HOOK_URL))
   // El email a la pyme sale solo si la acción se hizo (un doble toque da 409 y no avisa dos veces).
   const accion = String(cuerpo?.accion ?? '')

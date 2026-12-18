@@ -1,5 +1,5 @@
 /**
- * Isla del panel /admin: la cola con filtros, el aviso de "Pendiente de publicar" con Reintentar
+ * Isla del panel /admin: la cola con filtros, el aviso de "Pendiente de publicar" con Publicar ahora
  * y la revisión de cada ficha (revision.ts). La ficha abierta va en el hash (#ficha=<id>),
  * así el botón atrás del celular vuelve a la lista.
  */
@@ -41,7 +41,8 @@ export function iniciarPanel(): void {
     const texto = pendientes.querySelector('[data-pendientes-texto]')
     if (texto)
       texto.textContent =
-        n === 1 ? 'Hay 1 ficha con cambios sin publicar.' : `Hay ${n} fichas con cambios sin publicar.`
+        (n === 1 ? 'Hay 1 ficha con cambios sin publicar.' : `Hay ${n} fichas con cambios sin publicar.`) +
+        ' Si aprobás varias seguidas, se juntan: tocá Publicar ahora cuando termines.'
   }
 
   const refrescar = () => Promise.all([cargarCola(), cargarPendientes()])
