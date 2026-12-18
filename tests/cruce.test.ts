@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import sinonimos from '../src/data/sinonimos.json'
-import { cruzar, MAX_VENDEDORES } from '../src/lib/busqueda/cruce'
+import { cruzar, loQueCompran, MAX_VENDEDORES } from '../src/lib/busqueda/cruce'
 import type { Ficha, FichaGuardada } from '../src/lib/ficha/esquema'
 import { aVista } from '../src/lib/ficha/vista'
 
@@ -69,5 +69,16 @@ describe('cruce pyme a pyme', () => {
 
   it('sin nadie que busque, no hay cruces', () => {
     expect(cruzar([socio('a', { productos: ['Chipa'] })], sinonimos).size).toBe(0)
+  })
+})
+
+describe('lo que compran las pymes', () => {
+  it('lista solo las que cargaron lo que buscan, con su ciudad', () => {
+    const lista = loQueCompran([
+      socio('a', { busca: ['Chipa'], ciudad: 'Luque' }),
+      socio('b', { productos: ['Chipa'] }),
+      socio('c', { busca: [] })
+    ])
+    expect(lista).toEqual([{ slug: 'a', nombre: 'a', ciudad: 'Luque', busca: ['Chipa'] }])
   })
 })

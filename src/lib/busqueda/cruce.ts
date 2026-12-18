@@ -48,3 +48,17 @@ export function cruzar(socios: Socio[], dic: Sinonimos): Map<string, Cruce[]> {
   }
   return cruces
 }
+
+export interface Compradora {
+  slug: string
+  nombre: string
+  ciudad?: string
+  busca: string[]
+}
+
+/** EP-061: las pymes que cargaron lo que buscan comprar, para la página /compran. En el orden en que llegan. */
+export function loQueCompran(socios: Socio[]): Compradora[] {
+  return socios
+    .filter((s) => (s.ficha.busca ?? []).length > 0)
+    .map((s) => ({ slug: s.slug, nombre: s.nombre, ciudad: s.ciudad, busca: s.ficha.busca ?? [] }))
+}

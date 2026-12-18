@@ -92,3 +92,11 @@ Plan: `docs/superpowers/plans/2026-12-17-ep-060-cruce-pyme-a-pyme.md`. La tomó 
 |---|---|---|
 | D-034 | **En "Lo que busca" de cada ficha aparecen hasta 3 pymes que lo venden**, con link a su ficha. Se buscan con el buscador del sitio y solo cuentan las que tienen todas las palabras; si no hay ninguna, no se muestra nada. Nunca la misma pyme, y las fichas de muestra no se mezclan con las reales. | Una sugerencia equivocada hace quedar mal a las dos pymes; mejor mostrar menos y que lo que aparece venga al caso. |
 
+## 2026-12-17 · Lo que compran las pymes (EP-061): propuesta al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-ep-061-lo-que-compran.md`. La tomó Claude; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-035 | **Una sola página, `/compran`, con lo que buscan comprar todas las pymes**, en vez de una página por producto. Aparece (y entra en el pie y el sitemap) recién cuando alguna pyme lo cargó. Una página por producto se suma cuando haya varias pymes buscando lo mismo. | Con pocas fichas, una página por producto serían cientos de páginas casi vacías, que además Google castiga. |
+

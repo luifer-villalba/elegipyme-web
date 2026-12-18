@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 import { SITE_URL } from '../config'
+import { loQueCompran } from '../lib/busqueda/cruce'
 import { ciudadesConSocios } from '../lib/ciudades'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 
@@ -13,6 +14,7 @@ export const GET: APIRoute = async () => {
     '/sumate',
     ...rubrosConSocios(socios).map((r) => `/rubro/${r.slug}`),
     ...(ciudades.length > 0 ? ['/ciudad'] : []),
+    ...(loQueCompran(socios).length > 0 ? ['/compran'] : []),
     ...ciudades.flatMap((c) => [`/ciudad/${c.slug}`, ...c.rubros.map((r) => `/ciudad/${c.slug}/${r.slug}`)]),
     ...socios.map((s) => `/${s.slug}`)
   ]

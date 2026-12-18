@@ -1,0 +1,49 @@
+---
+import Encabezado from '../../components/Encabezado.astro'
+import Migas from '../../components/Migas.astro'
+import Base from '../../layouts/Base.astro'
+import { loQueCompran } from '../../lib/busqueda/cruce'
+import { todosLosSocios } from '../../lib/datos'
+
+// EP-061: /compran existe solo si alguna pyme cargó lo que busca comprar: nada de página vacía.
+export async function getStaticPaths() {
+  return loQueCompran(await todosLosSocios()).length > 0 ? [{ params: { indice: undefined } }] : []
+}
+
+const compradoras = loQueCompran(await todosLosSocios())
+---
+
+<Base
+  titulo="Lo que compran las pymes"
+  descripcion="Lo que las pymes del directorio buscan comprar. Si lo vendés, escribiles desde su ficha."
+>
+  <div class="contenedor seccion pb-0">
+    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Lo que compran' }]} />
+    <Encabezado
+      nivel="h1"
+      clase="mt-3"
+      volanta="Pyme a pyme"
+      titulo="Lo que"
+      fuerte="compran las pymes."
+      bajada="Si lo vendés, entrá a su ficha y escribile directo."
+    />
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2">
+      {
+        compradoras.map((c) => (
+          <li class="rounded-lg bg-superficie p-4" data-compradora>
+            <a href={`/${c.slug}`} class="flex min-h-11 flex-col justify-center hover:underline">
+              <span class="text-lg font-extrabold">{c.nombre}</span>
+              {c.ciudad && <span class="text-sm text-secundario">{c.ciudad}</span>}
+            </a>
+            <p class="volanta mt-3 text-secundario">Busca</p>
+            <ul class="mt-1 grid list-disc gap-1 pl-5 marker:text-meta">
+              {c.busca.map((b) => (
+                <li class="font-semibold">{b}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

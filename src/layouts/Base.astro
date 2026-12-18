@@ -9,6 +9,7 @@ import { COLOR_PAPEL } from '../styles/colores'
 import { jsonEnHtml } from '../lib/json'
 import { ciudadesConSocios } from '../lib/ciudades'
 import { todosLosSocios } from '../lib/datos'
+import { loQueCompran } from '../lib/busqueda/cruce'
 
 interface Props {
   titulo?: string
@@ -33,6 +34,7 @@ const tituloCompleto = titulo ? `${titulo} · ${SITE_NAME}` : `${SITE_NAME}: enc
 const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL).href
 // El link a /ciudad solo aparece si esa página existe (hay ciudades con pymes suficientes).
 const hayCiudades = ciudadesConSocios(await todosLosSocios()).length > 0
+const hayCompras = loQueCompran(await todosLosSocios()).length > 0
 const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
 ---
 
@@ -113,6 +115,7 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
                 <a href="/rubro" class="pie-link">Todos los rubros</a>
                 {hayCiudades && <a href="/ciudad" class="pie-link">Por ciudad</a>}
                 <a href="/buscar" class="pie-link">Buscar</a>
+                {hayCompras && <a href="/compran" class="pie-link">Lo que compran las pymes</a>}
                 <a href="/sumate" class="pie-link">Sumá tu pyme. Es gratis</a>
                 <a href="/llms.txt" class="pie-link">Datos abiertos (CC BY 4.0)</a>
                 {PEDIDO_FORM_URL && (
