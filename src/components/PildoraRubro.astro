@@ -1,0 +1,74 @@
+---
+import type { Rubro } from '../data/rubros'
+import Icono from './Icono.astro'
+
+/**
+ * Píldora de rubro: el círculo con su color y su ícono, el nombre corto y,
+ * si hay, cuántas pymes tiene. Se usa en el inicio y en /buscar vacío.
+ */
+interface Props {
+  rubro: Rubro
+  cantidad?: number
+}
+const { rubro, cantidad } = Astro.props
+---
+
+<a href={`/rubro/${rubro.slug}`} class="pildora-rubro" style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
+  <span class="pildora-rubro-icono" aria-hidden="true"><Icono paths={rubro.icono} tamano={16} /></span>
+  <span>{rubro.corto}</span>
+  {cantidad !== undefined && cantidad > 0 && (
+    <span class="pildora-rubro-cantidad">
+      {cantidad}
+      <span class="solo-lectores">{cantidad === 1 ? 'pyme' : 'pymes'}</span>
+    </span>
+  )}
+</a>
+
+<style>
+  .pildora-rubro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.875rem 0.25rem 0.375rem;
+    border-radius: 9999px;
+    background: var(--rubro-claro);
+    color: var(--color-texto);
+    font-weight: 800;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(22 19 43 / 0.08);
+  }
+  .pildora-rubro-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background: var(--rubro);
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .pildora-rubro-cantidad {
+    min-width: 1.5rem;
+    padding: 0 0.375rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.75);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .pildora-rubro:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pildora-rubro {
+      transition: transform var(--dur-corta) var(--ease-rebote);
+    }
+    .pildora-rubro:hover {
+      transform: translateY(-1px);
+    }
+  }
+</style>

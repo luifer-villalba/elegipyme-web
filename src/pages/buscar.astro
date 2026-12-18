@@ -3,16 +3,53 @@ import Buscador from '../components/Buscador.astro'
 import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
 import LlamadoPedido from '../components/LlamadoPedido.astro'
-import { MENSAJE_WHATSAPP } from '../config'
+import PildoraRubro from '../components/PildoraRubro.astro'
+import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP } from '../config'
 import Base from '../layouts/Base.astro'
+import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 import { MARCAS } from '../lib/busqueda/filtros'
+
+const rubros = rubrosConSocios(await todosLosSocios()).sort(
+  (a, b) => b.cantidad - a.cantidad || a.corto.localeCompare(b.corto, 'es')
+)
 ---
 
 <Base titulo="Buscar" descripcion="Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp.">
   <div class="contenedor mt-6" data-busqueda data-mensaje={MENSAJE_WHATSAPP}>
     <h1 class="solo-lectores">Buscá la pyme que lo tiene</h1>
     <div class="max-w-2xl">
-      <Buscador id="q-buscar" sugerencias={false} />
+      <Buscador grande id="q-buscar" sugerencias={false} />
+    </div>
+
+    <div class="mt-6 flex flex-col gap-6" data-busqueda-vacia>
+      {
+        rubros.length > 0 && (
+          <div>
+            <h2 class="text-sm font-bold text-secundario">Elegí un rubro</h2>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {rubros.map((r) => (
+                <li>
+                  <PildoraRubro rubro={r} cantidad={r.cantidad} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <div>
+        <h2 class="text-sm font-bold text-secundario">Probá con</h2>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {
+            LO_MAS_BUSCADO.map((t) => (
+              <li>
+                <a class="chip" href={`/buscar?q=${encodeURIComponent(t)}`}>
+                  {t}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
 
     <noscript>

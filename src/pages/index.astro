@@ -9,6 +9,7 @@ import LlamadoPedido from '../components/LlamadoPedido.astro'
 import { jsonLdSitio } from '../lib/schema'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
+import PildoraRubro from '../components/PildoraRubro.astro'
 import TileRubro from '../components/TileRubro.astro'
 import { textoTarjeta } from '../islands/tarjeta-html'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
@@ -21,7 +22,10 @@ import { jsonEnHtml } from '../lib/json'
 
 const socios = await todosLosSocios()
 const cuenta = contarDirectorio(socios)
-const conSocios = new Map(rubrosConSocios(socios).map((r) => [r.slug, r.cantidad]))
+const rubrosConPymes = rubrosConSocios(socios)
+const conSocios = new Map(rubrosConPymes.map((r) => [r.slug, r.cantidad]))
+// La fila del hero: los rubros con más pymes primero.
+const rubrosHero = [...rubrosConPymes].sort((a, b) => b.cantidad - a.cantidad || a.corto.localeCompare(b.corto, 'es'))
 const rubrosInicio = RUBROS_INICIO.filter((s) => conSocios.has(s)).map(rubroPorSlug)
 const cantidadPymes = (slug: string) => {
   const n = conSocios.get(slug) ?? 0
@@ -53,28 +57,40 @@ const datosAzar = {
 ---
 
 <Base jsonLd={jsonLdSitio()}>
-  <section class="banda-oscura" aria-labelledby="titulo-inicio">
-    <div class="contenedor seccion">
-      <Encabezado
-        nivel="h1"
-        tamano="titular"
-        id="titulo-inicio"
-        volanta={volantaInicio(cuenta)}
-        titulo="Las pymes de Paraguay,"
-        fuerte="comprándose entre ellas."
-        filete
-        bajada="Encontrá quién lo hace, mirá qué ofrece y escribile directo por WhatsApp. Sin intermediarios."
-      />
-      <div class="mt-8 max-w-2xl">
-        <Buscador grande id="q-inicio" />
-      </div>
+  <section class="banda-oscura hero" aria-labelledby="titulo-inicio">
+    <div class="hero-manchas" aria-hidden="true">
+      <span class="mancha mancha-sol"></span>
+      <span class="mancha mancha-coral"></span>
+      <span class="mancha mancha-menta"></span>
+    </div>
+    <div class="contenedor relative pt-8 pb-10 sm:pt-14 sm:pb-14">
+      <Encabezado nivel="h1" tamano="titular" id="titulo-inicio" volanta={volantaInicio(cuenta)} titulo="¿Qué estás" fuerte="buscando?">
+        <div class="mt-5 max-w-2xl">
+          <Buscador grande id="q-inicio" />
+        </div>
+        <p class="bajada mt-4 max-w-2xl">Pymes de Paraguay. Les escribís directo por WhatsApp, sin intermediarios.</p>
+      </Encabezado>
+      {
+        rubrosHero.length > 0 && (
+          <div class="mt-6">
+            <h2 class="suave text-sm font-bold">O elegí un rubro</h2>
+            <ul class="fila-rubros mt-2">
+              {rubrosHero.map((r) => (
+                <li>
+                  <PildoraRubro rubro={r} cantidad={r.cantidad} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
       <div class="mt-5 max-w-3xl">
         <h2 class="suave text-sm font-bold">Probá con</h2>
         <ul class="mt-2 flex flex-wrap gap-2">
           {
             LO_MAS_BUSCADO.map((t) => (
               <li>
-                <a class="chip" href={`/buscar?q=${encodeURIComponent(t)}`}>
+                <a class="chip-claro" href={`/buscar?q=${encodeURIComponent(t)}`}>
                   {t}
                 </a>
               </li>
@@ -83,7 +99,7 @@ const datosAzar = {
         </ul>
       </div>
     </div>
-    <div class="border-t border-linea-oscura">
+    <div class="relative border-t border-linea-oscura">
       <div class="contenedor py-4">
         {
           cuenta.pymes > 0 && (
@@ -110,26 +126,49 @@ const datosAzar = {
     </div>
   </section>
 
-  <section class="bg-superficie" aria-labelledby="titulo-pasos">
+  <section class="bg-superficie" aria-labelledby="titulo-socios" data-socios-azar>
+    <div class="contenedor seccion">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <Encabezado id="titulo-socios" volanta="Al azar" titulo="Pymes que" fuerte="capaz no conocías." />
+        <button type="button" class="boton boton-secundario shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
+          <Icono paths={ICONOS.mezclar} />
+          Mostrame otras
+        </button>
+      </div>
+      <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-lista aria-live="polite">
+        {
+          base.map((s) => (
+            <li class="h-full">
+              <TarjetaSocio socio={s} origen="inicio" />
+            </li>
+          ))
+        }
+      </ul>
+      <template><Icono paths={ICONOS.whatsapp} /></template>
+      <script type="application/json" set:html={jsonEnHtml(datosAzar)} />
+    </div>
+  </section>
+
+  <section class="bg-gris" aria-labelledby="titulo-pasos">
     <div class="contenedor seccion">
       <Encabezado id="titulo-pasos" volanta="Así de directo" titulo="Del buscador al WhatsApp," fuerte="en tres pasos." />
-      <ol class="mt-8 grid gap-6 sm:grid-cols-3">
-        <li class="flex gap-3">
-          <span class="numero-paso w-8 shrink-0" aria-hidden="true">1</span>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-3">
+        <li class="tarjeta flex gap-4 p-5">
+          <span class="paso-circulo numero-paso" aria-hidden="true">1</span>
           <div>
             <p class="font-extrabold">Escribí qué necesitás</p>
             <p class="text-sm text-secundario">Con tus palabras. Si le errás a una letra, igual te entendemos.</p>
           </div>
         </li>
-        <li class="flex gap-3">
-          <span class="numero-paso w-8 shrink-0" aria-hidden="true">2</span>
+        <li class="tarjeta flex gap-4 p-5">
+          <span class="paso-circulo numero-paso" aria-hidden="true">2</span>
           <div>
             <p class="font-extrabold">Elegí la pyme</p>
             <p class="text-sm text-secundario">Mirá qué hace, dónde está y cómo llegar.</p>
           </div>
         </li>
-        <li class="flex gap-3">
-          <span class="numero-paso w-8 shrink-0" aria-hidden="true">3</span>
+        <li class="tarjeta flex gap-4 p-5">
+          <span class="paso-circulo numero-paso" aria-hidden="true">3</span>
           <div>
             <p class="font-extrabold">Escribile por WhatsApp</p>
             <p class="text-sm text-secundario">Un toque y le hablás a la pyme. Sin registrarte en nada.</p>
@@ -157,29 +196,6 @@ const datosAzar = {
     </div>
   </section>
 
-  <section class="bg-gris" aria-labelledby="titulo-socios" data-socios-azar>
-    <div class="contenedor seccion">
-      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <Encabezado id="titulo-socios" volanta="Al azar" titulo="Pymes que" fuerte="capaz no conocías." />
-        <button type="button" class="boton boton-secundario shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
-          <Icono paths={ICONOS.mezclar} />
-          Mostrame otras
-        </button>
-      </div>
-      <ul class="mt-8 grid gap-3 sm:grid-cols-2" data-lista aria-live="polite">
-        {
-          base.map((s) => (
-            <li class="h-full">
-              <TarjetaSocio socio={s} origen="inicio" />
-            </li>
-          ))
-        }
-      </ul>
-      <template><Icono paths={ICONOS.whatsapp} /></template>
-      <script type="application/json" set:html={jsonEnHtml(datosAzar)} />
-    </div>
-  </section>
-
   <div class="contenedor seccion flex flex-col gap-6 pb-0">
     <LlamadoPedido />
     <LlamadoSumate />
@@ -189,6 +205,110 @@ const datosAzar = {
 <style>
   [data-lista] > li {
     min-height: 14rem;
+  }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--color-texto) 0%, color-mix(in srgb, var(--color-accion) 45%, var(--color-texto)) 100%);
+  }
+  .hero-manchas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .mancha {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.45;
+  }
+  .mancha-sol {
+    width: 16rem;
+    height: 16rem;
+    top: -5rem;
+    right: -4rem;
+    background: var(--color-sol);
+  }
+  .mancha-coral {
+    width: 14rem;
+    height: 14rem;
+    bottom: 2rem;
+    right: 20%;
+    background: var(--color-coral);
+    opacity: 0.35;
+  }
+  .mancha-menta {
+    width: 12rem;
+    height: 12rem;
+    top: 40%;
+    left: -6rem;
+    background: var(--color-menta);
+    opacity: 0.3;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mancha {
+      animation: flotar 14s ease-in-out infinite alternate;
+    }
+    .mancha-coral {
+      animation-delay: -5s;
+    }
+  }
+  @keyframes flotar {
+    to {
+      transform: translate(1.5rem, 1rem) scale(1.08);
+    }
+  }
+  /* Rubros del hero: en el celular, una fila que se desliza; desde sm, varias líneas. */
+  .fila-rubros {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.5rem;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .fila-rubros::-webkit-scrollbar {
+    display: none;
+  }
+  .fila-rubros > li {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  @media (min-width: 40rem) {
+    .fila-rubros {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+      mask-image: none;
+    }
+  }
+  .chip-claro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.875rem;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.12);
+    color: var(--color-sobre-color);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .chip-claro:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .paso-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-accion-claro);
+    font-size: 1.375rem;
   }
 </style>
 

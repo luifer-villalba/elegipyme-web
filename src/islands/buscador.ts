@@ -23,6 +23,8 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const elListaSug = q('[data-lista-sugerencias]')
   const elPedido = q('[data-pedido]')
   const elFiltros = q('[data-filtros]')
+  // Rubros y búsquedas para empezar: se ven solo mientras no se buscó nada.
+  const elVacia = q('[data-busqueda-vacia]')
   const selRubro = raiz.querySelector<HTMLSelectElement>('[data-filtro="rubro"]')
   const selCiudad = raiz.querySelector<HTMLSelectElement>('[data-filtro="ciudad"]')
   const botonesMarca = [...raiz.querySelectorAll<HTMLButtonElement>('[data-marca]')]
@@ -126,6 +128,7 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
     if (limpia) url.searchParams.set('q', limpia)
     else url.searchParams.delete('q')
     history.replaceState(null, '', url)
+    if (elVacia) elVacia.hidden = Boolean(limpia)
     if (!limpia) {
       ultima = undefined
       elEstado.textContent = ''
