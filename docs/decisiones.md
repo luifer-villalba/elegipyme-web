@@ -108,3 +108,12 @@ Plan: `docs/superpowers/plans/2026-12-17-ep-062-filtros.md`. La tomó Claude; **
 |---|---|---|
 | D-036 | **El filtro "Ciudad" de /buscar pasa a ser "Llega a"**: cuenta las pymes que llegan a esa ciudad según su cobertura (si no la cargaron, solo su propia ciudad). Se suman tres chips: "Vende a empresas" (vende a empresas), "Emite factura" y "Vende por mayor" (vende a mayoristas o revendedores). Cada chip aparece solo si alguna pyme del resultado tiene ese dato, y se combinan: la pyme tiene que cumplir todos. | Quien compra para su empresa pregunta primero si le llega, si factura y si vende por cantidad. Un chip sin pymes detrás sería relleno. |
 
+## 2026-12-17 · Mapa y analítica (EP-063, EP-064): propuestas al dueño
+
+Plan de EP-064: `docs/superpowers/plans/2026-12-17-ep-064-analitica-termino.md`. Las tomó Claude; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-037 | **EP-063 (mapa) queda en pausa** hasta que las fichas tengan su punto en el mapa o haya pymes en más ciudades. Mientras, la página /ciudad hace de mapa. | Las fichas no tienen coordenadas (el formulario no las pide, D-019) y 13 de las 14 ciudades con pymes están en Gran Asunción: en un celular los puntos se pisan. Un mapa con tiles de afuera suma un servicio de terceros y JS, y eso lo decide el dueño. |
+| D-038 | **Desde el buscador, los clics a WhatsApp y a "Ver ficha" mandan el slug y lo buscado** (cortado a 100 caracteres), nada más. Fuera del buscador, los clics siguen mandando solo el slug. | Así se sabe qué servicio buscaban cuando escribieron a cada pyme, dentro de la regla de analítica sin datos personales. |
+

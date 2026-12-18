@@ -49,7 +49,7 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
         avatar: d.avatar,
         socia: d.socia
       },
-      { iconoWa, mensaje, origen: 'busqueda', titulo }
+      { iconoWa, mensaje, origen: 'busqueda', titulo, termino: ultima?.consulta }
     )}</li>`
   }
 

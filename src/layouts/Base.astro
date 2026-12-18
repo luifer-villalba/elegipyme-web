@@ -135,12 +135,16 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
       )
     }
     <script>
-      // Eventos para Cloudflare Zaraz: clics a WhatsApp (y a pedidos). Sin Zaraz no hace nada.
+      // Eventos para Cloudflare Zaraz: clics a WhatsApp, a pedidos y, desde el buscador, a la ficha con lo buscado (EP-064). Sin Zaraz no hace nada.
       import { registrarEvento } from '../lib/analitica'
       document.addEventListener('click', (e) => {
         const el = (e.target as Element | null)?.closest<HTMLElement>('[data-evento]')
         if (!el?.dataset.evento) return
-        registrarEvento(el.dataset.evento, { socio: el.dataset.socio, origen: el.dataset.origen })
+        registrarEvento(el.dataset.evento, {
+          socio: el.dataset.socio,
+          origen: el.dataset.origen,
+          termino: el.dataset.termino
+        })
       })
     </script>
   </body>

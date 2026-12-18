@@ -3,6 +3,8 @@
  * búsqueda). Repite el marcado de TarjetaSocio.astro y Sello.astro: si cambia
  * uno, cambia el otro (tests/tarjeta.test.ts compara los dos).
  */
+import { cortarTermino } from '../lib/analitica'
+
 export interface DatosTarjeta {
   slug: string
   nombre: string
@@ -50,9 +52,20 @@ const SELLO =
 
 export function tarjetaHtml(
   x: DatosTarjeta,
-  opciones: { iconoWa: string; mensaje: string; origen: string; titulo?: 'h2' | 'h3' }
+  opciones: {
+    iconoWa: string
+    mensaje: string
+    origen: string
+    titulo?: 'h2' | 'h3'
+    /** Lo que buscó la persona (EP-064): viaja con los clics a WhatsApp y a la ficha. */
+    termino?: string
+  }
 ): string {
   const h = opciones.titulo ?? 'h3'
+  const termino = opciones.termino ? ` data-termino="${esc(cortarTermino(opciones.termino))}"` : ''
+  const eventoFicha = termino
+    ? ` data-evento="ficha" data-socio="${esc(x.slug)}" data-origen="${esc(opciones.origen)}"${termino}`
+    : ''
   // Iniciales debajo y el logo encima: si el logo no carga, quedan las iniciales.
   const logo = x.logo
     ? `<img src="${esc(x.logo)}" alt="Logo de ${esc(x.nombre)}" width="56" height="56" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full rounded-md border border-borde bg-superficie object-contain" onerror="this.remove()">`
@@ -62,11 +75,11 @@ export function tarjetaHtml(
   const meta = x.meta ? `<p class="text-sm text-meta">${esc(x.meta)}</p>` : ''
   const sello = x.socia ? SELLO : ''
   const wa = x.whatsapp
-    ? `<a href="https://wa.me/${esc(x.whatsapp)}?text=${encodeURIComponent(opciones.mensaje)}" class="boton boton-whatsapp flex-1" target="_blank" rel="noopener" data-evento="whatsapp" data-socio="${esc(x.slug)}" data-origen="${esc(opciones.origen)}">${opciones.iconoWa}<span>WhatsApp</span></a>`
+    ? `<a href="https://wa.me/${esc(x.whatsapp)}?text=${encodeURIComponent(opciones.mensaje)}" class="boton boton-whatsapp flex-1" target="_blank" rel="noopener" data-evento="whatsapp" data-socio="${esc(x.slug)}" data-origen="${esc(opciones.origen)}"${termino}>${opciones.iconoWa}<span>WhatsApp</span></a>`
     : ''
   return `<article class="tarjeta flex h-full flex-col gap-3 p-4" data-tarjeta-socio>
   <div class="flex items-start gap-3">${avatar}<div class="min-w-0"><${h} class="text-lg leading-tight font-extrabold break-words"><a href="/${esc(x.slug)}" class="hover:underline">${esc(x.nombre)}</a></${h}>${frase}</div></div>
   ${meta || sello ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-2">${meta}${sello}</div>` : ''}
-  <div class="mt-auto flex flex-wrap gap-2 pt-1">${wa}<a href="/${esc(x.slug)}" class="boton boton-secundario flex-1">Ver ficha</a></div>
+  <div class="mt-auto flex flex-wrap gap-2 pt-1">${wa}<a href="/${esc(x.slug)}" class="boton boton-secundario flex-1"${eventoFicha}>Ver ficha</a></div>
 </article>`
 }
