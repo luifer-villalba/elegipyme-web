@@ -63,3 +63,14 @@ Plan: `docs/superpowers/plans/2026-12-17-fase-1c-panel.md`. Las tomó Claude al 
 | D-025 | **El aviso a la pyme por WhatsApp lo mandás vos** con el botón "Escribirle": abre WhatsApp con el mensaje ya escrito (corrección con su motivo, o el link a la ficha aprobada). El sitio no manda WhatsApp solo. | Gratis y sin cuenta de WhatsApp Business; el email automático llega en la fase 1D. |
 | D-026 | **Si la publicación automática falla, la ficha queda "Pendiente de publicar"** con un aviso arriba del panel y el botón Reintentar. Se publican hasta 90 por vez. | Que una caída de Cloudflare no deje una aprobación perdida sin que te enteres. |
 | D-027 | **`/admin` no sale en el sitemap y robots.txt lo cierra**, además de Access. La página no trae ninguna ficha: todo llega después de entrar. | Que no aparezca en Google y que, aunque alguien vea el HTML, no haya nada. |
+
+## 2026-12-17 · Avisos y pruebas (fase 1D): propuestas al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-fase-1d-avisos-e2e.md`. Las tomó Claude; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-028 | **Rechazar no manda email.** Si querés avisarle, usás **Escribirle**. | Un rechazo automático por email se siente frío; mejor que lo cuente una persona. Si lo querés, es una plantilla más. |
+| D-029 | **El email de aprobada lleva el link a la ficha y el cartel con QR** para imprimir. Las imágenes para Instagram se suman cuando tengan una dirección fija. | El nombre de esas imágenes cambia en cada build y el email no lo conoce. |
+| D-030 | **El panel solo acepta pedidos que salen de él mismo** (JSON y mismo origen), además de Access. | Que otra página abierta en tu navegador no pueda aprobar o rechazar fichas en tu nombre. |
+| D-031 | **Las pruebas del panel no pasan por Access**: reemplazan las respuestas del API dentro del navegador de prueba. El código del sitio no tiene ningún atajo para las pruebas. | Un atajo de acceso, aunque sea para pruebas, es una puerta que puede quedar abierta. El control de Access ya tiene sus propias pruebas. |

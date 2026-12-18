@@ -25,15 +25,16 @@ Actualizado: 2026-12-17.
 
 En producción (`main`): fase 0 (fichas desde D1, o las de ejemplo sin D1), fase 2 adelantada (ficha por bloques), SEO y agentes IA (D-015, D-016) y la búsqueda al escribir (D-017).
 
-En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014, EP-015: `POST /api/solicitudes`), fase 1B (EP-010 a EP-013: el formulario `/sumate/cargar`) y **fase 1C (EP-016 a EP-018: el panel `/admin`)**. Sin los recursos de Cloudflare, cada Function responde 503 y no guarda nada.
+En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014, EP-015: `POST /api/solicitudes`), fase 1B (EP-010 a EP-013: el formulario `/sumate/cargar`) fase 1C (EP-016 a EP-018: el panel `/admin`) y **fase 1D (EP-019, EP-020: los emails de aviso y las pruebas E2E)**. Sin los recursos de Cloudflare, cada Function responde 503 y no guarda nada.
 
 ---
 
 ## Siguiente sesión
 
-1. Fase 1D: avisos por email con Resend y pruebas E2E (EP-019, EP-020).
-2. El dueño crea R2, Turnstile, Access y el Deploy Hook, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6 y 7).
-3. El dueño confirma o cambia D-018 a D-027.
+1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
+2. El dueño confirma o cambia D-018 a D-031.
+3. Probar `/admin` con Access de verdad (el login real no se probó en local).
+4. Lo que queda de la fase 1: el link privado de "Seguir después" (EP-013, D-018).
 
 ---
 
@@ -77,8 +78,8 @@ Entran las primeras fichas reales.
 - [x] EP-016 · `/admin` detrás de Access: cola, filtros, revisión con vista previa
 - [x] EP-017 · Acciones: aprobar, aprobar con sello, verificada, pedir corrección, rechazar, editar; tabla `eventos`
 - [x] EP-018 · Aprobar dispara el Deploy Hook; "Pendiente de publicar" con reintento
-- [ ] EP-019 · Avisos por email (Resend): nueva al dueño; recibida, corrección y aprobada a la pyme
-- [ ] EP-020 · E2E a 360 px: alta completa, borrador, errores; aprobación en el panel
+- [x] EP-019 · Avisos por email (Resend): nueva al dueño; recibida, corrección y aprobada a la pyme (hecho el 2026-12-17; sin las variables no manda nada, ver `docs/cloudflare-alta.md` §8)
+- [x] EP-020 · E2E a 360 px: alta completa, borrador, errores; aprobación en el panel (hecho el 2026-12-17: `pnpm test:e2e`, también en el CI)
 
 Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 

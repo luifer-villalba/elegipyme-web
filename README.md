@@ -26,6 +26,15 @@ pnpm lint && pnpm lint:tokens && pnpm check && pnpm test
 pnpm build && pnpm validate:build
 ```
 
+Pruebas de punta a punta a 360 px (Playwright contra `wrangler pages dev` con D1 y R2 locales en `.wrangler/e2e`; no toca Cloudflare):
+
+```bash
+pnpm exec playwright install chromium   # la primera vez
+pnpm test:e2e
+```
+
+En WSL, si Chromium pide `libasound.so.2`, pasá la carpeta con `E2E_LD_LIBRARY_PATH=/ruta pnpm test:e2e`.
+
 - `lint`: Biome.
 - `lint:tokens`: ningún color fuera de los tokens y todos los pares de texto/fondo con contraste AA.
 - `check`: tipos de Astro y TypeScript.

@@ -141,8 +141,16 @@ Nuevo deploy y entrá a `/admin`: te pide el código por email y después muestr
 
 Los archivos estáticos (`/datos/fichas.json`, los `.md` por socio, `llms.txt` y `llms-full.txt`) no ejecutan JavaScript, así que Zaraz no los cuenta. Una vez que elegipyme.org esté en Cloudflare, mirá las descargas en Cloudflare → el dominio → Analytics → rutas más solicitadas. Ahí vas a ver cuánto se baja cada archivo, incluidas las visitas de agentes y rastreadores.
 
-## Pendiente para las fases siguientes
+## 8. Los emails de aviso (fase 1D)
 
-Todavía no hace falta configurarlos; cada fase suma sus pasos acá.
+El sitio manda cuatro emails con Resend: al dueño cuando entra una ficha nueva, y a la pyme cuando la recibimos, cuando hay que corregir algo y cuando queda aprobada. Rechazar no manda email: eso se lo contás vos con **Escribirle**. Sin estas variables no se manda nada y todo lo demás anda igual. Si Resend falla, la ficha se guarda o la acción se hace igual; el error queda en los logs de la Function.
 
-- **Resend**: los emails de aviso (ficha recibida, aprobada, a corregir).
+1. Creá una cuenta en resend.com. El plan gratis alcanza para empezar.
+2. En **Domains → Add Domain** poné `elegipyme.org`. Resend te muestra unos registros DNS (SPF, DKIM y, si querés, DMARC). Cargalos en Cloudflare → el dominio → **DNS → Records**, tal cual, con el proxy apagado (nube gris). Volvé a Resend y tocá **Verify**; puede tardar unos minutos.
+3. En **API Keys → Create API Key** elegí permiso **Sending access** solo para `elegipyme.org`. Copiá la clave: se ve una sola vez.
+4. En Pages → **Settings → Variables and Secrets**, en Production:
+   - `RESEND_API_KEY`: la clave del paso 3. Marcala como **Encrypt**.
+   - `AVISOS_DE`: el remitente, por ejemplo `Elegí Pyme <avisos@elegipyme.org>`. Tiene que ser del dominio verificado.
+   - `AVISOS_DUENIO`: tu email, para el aviso de ficha nueva.
+   - `PUBLIC_SITE_URL`: `https://elegipyme.org`. Los links de los emails se arman con esto.
+5. Nuevo deploy. Cargá una ficha de prueba desde `/sumate/cargar` con tu email: te tienen que llegar el aviso de ficha nueva y el de "la recibimos". Después rechazala desde el panel.
