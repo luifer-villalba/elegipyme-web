@@ -3,6 +3,8 @@ import { CIUDADES } from '../../data/ciudades'
 import { textoCobertura } from '../../lib/ficha/cobertura'
 import type { Ficha } from '../../lib/ficha/esquema'
 import { resumenSemana } from '../../lib/ficha/horario'
+import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * "Ahora mismo": el horario de la semana y hasta dónde llega, que se leen sin JS.
@@ -23,16 +25,16 @@ const elegirCiudad = cobertura && llega && cobertura.tipo !== 'pais'
 {
   (semana.length > 0 || llega) && (
     <section
-      class="mt-10"
+      class="tarjeta mt-4 p-5 sm:p-6"
       aria-labelledby="t-ahora"
       data-ahora
       data-horarios={semana.length > 0 ? JSON.stringify(ficha.horarios) : undefined}
       data-cobertura={elegirCiudad ? JSON.stringify(cobertura) : undefined}
       data-ciudad={elegirCiudad ? ficha.ciudad : undefined}
     >
-      <h2 id="t-ahora" class="titulo-seccion">
+      <TituloFicha id="t-ahora" icono={ICONOS.abierto}>
         Ahora mismo
-      </h2>
+      </TituloFicha>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         {semana.length > 0 && (
           <div class="tarjeta flex flex-col gap-3 p-4">

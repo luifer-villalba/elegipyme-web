@@ -2,6 +2,8 @@
 import type { Ficha } from '../../lib/ficha/esquema'
 import { enLista } from '../../lib/ficha/horario'
 import { TEXTO_ATENCION, TEXTO_ENVIO, TEXTO_PAGOS } from '../../lib/ficha/textos'
+import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * "Cómo comprar": cómo atiende, envío, medios de pago y tiempo de entrega como datos,
@@ -30,10 +32,10 @@ const pasos = ficha.comoPedir ?? []
 
 {
   (filas.length > 0 || pasos.length > 0) && (
-    <section class="mt-10" aria-labelledby="t-comprar">
-      <h2 id="t-comprar" class="titulo-seccion">
+    <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="t-comprar">
+      <TituloFicha id="t-comprar" icono={ICONOS.regalo}>
         Cómo comprar
-      </h2>
+      </TituloFicha>
       {filas.length > 0 && (
         <dl class="mt-3 grid gap-3 sm:grid-cols-2">
           {filas.map((f) => (

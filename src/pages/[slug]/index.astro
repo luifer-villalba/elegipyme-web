@@ -9,8 +9,10 @@ import Confianza from '../../components/ficha/Confianza.astro'
 import HorariosYDonde from '../../components/ficha/HorariosYDonde.astro'
 import PymeAPyme from '../../components/ficha/PymeAPyme.astro'
 import QueOfrece from '../../components/ficha/QueOfrece.astro'
+import TituloFicha from '../../components/ficha/TituloFicha.astro'
 import Trabajos from '../../components/ficha/Trabajos.astro'
 import Icono from '../../components/Icono.astro'
+import TarjetaSocio from '../../components/TarjetaSocio.astro'
 import { ICONOS } from '../../components/iconos'
 import { rubroPorSlug } from '../../data/rubros'
 import Base from '../../layouts/Base.astro'
@@ -18,13 +20,16 @@ import { qrSvg } from '../../lib/compartir'
 import { crucesDe, todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
 import { linkCorto, portadaCabecera, urlFicha } from '../../lib/presentacion'
+import { otrasDelRubro } from '../../lib/otras'
 import { datosEstructurados } from '../../lib/schema'
 import type { Socio } from '../../lib/ficha/vista'
 
-export const getStaticPaths = (async () =>
-  (await todosLosSocios()).map((socio) => ({ params: { slug: socio.slug }, props: { socio } }))) satisfies GetStaticPaths
+export const getStaticPaths = (async () => {
+  const socios = await todosLosSocios()
+  return socios.map((socio) => ({ params: { slug: socio.slug }, props: { socio, otras: otrasDelRubro(socio, socios) } }))
+}) satisfies GetStaticPaths
 
-const { socio } = Astro.props as { socio: Socio }
+const { socio, otras = [] } = Astro.props as { socio: Socio; otras?: Socio[] }
 const rubro = rubroPorSlug(socio.rubro)
 const portadaOg = await rutaPortada(socio, 'og')
 const portadaFicha = await rutaPortada(socio, 'ficha')
@@ -46,7 +51,8 @@ const descripcion =
   noindex={socio.muestra}
   markdown={socio.muestra ? undefined : `/${socio.slug}.md`}
 >
-  <article class="contenedor max-w-3xl px-0 sm:px-4">
+  <div class="bg-gris pb-12">
+  <article class="contenedor max-w-3xl px-0 sm:px-4" style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
     {
       socio.muestra && (
         <p class="mx-4 mt-4 rounded-md border border-borde-control bg-superficie p-4 text-sm font-semibold sm:mx-0" data-muestra>
@@ -56,7 +62,7 @@ const descripcion =
     }
     <Cabecera socio={socio} portada={portadaCabecera(socio.foto, portadaFicha)} />
 
-    <div class="px-4 sm:px-0">
+    <div class="px-4 pt-4 sm:px-0">
       <QueOfrece ficha={socio.ficha} slug={socio.slug} />
       <AhoraMismo ficha={socio.ficha} />
       <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
@@ -67,10 +73,10 @@ const descripcion =
       <HorariosYDonde ficha={socio.ficha} slug={socio.slug} />
       <Confianza ficha={socio.ficha} />
 
-      <section class="mt-10" aria-labelledby="compartir" data-compartir>
-        <h2 id="compartir" class="titulo-seccion">Pasá el dato</h2>
+      <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="compartir" data-compartir>
+        <TituloFicha id="compartir" icono={ICONOS.copiar}>Pasá el dato</TituloFicha>
         <p class="mt-1 text-secundario">¿Conocés a alguien que lo necesita? Mandale el link.</p>
-        <div class="tarjeta mt-3 flex flex-col gap-5 p-4 sm:flex-row sm:items-start">
+        <div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
           <div class="flex-1">
             <p class="text-sm font-bold text-meta">Link corto</p>
             <div class="mt-1 flex flex-wrap items-center gap-2">
@@ -102,8 +108,29 @@ const descripcion =
         </div>
       </section>
 
+      {
+        otras.length > 0 && (
+          <section class="mt-10" aria-labelledby="t-otras">
+            <TituloFicha id="t-otras" icono={rubro.icono}>
+              Otras pymes de {rubro.corto}
+            </TituloFicha>
+            <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+              {otras.map((o) => (
+                <li>
+                  <TarjetaSocio socio={o} origen="ficha-otras" />
+                </li>
+              ))}
+            </ul>
+            <a href={`/rubro/${rubro.slug}`} class="boton boton-secundario mt-4">
+              Ver todas de {rubro.corto}
+              <Icono paths={ICONOS.flecha} />
+            </a>
+          </section>
+        )
+      }
     </div>
   </article>
+  </div>
   {tel?.whatsapp && <BarraWhatsApp numero={tel.whatsapp} slug={socio.slug} />}
 </Base>
 

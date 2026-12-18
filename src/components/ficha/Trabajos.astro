@@ -1,5 +1,7 @@
 ---
 import type { Ficha } from '../../lib/ficha/esquema'
+import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * "Trabajos": las fotos en grilla (2 columnas en el celular, 3 en pantallas anchas), cada una
@@ -14,10 +16,10 @@ const fotos = ficha.fotos ?? []
 
 {
   fotos.length > 0 && (
-    <section class="mt-10" aria-labelledby="t-trabajos">
-      <h2 id="t-trabajos" class="titulo-seccion">
+    <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="t-trabajos">
+      <TituloFicha id="t-trabajos" icono={ICONOS.sello}>
         Trabajos
-      </h2>
+      </TituloFicha>
       <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {fotos.map((f, i) => (
           <li>

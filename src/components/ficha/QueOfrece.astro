@@ -2,6 +2,7 @@
 import type { Ficha } from '../../lib/ficha/esquema'
 import Icono from '../Icono.astro'
 import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * "Qué ofrece": la descripción, los productos como chips, lo que más le piden y los links
@@ -19,15 +20,15 @@ const hayAlgo = Boolean(ficha.descripcion || productos.length > 0 || masPedido.l
 
 {
   hayAlgo && (
-    <section class="mt-10" aria-labelledby="t-ofrece">
-      <h2 id="t-ofrece" class="titulo-seccion">
+    <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="t-ofrece">
+      <TituloFicha id="t-ofrece" icono={ICONOS.catalogo}>
         Qué ofrece
-      </h2>
+      </TituloFicha>
       {ficha.descripcion && <p class="mt-3 text-lg whitespace-pre-line">{ficha.descripcion}</p>}
       {productos.length > 0 && (
         <ul class="mt-4 flex flex-wrap gap-2" aria-label="Productos y servicios">
           {productos.map((p) => (
-            <li class="rounded-full bg-gris px-3 py-1 text-sm font-semibold">{p}</li>
+            <li class="rounded-full px-3 py-1 text-sm font-bold" style="background:var(--rubro-claro, var(--color-gris))">{p}</li>
           ))}
         </ul>
       )}

@@ -1,5 +1,7 @@
 ---
 import type { Ficha } from '../../lib/ficha/esquema'
+import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * Confianza: quién está detrás (nombre y foto), las preguntas frecuentes con <details>
@@ -18,10 +20,10 @@ const titulo = detras ? 'Quién está detrás' : preguntas.length > 0 ? 'Pregunt
 
 {
   (detras || preguntas.length > 0 || certificaciones.length > 0) && (
-    <section class="mt-10" aria-labelledby="t-confianza">
-      <h2 id="t-confianza" class="titulo-seccion">
+    <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="t-confianza">
+      <TituloFicha id="t-confianza" icono={ICONOS.sello}>
         {titulo}
-      </h2>
+      </TituloFicha>
       {detras && (
         <div class="mt-3 flex items-center gap-4">
           {detras.foto && (

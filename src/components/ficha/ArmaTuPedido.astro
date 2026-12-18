@@ -3,6 +3,7 @@ import type { Ficha } from '../../lib/ficha/esquema'
 import { guaranies, linkWhatsApp, mensajePedido } from '../../lib/ficha/pedido'
 import Icono from '../Icono.astro'
 import { ICONOS } from '../iconos'
+import TituloFicha from './TituloFicha.astro'
 
 /**
  * "Armá tu pedido": una casilla por precio y el mensaje de WhatsApp armado en vivo (isla pedido.ts).
@@ -20,10 +21,10 @@ const mensaje = mensajePedido([])
 
 {
   numero && precios.length > 0 && (
-    <section class="mt-10" aria-labelledby="t-pedido" data-pedido data-numero={numero}>
-      <h2 id="t-pedido" class="titulo-seccion">
+    <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="t-pedido" data-pedido data-numero={numero}>
+      <TituloFicha id="t-pedido" icono={ICONOS.whatsapp}>
         Armá tu pedido
-      </h2>
+      </TituloFicha>
       <p class="mt-1 text-secundario">Marcá lo que te interesa y te escribimos el mensaje. Los precios son desde.</p>
       <ul class="mt-4 grid gap-2">
         {precios.map((p) => (

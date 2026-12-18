@@ -1,0 +1,33 @@
+---
+import Icono from '../Icono.astro'
+
+/**
+ * Título de un bloque de la ficha: círculo en el color del rubro (`--rubro`,
+ * que pone el article) con el ícono blanco, y el texto en el slot.
+ */
+interface Props {
+  id: string
+  icono: string
+  clase?: string
+}
+const { id, icono, clase = '' } = Astro.props
+---
+
+<h2 id={id} class={`titulo-seccion flex items-center gap-3 ${clase}`}>
+  <span class="titulo-ficha-icono" aria-hidden="true"><Icono paths={icono} tamano={18} /></span>
+  <span><slot /></span>
+</h2>
+
+<style>
+  .titulo-ficha-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--rubro, var(--color-accion));
+    color: #fff;
+  }
+</style>

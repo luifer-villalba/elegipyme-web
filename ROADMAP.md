@@ -33,7 +33,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 
 ## Siguiente sesión
 
-0. Rediseño: partes 1 (base visual) y 2 (inicio y búsqueda) hechas el 18/12 (`REPORTE.md`). Sigue la parte 3, la ficha.
+0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12 (`REPORTE.md`). Sigue la parte 4, "Qué es Elegí Pyme" con fuentes para IA.
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).

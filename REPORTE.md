@@ -29,6 +29,13 @@
 | T1 y T2 | 5415500 | Inicio: hero con degradé violeta y manchas de color, titular "¿Qué estás **buscando?**", buscador en píldora blanca, fila "O elegí un rubro" con `PildoraRubro` ordenada por cantidad (en el celular se desliza de costado) y "Probá con" más chico. Pymes al azar suben debajo del hero y los pasos pasan a tarjetas. `/buscar` sin búsqueda muestra todos los rubros y "Probá con", y la isla los oculta al escribir. Sugerencias con radio grande y sombra. |
 | T3 Verificación | (cierre) | Lint, check, 548 tests, build de 669 páginas y validate:build en verde. En 390×844 el buscador arranca en y=256 (objetivo: menos de 300) y la fila de rubros en y=437, adentro del primer pliegue. Capturas en `ux-audit/capturas/despues-parte-2/`. Corrección: la volanta ya no se estira a todo el ancho. |
 
+### Parte 3 · La ficha
+
+| Paso | Commit | Qué |
+|---|---|---|
+| Spec y plan | 9948b40 | `docs/superpowers/specs/2026-12-18-rediseno-parte-3-ficha-design.md`. |
+| T1–T5 | (este commit) | Cada ficha toma el color de su rubro (`--rubro`, `--rubro-claro`). Cabecera: panel de color con el avatar montado sobre la portada, rubro en píldora, nombre en Bricolage y "Desde" y el lugar como chips. Cada bloque va en una tarjeta blanca sobre fondo gris con su ícono en un círculo del color del rubro (`TituloFicha.astro`). Al pie, "Otras pymes de {rubro}": hasta 4, primero las de la misma ciudad (`src/lib/otras.ts`, con 5 tests). |
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -40,6 +47,9 @@
 - **Parte 2 dada por aprobada** por "arrancá y hacelo de manera autónoma"; desde el 18/12 el dueño pidió que decida yo lo que falte aprobar y lo cuente al final.
 - **Sin punto de color en las sugerencias:** el dato de rubro de la sugerencia es texto, y sumar el color agrandaba el índice. Quedó solo el estilo nuevo de la lista.
 - **El subagente de T1 se cayó por contexto**, así que T1 y T2 las hice en la sesión principal en vez de lanzar otro.
+
+- **Parte 3 aprobada por mí** (pedido del dueño). Sumé "Otras pymes de {rubro}" al pie: la ficha terminaba en un callejón sin salida.
+- **El merge programado de esta tanda** movió main a 7f82d01 (partes 1 y 2) con la cadena en verde en un worktree limpio.
 
 ## 4. Hallazgos
 
@@ -55,7 +65,7 @@
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar la parte 2 (inicio y `/buscar`). Siguen las partes 3 a 8; la próxima es la ficha.
+3. Mirar las partes 2 (inicio y `/buscar`) y 3 (ficha). Siguen las partes 4 a 8; la próxima es "Qué es Elegí Pyme" con fuentes para IA.
 4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar
