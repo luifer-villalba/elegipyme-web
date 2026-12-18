@@ -10,6 +10,8 @@ export interface EntornoAvisos {
   AVISOS_DE?: string
   /** Email del dueño, para el aviso de ficha nueva. */
   AVISOS_DUENIO?: string
+  /** Adónde van las respuestas de la pyme; si falta, al dueño. AVISOS_DE no tiene buzón. */
+  AVISOS_RESPONDER?: string
   /** Para armar los links de los emails; si falta, https://elegipyme.org. */
   PUBLIC_SITE_URL?: string
 }
@@ -26,11 +28,19 @@ export async function enviarEmail(
   const de = env.AVISOS_DE?.trim()
   const a = para?.trim()
   if (!clave || !de || !a) return 'sin-config'
+  const responder = env.AVISOS_RESPONDER?.trim() || env.AVISOS_DUENIO?.trim()
   try {
     const r = await f('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: de, to: [a], subject: email.asunto, text: email.texto, html: email.html })
+      body: JSON.stringify({
+        from: de,
+        to: [a],
+        subject: email.asunto,
+        text: email.texto,
+        html: email.html,
+        ...(responder ? { reply_to: responder } : {})
+      })
     })
     if (r.ok) return 'enviado'
     console.error('aviso: Resend respondió', r.status)

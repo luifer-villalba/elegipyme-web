@@ -8,6 +8,6 @@ export function consultar<T = Record<string, unknown>>(sql: string): T[] {
     ['exec', 'wrangler', 'd1', 'execute', 'DB', '--local', '--persist-to', ESTADO, '--json', '--command', sql],
     { encoding: 'utf8' }
   )
-  const json = JSON.parse(salida.slice(salida.indexOf('['))) as { results: T[] }[]
+  const json = JSON.parse(salida.slice(salida.search(/^\[/m))) as { results: T[] }[]
   return json[0]?.results ?? []
 }

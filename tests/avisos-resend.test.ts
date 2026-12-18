@@ -29,6 +29,19 @@ describe('enviarEmail', () => {
     })
   })
 
+  it('las respuestas van a AVISOS_RESPONDER o, si falta, al dueño', async () => {
+    const cuerpo = async (e: object) => {
+      const f = vi.fn(async () => new Response('{}', { status: 200 }))
+      await enviarEmail({ ...env, ...e }, 'a@ejemplo.local', email, f)
+      const [, init] = f.mock.calls[0] as unknown as [string, RequestInit]
+      return JSON.parse(String(init.body)) as { reply_to?: string }
+    }
+    expect((await cuerpo({ AVISOS_DUENIO: 'duenio@ejemplo.local' })).reply_to).toBe('duenio@ejemplo.local')
+    expect(
+      (await cuerpo({ AVISOS_DUENIO: 'duenio@ejemplo.local', AVISOS_RESPONDER: 'gremio@ejemplo.local' })).reply_to
+    ).toBe('gremio@ejemplo.local')
+  })
+
   it('un error de Resend o de red devuelve "fallo" y no tira', async () => {
     const consola = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(await enviarEmail(env, 'a@ejemplo.local', email, async () => new Response('', { status: 422 }))).toBe(

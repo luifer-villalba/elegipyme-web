@@ -51,6 +51,6 @@ export const onRequestPost = ({
     sal: env.SAL_IP ?? '',
     ahora: () => new Date(),
     nuevoId: () => crypto.randomUUID(),
-    avisar: (a) => waitUntil(avisarNueva(env, sitioDe(env), a))
+    avisar: (a) => waitUntil(avisarNueva(env, sitioDe(env), a).catch(() => console.error('aviso: falló el envío')))
   })
 }

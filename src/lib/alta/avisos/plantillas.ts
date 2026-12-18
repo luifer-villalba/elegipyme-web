@@ -25,10 +25,15 @@ function hola(p: Privado): string {
   return n ? `Hola, ${n}.` : 'Hola.'
 }
 
-/** Párrafos → email. Una línea que empieza con "· " es un ítem de lista. Los https:// quedan como link. */
+/**
+ * Párrafos → email. Una línea que empieza con "· " es un ítem de lista. Solo los links del sitio
+ * quedan como <a>: lo que escribió la persona nunca se vuelve un link que se pueda tocar.
+ */
 function armar(asunto: string, parrafos: (string | undefined | false)[], sitio: Sitio): Email {
   const p = [...parrafos.filter((x): x is string => Boolean(x)), sitio.nombre]
-  const link = (t: string) => esc(t).replace(/https:\/\/[^\s<]+/g, (u) => `<a href="${u}">${u}</a>`)
+  const propio = esc(`${base(sitio)}/`)
+  const link = (t: string) =>
+    esc(t).replace(/https:\/\/[^\s<]+/g, (u) => (u.startsWith(propio) ? `<a href="${u}">${u}</a>` : u))
   const html = p
     .map((x) => {
       const lineas = x.split('\n')
@@ -77,12 +82,13 @@ export function emailNueva(a: { id: string; datos: Datos; privado: Privado; cheq
   )
 }
 
+// Este sale a cualquier email que escriban en el formulario: no repite lo que cargaron (salvo el
+// nombre) para que nadie lo use para mandar spam desde el dominio.
 export function emailRecibida(a: { datos: Datos; privado: Privado }, sitio: Sitio): Email {
   return armar(
     `Recibimos la ficha de ${nombre(a.datos)}`,
     [
       `${hola(a.privado)} Recibimos la ficha de ${nombre(a.datos)} en ${sitio.nombre}.`,
-      `Esto es lo que mandaste:\n${resumen(a.datos)}`,
       'La vamos a revisar y te avisamos por acá cuando esté publicada o si hay que corregir algo.'
     ],
     sitio
@@ -98,7 +104,7 @@ export function emailCorreccion(
   return armar(
     `Hay que corregir algo en la ficha de ${nombre(a.datos)}`,
     [
-      `${hola(a.privado)} Revisamos la ficha de ${nombre(a.datos)} y antes de publicarla hay que corregir algo.`,
+      `${hola(a.privado)} Revisamos la ficha de ${nombre(a.datos)} y hay que corregir algo.`,
       que,
       'Respondé este email con el cambio y lo arreglamos nosotros.'
     ],
@@ -118,9 +124,9 @@ export function emailAprobada(a: { datos: Datos; privado: Privado; slug: string 
   const url = `${base(sitio)}/${a.slug}`
   const faltan = PARA_SUMAR.filter(([, tiene]) => !tiene(a.datos)).map(([n]) => n)
   return armar(
-    `Ya está publicada la ficha de ${nombre(a.datos)}`,
+    `Aprobamos la ficha de ${nombre(a.datos)}`,
     [
-      `${hola(a.privado)} La ficha de ${nombre(a.datos)} ya está en ${sitio.nombre}: ${url}`,
+      `${hola(a.privado)} Aprobamos la ficha de ${nombre(a.datos)}. Sale en ${sitio.nombre} en unos minutos: ${url}`,
       'Compartila por WhatsApp e Instagram para que te encuentren.',
       `Tu cartel con el código QR, para imprimir y pegar en el local: ${url}/cartel`,
       faltan.length > 0 && `Le podés sumar: ${faltan.join(', ')}. Respondé este email con lo que quieras agregar.`

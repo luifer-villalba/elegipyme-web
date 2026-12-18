@@ -152,5 +152,6 @@ El sitio manda cuatro emails con Resend: al dueño cuando entra una ficha nueva,
    - `RESEND_API_KEY`: la clave del paso 3. Marcala como **Encrypt**.
    - `AVISOS_DE`: el remitente, por ejemplo `Elegí Pyme <avisos@elegipyme.org>`. Tiene que ser del dominio verificado.
    - `AVISOS_DUENIO`: tu email, para el aviso de ficha nueva.
+   - `AVISOS_RESPONDER` (opcional): adónde llegan las respuestas de las pymes. Si no lo cargás, llegan a `AVISOS_DUENIO`.
    - `PUBLIC_SITE_URL`: `https://elegipyme.org`. Los links de los emails se arman con esto.
 5. Nuevo deploy. Cargá una ficha de prueba desde `/sumate/cargar` con tu email: te tienen que llegar el aviso de ficha nueva y el de "la recibimos". Después rechazala desde el panel.

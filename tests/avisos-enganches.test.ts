@@ -32,11 +32,11 @@ describe('avisarNueva', () => {
 describe('avisarAccion', () => {
   const ficha = (o: Record<string, unknown> = {}) => ({ slug: 'chiperia-rosa', datos, privado, eventos: [], ...o })
 
-  it('aprobar manda "publicada" a la pyme', async () => {
+  it('aprobar manda "aprobamos" a la pyme', async () => {
     const f = okFetch()
     await avisarAccion(env, sitio, ficha(), 'aprobar', f)
     expect(destinos(f)).toEqual([expect.objectContaining({ to: ['rosa@ejemplo.local'] })])
-    expect(destinos(f)[0].subject).toContain('publicada')
+    expect(destinos(f)[0].subject).toContain('Aprobamos')
   })
 
   it('corrección lleva el motivo del último evento', async () => {
