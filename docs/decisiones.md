@@ -75,3 +75,11 @@ Plan: `docs/superpowers/plans/2026-12-17-fase-1d-avisos-e2e.md`. Las tomó Claud
 | D-030 | **El panel solo acepta pedidos que salen de él mismo** (JSON y mismo origen), además de Access. | Que otra página abierta en tu navegador no pueda aprobar o rechazar fichas en tu nombre. |
 | D-032 | **El email de "la recibimos" no repite lo que cargó la persona** (solo el nombre del negocio), y en ningún email lo que escribió se vuelve un link. | Ese email sale a cualquier dirección que pongan en el formulario: así nadie lo puede usar para mandar propaganda o estafas desde elegipyme.org. |
 | D-031 | **Las pruebas del panel no pasan por Access**: reemplazan las respuestas del API dentro del navegador de prueba. El código del sitio no tiene ningún atajo para las pruebas. | Un atajo de acceso, aunque sea para pruebas, es una puerta que puede quedar abierta. El control de Access ya tiene sus propias pruebas. |
+
+## 2026-12-17 · Kit al aprobar (EP-036): propuesta al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-ep-036-kit-al-aprobar.md`. La tomó Claude; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-033 | **Cada ficha tiene dos imágenes para compartir en direcciones fijas**: `/<slug>/instagram.png` (1080×1080) y `/<slug>/estado.png` (1080×1920, para el estado de WhatsApp), con el color y la trama del rubro, el nombre, el QR y el link corto. Se generan siempre en el build; el email de aprobada y la página del cartel las enlazan. Completa lo que dejó pendiente D-029. | Con una dirección fija el email las puede nombrar sin conocer el build, y la persona las baja desde el celular sin pedir nada. |

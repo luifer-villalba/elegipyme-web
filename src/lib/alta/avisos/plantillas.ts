@@ -129,6 +129,7 @@ export function emailAprobada(a: { datos: Datos; privado: Privado; slug: string 
       `${hola(a.privado)} Aprobamos la ficha de ${nombre(a.datos)}. Sale en ${sitio.nombre} en unos minutos: ${url}`,
       'Compartila por WhatsApp e Instagram para que te encuentren.',
       `Tu cartel con el código QR, para imprimir y pegar en el local: ${url}/cartel`,
+      `Imágenes para compartir, con tu código QR:\n· Para Instagram: ${url}/instagram.png\n· Para el estado de WhatsApp: ${url}/estado.png`,
       faltan.length > 0 && `Le podés sumar: ${faltan.join(', ')}. Respondé este email con lo que quieras agregar.`
     ],
     sitio

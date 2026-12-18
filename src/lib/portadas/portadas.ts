@@ -31,7 +31,7 @@ const require = createRequire(import.meta.url)
 const fuente = (peso: number) =>
   readFile(require.resolve(`@fontsource/manrope/files/manrope-latin-${peso}-normal.woff`))
 let fuentes: Promise<{ name: string; data: Buffer; weight: 600 | 700 | 800; style: 'normal' }[]> | undefined
-function cargarFuentes() {
+export function cargarFuentes() {
   fuentes ??= Promise.all(
     ([600, 700, 800] as const).map(async (weight) => ({
       name: 'Manrope',
@@ -90,12 +90,12 @@ export async function rutaPortada(s: Socio, tipo: TipoPortada): Promise<string> 
 
 /* ---------- Dibujo ---------- */
 
-function svgTrama(clave: keyof typeof tramas, ancho: number, alto: number): string {
+export function svgTrama(clave: keyof typeof tramas, ancho: number, alto: number): string {
   return `<defs><pattern id="t" width="120" height="120" patternUnits="userSpaceOnUse">${tramas[clave]}</pattern></defs><rect width="${ancho}" height="${alto}" fill="url(#t)" opacity="0.22"/>`
 }
 
-type Nodo = { type: string; props: { style?: Record<string, unknown>; children?: unknown } }
-const el = (type: string, style: Record<string, unknown>, children?: unknown): Nodo => ({
+export type Nodo = { type: string; props: { style?: Record<string, unknown>; children?: unknown } }
+export const el = (type: string, style: Record<string, unknown>, children?: unknown): Nodo => ({
   type,
   props: { style, children }
 })

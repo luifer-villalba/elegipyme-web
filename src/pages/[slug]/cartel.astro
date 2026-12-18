@@ -21,6 +21,10 @@ const qr = await qrSvg(socio.slug)
     <a href={`/${socio.slug}`} class="enlace inline-flex min-h-11 items-center">Volver a la ficha</a>
     <button type="button" class="boton boton-principal" onclick="window.print()">Imprimir</button>
   </div>
+  <div class="no-imprimir contenedor flex flex-wrap gap-3 pb-4">
+    <a href={`/${socio.slug}/instagram.png`} download class="boton">Imagen para Instagram</a>
+    <a href={`/${socio.slug}/estado.png`} download class="boton">Imagen para el estado</a>
+  </div>
   <div class="cartel mx-auto flex flex-col items-center justify-between bg-superficie text-center">
     <div class="flex flex-col items-center gap-3">
       <Sello />

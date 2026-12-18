@@ -106,6 +106,8 @@ describe('emails de aviso', () => {
     expect(a.texto).toContain('en unos minutos')
     expect(a.texto).toContain('https://elegipyme.org/chiperia-luque')
     expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/cartel')
+    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/instagram.png')
+    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/estado.png')
     expect(a.texto).toMatch(/Le podés sumar:[^\n]*fotos/)
     const completa = emailAprobada(
       {
