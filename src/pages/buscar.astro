@@ -5,6 +5,7 @@ import { ICONOS } from '../components/iconos'
 import LlamadoPedido from '../components/LlamadoPedido.astro'
 import { MENSAJE_WHATSAPP } from '../config'
 import Base from '../layouts/Base.astro'
+import { MARCAS } from '../lib/busqueda/filtros'
 ---
 
 <Base titulo="Buscar" descripcion="Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp.">
@@ -24,8 +25,17 @@ import Base from '../layouts/Base.astro'
         <select id="filtro-rubro" class="campo mt-1" data-filtro="rubro"></select>
       </div>
       <div>
-        <label for="filtro-ciudad" class="text-sm font-bold text-secundario">Ciudad</label>
+        <label for="filtro-ciudad" class="text-sm font-bold text-secundario">Llega a</label>
         <select id="filtro-ciudad" class="campo mt-1" data-filtro="ciudad"></select>
+      </div>
+      <div class="col-span-2 flex flex-wrap gap-2" role="group" aria-label="Mostrá solo las que" data-marcas>
+        {
+          MARCAS.map((m) => (
+            <button type="button" class="chip" aria-pressed="false" data-marca={m.clave} data-texto={m.texto} hidden>
+              {m.texto}
+            </button>
+          ))
+        }
       </div>
     </div>
 

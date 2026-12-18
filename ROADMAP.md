@@ -32,7 +32,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 ## Siguiente sesión
 
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
-2. El dueño confirma o cambia D-018 a D-035.
+2. El dueño confirma o cambia D-018 a D-036.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).
 4. Lo que queda de la fase 1: el link privado de "Seguir después" (EP-013, D-018).
 
@@ -105,7 +105,7 @@ Lo que diferencia al sitio.
 
 - [x] EP-060 · "Pymes que venden lo que esta pyme busca" en cada ficha (2026-12-17: hasta 3 por cosa buscada, solo coincidencias completas, D-034)
 - [x] EP-061 · "Pymes que buscan lo que vendés" (página por producto buscado) (2026-12-17: una sola página `/compran` por ahora, D-035)
-- [ ] EP-062 · Filtros: vende a empresas, emite factura, por mayor, llega a mi ciudad
+- [x] EP-062 · Filtros: vende a empresas, emite factura, por mayor, llega a mi ciudad (2026-12-17, D-036)
 - [ ] EP-063 · Mapa de pymes por ciudad
 - [ ] EP-064 · Analítica sin datos personales: slug + servicio consultado
 

@@ -12,6 +12,7 @@ export type { DocBusqueda } from './campos'
 export { PESOS } from './campos'
 
 export function aDocumento(s: Socio): DocBusqueda {
+  const vendeA = s.ficha.vendeA ?? []
   return {
     id: s.slug,
     nombre: s.nombre,
@@ -32,7 +33,11 @@ export function aDocumento(s: Socio): DocBusqueda {
       ...(s.ficha.certificaciones ?? []),
       ...(s.ficha.rubrosSecundarios ?? []).map((r) => rubroPorSlug(r).nombre)
     ].join(', '),
-    completitud: RANGO[s.nivel ?? 'ninguno']
+    completitud: RANGO[s.nivel ?? 'ninguno'],
+    ...(vendeA.includes('empresas') && { empresas: true }),
+    ...(s.ficha.factura && { factura: true }),
+    ...((vendeA.includes('mayoristas') || vendeA.includes('revendedores')) && { mayor: true }),
+    ...(s.ficha.cobertura && { cobertura: s.ficha.cobertura })
   }
 }
 

@@ -4,6 +4,7 @@
  */
 import { cancelarBusquedaPendiente, registrarBusquedaSinResultados } from '../lib/analitica'
 import type { DocBusqueda } from '../lib/busqueda/campos'
+import { cuentaMarcas, filtrar, type Marca, opcionesLlega } from '../lib/busqueda/filtros'
 import type { Respuesta } from '../lib/busqueda/motor'
 import { cargarMotor } from './motor-compartido'
 import { esc, fraseBusquedaHtml, tarjetaHtml } from './tarjeta-html'
@@ -24,6 +25,7 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const elFiltros = q('[data-filtros]')
   const selRubro = raiz.querySelector<HTMLSelectElement>('[data-filtro="rubro"]')
   const selCiudad = raiz.querySelector<HTMLSelectElement>('[data-filtro="ciudad"]')
+  const botonesMarca = [...raiz.querySelectorAll<HTMLButtonElement>('[data-marca]')]
   const iconoWa = q('[data-icono-wa]')?.innerHTML ?? ''
   const mensaje = raiz.dataset.mensaje ?? ''
   if (!form || !input || !elEstado || !elResultados) return
@@ -68,18 +70,22 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
       .map((h) => motorListo?.motor.documento(h.id))
       .filter((d): d is DocBusqueda => d !== undefined)
 
-    // Filtros: solo los rubros y ciudades que aparecen en los resultados.
-    const contar = (clave: 'rubro' | 'ciudad') => {
-      const m = new Map<string, number>()
-      for (const d of docs) if (d[clave]) m.set(d[clave], (m.get(d[clave]) ?? 0) + 1)
-      return m
+    // Filtros: solo los rubros, ciudades y marcas que aparecen en los resultados (EP-062).
+    const rubros = new Map<string, number>()
+    for (const d of docs) if (d.rubro) rubros.set(d.rubro, (rubros.get(d.rubro) ?? 0) + 1)
+    opciones(selRubro, 'Todos', rubros)
+    opciones(selCiudad, 'Todas', opcionesLlega(docs))
+    const cuenta = cuentaMarcas(docs)
+    const marcas = new Set<Marca>()
+    for (const b of botonesMarca) {
+      const clave = b.dataset.marca as Marca
+      b.hidden = cuenta[clave] === 0
+      if (b.hidden) b.setAttribute('aria-pressed', 'false')
+      else b.textContent = `${b.dataset.texto} (${cuenta[clave]})`
+      if (b.getAttribute('aria-pressed') === 'true') marcas.add(clave)
     }
-    opciones(selRubro, 'Todos', contar('rubro'))
-    opciones(selCiudad, 'Todas', contar('ciudad'))
     if (elFiltros) elFiltros.hidden = docs.length < 2
-    const filtrados = docs.filter(
-      (d) => (!selRubro?.value || d.rubro === selRubro.value) && (!selCiudad?.value || d.ciudad === selCiudad.value)
-    )
+    const filtrados = filtrar(docs, { rubro: selRubro?.value, ciudad: selCiudad?.value, marcas })
 
     const n = filtrados.length
     elEstado.textContent =
@@ -158,6 +164,11 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   })
   selRubro?.addEventListener('change', pintar)
   selCiudad?.addEventListener('change', pintar)
+  for (const b of botonesMarca)
+    b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))
+      pintar()
+    })
 
   const inicial = new URL(location.href).searchParams.get('q') ?? ''
   if (inicial) {

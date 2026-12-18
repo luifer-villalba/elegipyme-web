@@ -100,3 +100,11 @@ Plan: `docs/superpowers/plans/2026-12-17-ep-061-lo-que-compran.md`. La tomó Cla
 |---|---|---|
 | D-035 | **Una sola página, `/compran`, con lo que buscan comprar todas las pymes**, en vez de una página por producto. Aparece (y entra en el pie y el sitemap) recién cuando alguna pyme lo cargó. Una página por producto se suma cuando haya varias pymes buscando lo mismo. | Con pocas fichas, una página por producto serían cientos de páginas casi vacías, que además Google castiga. |
 
+## 2026-12-17 · Filtros del buscador (EP-062): propuesta al dueño
+
+Plan: `docs/superpowers/plans/2026-12-17-ep-062-filtros.md`. La tomó Claude; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-036 | **El filtro "Ciudad" de /buscar pasa a ser "Llega a"**: cuenta las pymes que llegan a esa ciudad según su cobertura (si no la cargaron, solo su propia ciudad). Se suman tres chips: "Vende a empresas" (vende a empresas), "Emite factura" y "Vende por mayor" (vende a mayoristas o revendedores). Cada chip aparece solo si alguna pyme del resultado tiene ese dato, y se combinan: la pyme tiene que cumplir todos. | Quien compra para su empresa pregunta primero si le llega, si factura y si vende por cantidad. Un chip sin pymes detrás sería relleno. |
+
