@@ -10,3 +10,5 @@ dist
 
 # Base D1 local de wrangler
 .wrangler/
+test-results/
+playwright-report/

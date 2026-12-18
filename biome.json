@@ -4,6 +4,8 @@
     "includes": [
       "src/**/*.ts",
       "tests/**/*.ts",
+      "e2e/**/*.ts",
+      "e2e/**/*.mjs",
       "scripts/**/*.mjs",
       "*.mjs",
       "*.ts",
