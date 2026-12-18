@@ -76,7 +76,8 @@
     padding-block: var(--seccion-y);
   }
 
-  /* Botones: 44 px de alto mínimo, radio de 6 px, sin sombras. */
+  /* Botones: 44 px de alto mínimo, radio medio, peso 800. El principal y el de
+     WhatsApp llevan sombra de botón; al apretar se hunden un poquito. */
   .boton {
     display: inline-flex;
     align-items: center;
@@ -85,7 +86,7 @@
     min-height: var(--spacing-control);
     padding: 0.625rem 1rem;
     border-radius: var(--radius-md);
-    font-weight: 700;
+    font-weight: 800;
     font-size: var(--text-base);
     line-height: 1.2;
     text-decoration: none;
@@ -93,10 +94,21 @@
     border: 1px solid transparent;
     cursor: pointer;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .boton {
+      transition:
+        transform var(--dur-corta) var(--ease-rebote),
+        background-color var(--dur-corta) var(--ease-rebote);
+    }
+    .boton:active {
+      transform: scale(0.97);
+    }
+  }
 
   .boton-principal {
     background: var(--color-accion);
     color: var(--color-sobre-color);
+    box-shadow: var(--shadow-boton);
   }
   .boton-principal:hover {
     background: var(--color-accion-hover);
@@ -105,18 +117,19 @@
   .boton-whatsapp {
     background: var(--color-whatsapp);
     color: var(--color-sobre-color);
+    box-shadow: var(--shadow-boton);
   }
   .boton-whatsapp:hover {
     background: var(--color-whatsapp-hover);
   }
 
   .boton-secundario {
-    background: var(--color-superficie);
-    color: var(--color-texto);
-    border-color: var(--color-borde-control);
+    background: var(--color-accion-claro);
+    color: var(--color-accion);
+    border-color: transparent;
   }
   .boton-secundario:hover {
-    background: var(--color-gris);
+    background: color-mix(in srgb, var(--color-accion) 16%, var(--color-accion-claro));
   }
 
   .campo {
@@ -124,16 +137,28 @@
     width: 100%;
     padding: 0.625rem 0.875rem;
     border: 1px solid var(--color-borde-control);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-sm);
     background: var(--color-superficie);
     color: var(--color-texto);
     font: inherit;
   }
+  .campo:focus-visible {
+    outline: 3px solid var(--color-accion);
+    outline-offset: 2px;
+  }
 
   .tarjeta {
     background: var(--color-superficie);
-    border: 1px solid var(--color-borde);
     border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-tarjeta);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a.tarjeta {
+      transition: transform var(--dur-corta) var(--ease-rebote);
+    }
+    a.tarjeta:hover {
+      transform: translateY(-2px);
+    }
   }
 
   .chip {
@@ -141,9 +166,10 @@
     align-items: center;
     min-height: var(--spacing-control);
     padding: 0.5rem 0.875rem;
-    border: 1px solid var(--color-borde-control);
+    border: 0;
     border-radius: var(--radius-full);
     background: var(--color-superficie);
+    box-shadow: 0 1px 2px rgb(22 19 43 / 0.08), 0 2px 8px rgb(22 19 43 / 0.06);
     color: var(--color-texto);
     font-size: var(--text-sm);
     font-weight: 600;
@@ -153,8 +179,7 @@
     background: var(--color-gris);
   }
   .chip[aria-pressed="true"] {
-    background: var(--color-texto);
-    border-color: var(--color-texto);
+    background: var(--color-accion);
     color: var(--color-sobre-color);
   }
 
@@ -167,21 +192,23 @@
     color: var(--color-accion-hover);
   }
 
-  /* Rótulo funcional (Contacto, Lo que ofrece): bold y chico. Los titulares
-     editoriales usan .titular, .h1 o .h2 en dos pesos. */
+  /* Rótulo funcional (Contacto, Lo que ofrece): display 800 y chico. Los
+     titulares editoriales usan .titular, .h1 o .h2. */
   .titulo-seccion {
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
+    font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.01em;
   }
 
-  /* Titulares en dos pesos: el resto en 300 y la parte que importa en <b>
-     800 terracota. Es la firma tipográfica de Elegí Pyme. */
+  /* Titulares: fuente display en 800. La parte que importa va en <b>, en color
+     de acción con subrayado grueso amarillo sol. Es la firma de Elegí Pyme. */
   .titular,
   .h1,
   .h2 {
-    font-weight: 300;
+    font-family: var(--font-display);
+    font-weight: 800;
     text-wrap: balance;
   }
   .titular {
@@ -203,6 +230,11 @@
   :is(.titular, .h1, .h2) b {
     font-weight: 800;
     color: var(--color-accion);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-sol);
+    text-decoration-thickness: 0.18em;
+    text-underline-offset: 0.08em;
+    text-decoration-skip-ink: none;
   }
   .banda-oscura :is(.titular, .h1, .h2) b {
     color: var(--color-accion-sobre-oscuro);
@@ -218,15 +250,16 @@
     color: var(--color-sobre-oscuro-suave);
   }
 
-  /* Filete: 40 × 2 px bajo un titular. El único adorno del sitio. */
+  /* Filete: 48 × 6 px redondeado bajo un titular, siempre en amarillo sol. */
   .filete {
     display: block;
-    width: 2.5rem;
-    height: 2px;
-    background: var(--color-accion);
+    width: 3rem;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-sol);
   }
   .banda-oscura .filete {
-    background: var(--color-accion-sobre-oscuro);
+    background: var(--color-sol);
   }
 
   .pie-link {
@@ -261,8 +294,12 @@
     color: var(--color-sobre-oscuro-suave);
   }
 
-  /* Volanta: la línea chica arriba de un título. */
+  /* Volanta: píldora chica arriba de un título. */
   .volanta {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-full);
+    background: var(--color-accion-claro);
     font-size: var(--text-xs);
     line-height: var(--text-xs--line-height);
     font-weight: 800;
@@ -271,11 +308,13 @@
     color: var(--color-accion);
   }
   .banda-oscura .volanta {
+    background: var(--color-linea-oscura);
     color: var(--color-sobre-oscuro-suave);
   }
 
   /* Número grande de los pasos de "Así de directo". */
   .numero-paso {
+    font-family: var(--font-display);
     font-size: var(--text-4xl);
     line-height: 1;
     font-weight: 800;
