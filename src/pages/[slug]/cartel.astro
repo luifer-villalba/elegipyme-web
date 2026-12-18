@@ -24,10 +24,11 @@ const qr = await qrSvg(socio.slug)
   <div class="no-imprimir contenedor flex flex-wrap gap-3 pb-4">
     <a href={`/${socio.slug}/instagram.png`} download class="boton">Imagen para Instagram</a>
     <a href={`/${socio.slug}/estado.png`} download class="boton">Imagen para el estado</a>
+    <a href={`/${socio.slug}/stickers`} class="boton">Stickers para la vidriera</a>
   </div>
   <div class="cartel mx-auto flex flex-col items-center justify-between bg-superficie text-center">
     <div class="flex flex-col items-center gap-3">
-      <Sello />
+      {socio.socia && <Sello />}
       <p class="text-sm font-bold text-secundario">{rubroPorSlug(socio.rubro).nombre}</p>
     </div>
     <div class="flex flex-col items-center gap-5">

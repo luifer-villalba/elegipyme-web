@@ -1,0 +1,91 @@
+---
+import type { GetStaticPaths } from 'astro'
+import Logo from '../../components/Logo.astro'
+import Base from '../../layouts/Base.astro'
+import { qrSvg } from '../../lib/compartir'
+import { todosLosSocios } from '../../lib/datos'
+import { linkCorto } from '../../lib/presentacion'
+import type { Socio } from '../../lib/ficha/vista'
+
+/**
+ * EP-083: hoja A4 con cuatro stickers de 9 cm para la vidriera, con el QR a la ficha.
+ * Se imprime en papel adhesivo. El QR es el mismo del cartel: no cambia si cambia el diseño.
+ */
+export const getStaticPaths = (async () =>
+  (await todosLosSocios()).map((socio) => ({ params: { slug: socio.slug }, props: { socio } }))) satisfies GetStaticPaths
+
+const { socio } = Astro.props as { socio: Socio }
+const qr = await qrSvg(socio.slug)
+const llamado = socio.telefono?.whatsapp ? 'Escaneá y pedí por WhatsApp' : 'Escaneá y mirá lo que hacemos'
+---
+
+<Base titulo={`Stickers de ${socio.nombre}`} noindex desnudo>
+  <div class="no-imprimir contenedor flex flex-col gap-3 py-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href={`/${socio.slug}/cartel`} class="enlace inline-flex min-h-11 items-center">Volver al cartel</a>
+      <button type="button" class="boton boton-principal" onclick="window.print()">Imprimir</button>
+    </div>
+    <p class="text-sm text-secundario">Hoja A4 con cuatro stickers de 9 cm. Imprimila en papel adhesivo y recortá por la línea.</p>
+  </div>
+  <div class="hoja mx-auto grid bg-superficie">
+    {
+      [0, 1, 2, 3].map((i) => (
+        <div class="sticker flex flex-col items-center justify-between text-center" aria-hidden={i > 0 ? 'true' : undefined}>
+          <Logo />
+          <p class="text-sm font-extrabold">{llamado}</p>
+          <div class="qr" set:html={qr} role="img" aria-label={`Código QR de ${linkCorto(socio.slug)}`} />
+          <p class="recorte-2 text-base font-extrabold break-words">{socio.nombre}</p>
+          <p class="text-xs font-bold">{linkCorto(socio.slug)}</p>
+        </div>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .hoja {
+    width: 210mm;
+    grid-template-columns: repeat(2, 90mm);
+    justify-content: center;
+    gap: 10mm;
+    padding: 15mm 0;
+  }
+  .sticker {
+    width: 90mm;
+    height: 90mm;
+    padding: 5mm;
+    border: 1px dashed var(--color-borde-control);
+    border-radius: 6px;
+  }
+  .qr {
+    width: 42mm;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    .no-imprimir {
+      display: none;
+    }
+    body {
+      background: var(--color-superficie);
+    }
+  }
+  @media screen and (max-width: 800px) {
+    .hoja {
+      width: 100%;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      padding: 0 0 2rem;
+    }
+    .sticker:not(:first-child) {
+      display: none;
+    }
+    .sticker {
+      width: min(90mm, 90vw);
+      height: auto;
+      aspect-ratio: 1;
+    }
+  }
+</style>
