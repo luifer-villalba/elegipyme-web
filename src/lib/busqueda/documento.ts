@@ -25,6 +25,15 @@ export function aDocumento(s: Socio): DocBusqueda {
     logo: s.logo ?? '',
     iniciales: iniciales(s.nombre),
     avatar: claseAvatar(s.slug),
-    socia: s.socia
+    socia: s.socia,
+    extra: [
+      ...(s.ficha.masPedido ?? []),
+      ...(s.ficha.precios ?? []).map((p) => p.que),
+      ...(s.ficha.certificaciones ?? []),
+      ...(s.ficha.rubrosSecundarios ?? []).map((r) => rubroPorSlug(r).nombre)
+    ].join(', '),
+    completitud: RANGO[s.nivel ?? 'ninguno']
   }
 }
+
+const RANGO = { destacable: 3, completa: 2, lista: 1, ninguno: 0 } as const

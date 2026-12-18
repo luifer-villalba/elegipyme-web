@@ -62,7 +62,7 @@ Una ficha que den ganas de compartir.
 - [ ] EP-034 · Bloque pyme a pyme: le vendo a, lo que busco, factura, pedido mínimo (parcial, 2026-12-16: el bloque está; falta el cruce con otras pymes, que va con EP-060)
 - [x] EP-035 · Marcas "Socia de Asomipymes" y "Verificada" (hecho el 2026-12-16)
 - [ ] EP-036 · Kit al aprobar: cartel con QR, imagen para Instagram y estado (Satori)
-- [ ] EP-037 · Buscador con los campos nuevos; desempate por ficha más completa (D-009)
+- [x] EP-037 · Buscador con los campos nuevos; desempate por ficha más completa (D-009) (2026-12-17: lo más pedido, precios, certificaciones y rubros secundarios; lo que busca comprar no, va con EP-061)
 - [x] EP-038 · JSON-LD LocalBusiness ampliado (horarios, pagos, área) (hecho el 2026-12-16)
 
 ## Fase 1 · Formulario y panel

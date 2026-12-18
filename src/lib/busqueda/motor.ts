@@ -134,6 +134,12 @@ export function crearMotor(docs: DocBusqueda[], dic: Sinonimos): Motor {
     docs.map((d) => Object.fromEntries([['id', d.id], ...CAMPOS.map((c) => [c, d[c]])]))
   )
   const porId = new Map(docs.map((d) => [d.id, d]))
+  // Mismo puntaje (a 4 decimales): primero la ficha más completa (D-009); después, el id.
+  const redondo = (n: number) => Math.round(n * 1e4)
+  const porRelevancia = (x: { id: string; score: number }, y: { id: string; score: number }) =>
+    redondo(y.score) - redondo(x.score) ||
+    (porId.get(y.id)?.completitud ?? 0) - (porId.get(x.id)?.completitud ?? 0) ||
+    x.id.localeCompare(y.id)
 
   /** Términos del índice que acepta una raíz: ella misma o, si tiene 4 letras o más, palabras que empiezan igual. */
   function expandir(r: string): string[] {
@@ -266,7 +272,7 @@ export function crearMotor(docs: DocBusqueda[], dic: Sinonimos): Motor {
       return [...acumulado]
         .filter(([, a]) => a.grupos >= minimo)
         .map(([id, a]) => ({ id, score: a.score }))
-        .sort((x, y) => y.score - x.score || x.id.localeCompare(y.id))
+        .sort(porRelevancia)
     }
     let resultados = sumaPara(cuantos)
     let parcial = false
@@ -283,7 +289,7 @@ export function crearMotor(docs: DocBusqueda[], dic: Sinonimos): Motor {
     const relacionados = [...buscarTerminos([...new Set(relacionadosTerminos)])]
       .filter(([id]) => !vistos.has(id))
       .map(([id, score]) => ({ id, score }))
-      .sort((x, y) => y.score - x.score || x.id.localeCompare(y.id))
+      .sort(porRelevancia)
       .slice(0, MAX_RELACIONADOS)
 
     const correccion = huboCorreccion && resultados.length > 0 ? corregidas.join(' ') : undefined

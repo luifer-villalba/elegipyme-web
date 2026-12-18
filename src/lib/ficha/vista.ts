@@ -36,7 +36,9 @@ export const socioSchema = z.object({
   /** Si la ficha pasó la verificación. */
   verificada: z.boolean(),
   /** Si es una ficha de muestra (datos y fotos de ejemplo). */
-  muestra: z.boolean()
+  muestra: z.boolean(),
+  /** Qué tan completa está, guardado al recibirla o editarla. Las fichas viejas no tienen. */
+  nivel: z.enum(['lista', 'completa', 'destacable']).nullable()
 })
 
 export type Socio = z.infer<typeof socioSchema>
@@ -67,6 +69,7 @@ export function aVista(f: FichaGuardada, anioActual: number, { muestra = false }
     socia: f.socia,
     ficha: d,
     verificada: f.verificada,
-    muestra
+    muestra,
+    nivel: f.nivel
   }
 }
