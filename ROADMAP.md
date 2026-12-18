@@ -5,7 +5,7 @@ La red donde las pymes paraguayas se encuentran entre sí: proveedor, cliente y 
 Prefijo de tickets: `EP-`. Rama de trabajo: `alta-de-pymes`.
 
 > El commit lleva los tickets que se hicieron y un resumen.
-> Antes de commitear: `pnpm lint && pnpm lint:tokens && pnpm check && pnpm test` y `pnpm build && pnpm validate:build`.
+> Antes de commitear: `pnpm lint && pnpm check && pnpm test` y `pnpm build && pnpm validate:build`.
 > Decisiones del dueño: `docs/decisiones.md`. Diseño: `docs/superpowers/specs/2026-12-16-alta-de-pymes-design.md`. Maqueta: `design-audit/maquetas/`.
 
 ## Stack

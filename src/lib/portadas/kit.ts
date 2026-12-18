@@ -45,7 +45,7 @@ export async function imagenKit(s: Socio, tipo: TipoKit): Promise<Buffer> {
   const m = { x: 56, arriba: estado ? 180 : 56, abajo: estado ? 220 : 56 }
   const interior = ancho - 2 * m.x
 
-  // Arriba, sobre el color plano del rubro (AA con blanco, controlado por check-contrast).
+  // Arriba, sobre el color plano del rubro.
   const cabeza = el(
     'div',
     {

@@ -4,12 +4,11 @@
  * Para sumar un rubro: agregá una entrada, una trama en `tramas` y su ícono.
  * El `color` es vivo y lleva texto blanco encima (contraste ≥ 4,5:1); el
  * `claro` es el fondo suave del rubro y lleva texto en tinta. La paleta está
- * en ux-audit/direccion-visual.md. Después cargalo en la columna "Rubro Elegí
+ * en docs/direccion-visual.md. Después cargalo en la columna "Rubro Elegí
  * Pyme" de la planilla.
  *
  * Los colores viven acá y no en tokens.css porque las portadas se generan
- * con Satori, que no lee CSS. check-tokens permite hex solo en este archivo
- * y en src/styles/tokens.css.
+ * con Satori, que no lee CSS.
  */
 
 export { COLOR_BLANCO as BLANCO } from '../styles/colores'

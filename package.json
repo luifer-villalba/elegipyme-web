@@ -14,7 +14,6 @@
     "check": "astro check",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "lint:tokens": "node scripts/check-tokens.mjs && node scripts/check-contrast.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:build": "node scripts/validate-build.mjs",

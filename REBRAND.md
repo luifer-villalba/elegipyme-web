@@ -1,3 +1,5 @@
+> Reemplazado por D-043 (18/12/2026) en lo visual. El ángulo y los CTAs siguen.
+
 # Rebrand: "Directo a la pyme"
 
 Rama `rebrand-punch`. Solo copy y visual: no se tocó lógica, datos, buscador, slugs, QR ni deploy.

@@ -19,7 +19,7 @@ Abrí http://localhost:4321. Sin las variables de D1 usa las fichas de ejemplo (
 Controles (los mismos que corre el CI):
 
 ```bash
-pnpm lint && pnpm lint:tokens && pnpm check && pnpm test
+pnpm lint && pnpm check && pnpm test
 ```
 
 ```bash
@@ -36,7 +36,6 @@ pnpm test:e2e
 En WSL, si Chromium pide `libasound.so.2`, pasá la carpeta con `E2E_LD_LIBRARY_PATH=/ruta pnpm test:e2e`.
 
 - `lint`: Biome.
-- `lint:tokens`: ningún color fuera de los tokens y todos los pares de texto/fondo con contraste AA.
 - `check`: tipos de Astro y TypeScript.
 - `test`: buscador, esquema de la ficha, carga desde D1, migraciones y socios al azar.
 - `validate:build`: sobre `dist/`, sin links internos rotos, sin fichas con campos vacíos, slugs únicos, og:image y JSON-LD correctos.
@@ -121,7 +120,7 @@ En `src/data/rubros.ts`, sumá un objeto a `RUBROS`:
 ```
 
 - `slug`: va en la URL (`/rubro/mascotas`).
-- `color`: fondo de la portada. Tiene que ser apagado, sin pasteles, distinto de los demás y con contraste AA contra el texto blanco. `pnpm lint:tokens` lo controla.
+- `color`: fondo de la portada. Tiene que ser vivo, distinto de los demás y dejar legible el texto blanco. Cada rubro tiene además su `claro`, para fondos suaves (ver `src/data/rubros.ts`).
 - `trama`: el dibujo de la portada. Agregá el dibujo en `tramas` (un SVG de 120×120, en blanco) o reusá una.
 - `icono`: un path SVG de 24×24 con trazo.
 - `alias`: nombres con los que viene en la planilla.

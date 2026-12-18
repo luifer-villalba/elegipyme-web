@@ -2,7 +2,7 @@
  * Tokens de Elegí Pyme. Único lugar del CSS donde se escribe un color.
  * La paleta de Tailwind está anulada: solo existe lo que se declara acá.
  * Ya no hay chequeo automático de contraste: los valores de la paleta y sus
- * pares texto/fondo están en ux-audit/direccion-visual.md. Revisalos a mano.
+ * pares texto/fondo están en docs/direccion-visual.md. Revisalos a mano.
  */
 @theme {
   --color-*: initial;

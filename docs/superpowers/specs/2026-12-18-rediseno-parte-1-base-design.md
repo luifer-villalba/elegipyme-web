@@ -4,7 +4,7 @@ Fecha: 18/12/2026 · Estado: para revisar por el dueño
 
 ## Por qué
 
-El dueño dice que el sitio "parece una página del 2015", que la ficha es triste y que todo pesa igual. Quiere un sitio moderno, colorido y alegre, con una paleta nueva, y pidió sacar de raíz las reglas de diseño sobrio, incluidos los chequeos automáticos de contraste, 44 px y 12 px. La dirección visual completa está en `ux-audit/direccion-visual.md`.
+El dueño dice que el sitio "parece una página del 2015", que la ficha es triste y que todo pesa igual. Quiere un sitio moderno, colorido y alegre, con una paleta nueva, y pidió sacar de raíz las reglas de diseño sobrio, incluidos los chequeos automáticos de contraste, 44 px y 12 px. La dirección visual completa está en `docs/direccion-visual.md`.
 
 Esta es la primera de ocho partes (ver "Las otras partes"). Cambia la base que usan todas las pantallas, sin tocar todavía la estructura de ninguna. Con esta parte terminada, el sitio entero ya cambia de color, de forma y de tipografía de una sola vez.
 
@@ -68,7 +68,7 @@ El modo oscuro queda fuera de esta parte: se hace cuando todas las pantallas est
 - `.numero-paso`: Bricolage en `accion`.
 
 ## 3. Rubros (`src/data/rubros.ts`)
-- Los 18 colores pasan a los vivos de `ux-audit/direccion-visual.md` §2.
+- Los 18 colores pasan a los vivos de `docs/direccion-visual.md` §2.
 - Campo nuevo `claro: string` en `Rubro`, con el claro de cada rubro. Esta parte solo lo agrega; lo usan las partes 2 y 3.
 - Se cambia el comentario de cabecera: ya no pide "color apagado".
 
@@ -80,7 +80,7 @@ El modo oscuro queda fuera de esta parte: se hace cuando todas las pantallas est
 - Se quita `lint:tokens` de la cadena "antes de commitear" en README.md, ROADMAP.md y REPORTE.md. Los planes viejos de `docs/superpowers/plans/` no se tocan, porque son historia.
 - `CLAUDE.md`:
   - Salen de "Reglas que se controlan solas" los colores por tokens, el texto mínimo y el contraste.
-  - "Diseño sobrio" pasa a "Diseño: colorido y alegre", con lo que se permite (color, radios grandes, sombras, degradés, emojis con texto al lado, movimiento suave) y un remite a `ux-audit/direccion-visual.md`.
+  - "Diseño sobrio" pasa a "Diseño: colorido y alegre", con lo que se permite (color, radios grandes, sombras, degradés, emojis con texto al lado, movimiento suave) y un remite a `docs/direccion-visual.md`.
   - Se actualizan "Titulares en dos pesos" y "Controles de 44 px…" según lo nuevo.
   - "Colores nuevos" queda como recomendación (primero en tokens) y no como regla.
 - `REBRAND.md`: un aviso arriba que dice "Reemplazado por D-043 (18/12/2026) en lo visual. El ángulo y los CTAs siguen".

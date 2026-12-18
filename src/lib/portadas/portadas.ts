@@ -111,7 +111,7 @@ async function capaTexto(s: Socio, ancho: number, alto: number): Promise<string>
   const rubro = rubroPorSlug(s.rubro)
   const linea = [actividad(s), s.ciudad].filter(Boolean).join(' · ')
   // El bloque de texto lleva el color del rubro de fondo: tapa la trama y el
-  // contraste queda el del color plano (AA, controlado por check-contrast).
+  // contraste queda el del color plano.
   const bloque = el(
     'div',
     {
