@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   CAMPOS_PRIVADOS,
+  faltaFactura,
   faltaMotivoSinFactura,
   faltantesDeSolicitud,
   fichaGuardadaSchema,
@@ -46,13 +47,17 @@ describe('solicitudSchema', () => {
     expect(solicitudSchema.safeParse(solicitudValida).success).toBe(true)
   })
 
-  it('pide si da factura (Sí o No); sin el dato no pasa', () => {
-    const { factura: _, ...sinFactura } = solicitudValida
-    const r = solicitudSchema.safeParse(sinFactura)
-    expect(rutas(r)).toContain('factura')
-    expect(faltantesDeSolicitud({})).toContainEqual({ campo: 'factura', mensaje: 'Contanos si das factura.' })
-    expect(faltantesDeSolicitud({ factura: false }).map((e) => e.campo)).not.toContain('factura')
+  it('pide si da factura (Sí o No) con una regla aparte; sin el dato no pasa el alta', () => {
+    expect(faltaFactura({})).toEqual({ campo: 'factura', mensaje: 'Contanos si das factura.' })
+    expect(faltaFactura({ factura: false })).toBeUndefined()
+    expect(faltaFactura({ factura: true })).toBeUndefined()
     expect(solicitudSchema.safeParse({ ...solicitudValida, factura: false }).success).toBe(true)
+  })
+
+  it('una ficha de antes, sin factura, sigue pasando la solicitud (no se toca)', () => {
+    const { factura: _, ...sinFactura } = solicitudValida
+    expect(solicitudSchema.safeParse(sinFactura).success).toBe(true)
+    expect(faltantesDeSolicitud({}).map((e) => e.campo)).not.toContain('factura')
   })
 
   it('sin logo no pasa', () => {

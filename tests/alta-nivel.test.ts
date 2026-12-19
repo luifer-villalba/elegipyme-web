@@ -25,6 +25,13 @@ describe('calcularNivel', () => {
     expect(calcularNivel(fichaValida())).toBe('lista')
   })
 
+  it('ficha sin factura sigue en lista', () => {
+    const { factura: _, ...sinFactura } = fichaValida()
+    expect(calcularNivel(sinFactura)).toBe('lista')
+    const { factura: __, ...destacableSinFactura } = destacable()
+    expect(calcularNivel(destacableSinFactura)).toBe('destacable')
+  })
+
   it('sin logo no tiene nivel', () => {
     const { logo: _, ...sinLogo } = fichaValida()
     expect(calcularNivel(sinLogo)).toBeNull()

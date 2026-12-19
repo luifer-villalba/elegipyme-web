@@ -109,6 +109,38 @@ test.describe('alta de una pyme a 360 px', () => {
     await sinDesborde(page)
   })
 
+  test('un borrador de antes, sin factura, vuelve con "Sí, doy factura" marcado', async ({ page }) => {
+    const viejo = { version: 1, paso: 5, ficha: { nombre: 'Ferretería Vieja' }, pies: [], privado: {} }
+    await page.addInitScript((b) => localStorage.setItem('elegipyme:borrador', b), JSON.stringify(viejo))
+    await page.goto('/sumate/cargar')
+    await page.click('[data-seguir-borrador]')
+    await expect(page.locator('[data-paso="5"]')).toBeVisible()
+    await expect(page.locator('[data-factura][value="si"]')).toBeChecked()
+    await expect(page.locator('[data-factura][value="no"]')).not.toBeChecked()
+  })
+
+  test('con "No" en factura, el paso 6 muestra el campo del motivo; con "Sí", no', async ({ page }) => {
+    const borrador = (factura: boolean) =>
+      JSON.stringify({ version: 1, paso: 6, ficha: { nombre: 'Taller Sin Timbrado', factura }, pies: [], privado: {} })
+    await page.addInitScript((b) => {
+      if (!sessionStorage.getItem('sembrado')) {
+        localStorage.setItem('elegipyme:borrador', b)
+        sessionStorage.setItem('sembrado', '1')
+      }
+    }, borrador(false))
+    await page.goto('/sumate/cargar')
+    await page.click('[data-seguir-borrador]')
+    await expect(page.locator('[data-paso="6"]')).toBeVisible()
+    await expect(page.locator('#i-motivoSinFactura')).toBeVisible()
+    await sinDesborde(page)
+
+    await page.evaluate((b) => localStorage.setItem('elegipyme:borrador', b), borrador(true))
+    await page.reload()
+    await page.click('[data-seguir-borrador]')
+    await expect(page.locator('[data-paso="6"]')).toBeVisible()
+    await expect(page.locator('#i-motivoSinFactura')).toBeHidden()
+  })
+
   test('sin los obligatorios: el error sale al lado del campo y el foco va ahí', async ({ page }) => {
     await empezar(page)
     await page.click('[data-paso="1"] [data-sig]')

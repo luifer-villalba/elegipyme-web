@@ -132,8 +132,16 @@ export function faltantesDeSolicitud(f: Partial<Ficha>): { campo: string; mensaj
   if (!f.atencion?.length) falta('atencion', 'Elegí cómo atendés.')
   if (!f.ciudad) falta('ciudad', 'Escribí tu ciudad.')
   if (!f.cobertura) falta('cobertura', 'Elegí hasta dónde llegás.')
-  if (typeof f.factura !== 'boolean') falta('factura', 'Contanos si das factura.')
   return faltan
+}
+
+/**
+ * El alta nueva pide si da factura (D-046). Va aparte de `faltantesDeSolicitud` para que el nivel
+ * no dependa del dato: las fichas de antes no lo tienen y no se tocan (spec parte 5, §3).
+ */
+export function faltaFactura(f: Partial<Ficha>): { campo: string; mensaje: string } | undefined {
+  if (typeof f.factura === 'boolean') return undefined
+  return { campo: 'factura', mensaje: 'Contanos si das factura.' }
 }
 
 /**

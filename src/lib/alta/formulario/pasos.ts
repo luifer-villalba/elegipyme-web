@@ -1,6 +1,7 @@
 import {
   FALTA_DOCUMENTO,
   type Ficha,
+  faltaFactura,
   faltaMotivoSinFactura,
   faltantesDeSolicitud,
   privadoSchema,
@@ -94,6 +95,8 @@ export function erroresDelPaso(paso: number, b: Borrador, imagenes: Imagenes): E
   // Zod no corre los refinamientos si falla la forma: los obligatorios se piden siempre, y primero,
   // así su mensaje gana al de Zod (que viene en inglés).
   for (const e of faltantesDeSolicitud(ficha as Partial<Ficha>)) agregar(e.campo, e.mensaje)
+  const sinFactura = faltaFactura(ficha as Partial<Ficha>)
+  if (sinFactura) agregar(sinFactura.campo, sinFactura.mensaje)
   const f = solicitudSchema.safeParse(ficha)
   if (!f.success) for (const i of f.error.issues) agregar(i.path.map(String).join('.'), mensajeDe(i))
 

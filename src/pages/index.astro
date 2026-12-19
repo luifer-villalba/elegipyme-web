@@ -23,6 +23,10 @@ import { jsonEnHtml } from '../lib/json'
 const socios = await todosLosSocios()
 const cuenta = contarDirectorio(socios)
 const factura = textoFactura(contarFactura(socios))
+// "180 de 200" no se corta en dos renglones a 360 px: la cifra va junta (el espacio queda en el texto).
+const corte = factura?.lastIndexOf(': ') ?? -1
+const facturaTexto = corte > 0 ? factura?.slice(0, corte + 2) : factura
+const facturaCifra = corte > 0 ? factura?.slice(corte + 2) : undefined
 const rubrosConPymes = rubrosConSocios(socios)
 const conSocios = new Map(rubrosConPymes.map((r) => [r.slug, r.cantidad]))
 // La fila del hero: los rubros con más pymes primero.
@@ -123,7 +127,9 @@ const datosAzar = {
               {factura && (
                 <div class="flex items-baseline gap-2">
                   <dt class="sr-only">Factura</dt>
-                  <dd class="text-2xl font-extrabold">{factura}</dd>
+                  <dd class="text-2xl font-extrabold">
+                    {facturaTexto}{facturaCifra && <span class="whitespace-nowrap">{facturaCifra}</span>}
+                  </dd>
                 </div>
               )}
             </dl>

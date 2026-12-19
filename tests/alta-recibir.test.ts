@@ -292,6 +292,15 @@ describe('recibirSolicitud', () => {
       expect(await campos(res)).toEqual(['factura'])
     })
 
+    it('con "No" y un motivo de solo espacios, da un solo error para el motivo', async () => {
+      const res = await recibirSolicitud(
+        armar({ ficha: fichaCon(false), privado: { ...privadoValido(), motivoSinFactura: '   ' } }),
+        deps()
+      )
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['motivoSinFactura'])
+    })
+
     it('un motivo mandado dentro de la ficha no cuenta: va en lo privado', async () => {
       const res = await recibirSolicitud(armar({ ficha: { ...fichaCon(false), motivoSinFactura: motivo } }), deps())
       expect(res.status).toBe(400)

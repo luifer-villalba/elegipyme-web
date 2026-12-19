@@ -6,7 +6,14 @@
  * Las dependencias se inyectan para probarlo sin Cloudflare.
  */
 import { REDES } from '../../data/redes'
-import { CAMPOS_PRIVADOS, type Ficha, faltaMotivoSinFactura, privadoSchema, solicitudSchema } from '../ficha/esquema'
+import {
+  CAMPOS_PRIVADOS,
+  type Ficha,
+  faltaFactura,
+  faltaMotivoSinFactura,
+  privadoSchema,
+  solicitudSchema
+} from '../ficha/esquema'
 import type { AvisoNuevo } from './avisos'
 import { buscarCandidatas, contarEnvios, cruzarPadron, guardarSolicitud, registrarEnvio } from './base'
 import { armarChequeos } from './chequeos'
@@ -213,8 +220,11 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       issues.map((i) => ({ campo: i.path.map(String).join('.'), mensaje: i.message }))
     if (!fichaOk.success) errores.push(...deZod(fichaOk.error.issues))
     if (!privadoOk.success) errores.push(...deZod(privadoOk.error.issues))
+    const sinFactura = faltaFactura(ficha)
+    if (sinFactura) errores.push(sinFactura)
+    // Un motivo de solo espacios ya trae el error de Zod: no se suma un segundo para el mismo campo.
     const sinMotivo = faltaMotivoSinFactura(ficha, privado)
-    if (sinMotivo) errores.push(sinMotivo)
+    if (sinMotivo && !errores.some((e) => e.campo === sinMotivo.campo)) errores.push(sinMotivo)
     if (errores.length || !fichaOk.success || !privadoOk.success || !logo?.revisada.ok) {
       return responder(400, { ok: false, errores })
     }
