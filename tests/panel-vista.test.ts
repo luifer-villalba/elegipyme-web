@@ -45,6 +45,12 @@ describe('vista del panel', () => {
     ])
     expect(filasPrivados(null)).toEqual([])
   })
+  it('privados: el motivo sin factura sale después de la razón social, y sin dato no sale', () => {
+    const f = filasPrivados({ razonSocial: 'Rosa SRL', motivoSinFactura: 'Todavía no tengo timbrado.', esSocia: 'no' })
+    expect(f.map((x) => x.dt)).toEqual(['Razón social', 'Por qué no da factura', 'Socia de Asomipymes'])
+    expect(f[1]?.dd).toBe('Todavía no tengo timbrado.')
+    expect(filasPrivados({ razonSocial: 'Rosa SRL' }).map((x) => x.dt)).not.toContain('Por qué no da factura')
+  })
   it('fila: escapa el nombre y cuenta alertas', () => {
     const h = filaHtml({
       id: 'a1',

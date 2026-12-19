@@ -6,7 +6,7 @@ Cada tarea la hace un agente nuevo. Leé la spec y `CLAUDE.md` antes. Archivos l
 
 ## Tareas
 
-- [ ] **T1 Esquema y panel.**
+- [x] **T1 Esquema y panel.**
   - `src/lib/ficha/campos-privados.json`: sumá `"motivoSinFactura"`.
   - `src/lib/ficha/esquema.ts`: en `privadoSchema`, `motivoSinFactura: z.string().trim().min(10, 'Contá un poco más: al menos 10 letras.').max(200, 'Como mucho 200 letras.').optional()`. En `faltantesDeSolicitud`, si `typeof f.factura !== 'boolean'`, `falta('factura', 'Contanos si das factura.')`. Función pura nueva y exportada `faltaMotivoSinFactura(ficha: Partial<Ficha>, privado: Record<string, unknown>)` → `{ campo: 'motivoSinFactura', mensaje: 'Contanos por qué no das factura.' }` o `undefined`.
   - `src/lib/alta/panel/vista-panel.ts`: en `filasPrivados`, fila `{ dt: 'Por qué no da factura', dd: texto(x.motivoSinFactura) }` después de "Razón social".

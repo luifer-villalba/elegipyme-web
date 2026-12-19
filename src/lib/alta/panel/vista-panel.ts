@@ -87,6 +87,7 @@ export function filasPrivados(p: unknown): { dt: string; dd: string; whatsapp?: 
     { dt: 'RUC', dd: texto(x.ruc) },
     { dt: 'Cédula', dd: texto(x.cedula) },
     { dt: 'Razón social', dd: texto(x.razonSocial) },
+    { dt: 'Por qué no da factura', dd: texto(x.motivoSinFactura) },
     { dt: 'Socia de Asomipymes', dd: SOCIA[String(x.esSocia)] },
     { dt: 'Número de socia', dd: texto(x.numeroSocia) },
     { dt: 'Cómo se enteró', dd: texto(x.comoSeEntero) }

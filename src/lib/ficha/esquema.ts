@@ -132,7 +132,22 @@ export function faltantesDeSolicitud(f: Partial<Ficha>): { campo: string; mensaj
   if (!f.atencion?.length) falta('atencion', 'Elegí cómo atendés.')
   if (!f.ciudad) falta('ciudad', 'Escribí tu ciudad.')
   if (!f.cobertura) falta('cobertura', 'Elegí hasta dónde llegás.')
+  if (typeof f.factura !== 'boolean') falta('factura', 'Contanos si das factura.')
   return faltan
+}
+
+/**
+ * Quien no da factura tiene que contar por qué (D-046). Regla cruzada entre la ficha y lo privado:
+ * la usan el formulario y el servidor. El motivo es privado: solo lo ve el panel.
+ */
+export function faltaMotivoSinFactura(
+  ficha: Partial<Ficha>,
+  privado: Record<string, unknown>
+): { campo: string; mensaje: string } | undefined {
+  if (ficha.factura !== false) return undefined
+  const motivo = privado.motivoSinFactura
+  if (typeof motivo === 'string' && motivo.trim()) return undefined
+  return { campo: 'motivoSinFactura', mensaje: 'Contanos por qué no das factura.' }
 }
 
 /** Lo que pide el formulario de alta además de la forma (obligatorios del spec, sección 3). */
@@ -177,6 +192,12 @@ export const privadoSchema = z
       .regex(/^\d{3,9}$/, 'Escribí la cédula solo con números.')
       .optional(),
     razonSocial: corto(120).optional(),
+    motivoSinFactura: z
+      .string()
+      .trim()
+      .min(10, 'Contá un poco más: al menos 10 letras.')
+      .max(200, 'Como mucho 200 letras.')
+      .optional(),
     esSocia: z.enum(['si', 'no', 'quiero']),
     numeroSocia: corto(20).optional(),
     comoSeEntero: corto(120).optional(),

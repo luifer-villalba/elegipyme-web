@@ -20,7 +20,8 @@ export const fichaValida = (): Ficha => ({
   whatsapp: tel('0981 234 567'),
   atencion: ['envios'],
   ciudad: 'Luque',
-  cobertura: { tipo: 'central' }
+  cobertura: { tipo: 'central' },
+  factura: true
 })
 
 export const privadoValido = (): Privado => ({

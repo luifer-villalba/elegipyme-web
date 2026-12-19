@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   CAMPOS_PRIVADOS,
+  faltaMotivoSinFactura,
+  faltantesDeSolicitud,
   fichaGuardadaSchema,
   fichaSchema,
   privadoSchema,
@@ -20,7 +22,8 @@ const solicitudValida = {
   whatsapp: parsearTelefono('0981 234 567'),
   atencion: ['local'],
   ciudad: 'Luque',
-  cobertura: { tipo: 'central' }
+  cobertura: { tipo: 'central' },
+  factura: true
 }
 
 const privadoValido = {
@@ -41,6 +44,15 @@ function rutas(r: { success: boolean; error?: { issues: { path: PropertyKey[] }[
 describe('solicitudSchema', () => {
   it('acepta una solicitud completa', () => {
     expect(solicitudSchema.safeParse(solicitudValida).success).toBe(true)
+  })
+
+  it('pide si da factura (Sí o No); sin el dato no pasa', () => {
+    const { factura: _, ...sinFactura } = solicitudValida
+    const r = solicitudSchema.safeParse(sinFactura)
+    expect(rutas(r)).toContain('factura')
+    expect(faltantesDeSolicitud({})).toContainEqual({ campo: 'factura', mensaje: 'Contanos si das factura.' })
+    expect(faltantesDeSolicitud({ factura: false }).map((e) => e.campo)).not.toContain('factura')
+    expect(solicitudSchema.safeParse({ ...solicitudValida, factura: false }).success).toBe(true)
   })
 
   it('sin logo no pasa', () => {
@@ -145,12 +157,41 @@ describe('privadoSchema', () => {
     expect(privadoSchema.safeParse({ ...privadoValido, aceptaPublicacion: false }).success).toBe(false)
   })
 
+  it('el motivo sin factura va de 10 a 200 letras y es opcional', () => {
+    expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(9) }).success).toBe(false)
+    expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: `   ${'a'.repeat(9)}   ` }).success).toBe(
+      false
+    )
+    expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(10) }).success).toBe(true)
+    expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(200) }).success).toBe(true)
+    expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(201) }).success).toBe(false)
+  })
+
   it('sus claves son exactamente CAMPOS_PRIVADOS', () => {
     expect(Object.keys(privadoSchema.shape).sort()).toEqual([...CAMPOS_PRIVADOS].sort())
   })
 
   it('ninguna clave privada existe en la ficha pública', () => {
     for (const clave of CAMPOS_PRIVADOS) expect(Object.keys(fichaSchema.shape)).not.toContain(clave)
+  })
+})
+
+describe('faltaMotivoSinFactura', () => {
+  const motivo = 'Recién empiezo y todavía no tengo timbrado.'
+  const error = { campo: 'motivoSinFactura', mensaje: 'Contanos por qué no das factura.' }
+
+  it('con Sí no pide motivo', () => {
+    expect(faltaMotivoSinFactura({ factura: true }, {})).toBeUndefined()
+    expect(faltaMotivoSinFactura({ factura: true }, { motivoSinFactura: motivo })).toBeUndefined()
+  })
+
+  it('con No y el motivo escrito, no falta nada', () => {
+    expect(faltaMotivoSinFactura({ factura: false }, { motivoSinFactura: motivo })).toBeUndefined()
+  })
+
+  it('con No y sin motivo, lo pide', () => {
+    expect(faltaMotivoSinFactura({ factura: false }, {})).toEqual(error)
+    expect(faltaMotivoSinFactura({ factura: false }, { motivoSinFactura: '   ' })).toEqual(error)
   })
 })
 
