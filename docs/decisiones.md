@@ -156,3 +156,11 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-5-factura-design.md`. La
 | # | Propuesta | Por qué |
 |---|---|---|
 | D-049 | **Factura por defecto.** En el alta "Sí, doy factura" viene marcado; quien elige "No" tiene que contar por qué, y ese motivo es privado (tabla `privados`, solo lo ve el panel). Las fichas viejas sin el dato no se tocan: no se muestran como que facturan. El inicio y `/prensa` dicen "Casi todas dan factura: N de M" solo si hay al menos 10 pymes y al menos el 80 % de **todas** (con o sin dato) factura; si no, no se dice nada. | Lo pidió el dueño el 18/12. El motivo puede tocar la situación fiscal de la pyme, y un número que cuenta en contra las fichas sin dato no se puede inflar. |
+
+## 2026-12-19 · Blog: propuesta al dueño
+
+Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-7-blog-design.md`. La tomó Claude en la parte 7 del rediseño; **espera que el dueño la confirme o la cambie**. La primera nota (`como-encontrar-una-pyme`) queda en borrador hasta que el dueño la lea y le saque el `borrador`.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-050 | **El blog son notas en Markdown dentro del repo** (`src/content/blog/`), con frontmatter `titulo`, `bajada`, `fecha`, `imagen` y `imagenAlt` opcionales y `borrador`. `/blog`, el link del pie, el sitemap y `llms.txt` muestran el blog solo cuando hay al menos una nota publicada; los borradores se ven fuera de producción con `noindex` y nunca salen en producción (ni la página ni su imagen). `blog` queda reservado como slug. La primera nota queda en borrador hasta que el dueño la apruebe. | Sin notas aprobadas, un `/blog` vacío sería relleno. Markdown en el repo no necesita panel ni base: cada nota pasa por git y la revisión de siempre, igual que los claims. |

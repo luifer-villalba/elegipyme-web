@@ -64,11 +64,11 @@ Una sola nota, **`borrador: true`**: `src/content/blog/como-encontrar-una-pyme.m
 
 Fichas, buscador, analítica (las notas no mandan eventos nuevos), islas (el blog no lleva JS), portadas, datos abiertos de fichas.
 
-## Decisión nueva (la copia la tarea de cierre)
+## Decisión nueva (D-050, copiada a `docs/decisiones.md` en el cierre)
 
-| D-0XX | Decisión | Por qué |
+| # | Decisión | Por qué |
 |---|---|---|
-| D-0XX (próximo libre al cerrar) | **El blog son notas en Markdown dentro del repo** (`src/content/blog/`), con frontmatter `titulo`, `bajada`, `fecha`, `imagen` y `imagenAlt` opcionales y `borrador`. `/blog` y el link del pie existen solo cuando hay al menos una nota publicada; los borradores se ven fuera de producción con `noindex` y nunca en producción. `blog` queda reservado como slug. La primera nota queda en borrador hasta que el dueño la apruebe. | Sin notas aprobadas, un `/blog` vacío sería relleno. Markdown en el repo no necesita panel ni base: cada nota pasa por git y la revisión de siempre, igual que los claims. |
+| D-050 | **El blog son notas en Markdown dentro del repo** (`src/content/blog/`), con frontmatter `titulo`, `bajada`, `fecha`, `imagen` y `imagenAlt` opcionales y `borrador`. `/blog`, el link del pie, el sitemap y `llms.txt` muestran el blog solo cuando hay al menos una nota publicada; los borradores se ven fuera de producción con `noindex` y nunca salen en producción (ni la página ni su imagen). `blog` queda reservado como slug. La primera nota queda en borrador hasta que el dueño la apruebe. | Sin notas aprobadas, un `/blog` vacío sería relleno. Markdown en el repo no necesita panel ni base: cada nota pasa por git y la revisión de siempre, igual que los claims. |
 
 ## Pruebas
 

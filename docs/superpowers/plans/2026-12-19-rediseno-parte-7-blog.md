@@ -31,7 +31,7 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
   - `scripts/validate-build.mjs`: igual que `data-muestra`, para `data-borrador`: error si `info.produccion`, si falta `noindex`, si la ruta está en `sitemap.xml` o en `llms.txt`. Sumalo a la lista de controles del comentario de arriba. Probalo a mano: build local (pasa) y un `dist` armado a mano o con `DIST_DIR` donde el sitemap trae el borrador (frena).
   - `README.md`: sección nueva "## Escribir una nota del blog" antes de "## Estructura": dónde va el archivo, el nombre es la URL y no se cambia, tabla del frontmatter, imágenes en `src/content/blog/imagenes/`, `borrador: true` para que no salga, cómo verla (`pnpm dev` → `/blog/<id>`), y que la nota solo afirma lo de `docs/claims.md` y no usa las palabras prohibidas de `CLAUDE.md`. Sumá `src/content/blog/` a "Estructura" y a "Dónde está cada cosa" de `CLAUDE.md`.
 
-- [ ] **T5 Verificación y cierre.**
+- [x] **T5 Verificación y cierre.**
   - `pnpm lint && pnpm check && pnpm test && pnpm build && pnpm validate:build` en verde.
   - Capturas a 390 y 1440 de `/blog` y `/blog/como-encontrar-una-pyme` (build local) en `ux-audit/capturas/despues-parte-7/`. Revisá a 360 px que nada se desborde.
   - Copiá la decisión de la spec a `docs/decisiones.md` con el **próximo número libre en ese momento** (otras partes también proponen D-0XX) y corregí el número en la spec.
@@ -40,4 +40,5 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
 
 ## Avance
 
-(vacío)
+- 19/12: T1 a T4 hechas (2aa9aa5, bfefd44, e25b20c, c175544) y los arreglos de la revisión (bda18d4).
+- 19/12: T5 hecha. Cadena y e2e en verde, la decisión pasó a D-050, capturas a 360 y 1440 (el pedido del cierre cambió 390 por 360) y prueba a mano con la nota publicada en modo normal y de producción. La primera nota sigue en borrador hasta que el dueño la apruebe.

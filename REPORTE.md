@@ -111,6 +111,31 @@ Pendientes chicos (de la revisión, sin arreglar):
 
 Espera al dueño: confirmar o cambiar D-049 (factura por defecto, motivo privado y el umbral del contador).
 
+### Parte 7 · El blog (19/12)
+
+| Paso | Commit | Qué |
+|---|---|---|
+| T1 | 2aa9aa5 | Colección `blog` en `src/content/blog/` (Markdown con `titulo`, `bajada`, `fecha`, `imagen` e `imagenAlt` opcionales y `borrador`), helper `src/lib/blog.ts` y la nota de arranque "Cómo encontrar una pyme y escribirle directo", en borrador. `blog` queda como slug reservado. |
+| T2 | bfefd44 | `/blog` y `/blog/<nota>` con JSON-LD `Blog` y `BlogPosting`, estilo `.nota` y borradores con `noindex` y el aviso "Borrador: no sale en el sitio" fuera de producción. |
+| T3 | e25b20c | Link "Blog" en el pie, `/blog` en el sitemap y sección `## Blog` en `llms.txt`, solo si hay notas publicadas. |
+| T4 | c175544 | `validate:build` frena en producción un borrador, una nota sin `noindex` o un borrador en el sitemap o en `llms.txt`. El README explica cómo escribir una nota. |
+| Revisión | bda18d4 | En producción los borradores ni entran a la colección, así su imagen no sube a `dist/_astro`, con un control nuevo en `validate:build`. Tarjeta de borrador marcada y frenada en producción, fecha solo `AAAA-MM-DD`, palabras prohibidas con límite de palabra y `alt=""` en la imagen de la tarjeta. |
+| T5 Cierre | (este commit) | Cadena en verde: lint, check, 625 tests, build de 672 páginas y validate:build; e2e 9 de 9. D-050 en `docs/decisiones.md` (spec corregida). Capturas del primer pliegue a 360 y 1440 de `/blog` y de la nota en `ux-audit/capturas/despues-parte-7/`, sin desborde horizontal. |
+
+Prueba a mano con la nota publicada (M5 de la revisión): en una copia temporal le saqué `borrador` a la nota y corrí build y validate:build en modo normal (OK, 672 páginas) y con `CF_PAGES=1 CF_PAGES_BRANCH=main PERMITIR_EJEMPLO=1` (OK, 659 páginas). En los dos salen `/blog` y la nota (sin `noindex` ni aviso de borrador), el link "Blog" en el pie, las dos URL en el sitemap y la sección `## Blog` en `llms.txt` con el link y la bajada. Después volví la nota a borrador: el build de producción da OK con 657 páginas, sin `dist/blog`, sin blog en el sitemap, en `llms.txt` ni en el pie. El árbol quedó limpio.
+
+Qué queda:
+
+- **La primera nota espera al dueño.** Está en borrador: en producción no sale `/blog`, ni el link del pie, ni el sitemap, ni `llms.txt`. Cuando el dueño la lea y la apruebe, se le borra la línea `borrador: true` y sale todo junto.
+
+Pendientes chicos (de la revisión, sin arreglar):
+
+- **M8, la miga larga a 360 px**: en la nota, el título largo baja a otra línea con su `›` suelto (se ve en la captura de 360). Es del componente `Migas`, no del blog. Se podría recortar el título en la miga o mostrar solo Inicio › Blog en el celular.
+- **El control de imágenes del blog** (`validate:build`) supone que Astro no deja en `dist/_astro` el original de una imagen que solo se usa optimizada. Si una versión nueva de Astro lo deja, el control frena el build y hay que revisarlo. También podría dar un falso positivo si una imagen del blog se llama igual que otro archivo sin usar del sitio.
+- **La fecha con hora**: el esquema pide `AAAA-MM-DD`, pero un YAML con hora que cae justo a la medianoche UTC (por ejemplo `2026-12-18T21:00:00-03:00`) pasa como el día 19, porque el YAML ya lo entrega como fecha. Es raro y el README pide `AAAA-MM-DD`.
+
+Espera al dueño: confirmar o cambiar D-050 (blog en Markdown, sin `/blog` hasta que haya notas publicadas) y leer la primera nota para sacarle el `borrador`.
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -140,8 +165,9 @@ Espera al dueño: confirmar o cambiar D-049 (factura por defecto, motivo privado
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6 y 8 (alta y panel). Sigue la parte 7 (blog) y después el modo oscuro.
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog) y 8 (alta y panel). Sigue el modo oscuro.
 5. Confirmar o cambiar D-049 (factura por defecto).
+6. Confirmar o cambiar D-050 (blog) y leer la primera nota (`src/content/blog/como-encontrar-una-pyme.md`) para sacarle el `borrador`.
 4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar
