@@ -34,7 +34,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 ## Siguiente sesión
 
 0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12, y la 4 ("Qué es Elegí Pyme"), la 5 (factura por defecto), la 6 (listados), la 7 (blog), la 8 (alta y panel) y la 9 (modo oscuro) el 19/12 (`REPORTE.md`). Las partes 1 a 9 ya están en `main` (las 3 a 9 se publicaron el 19/12). Espera al dueño: la frase de "quién lo hace" (D-045), confirmar D-049 (factura), D-050 (blog) y D-051 (modo oscuro), y leer la primera nota del blog para sacarle el `borrador`.
-1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
+1. Hecho el 2026-12-19: R2, Turnstile, Access, el Deploy Hook, las variables y las migraciones, sobre `elegipyme-web.pages.dev` (`docs/cloudflare-alta.md`, secciones 6 y 7). Falta Resend (sección 8), que necesita un dominio propio.
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).
 4. Lo que queda de la fase 1: el link privado de "Seguir después" (EP-013, D-018).
@@ -46,7 +46,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 Nada visible todavía.
 
 - [x] EP-001 · Spec y decisiones del alta de pymes (aprobado el 2026-12-16)
-- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md` (parcial: D1 creada y con las migraciones 0001 a 0003 aplicadas el 2026-12-17; faltan R2, Turnstile, Access, Deploy Hook y Resend)
+- [ ] EP-002 · Recursos de Cloudflare: D1, R2, Turnstile, Access, Deploy Hook; Resend. Pasos en `docs/cloudflare-alta.md` (parcial: D1, R2 `elegipyme-imagenes` con dirección `r2.dev`, Turnstile, Access con código por email, Deploy Hook y variables hechos el 2026-12-19 sobre `elegipyme-web.pages.dev`; faltan Resend y un dominio propio para las imágenes, que esperan a que `elegipyme.org` esté en Cloudflare)
 - [x] EP-003 · Esquema único de la ficha en `src/lib/ficha/` (público + privado + limpieza), reemplaza `src/lib/socio.ts` (hecho el 2026-12-16)
 - [x] EP-004 · Migraciones D1: `fichas`, `privados`, `eventos` (hecho el 2026-12-16)
 - [x] EP-005 · El build lee de D1 solo fichas publicadas; si D1 no responde, el build falla. Se va el CSV (hecho el 2026-12-16)
@@ -116,7 +116,7 @@ Lo que diferencia al sitio.
 
 - [x] EP-080 · Contador público real: pymes, ciudades, rubros (2026-12-17, D-039)
 - [x] EP-081 · `/prensa`: números reales, historia, kit para medios (2026-12-17, D-039; falta contacto para medios y capturas, del dueño)
-- [ ] EP-082 · Abrir el formulario a todos; plan de picos de altas (cola, respuestas armadas) (listo para prender, D-040 y `docs/abrir-el-alta.md`; prenderlo es cargar la clave de Turnstile, del dueño)
+- [ ] EP-082 · Abrir el formulario a todos; plan de picos de altas (cola, respuestas armadas) (prendido el 2026-12-19 en `elegipyme-web.pages.dev/sumate`, D-040 y `docs/abrir-el-alta.md`; falta la prueba de punta a punta del dueño: cargar una ficha, aprobarla en `/admin`, verla publicada y borrarla)
 - [x] EP-083 · Campaña: stickers "Elegí Pyme" para vidrieras con QR a la ficha (2026-12-17, D-041)
 
 ## SEO y agentes IA (D-015, D-016)

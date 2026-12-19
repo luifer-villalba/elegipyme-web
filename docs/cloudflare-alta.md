@@ -109,7 +109,7 @@ Tiene que terminar con `0003_panel.sql ✅`. Suma la marca "pendiente de publica
 
 ### 7.2 La puerta (Cloudflare Access)
 
-1. **Zero Trust** (la primera vez pide elegir un nombre de equipo, por ejemplo `elegipyme`: es `ACCESS_EQUIPO`, sin `.cloudflareaccess.com`). El plan Free alcanza hasta 50 personas.
+1. **Zero Trust** (hecho el 2026-12-19: el equipo es `tight-star-575c`, con ingreso por código al email, y la aplicación «Elegí Pyme panel» cubre `/admin` y `/api/admin` en `elegipyme-web.pages.dev`; cuando `elegipyme.org` esté en Cloudflare, sumá sus dos rutas a la misma aplicación. La primera vez pide elegir un nombre de equipo, por ejemplo `elegipyme`: es `ACCESS_EQUIPO`, sin `.cloudflareaccess.com`). El plan Free alcanza hasta 50 personas.
 2. **Access → Applications → Add an application → Self-hosted**:
    - Nombre: `Elegí Pyme panel`.
    - Dos destinos (Public hostnames): `elegipyme.org` con ruta `admin`, y `elegipyme.org` con ruta `api/admin`. Si probás en `elegipyme-web.pages.dev`, sumá las mismas dos rutas con ese dominio.
