@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { contrasteEnOscuro } from './apoyo/contraste'
 import { consultar } from './apoyo/d1'
 import { png } from './apoyo/imagenes'
 
@@ -24,6 +25,7 @@ test.describe('alta de una pyme a 360 px', () => {
     const nombre = `Panadería Prueba ${Date.now()}`
     await empezar(page)
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 1')
     await paso1(page, nombre)
     await page.click('[data-paso="1"] [data-sig]')
 
@@ -37,6 +39,7 @@ test.describe('alta de una pyme a 360 px', () => {
     )
     await page.check('[data-vende-a][value="consumidor"]')
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 2')
     await page.click('[data-paso="2"] [data-sig]')
 
     await page.setInputFiles('#i-logo', {
@@ -48,6 +51,7 @@ test.describe('alta de una pyme a 360 px', () => {
       { name: 'f1.png', mimeType: 'image/png', buffer: await png(page, 1600, 1200, 'rgb(200, 60, 60)') }
     ])
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 3')
     await expect(async () => {
       await page.click('[data-paso="3"] [data-sig]')
       await expect(page.locator('[data-paso="4"]')).toBeVisible({ timeout: 1000 })
@@ -62,6 +66,7 @@ test.describe('alta de una pyme a 360 px', () => {
     await page.keyboard.press('Enter')
     await page.check('[data-multi="envio"][value="propio"]')
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 4')
     await page.click('[data-paso="4"] [data-sig]')
 
     await page.fill('#i-whatsapp', '0981123456')
@@ -69,6 +74,7 @@ test.describe('alta de una pyme a 360 px', () => {
     await page.check('[data-multi="pagos"][value="efectivo"]')
     await page.check('[data-factura][value="si"]')
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 5')
     await page.click('[data-paso="5"] [data-sig]')
 
     await page.fill('#i-contactoNombre', 'Luis Benítez')
@@ -79,6 +85,7 @@ test.describe('alta de una pyme a 360 px', () => {
     await page.check('#i-aceptaDatosReales')
     await page.check('#i-aceptaPublicacion')
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'paso 6')
     const respuesta = page.waitForResponse((r) => r.url().includes('/api/solicitudes'), { timeout: 45_000 })
     await page.click('[data-enviar]')
     const r = await respuesta
@@ -86,6 +93,7 @@ test.describe('alta de una pyme a 360 px', () => {
 
     await expect(page.locator('[data-paso="fin"]')).toBeVisible()
     await sinDesborde(page)
+    await contrasteEnOscuro(page, 'recibimos')
     expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('borrador')))).toEqual([])
     const filas = consultar<{ estado: string; n: number }>(
       `SELECT f.estado, (SELECT COUNT(*) FROM privados p WHERE p.ficha_id = f.id) AS n FROM fichas f

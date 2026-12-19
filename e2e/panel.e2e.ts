@@ -1,4 +1,5 @@
 import { expect, type Page, type Route, test } from '@playwright/test'
+import { contrasteEnOscuro } from './apoyo/contraste'
 
 // El panel real pide Cloudflare Access; acá el API se reemplaza con page.route (sin atajos en producción).
 const chequeos = { duplicados: [], celular: true, logo: 'ok', socia: null }
@@ -82,8 +83,11 @@ async function armar(page: Page, responder: Simulado['responder']): Promise<Simu
     return json(200, { ok: true, ficha: detalle(estado, eventos) })
   })
   await page.goto('/admin/')
+  await expect(page.locator('[data-abrir="a1"]')).toBeVisible()
+  await contrasteEnOscuro(page, 'lista del panel')
   await page.click('[data-abrir="a1"]')
   await expect(page.locator('[data-revision-titulo]')).toHaveText('Chipería Doña Rosa')
+  await contrasteEnOscuro(page, 'revisión abierta')
   return sim
 }
 

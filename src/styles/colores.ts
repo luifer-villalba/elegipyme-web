@@ -4,7 +4,7 @@
  * tokens.css.
  */
 export const COLOR_TEXTO = '#16132B' // --color-texto
-export const COLOR_BLANCO = '#FFFFFF' // --color-superficie
+export const COLOR_BLANCO = '#FFFFFF' // --color-blanco (blanco en los dos modos: el QR depende de eso)
 export const COLOR_PAPEL = '#F6F5FB' // --color-papel
 /** Fondo del modo oscuro: solo para el <meta name="theme-color"> oscuro. */
 export const COLOR_PAPEL_OSCURO = '#121022' // --color-papel en @media (prefers-color-scheme: dark)

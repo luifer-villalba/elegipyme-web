@@ -185,12 +185,44 @@ describe('modo oscuro: mezclas y transparencias', () => {
     }
     expect(malas).toEqual([])
   })
+})
 
-  it('el texto sobre el velo de la cabecera llega a 4,5:1', () => {
-    const velo = tokens.oscuro.velo
-    const fondo = componer(velo.rgb, velo.alfa, color('oscuro', 'superficie'))
-    const c = contraste(color('oscuro', 'texto'), fondo)
-    expect(c, `texto sobre velo ${rgbAHex(fondo)} (oscuro): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+describe.each(MODOS)('cabecera de la ficha en modo %s: el velo sobre el fondo del rubro', (modo) => {
+  // El velo va sobre .identidad, que tiene de fondo --rubro-suave: en claro el pastel del rubro
+  // (r.claro) y en oscuro el rubro al 30 % sobre la superficie (ver global.css).
+  it('el texto sobre el velo llega a 4,5:1 en cada rubro', () => {
+    const velo = tokens[modo].velo
+    const texto = color(modo, 'texto')
+    const malas: string[] = []
+    for (const r of RUBROS) {
+      const suave = modo === 'oscuro' ? mezclarSrgb(r.color, color(modo, 'superficie'), 0.3) : hexARgb(r.claro)
+      const fondo = componer(velo.rgb, velo.alfa, suave)
+      const c = contraste(texto, fondo)
+      if (c < 4.5) malas.push(`texto sobre velo y ${r.slug} ${rgbAHex(fondo)} (${modo}): ${c.toFixed(2)}:1`)
+    }
+    expect(malas).toEqual([])
+  })
+})
+
+describe.each(MODOS)('hero del inicio en modo %s', (modo) => {
+  // .hero: degradé de --color-banda a color-mix(in srgb, accion 45 %, banda). Se mide en la punta
+  // más clara, que es la peor para el texto blanco.
+  const punta = () => mezclarSrgb(color(modo, 'accion'), color(modo, 'banda'), 0.45)
+
+  it('el texto blanco sobre la punta del degradé llega a 4,5:1', () => {
+    const c = contraste(color(modo, 'blanco'), punta())
+    expect(c, `blanco sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('el violeta claro de los titulares (texto grande) sobre la punta llega a 3:1', () => {
+    const c = contraste(color(modo, 'accion-sobre-oscuro'), punta())
+    expect(c, `accion-sobre-oscuro sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
+  })
+
+  it('el texto blanco de .chip-claro (blanco al 22 % al pasar el mouse) sobre la punta llega a 4,5:1', () => {
+    const fondo = componer(color(modo, 'blanco'), 0.22, punta())
+    const c = contraste(color(modo, 'blanco'), fondo)
+    expect(c, `blanco sobre chip-claro ${rgbAHex(fondo)} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
   })
 })
 
@@ -224,7 +256,12 @@ describe('el modo claro no cambia sin querer', () => {
     menta: '#3DDC97',
     rosa: '#D6246E',
     resaltado: '#FFE08A',
-    oliva: '#0B7285'
+    oliva: '#0B7285',
+    // Tokens nuevos de la parte 9: en claro valen lo mismo que lo que reemplazaron.
+    banda: '#16132B',
+    'accion-texto': '#5B2EEA',
+    blanco: '#FFFFFF',
+    tinta: '#16132B'
   }
 
   it('los valores claros son los de antes', () => {
@@ -232,5 +269,10 @@ describe('el modo claro no cambia sin querer', () => {
       .filter(([nombre, hex]) => rgbAHex(color('claro', nombre)) !== hex)
       .map(([nombre, hex]) => `${nombre}: era ${hex}, ahora ${rgbAHex(color('claro', nombre))}`)
     expect(distintos).toEqual([])
+  })
+
+  it('el velo claro sigue siendo blanco al 80 %', () => {
+    const velo = tokens.claro.velo
+    expect({ hex: rgbAHex(velo.rgb), alfa: velo.alfa }).toEqual({ hex: '#FFFFFF', alfa: 0.8 })
   })
 })

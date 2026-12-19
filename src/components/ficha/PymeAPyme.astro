@@ -52,7 +52,7 @@ const titulo = busca.length > 0 ? `${nombreCorto(ficha.nombre)} vende y también
       )}
       {busca.length > 0 && (
         <div class="mt-5 rounded-md bg-superficie p-4 text-texto">
-          <h3 class="volanta text-secundario">Lo que busca</h3>
+          <h3 class="volanta">Lo que busca</h3>
           <ul class="mt-2 grid list-disc gap-1.5 pl-5 marker:text-meta">
             {busca.map((b) => {
               const vendedores = vendedoresDe.get(b) ?? []

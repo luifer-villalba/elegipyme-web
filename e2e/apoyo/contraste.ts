@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 /**
  * Detector de contraste en el navegador (parte 9, modo oscuro).
@@ -7,6 +7,13 @@ import type { Page } from '@playwright/test'
  * acá como funciones sueltas, sin nada de afuera, y se mandan al navegador como texto.
  * La fórmula es una copia de `src/lib/contraste.ts`: `tests/contraste-detector.test.ts`
  * controla que las dos den lo mismo.
+ *
+ * Qué NO mide (no es cobertura total):
+ * - Texto sin nodo de texto propio: el valor y el `placeholder` de `input` y `textarea`.
+ * - Estados `:hover`, `:focus` y `:active`: mide la página como está, sin pasar el mouse.
+ * - Texto sobre una imagen (`img`, `picture`, `video`, `canvas` o un `url(…)` de fondo).
+ * - Pseudoelementos (`::before`, `::after`) y hermanos posicionados encima o debajo.
+ * Con un degradé de fondo mide contra cada color del degradé y se queda con el peor.
  */
 
 export type ColorRgba = [number, number, number, number]
@@ -63,12 +70,27 @@ export function leerColor(css: string): ColorRgba | null {
 }
 
 /**
- * Corre en el navegador. Recibe la fórmula y el lector como funciones (van como texto) y
+ * Saca los colores de un `background-image` calculado que tiene solo degradés. Devuelve los
+ * colores como texto (para pasarlos por `leerColor`), o null si hay una imagen (`url(…)`),
+ * que no se puede medir. Un color que `leerColor` no entiende vuelve igual, y el detector lo
+ * marca como problema en vez de saltearlo.
+ */
+export function coloresDelDegrade(css: string): string[] | null {
+  const s = css.trim().toLowerCase()
+  if (s === 'none' || s === '') return []
+  if (s.includes('url(')) return null
+  return s.match(/(?:rgba?|color|hsla?|hwb|lab|lch|oklab|oklch)\([^)]*\)|transparent/g) ?? []
+}
+
+/**
+ * Corre en el navegador (se exporta solo para probarlo con un DOM de mentira en
+ * `tests/contraste-detector.test.ts`). Recibe la fórmula y los lectores como funciones (van como texto) y
  * devuelve los problemas de la página. No usa nada de afuera de su cuerpo.
  */
-function detectar(
+export function detectar(
   contraste: (a: number[], b: number[]) => number,
-  leer: (css: string) => ColorRgba | null
+  leer: (css: string) => ColorRgba | null,
+  degrade: (css: string) => string[] | null
 ): Omit<ProblemaContraste, 'ruta'>[] {
   const problemas: Omit<ProblemaContraste, 'ruta'>[] = []
   // Pone `frente` (con su alfa) encima de `fondo` opaco, como color-mix in srgb.
@@ -107,39 +129,72 @@ function detectar(
     }
     if (imagenDebajo) continue
 
-    // Sube por los ancestros juntando fondos hasta el primero opaco.
-    const capas: ColorRgba[] = []
+    // Sube por los ancestros juntando capas de fondo hasta la primera opaca. Cada capa es la
+    // lista de colores que puede haber en ese punto: uno solo para un fondo liso, uno por
+    // color para un degradé (que va encima del background-color del mismo elemento).
+    const capas: ColorRgba[][] = []
     let conImagen = false
+    let ilegible = ''
+    const opaca = (capa: ColorRgba[]) => capa.every((c) => c[3] >= 1)
     for (let n: Element | null = el; n; n = n.parentElement) {
       const cs = getComputedStyle(n)
-      if (cs.backgroundImage !== 'none') {
+      const textos = degrade(cs.backgroundImage)
+      if (textos === null) {
         conImagen = true
         break
       }
+      if (textos.length) {
+        const colores = textos.map(leer)
+        const malo = textos.find((_, i) => !colores[i])
+        if (malo) {
+          ilegible = malo
+          break
+        }
+        capas.push(colores as ColorRgba[])
+        if (opaca(capas[capas.length - 1])) break
+      }
       const bg = leer(cs.backgroundColor)
       if (bg && bg[3] > 0) {
-        capas.push(bg)
+        capas.push([bg])
         if (bg[3] >= 1) break
       }
     }
     if (conImagen) continue
-    let fondo: number[] = [255, 255, 255]
-    for (let i = capas.length - 1; i >= 0; i--) fondo = poner(capas[i], fondo)
 
     const cs = getComputedStyle(el)
     const color = leer(cs.color)
     if (!color) continue
-    const frente = poner(color, fondo)
-    const c = contraste(frente, fondo)
     const px = Number.parseFloat(cs.fontSize)
     const peso = Number.parseInt(cs.fontWeight, 10)
     const grande = px >= 24 || (px >= 18.66 && peso >= 700)
     const minimo = grande ? 3 : 4.5
+    const padre = el.parentElement ? `${corto(el.parentElement)} > ` : ''
+    const texto = (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40)
+    if (ilegible) {
+      // Un degradé con un color que no se sabe leer: se marca, no se saltea.
+      problemas.push({ selector: padre + corto(el), texto, color: cs.color, fondo: ilegible, contraste: 0, minimo })
+      continue
+    }
+
+    // Todos los fondos posibles, de abajo (blanco de la página) hacia arriba; el peor manda.
+    let fondos: number[][] = [[255, 255, 255]]
+    for (let i = capas.length - 1; i >= 0; i--) fondos = fondos.flatMap((f) => capas[i].map((c) => poner(c, f)))
+    let fondo = fondos[0]
+    let frente = poner(color, fondo)
+    let c = contraste(frente, fondo)
+    for (const f of fondos.slice(1)) {
+      const fr = poner(color, f)
+      const cf = contraste(fr, f)
+      if (cf < c) {
+        c = cf
+        fondo = f
+        frente = fr
+      }
+    }
     if (c < minimo) {
-      const padre = el.parentElement ? `${corto(el.parentElement)} > ` : ''
       problemas.push({
         selector: padre + corto(el),
-        texto: (el.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40),
+        texto,
         color: hex(frente),
         fondo: hex(fondo),
         contraste: Math.round(c * 100) / 100,
@@ -154,7 +209,7 @@ function detectar(
 export async function revisarContraste(page: Page): Promise<ProblemaContraste[]> {
   const ruta = new URL(page.url()).pathname + new URL(page.url()).search
   // String: así las funciones viajan como texto y no dependen de nada de este módulo.
-  const lista = (await page.evaluate(`(${detectar})(${contrasteRgb}, ${leerColor})`)) as Omit<
+  const lista = (await page.evaluate(`(${detectar})(${contrasteRgb}, ${leerColor}, ${coloresDelDegrade})`)) as Omit<
     ProblemaContraste,
     'ruta'
   >[]
@@ -168,4 +223,28 @@ export function tablaProblemas(problemas: ProblemaContraste[]): string {
       (p) => `${p.ruta}  ${p.selector}  "${p.texto}"  ${p.color} sobre ${p.fondo}  ${p.contraste}:1 (pide ${p.minimo})`
     )
     .join('\n')
+}
+
+/**
+ * Mide la pantalla como está, pero en oscuro, dentro de un flujo que corre en claro (alta,
+ * panel): pasa a oscuro, espera que terminen las transiciones, mide y vuelve a claro.
+ * Falla con la tabla de problemas si hay alguno.
+ */
+export async function contrasteEnOscuro(page: Page, paso: string): Promise<void> {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  // Hasta 1 s: una transición que no corre (fuera de pantalla, en pausa) no termina nunca.
+  await page.evaluate(() =>
+    Promise.race([
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition)
+          .map((a) => a.finished.catch(() => undefined))
+      ),
+      new Promise((listo) => setTimeout(listo, 1000))
+    ])
+  )
+  const problemas = await revisarContraste(page)
+  await page.emulateMedia({ colorScheme: 'light' })
+  expect(problemas, `Texto con poco contraste en oscuro (${paso}):\n${tablaProblemas(problemas)}`).toEqual([])
 }

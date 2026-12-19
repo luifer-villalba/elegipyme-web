@@ -162,13 +162,27 @@
   }
 
   /* Tarjeta de pyme en los listados (D-047): franja de 6 px con el color del
-     rubro, hecha con el fondo y sin overflow: hidden para no cortar los anillos
-     de foco. El color llega con la clase .rubro-<slug> (cssRubros, en Base);
-     si no hay regla para el slug, queda el violeta de acción. */
+     rubro, en un ::before detrás del contenido (z-index -1 con isolation) y sin
+     overflow: hidden para no cortar los anillos de foco. El fondo de la tarjeta
+     queda liso, así el detector de contraste del e2e mide el texto contra la
+     superficie y no contra la franja, que no tiene texto encima. El color llega
+     con la clase .rubro-<slug> (cssRubros, en Base); si no hay regla para el
+     slug, queda el violeta de acción. */
   .tarjeta-socio {
     --rubro: var(--color-accion);
     --rubro-claro: var(--color-accion-claro);
-    background: linear-gradient(var(--rubro) 0 6px, var(--color-superficie) 6px);
+    position: relative;
+    isolation: isolate;
+    background: var(--color-superficie);
+  }
+  .tarjeta-socio::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(var(--rubro) 0 6px, transparent 6px);
+    pointer-events: none;
   }
   @media (prefers-reduced-motion: no-preference) and (hover: hover) {
     .tarjeta-socio {
@@ -220,6 +234,16 @@
       box-shadow:
         inset 0 0 0 1px var(--color-borde),
         var(--shadow-tarjeta);
+    }
+  }
+  /* Al pasar el mouse o con el foco adentro, el borde de 1 px se queda: la regla
+     de arriba es menos específica que :hover y :focus-within. */
+  @media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .tarjeta-socio:hover,
+    .tarjeta-socio:focus-within {
+      box-shadow:
+        inset 0 0 0 1px var(--color-borde),
+        var(--shadow-flotante);
     }
   }
 
@@ -409,6 +433,11 @@
   .banda-oscura .volanta {
     background: var(--color-linea-oscura);
     color: var(--color-sobre-oscuro-suave);
+  }
+  /* Una caja clara dentro de la banda (ej. "Lo que busca" en la ficha) vuelve a la volanta común. */
+  .banda-oscura .bg-superficie .volanta {
+    background: var(--color-accion-claro);
+    color: var(--color-accion-texto);
   }
 
   /* Número grande de los pasos de "Así de directo". */
