@@ -138,7 +138,7 @@ Espera al dueño: confirmar o cambiar D-050 (blog en Markdown, sin `/blog` hasta
 
 ### Parte 9 · Modo oscuro (19/12)
 
-**Dónde está:** solo en `dev`. `main` ya tiene publicadas las partes 3 a 8 (además de la 1 y la 2), pero la parte 9 todavía no está ahí: pasarla necesita el OK del dueño.
+**Dónde está:** `main` tiene todo el rediseño, partes 1 a 9: el dueño aprobó pasarlo el 19/12/2026.
 
 | Paso | Commit | Qué |
 |---|---|---|
@@ -179,7 +179,7 @@ Pendientes chicos (de la revisión, sin arreglar):
 - **La espera de 1 s de `contrasteEnOscuro`** (`e2e/apoyo/contraste.ts`): si una transición de color no termina en ese tiempo, mide con el color a mitad de camino (lo más probable, un falso positivo). Se podría cambiar por `document.getAnimations()` filtrando las `CSSTransition` y llamando a `.finish()`, que deja todo en su valor final sin depender del reloj.
 - **El selector de "Lo que busca"** (`.banda-oscura .bg-superficie .volanta`) depende de la clase `bg-superficie` de la caja: si alguien la cambia, vuelve el problema. El e2e en claro lo atrapa.
 
-Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba, y dar el OK para pasar la parte 9 a `main`.
+Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba.
 
 ## 3. Decisiones
 
@@ -212,10 +212,9 @@ Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba, y dar el OK par
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
 3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: poné el celular en oscuro).
 7. Confirmar o cambiar D-051 (modo oscuro) y lo marcado "a confirmar por el dueño", incluida la volanta "Lo que busca", que cambió en claro.
-8. Dar el OK para pasar la parte 9 a `main`.
 5. Confirmar o cambiar D-049 (factura por defecto).
 6. Confirmar o cambiar D-050 (blog) y leer la primera nota (`src/content/blog/como-encontrar-una-pyme.md`) para sacarle el `borrador`.
-4. `main` ya tiene publicadas las partes 1 a 8 (las 3 a 8 se subieron el 19/12, con el OK del dueño). La parte 9 está solo en `dev`, sin push.
+4. `main` tiene todo el rediseño, partes 1 a 9: el dueño aprobó pasarlo el 19/12/2026.
 
 ## 7. Cómo verificar
 

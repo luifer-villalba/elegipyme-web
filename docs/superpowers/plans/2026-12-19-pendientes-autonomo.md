@@ -19,8 +19,8 @@ Se trabaja directo en `dev` y se sube `dev` al terminar cada parte. `main` no se
 - [x] **P6 Listados.** Spec, plan, tareas, revisión.
 - [ ] **P7 Blog.** Spec, plan, tareas, revisión.
 - [ ] **P8 Alta y panel con el estilo nuevo.** Spec, plan, tareas, revisión.
-- [ ] **P9 Modo oscuro.** Spec, plan, tareas, revisión.
-- [ ] **Cierre.** ROADMAP, REPORTE.md, memoria, push de `dev`.
+- [x] **P9 Modo oscuro.** Spec, plan, tareas, revisión.
+- [x] **Cierre.** ROADMAP, REPORTE.md, memoria, push de `dev`.
 
 ## Fuera de alcance (del dueño)
 
@@ -28,3 +28,7 @@ EP-002 (recursos de Cloudflare), EP-082 (prender el alta), confirmar D-018 a D-0
 
 ## Avance
 
+
+- P9 Modo oscuro: hecho, commits 435b1cb..3a4d84a.
+- P9 revisión y arreglos: hecho, commit d07e73a.
+- Cierre: hecho, commit "Cierre del plan de pendientes: plan al día y REPORTE con main publicado" (el de esta línea).
