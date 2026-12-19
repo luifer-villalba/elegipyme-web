@@ -8,6 +8,7 @@
 import TramaRubro from '../../components/TramaRubro.astro'
 import { SITE_HOST, SITE_NAME, SITE_URL, TURNSTILE_SITE_KEY, WHATSAPP_AYUDA } from '../../config'
 import { RUBROS } from '../../data/rubros'
+import Encabezado from '../../components/Encabezado.astro'
 import Base from '../../layouts/Base.astro'
 import { PASOS } from '../../lib/alta/formulario/pasos'
 import { CIUDADES } from '../../data/ciudades'
@@ -16,11 +17,11 @@ import { DIAS, PLANTILLAS } from '../../islands/formulario/horarios'
 import { TEXTO_ENVIO, TEXTO_PAGOS, TEXTO_VENDE_A } from '../../lib/ficha/textos'
 
 const TENER_A_MANO = [
-  ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo.'],
-  ['Tu número de WhatsApp de ventas.', 'Es donde te van a escribir los clientes.'],
-  ['Tu cédula o RUC.', 'Es solo para confirmar que el negocio es tuyo. No se publica.'],
-  ['Dos o más fotos de tus trabajos,', 'si tenés. No son obligatorias.'],
-  ['Tus horarios de atención.', '']
+  ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo.', '🖼️'],
+  ['Tu número de WhatsApp de ventas.', 'Es donde te van a escribir los clientes.', '💬'],
+  ['Tu cédula o RUC.', 'Es solo para confirmar que el negocio es tuyo. No se publica.', '🪪'],
+  ['Dos o más fotos de tus trabajos,', 'si tenés. No son obligatorias.', '📷'],
+  ['Tus horarios de atención.', '', '🕘']
 ]
 const PRECIOS = [0, 1, 2, 3, 4]
 // Las etiquetas del formulario siguen la especificación ("Local a la calle"); la ficha usa TEXTO_ATENCION.
@@ -50,6 +51,7 @@ const TAMANOS = [
 ---
 
 <Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex>
+  <div class="bg-gris">
   <div class="contenedor seccion">
     <div data-reanudar class="tarjeta mb-6 p-4" role="region" aria-label="Ficha a medio cargar" hidden>
       <p data-reanudar-texto class="font-semibold">Tenés una ficha a medio cargar.</p>
@@ -73,6 +75,7 @@ const TAMANOS = [
             <p data-progreso-texto class="font-bold">Paso 1 de 6: {paso(1).titulo}</p>
             <p data-guardado class="text-sm text-secundario" role="status" aria-live="polite"></p>
           </div>
+          <div class="barra-avance mt-2 bg-superficie" aria-hidden="true"><span data-progreso-barra></span></div>
           <button type="button" class="boton boton-secundario mt-3 w-full lg:hidden" data-abrir-vista>Ver mi ficha</button>
         </div>
 
@@ -80,17 +83,27 @@ const TAMANOS = [
           <p class="tarjeta p-4 font-semibold">Para cargar tu ficha tenés que tener JavaScript activado en el navegador.</p>
         </noscript>
 
-        <section data-paso="0" aria-labelledby="t-paso-0">
-          <h1 id="t-paso-0" class="h1" tabindex="-1">Cargá tu pyme. <b>Es gratis.</b></h1>
-          <p class="bajada mt-3">Armás la ficha de tu negocio paso a paso, con ejemplos. Nosotros la revisamos antes de publicarla.</p>
-          <p class="mt-2 font-bold">Te lleva unos 10 minutos</p>
+        <section data-paso="0" aria-labelledby="t-paso-0" class="tarjeta p-5 sm:p-8">
+          <Encabezado
+            nivel="h1"
+            id="t-paso-0"
+            enfocable
+            titulo="Cargá tu pyme."
+            fuerte="Es gratis."
+            filete
+            bajada="Armás la ficha de tu negocio paso a paso, con ejemplos. Nosotros la revisamos antes de publicarla."
+          />
+          <p class="volanta mt-4">Te lleva unos 10 minutos</p>
           <h2 class="mt-6 text-xl font-extrabold">Tené a mano:</h2>
           <ul class="mt-3 grid gap-2.5">
             {
-              TENER_A_MANO.map(([fuerte, resto]) => (
-                <li class="tarjeta p-3">
-                  <strong>{fuerte}</strong>
-                  {resto && ` ${resto}`}
+              TENER_A_MANO.map(([fuerte, resto, emoji]) => (
+                <li class="tarjeta flex items-start gap-3 p-3">
+                  <span class="text-2xl leading-none" aria-hidden="true">{emoji}</span>
+                  <span>
+                    <strong>{fuerte}</strong>
+                    {resto && ` ${resto}`}
+                  </span>
                 </li>
               ))
             }
@@ -105,7 +118,7 @@ const TAMANOS = [
           </p>
         </section>
 
-        <section data-paso="1" aria-labelledby="t-paso-1" class="grid gap-6" hidden>
+        <section data-paso="1" aria-labelledby="t-paso-1" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <div>
             <h2 id="t-paso-1" class="h2" tabindex="-1">{paso(1).titulo}</h2>
             <p class="mt-1 text-secundario">Lo primero que va a ver la gente.</p>
@@ -176,7 +189,7 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="2" aria-labelledby="t-paso-2" class="grid gap-6" hidden>
+        <section data-paso="2" aria-labelledby="t-paso-2" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <div>
             <h2 id="t-paso-2" class="h2" tabindex="-1">{paso(2).titulo}</h2>
             <p class="mt-1 text-secundario">Así te encuentran cuando buscan lo que vendés.</p>
@@ -274,7 +287,7 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="3" aria-labelledby="t-paso-3" class="grid gap-6" hidden>
+        <section data-paso="3" aria-labelledby="t-paso-3" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <div>
             <h2 id="t-paso-3" class="h2" tabindex="-1">{paso(3).titulo}</h2>
             <p class="mt-1 text-secundario">El logo es obligatorio. Las fotos ayudan a mostrar lo que hacés.</p>
@@ -393,7 +406,7 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="4" aria-labelledby="t-paso-4" class="grid gap-6" hidden>
+        <section data-paso="4" aria-labelledby="t-paso-4" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <h2 id="t-paso-4" class="h2" tabindex="-1">{paso(4).titulo}</h2>
 
           <fieldset data-campo="atencion" aria-describedby="error-atencion">
@@ -542,7 +555,7 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="5" aria-labelledby="t-paso-5" class="grid gap-6" hidden>
+        <section data-paso="5" aria-labelledby="t-paso-5" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <h2 id="t-paso-5" class="h2" tabindex="-1">{paso(5).titulo}</h2>
 
           <div data-campo="whatsapp">
@@ -666,7 +679,7 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="6" aria-labelledby="t-paso-6" class="grid gap-6" hidden>
+        <section data-paso="6" aria-labelledby="t-paso-6" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <h2 id="t-paso-6" class="h2" tabindex="-1">{paso(6).titulo}</h2>
           <div data-privados></div>
 
@@ -689,20 +702,32 @@ const TAMANOS = [
           </div>
         </section>
 
-        <section data-paso="fin" aria-labelledby="t-paso-fin" class="grid gap-6" hidden>
-          <h2 id="t-paso-fin" class="h2" tabindex="-1">Recibimos tu ficha</h2>
-          <p class="text-lg" data-fin-aviso>La revisamos y te avisamos por WhatsApp.</p>
-          <div class="tarjeta grid gap-2 p-4">
+        <section data-paso="fin" aria-labelledby="t-paso-fin" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
+          <Encabezado id="t-paso-fin" enfocable titulo="Recibimos" fuerte="tu ficha" />
+          <div class="flex items-start gap-3">
+            <span class="text-3xl leading-none" aria-hidden="true">🎉</span>
+            <p class="text-lg" data-fin-aviso>La revisamos y te avisamos por WhatsApp.</p>
+          </div>
+          <div class="marco-vista grid gap-2">
             <p class="font-semibold">Cuando la aprobemos, tu ficha va a estar en:</p>
-            <p class="break-all font-extrabold" data-fin-link>{SITE_HOST}</p>
+            <p class="break-all font-display text-xl font-extrabold" data-fin-link>{SITE_HOST}</p>
             <p class="text-sm text-secundario">Todavía no funciona: se activa cuando aprobemos tu ficha.</p>
           </div>
           <div>
             <h3 class="text-lg font-extrabold">Qué pasa ahora</h3>
-            <ol class="mt-2 grid list-decimal gap-2 pl-5">
-              <li>Revisamos que los datos sean reales.</li>
-              <li>Si falta algo o hay que cambiar una foto, te escribimos por WhatsApp.</li>
-              <li>Cuando la aprobamos, tu ficha sale en {SITE_NAME} y te mandamos el link.</li>
+            <ol class="mt-3 grid gap-3">
+              <li class="flex items-center gap-4">
+                <span class="paso-circulo numero-paso" aria-hidden="true">1</span>
+                <span>Revisamos que los datos sean reales.</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <span class="paso-circulo numero-paso" aria-hidden="true">2</span>
+                <span>Si falta algo o hay que cambiar una foto, te escribimos por WhatsApp.</span>
+              </li>
+              <li class="flex items-center gap-4">
+                <span class="paso-circulo numero-paso" aria-hidden="true">3</span>
+                <span>Cuando la aprobamos, tu ficha sale en {SITE_NAME} y te mandamos el link.</span>
+              </li>
             </ol>
           </div>
           <a href="/" class="boton boton-secundario">Volver al inicio</a>
@@ -729,7 +754,22 @@ const TAMANOS = [
       </div>
     </dialog>
   </div>
+  </div>
 </Base>
+
+<style>
+  .paso-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-accion-claro);
+    font-size: 1.375rem;
+  }
+</style>
 
 <script>
   import { iniciar } from '../../islands/formulario/index'

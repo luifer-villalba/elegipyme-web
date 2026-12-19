@@ -153,6 +153,7 @@ export function iniciar(): void {
   const secciones = todos('[data-paso]')
   const progreso = uno('[data-progreso]')
   const progresoTexto = uno('[data-progreso-texto]')
+  const barra = uno('[data-progreso-barra]')
 
   function mostrar(paso: string, enfocar = true): void {
     actual = paso
@@ -161,6 +162,7 @@ export function iniciar(): void {
     const enPasos = n >= 1 && n <= 6
     if (progreso) progreso.hidden = !enPasos
     if (progresoTexto && enPasos) progresoTexto.textContent = `Paso ${n} de 6: ${PASOS[n - 1].titulo}`
+    if (enPasos) barra?.style.setProperty('--avance', String(n / 6))
     if (enPasos && b.paso !== n) {
       b.paso = n
       if (Object.keys(b.ficha).length) guardarBorrador(almacen, b, new Date())

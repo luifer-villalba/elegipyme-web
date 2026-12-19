@@ -13,7 +13,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
   - en `src/islands/formulario/privados.ts`, `OPCION` pasa a `'opcion px-3 py-2'`.
   Verificá: `pnpm build && pnpm validate:build` y `grep -c "tarjeta flex min-h-11" src/pages/sumate/cargar.astro` da 2 (los de factura).
 
-- [ ] **T2 Portada, avance, pasos en tarjeta y final.** Archivos: `src/components/Encabezado.astro`, `src/pages/sumate/cargar.astro`, `src/islands/formulario/index.ts`.
+- [x] **T2 Portada, avance, pasos en tarjeta y final.** Archivos: `src/components/Encabezado.astro`, `src/pages/sumate/cargar.astro`, `src/islands/formulario/index.ts`.
   - `Encabezado`: prop opcional `enfocable?: boolean` que pone `tabindex="-1"` en el título. No cambia nada para quien no lo usa.
   - Fondo `bg-gris` en el contenedor de la página; cada `section[data-paso]` (0 a 6 y "fin") suma `tarjeta p-5 sm:p-8`.
   - Paso 0: el `h1#t-paso-0` pasa a `Encabezado` (`nivel="h1"`, `id="t-paso-0"`, `enfocable`, `titulo="Cargá tu pyme."`, `fuerte="Es gratis."`, `filete`, `bajada` con el texto actual); "Te lleva unos 10 minutos" en `.volanta`; emoji con `aria-hidden="true"` al lado de cada fila de `TENER_A_MANO` (🖼️ 💬 🪪 📷 🕘, agregalos como tercer elemento del arreglo).

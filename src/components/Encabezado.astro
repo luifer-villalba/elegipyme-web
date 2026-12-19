@@ -14,16 +14,18 @@ interface Props {
   tamano?: 'titular' | 'h1' | 'h2'
   filete?: boolean
   id?: string
+  /** Pone tabindex="-1" en el título, para que una isla lo pueda enfocar. */
+  enfocable?: boolean
   clase?: string
 }
-const { volanta, titulo, fuerte, bajada, nivel = 'h2', tamano = nivel === 'h1' ? 'h1' : 'h2', filete = false, id, clase = '' } =
+const { volanta, titulo, fuerte, bajada, nivel = 'h2', tamano = nivel === 'h1' ? 'h1' : 'h2', filete = false, id, enfocable = false, clase = '' } =
   Astro.props
 const Titulo = nivel
 ---
 
 <div class={`encabezado ${clase}`}>
   {volanta && <p class="volanta">{volanta}</p>}
-  <Titulo id={id} class={tamano}>
+  <Titulo id={id} class={tamano} tabindex={enfocable ? '-1' : undefined}>
     {titulo}
     {fuerte && (
       <>
