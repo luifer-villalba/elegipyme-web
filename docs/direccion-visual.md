@@ -16,7 +16,7 @@ Base para los mockups de la Fase 4. Sale de las respuestas del dueño en el chec
 | `--color-coral` | `#FF7A59` | acento 2, ilustraciones | con tinta 7,04:1 |
 | `--color-menta` | `#3DDC97` | "abierto ahora" de fondo | con tinta 10,22:1 |
 | `--color-whatsapp` | `#0B7A43` | botón WhatsApp | texto blanco 5,41:1 |
-| `--color-borde-control` | `#8C87A8` | bordes de campos | 3,42:1 sobre blanco (≥ 3:1) |
+| `--color-borde-control` | `#8883A3` | bordes de campos | 3,61:1 sobre blanco, 3,03:1 sobre gris (≥ 3:1) |
 | `--color-marca` | `#E30613` | logo y sello, sin cambios | — |
 
 Degradé de marca (permitido ahora): `linear-gradient(135deg, #5B2EEA 0%, #D6246E 100%)`, solo para fondos grandes con texto blanco en peso ≥ 700 y tamaño ≥ 24 px (el rosa da 4,84:1 con blanco).

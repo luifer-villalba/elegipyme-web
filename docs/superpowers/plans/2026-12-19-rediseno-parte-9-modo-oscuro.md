@@ -12,7 +12,7 @@ Reglas de todas las tareas:
 
 ## Tareas
 
-- [ ] **T1 Contraste calculado y tokens oscuros.**
+- [x] **T1 Contraste calculado y tokens oscuros.**
   - `src/lib/contraste.ts` (nuevo, sin imports de Node: lo usa también el e2e): `hexARgb`, `luminancia(rgb)` (WCAG 2.x, sRGB linealizado con 0,04045), `contraste(a, b)`, `mezclarSrgb(a, b, p)` (igual que `color-mix(in srgb, a p%, b)`: promedio de los valores sRGB sin linealizar) y `componer(frente, alfa, fondo)` para colores con transparencia.
   - `src/styles/tokens.css`:
     - Tokens nuevos dentro del `@theme` con su valor claro: `--color-blanco: #FFFFFF`, `--color-tinta: #16132B`, `--color-banda: #16132B`, `--color-accion-texto: #5B2EEA`, `--color-velo: rgb(255 255 255 / .8)`. `--color-sobre-color: var(--color-blanco)`.
@@ -24,7 +24,7 @@ Reglas de todas las tareas:
     - Parser chico de `tokens.css`: lee `--color-*` del `@theme` (claro) y del bloque `@media (prefers-color-scheme: dark)` (oscuro = claro pisado por el oscuro). Resuelve `var(--color-…)` simples.
     - Tests de `src/lib/contraste.ts` con valores conocidos: negro/blanco 21:1, `#5B2EEA`/blanco 6,95 (2 decimales), `mezclarSrgb` de blanco y negro al 50 % = `#808080` (o `#7F7F7F` según el redondeo: fijalo y documentalo).
     - Pares de texto (≥ 4,5:1) en claro y en oscuro: `texto`, `secundario`, `meta` y `accion-texto` sobre `papel`, `superficie`, `gris`, `beige`; `texto` y `accion-texto` sobre `accion-claro`; `blanco` sobre `accion`, `accion-hover`, `whatsapp`, `whatsapp-hover`, `oliva`, `banda`; `sobre-oscuro-suave` y `accion-sobre-oscuro` sobre `banda`; `sobre-oscuro-suave` sobre `linea-oscura`; `tinta` sobre `sol`, `menta`, `coral`, `resaltado`; `sello` sobre `blanco`; `texto` sobre `velo` compuesto sobre `superficie` (oscuro).
-    - Pares no texto (≥ 3:1): `borde-control` sobre `papel`, `superficie` y `beige` en los dos modos y sobre `gris` **solo en oscuro** (en claro da 2,87: hallazgo de la spec, va al REPORTE en T6); `accion-texto` sobre `papel` y `superficie` (anillo de foco).
+    - Pares no texto (≥ 3:1): `borde-control` sobre `papel`, `superficie` y `beige` en los dos modos y sobre `gris` en los dos modos (cambio del 19/12: el claro pasó de `#8C87A8`, 2,87:1, a `#8883A3`, 3,03:1); `accion-texto` sobre `papel` y `superficie` (anillo de foco).
     - Rubros (`RUBROS` de `src/data/rubros.ts`): `blanco` sobre `color` ≥ 4,5; `texto` oscuro sobre `mezclarSrgb(color, superficie oscura, 0,30)` ≥ 4,5; `tinta` sobre `claro` ≥ 4,5 (marco del avatar).
     - El mensaje de cada falla dice el par, el modo y el contraste.
     - Un test más: los valores claros de los tokens que ya existían son los de hoy (lista fija en el test), para que nadie cambie el claro sin querer.

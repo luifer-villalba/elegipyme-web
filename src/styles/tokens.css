@@ -1,8 +1,11 @@
 /*
  * Tokens de Elegí Pyme. Único lugar del CSS donde se escribe un color.
  * La paleta de Tailwind está anulada: solo existe lo que se declara acá.
- * Ya no hay chequeo automático de contraste: los valores de la paleta y sus
- * pares texto/fondo están en docs/direccion-visual.md. Revisalos a mano.
+ * Los pares texto/fondo de estos tokens los controla tests/contraste.test.ts,
+ * en claro y en oscuro (fórmula WCAG de src/lib/contraste.ts). Si cambiás un
+ * color o sumás un par, corré ese test.
+ * El modo oscuro vive en el bloque @media (prefers-color-scheme: dark) de abajo:
+ * redefine solo los tokens que cambian. Paleta y criterios: docs/direccion-visual.md.
  */
 @theme {
   --color-*: initial;
@@ -19,21 +22,32 @@
   --color-secundario: #4B4766;
   --color-meta: #5E5A78;
 
-  /* Bandas oscuras (hero, llamados y pie): fondo --color-texto, texto blanco y estos */
+  /* Fijos en los dos modos: blanco (texto sobre violeta, WhatsApp, rubro y
+     bandas; fondo del sello) y tinta (texto sobre sol, menta, coral y resaltado) */
+  --color-blanco: #FFFFFF;
+  --color-tinta: #16132B;
+
+  /* Bandas oscuras (hero, llamados y pie): fondo --color-banda, texto blanco y estos */
+  --color-banda: #16132B;
   --color-sobre-oscuro-suave: #B9B4D6;
   /* La palabra fuerte del titular sobre tinta (terracota aclarada, AA sobre --color-texto) */
   --color-accion-sobre-oscuro: #A48BFF;
   /* Filete y separadores sobre tinta: adorno, no texto */
   --color-linea-oscura: #2E2A4A;
 
-  /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, blanco y gris. */
+  /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, superficie,
+     gris y beige: 3,03 sobre gris, el más justo. */
   --color-borde: #E3E0F0;
-  --color-borde-control: #8C87A8;
+  --color-borde-control: #8883A3;
 
   /* Acción principal: terracota con texto blanco */
   --color-accion: #5B2EEA;
   --color-accion-hover: #4820C9;
-  --color-sobre-color: var(--color-superficie);
+  --color-sobre-color: var(--color-blanco);
+  /* El violeta como texto o línea (links, <b> del titular, foco); en oscuro se aclara */
+  --color-accion-texto: #5B2EEA;
+  /* Píldoras translúcidas de la cabecera de la ficha, con texto --color-texto */
+  --color-velo: rgb(255 255 255 / .8);
 
   /* WhatsApp */
   --color-whatsapp: #0B7A43;
@@ -113,4 +127,35 @@
 
   /* Alto mínimo de un control táctil */
   --spacing-control: 2.75rem;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+/* Modo oscuro: lo elige el sistema, sin interruptor (spec parte 9, secciones 2 y 3). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-papel: #121022;
+    --color-superficie: #1C1930;
+    --color-gris: #262240;
+    --color-beige: #2A2416;
+
+    --color-texto: #F3F1FF;
+    --color-secundario: #B9B4D6;
+    --color-meta: #A9A4C8;
+
+    --color-borde: #2E2A4A;
+    --color-borde-control: #77729A;
+
+    --color-accion-claro: #2C2356;
+    --color-linea-oscura: #3A3370;
+    --color-banda: #2A2257;
+    --color-accion-texto: #A48BFF;
+    --color-velo: rgb(18 16 34 / .6);
+
+    --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
+    --shadow-boton: 0 2px 0 rgb(22 19 43 / .12), 0 6px 16px rgb(91 46 234 / .22);
+    --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
+  }
 }
