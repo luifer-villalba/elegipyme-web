@@ -181,6 +181,24 @@ Pendientes chicos (de la revisión, sin arreglar):
 
 Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba.
 
+### Modo oscuro a elección (19/12)
+
+El dueño: "No me gusta el modo oscuro. Ponele modo claro default y que la gente con un toggle elija si quiere oscuro". El botón va abajo, en el pie (D-052, EP-106). Plan: `docs/superpowers/plans/2026-12-19-modo-oscuro-a-eleccion.md`.
+
+| Tarea | Commit | Qué |
+|---|---|---|
+| T1 | 3be576d | Los bloques oscuros de `tokens.css` y `global.css` pasan de `@media (prefers-color-scheme: dark)` a `:root[data-tema="oscuro"]` y a `:where([data-tema="oscuro"]) …` (sin sumar especificidad). `Base.astro`: `color-scheme` claro, un solo `theme-color` y un script inline que prende el oscuro guardado antes de pintar. |
+| T2 | 64d1836 | Isla `src/islands/tema.ts` y botón "🌙 Oscuro" / "☀️ Claro" en la franja de abajo del pie, con `aria-pressed` y 44 px; oculto sin JS. Guarda `localStorage.tema`; no va a la analítica. |
+| T3 | 7fa6c6d | El e2e prende el oscuro con `localStorage.tema` (y `contrasteEnOscuro`, con el atributo); pruebas nuevas: con el sistema en oscuro arranca en claro, el botón prende, sigue al navegar y vuelve, y sin JS no se ve. |
+| Arreglo T2 | a90a0f8 | `validate:build` no deja emojis en el HTML de las fichas y el "🌙" salía en todas: ahora el emoji lo agrega la isla (el botón está oculto sin JS). La regla no se tocó. |
+| T4 | (este commit) | D-052, D-051 marcada, guía visual, CLAUDE.md, ROADMAP (EP-106) y este reporte. |
+
+El claro no cambió: capturas a 360 px de 11 pantallas, antes y después, iguales píxel a píxel hasta la franja de abajo del pie, donde ahora está el botón (a 360 px pasa a su propia línea: la página crece 56 px). Con el sistema en oscuro, el sitio da las mismas capturas que en claro; con `tema=oscuro`, las mismas que el oscuro de antes.
+
+Verificación: lint, check (0 errores), 665 tests, build de 672 páginas y validate:build (200 fichas, 4 de muestra) en verde; e2e 52 de 52 (las 18 pantallas en oscuro y en claro con el botón incluido en el detector de contraste, alta y panel, y las 3 pruebas nuevas).
+
+Para mirar: el botón cambia su texto ("Oscuro" ↔ "Claro") y también `aria-pressed`, como pide el plan. Un lector de pantalla dice "Claro, botón, presionado", que puede confundir; si molesta, se deja el texto fijo ("Modo oscuro") con `aria-pressed`.
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -210,7 +228,7 @@ Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba.
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: poné el celular en oscuro).
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: tocá "🌙 Oscuro" abajo en el pie).
 7. Confirmar o cambiar D-051 (modo oscuro) y lo marcado "a confirmar por el dueño", incluida la volanta "Lo que busca", que cambió en claro.
 5. Confirmar o cambiar D-049 (factura por defecto).
 6. Confirmar o cambiar D-050 (blog) y leer la primera nota (`src/content/blog/como-encontrar-una-pyme.md`) para sacarle el `borrador`.

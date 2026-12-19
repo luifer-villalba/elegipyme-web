@@ -40,7 +40,7 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
   - Sin JavaScript no se ve el botón.
 - **`tests/contraste.test.ts`:** si lee el bloque `@media` de `tokens.css`, que pase a leer el bloque del atributo.
 
-### T4. Cierre
+### [x] T4. Cierre
 
 - En `docs/decisiones.md`, agregá D-052: "El modo oscuro es a elección (botón en el pie); el sitio arranca en claro". Marcá en D-051 la parte del sistema como "Reemplazada por D-052".
 - Poné al día ROADMAP, REPORTE y `docs/direccion-visual.md`, y la línea de CLAUDE.md, si habla del modo oscuro.
