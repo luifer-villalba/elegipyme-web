@@ -21,7 +21,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
   - Final: `h2#t-paso-fin` pasa a `Encabezado` (`id="t-paso-fin"`, `enfocable`, `titulo="Recibimos"`, `fuerte="tu ficha"`: el nombre accesible sigue siendo "Recibimos tu ficha"); 🎉 con `aria-hidden` delante de `data-fin-aviso` (sin tocar el texto del `p`, que lo cambia la isla); el link en `.marco-vista` con `font-display`; "Qué pasa ahora" como tres filas con círculo `.numero-paso` (copiá el patrón `paso-circulo` de `src/pages/index.astro`), mismos textos.
   Verificá: `pnpm build && pnpm validate:build` y `pnpm test:e2e` (el e2e enfoca y navega los pasos).
 
-- [ ] **T3 Controles de los pasos 1 a 5.** Archivos: `src/pages/sumate/cargar.astro`, `src/islands/formulario/controles.ts`, `src/islands/formulario/index.ts`, `src/islands/formulario/fotos.ts`.
+- [x] **T3 Controles de los pasos 1 a 5.** Archivos: `src/pages/sumate/cargar.astro`, `src/islands/formulario/controles.ts`, `src/islands/formulario/index.ts`, `src/islands/formulario/fotos.ts`.
   - Botones de rubro (paso 1): suman `tile-rubro`, `rounded-lg` en vez de `rounded-md` y `shadow-tarjeta`.
   - Etiquetas cargadas: en `controles.ts` exportá `CLASE_ETIQUETA = 'flex items-center rounded-full bg-accion-claro pl-3 font-semibold text-accion'` y `CLASE_QUITAR` (la del botón de quitar, que sigue `min-h-11 min-w-11`); `index.ts` (líneas ~364 y ~369) las importa en vez de repetir el texto.
   - Zonas de logo y fotos: 📷 con `aria-hidden` delante de "Tocá acá para elegir tu logo" y "Elegir fotos" (en un `span` aparte, para no cambiar el texto del `span` existente).

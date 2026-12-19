@@ -13,6 +13,12 @@ export interface Contexto {
   validar: (campo: string) => void
 }
 
+/** Píldora de cada etiqueta cargada (productos, lo que buscás, ciudades). */
+export const CLASE_ETIQUETA = 'flex items-center rounded-full bg-accion-claro pl-3 font-semibold text-accion'
+
+/** Botón × para sacar una etiqueta: sigue de 44 px. */
+export const CLASE_QUITAR = 'min-h-11 min-w-11 text-lg font-bold'
+
 export interface Pintable {
   pintar(): void
 }
@@ -79,12 +85,12 @@ export function etiquetas(
     ul.replaceChildren(
       ...opciones.leer().map((valor, i) => {
         const li = document.createElement('li')
-        li.className = 'flex items-center rounded-md border border-borde bg-superficie pl-3 font-semibold'
+        li.className = CLASE_ETIQUETA
         const span = document.createElement('span')
         span.textContent = valor
         const sacar = document.createElement('button')
         sacar.type = 'button'
-        sacar.className = 'min-h-11 min-w-11 text-lg font-bold'
+        sacar.className = CLASE_QUITAR
         sacar.textContent = '×'
         sacar.setAttribute('aria-label', `Sacar ${valor}`)
         sacar.addEventListener('click', () => {

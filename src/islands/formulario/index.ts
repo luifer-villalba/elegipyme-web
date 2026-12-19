@@ -22,7 +22,7 @@ import { RUBROS } from '../../data/rubros'
 import type { Ficha } from '../../lib/ficha/esquema'
 import { avisoDelPaso, preciosDeFilas, sumarEtiquetas, textoQuedan, textoReanudar } from './campos'
 import { iniciarContacto } from './contacto'
-import type { Contexto } from './controles'
+import { CLASE_ETIQUETA, CLASE_QUITAR, type Contexto } from './controles'
 import { iniciarDonde } from './donde'
 import { MSJ_SIN_LOGO, MSJ_SIN_VERIFICAR, pedirToken } from './enviar'
 import { iniciarFotos } from './fotos'
@@ -363,12 +363,12 @@ export function iniciar(): void {
     ul.replaceChildren(
       ...(b.ficha[clave] ?? []).map((valor, i) => {
         const li = document.createElement('li')
-        li.className = 'flex items-center rounded-md border border-borde bg-superficie pl-3 font-semibold'
+        li.className = CLASE_ETIQUETA
         const texto = document.createElement('span')
         texto.textContent = valor
         const sacar = document.createElement('button')
         sacar.type = 'button'
-        sacar.className = 'min-h-11 min-w-11 text-lg font-bold'
+        sacar.className = CLASE_QUITAR
         sacar.textContent = '×'
         sacar.setAttribute('aria-label', `Sacar ${valor}`)
         sacar.addEventListener('click', () => {

@@ -145,7 +145,7 @@ const TAMANOS = [
                 RUBROS.map((r) => (
                   <button
                     type="button"
-                    class="relative flex min-h-20 flex-col justify-end overflow-hidden rounded-md p-3 text-left font-bold text-sobre-color"
+                    class="tile-rubro relative flex min-h-20 flex-col justify-end overflow-hidden rounded-lg p-3 text-left font-bold text-sobre-color shadow-tarjeta"
                     style={`background-color:${r.color}`}
                     data-rubro={r.slug}
                     aria-pressed="false"
@@ -161,7 +161,7 @@ const TAMANOS = [
           </fieldset>
 
           <details data-campo="rubrosSecundarios" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold">Sumá hasta 2 rubros más (opcional)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion">Sumá hasta 2 rubros más (opcional)</summary>
             <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Rubros más" aria-describedby="error-rubrosSecundarios">
               {
                 RUBROS.map((r) => (
@@ -243,7 +243,7 @@ const TAMANOS = [
           </fieldset>
 
           <details data-campo="busca" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold">Lo que buscás comprar (opcional, hasta 5)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion">Lo que buscás comprar (opcional, hasta 5)</summary>
             <label for="i-busca" class="mt-3 block font-semibold">¿Qué necesitás comprarle a otras pymes?</label>
             <div class="mt-1.5 flex gap-2">
               <input id="i-busca" class="campo" type="text" maxlength="60" data-etiquetas="busca" data-max="5" aria-describedby="ayuda-busca error-busca" />
@@ -255,7 +255,7 @@ const TAMANOS = [
           </details>
 
           <details data-campo="precios" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold">Precios de referencia (opcional, hasta 5)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion">Precios de referencia (opcional, hasta 5)</summary>
             <p class={ayuda}>Un precio "desde" ayuda a que te escriban. Ejemplo: Torta de cumpleaños, desde 120.000.</p>
             <ol class="mt-3 grid gap-3">
               {
@@ -296,6 +296,7 @@ const TAMANOS = [
           <div data-campo="logo" class="grid gap-4">
             <h3 class="font-bold">Tu logo</h3>
             <label class={zona}>
+              <span class="text-3xl" aria-hidden="true">📷</span>
               <span class="font-bold">Tocá acá para elegir tu logo</span>
               <span class="text-sm text-secundario">Una imagen JPG, PNG, WebP o HEIC (la del iPhone).</span>
               <input
@@ -354,7 +355,7 @@ const TAMANOS = [
             </div>
 
             <details class="tarjeta px-4 py-1 open:pb-4">
-              <summary class="cursor-pointer py-2.5 font-bold">Qué no sirve como logo</summary>
+              <summary class="cursor-pointer py-2.5 font-bold text-accion">Qué no sirve como logo</summary>
               <ul class="mt-2 list-disc pl-5">
                 <li>Una foto tuya o de tu familia.</li>
                 <li>Una foto de un producto.</li>
@@ -363,7 +364,7 @@ const TAMANOS = [
             </details>
 
             <details data-sin-logo class="tarjeta px-4 py-1 open:pb-4">
-              <summary class="cursor-pointer py-2.5 font-bold">¿No tenés logo? Tres formas de conseguirlo</summary>
+              <summary class="cursor-pointer py-2.5 font-bold text-accion">¿No tenés logo? Tres formas de conseguirlo</summary>
               <ol class="mt-2 grid list-decimal gap-4 pl-5">
                 <li>
                   <p class="font-semibold">Armalo en Canva.</p>
@@ -391,6 +392,7 @@ const TAMANOS = [
             <ol class="grid gap-3" data-lista-fotos aria-label="Fotos cargadas"></ol>
             <div data-elegir-fotos>
               <label class={zona}>
+                <span class="text-3xl" aria-hidden="true">📷</span>
                 <span class="font-bold">Elegir fotos</span>
                 <span class="text-sm text-secundario">Podés elegir varias juntas.</span>
                 <input id="i-fotos" type="file" class="sr-only" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-describedby="error-fotos" />
@@ -632,7 +634,7 @@ const TAMANOS = [
           </div>
 
           <details data-campo="redes" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold">Redes, web y email (opcional)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion">Redes, web y email (opcional)</summary>
             <div class="mt-3 grid gap-4">
               {
                 REDES.map((red) => (

@@ -86,7 +86,7 @@ export function iniciarFotos(
         const img = document.createElement('img')
         img.src = f.url
         img.alt = textos[i] || `Foto ${i + 1}`
-        img.className = 'h-20 w-20 shrink-0 rounded object-cover'
+        img.className = 'h-20 w-20 shrink-0 rounded-md object-cover'
         const campo = document.createElement('div')
         campo.className = 'grow'
         const label = document.createElement('label')
