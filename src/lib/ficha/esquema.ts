@@ -136,7 +136,7 @@ export function faltantesDeSolicitud(f: Partial<Ficha>): { campo: string; mensaj
 }
 
 /**
- * El alta nueva pide si da factura (D-046). Va aparte de `faltantesDeSolicitud` para que el nivel
+ * El alta nueva pide si da factura (D-049). Va aparte de `faltantesDeSolicitud` para que el nivel
  * no dependa del dato: las fichas de antes no lo tienen y no se tocan (spec parte 5, §3).
  */
 export function faltaFactura(f: Partial<Ficha>): { campo: string; mensaje: string } | undefined {
@@ -145,7 +145,7 @@ export function faltaFactura(f: Partial<Ficha>): { campo: string; mensaje: strin
 }
 
 /**
- * Quien no da factura tiene que contar por qué (D-046). Regla cruzada entre la ficha y lo privado:
+ * Quien no da factura tiene que contar por qué (D-049). Regla cruzada entre la ficha y lo privado:
  * la usan el formulario y el servidor. El motivo es privado: solo lo ve el panel.
  */
 export function faltaMotivoSinFactura(

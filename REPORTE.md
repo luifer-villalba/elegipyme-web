@@ -77,7 +77,7 @@ Espera al dueño: confirmar o cambiar D-046 (rubros como píldoras arriba en cad
 | Foco del rubro | 5d66467 | La grilla de rubros pasa de `gap-2` a `gap-4`: el contorno del foco del rubro elegido pisaba unos 3 px al de al lado. Con `gap-3` todavía se montaba; con `gap-4` queda a 2,7 px del vecino a 390 y a 1,9 a 1440. |
 | T6 Cierre | (este commit) | Cadena en verde: lint, check, 573 tests, build de 670 páginas y validate:build; e2e 7 de 7 (alta y panel a 360 px). D-048 en `docs/decisiones.md`. Capturas del primer pliegue a 390 y 1440 en `ux-audit/capturas/despues-parte-8/`: `/sumate`, portada del alta, paso 1 con Alimentos elegido y con el foco encima, y `/admin` (cáscara: sin Functions dice "No se pudo cargar la lista", como siempre en local). |
 
-**Factura queda para la parte 5.** El `fieldset` de factura del paso 5 (`data-factura`, `error-factura`) no se tocó: lo rehace la parte 5 ("factura por defecto"), que tiene que armarlo con la clase `.opcion`. Hasta entonces son las dos únicas opciones del alta con el estilo viejo (`tarjeta flex min-h-11`).
+**Factura queda para la parte 5.** El `fieldset` de factura del paso 5 (`data-factura`, `error-factura`) no se tocó: lo rehace la parte 5 ("factura por defecto"), que tiene que armarlo con la clase `.opcion`. Hasta entonces son las dos únicas opciones del alta con el estilo viejo (`tarjeta flex min-h-11`). Ya está hecho: ver la parte 5.
 
 Pendientes chicos (de la revisión, sin arreglar):
 
@@ -85,6 +85,31 @@ Pendientes chicos (de la revisión, sin arreglar):
 - Rubro elegido sin ✓: la revisión lo sugirió como opcional y no se sumó, porque es una decisión de diseño. Hoy el elegido se distingue por el borde de tinta, el anillo amarillo y la escala.
 
 Espera al dueño: confirmar o cambiar D-048 (panel con los componentes nuevos, sin emojis, degradés ni movimiento de más; el alta, alegre) y mirar el alta y el panel a 360 px.
+
+### Parte 5 · Factura por defecto (19/12)
+
+| Paso | Commit | Qué |
+|---|---|---|
+| T1 | c3bde35 | `motivoSinFactura` en los datos privados (tabla `privados`, solo lo ve el panel), regla `faltaMotivoSinFactura` y la fila "Por qué no da factura" en el panel. |
+| T2 | 2484fbd | El servidor pide el motivo si la pyme no da factura y lo descarta si da. |
+| T3 | e08e297 | El alta arranca con "Sí, doy factura" marcado (con `.opcion`); con "No", el paso 6 pide el motivo. |
+| T4 | 11c0750 | Contador "Casi todas dan factura: N de M" en el inicio y en `/prensa`, solo con 10 pymes o más y el 80 % de **todas** (las que no tienen el dato cuentan en contra). Fila nueva en `docs/claims.md`. |
+| Revisión | 638c9fa | El nivel de la ficha ya no depende de la factura (regla aparte, `faltaFactura`): una ficha vieja sin el dato no baja de nivel al editarla. Contador sin cortes feos a 360 px, un solo error por motivo vacío y dos e2e nuevos. |
+| T5 Cierre | (este commit) | Cadena en verde: lint, check, 593 tests, build de 670 páginas y validate:build; e2e 9 de 9. D-049 en `docs/decisiones.md` (D-046 a D-048 ya las usaban las partes 6 y 8; el código, la spec y el plan quedaron con D-049). Capturas del primer pliegue a 390 y 1440 en `ux-audit/capturas/despues-parte-5/`: paso 5 con "Sí" marcado y paso 6 con "No" y el campo del motivo. |
+
+Qué queda:
+
+- **Las fichas viejas no tienen el dato.** No se tocan y no se muestran como que facturan. El dato se carga cuando la pyme o el panel lo completen.
+- **El texto del contador no sale todavía**: necesita 10 pymes reales o más y que el 80 % de todas dé factura. Con las fichas de ejemplo no aparece.
+
+Pendientes chicos (de la revisión, sin arreglar):
+
+- **Factura editable en el panel**: hoy el panel muestra el motivo pero no deja cambiar Sí/No. Va en un ticket aparte (`factura` en `edicion.ts`).
+- **M-4 a medias**: el e2e prueba que con "No" se ve el campo del motivo, pero no que no deje enviar sin él (habría que recorrer el alta entera con "No"). La regla está cubierta por pruebas unitarias del paso 6 y del servidor.
+- **M-5**: si la pyme pasa de "No" a "Sí" y vuelve a "No", pierde el motivo que había escrito. Se acepta: es su propio navegador y el motivo se descarta igual al enviar con "Sí".
+- **Una aserción movida en la revisión**: `ficha-esquema` ya no pide la factura en `solicitudSchema`, la pide `faltaFactura` (alta, formulario y servidor la siguen exigiendo). Conviene que alguien lo mire.
+
+Espera al dueño: confirmar o cambiar D-049 (factura por defecto, motivo privado y el umbral del contador).
 
 ## 3. Decisiones
 
@@ -115,7 +140,8 @@ Espera al dueño: confirmar o cambiar D-048 (panel con los componentes nuevos, s
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 6 y 8 (alta y panel). Sigue la parte 5 (factura por defecto, con `.opcion`), después la 7 (blog) y después el modo oscuro.
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6 y 8 (alta y panel). Sigue la parte 7 (blog) y después el modo oscuro.
+5. Confirmar o cambiar D-049 (factura por defecto).
 4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar

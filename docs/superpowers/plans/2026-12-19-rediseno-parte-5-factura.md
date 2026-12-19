@@ -33,13 +33,14 @@ Cada tarea la hace un agente nuevo. Leé la spec y `CLAUDE.md` antes. Archivos l
   - Tests en `tests/contador.test.ts`: ignora las de muestra; las sin dato cuentan en el total; `textoFactura` con 9 de 9 (no sale), 79 de 100 (no sale), 80 de 100 ("Casi todas…"), 12 de 12 ("Todas…").
   - Verificá: `pnpm test -- contador`, `pnpm check`. Con las fichas de ejemplo (sin dato) el texto no sale: confirmalo con `grep -c "dan factura" dist/index.html` → 0 después de `pnpm build`.
 
-- [ ] **T5 Verificación y cierre.**
+- [x] **T5 Verificación y cierre.**
   - Cadena: `pnpm lint && pnpm check && pnpm test && pnpm build && pnpm validate:build` (salidas con `tail`).
   - Capturas a 390 y 1440 en `ux-audit/capturas/despues-parte-5/`: paso 5 del alta con "Sí" marcado y paso 6 con "No" (campo del motivo visible).
-  - `docs/decisiones.md`: copiá la D-046 de la spec con fecha 2026-12-19 (si D-046 ya está tomada, usá el próximo número libre y corregilo en la spec).
+  - `docs/decisiones.md`: copiá la decisión de la spec como D-049 con fecha 2026-12-19 (D-046 a D-048 ya estaban tomadas; la spec quedó corregida).
   - `ROADMAP.md`: marcá la parte 5 del rediseño como hecha. `REPORTE.md` (raíz): qué cambió y qué queda (las fichas viejas sin el dato; el texto del contador sale recién con 10 pymes y 80 %).
   - Commit en `dev` con mensaje en voseo.
 
 ## Avance
 
 - 2026-12-19: spec y plan escritos.
+- 2026-12-19: T1 a T4, arreglos de la revisión y T5 hechos. La decisión quedó como D-049.

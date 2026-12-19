@@ -148,3 +148,11 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-8-alta-panel-design.md`.
 | # | Propuesta | Por qué |
 |---|---|---|
 | D-048 | **El panel (`/admin`) usa los componentes nuevos (botones, campos, chips, tarjetas y titulares) pero sin emojis, degradés ni movimiento de más.** El alta sí lleva el tono alegre: emojis con texto, barra de avance de color y festejo al enviar. | El panel lo usa una sola persona para revisar rápido, y el color de fiesta ahí distrae. El alta es la primera impresión de la pyme. |
+
+## 2026-12-19 · Factura: propuesta al dueño
+
+Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-5-factura-design.md`. La tomó Claude a partir del pedido del dueño del 18/12; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-049 | **Factura por defecto.** En el alta "Sí, doy factura" viene marcado; quien elige "No" tiene que contar por qué, y ese motivo es privado (tabla `privados`, solo lo ve el panel). Las fichas viejas sin el dato no se tocan: no se muestran como que facturan. El inicio y `/prensa` dicen "Casi todas dan factura: N de M" solo si hay al menos 10 pymes y al menos el 80 % de **todas** (con o sin dato) factura; si no, no se dice nada. | Lo pidió el dueño el 18/12. El motivo puede tocar la situación fiscal de la pyme, y un número que cuenta en contra las fichas sin dato no se puede inflar. |

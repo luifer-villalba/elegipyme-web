@@ -47,7 +47,7 @@ Hoy `factura` es `z.boolean().optional()` en `src/lib/ficha/esquema.ts`. En el p
 
 ### Decisión nueva para el dueño
 
-**D-046** (o el próximo número libre al cerrar): **Factura por defecto.** En el alta "Sí, doy factura" viene marcado; quien elige "No" tiene que contar por qué, y ese motivo es privado (tabla `privados`, solo lo ve el panel). Las fichas viejas sin el dato no se tocan: no se muestran como que facturan. El inicio y `/prensa` dicen "Casi todas dan factura: N de M" solo si hay al menos 10 pymes y al menos el 80 % de **todas** (con o sin dato) factura; si no, no se dice nada. *Por qué:* lo pidió el dueño el 18/12; el motivo puede tocar la situación fiscal de la pyme, y un número que cuenta las fichas sin dato en contra no se puede inflar.
+**D-049** (D-046 a D-048 ya las usaron las partes 6 y 8): **Factura por defecto.** En el alta "Sí, doy factura" viene marcado; quien elige "No" tiene que contar por qué, y ese motivo es privado (tabla `privados`, solo lo ve el panel). Las fichas viejas sin el dato no se tocan: no se muestran como que facturan. El inicio y `/prensa` dicen "Casi todas dan factura: N de M" solo si hay al menos 10 pymes y al menos el 80 % de **todas** (con o sin dato) factura; si no, no se dice nada. *Por qué:* lo pidió el dueño el 18/12; el motivo puede tocar la situación fiscal de la pyme, y un número que cuenta las fichas sin dato en contra no se puede inflar.
 
 ### Qué no cambia
 

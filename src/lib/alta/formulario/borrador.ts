@@ -16,7 +16,7 @@ export interface Imagenes {
   fotos: number
 }
 
-/** Un alta nueva arranca con "Sí, doy factura" marcado (D-046). */
+/** Un alta nueva arranca con "Sí, doy factura" marcado (D-049). */
 export function borradorVacio(): Borrador {
   return { version: 1, paso: 1, ficha: { factura: true }, pies: [], privado: {} }
 }

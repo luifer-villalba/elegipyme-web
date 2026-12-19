@@ -210,7 +210,7 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       })
     }
 
-    // El motivo de no dar factura solo se guarda si la pyme dijo que no da (D-046): con "Sí", se descarta antes de validar.
+    // El motivo de no dar factura solo se guarda si la pyme dijo que no da (D-049): con "Sí", se descarta antes de validar.
     const privado = { ...leido.privado }
     if (ficha.factura !== false) delete privado.motivoSinFactura
 

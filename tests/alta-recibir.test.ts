@@ -242,7 +242,7 @@ describe('recibirSolicitud', () => {
     expect(await campos(res)).toEqual(['ruc'])
   })
 
-  describe('factura (D-046)', () => {
+  describe('factura (D-049)', () => {
     const motivo = 'Recién empiezo y todavía no tengo timbrado.'
     const privadoGuardado = () =>
       JSON.parse((db.sqlite.prepare('SELECT datos FROM privados').get() as { datos: string }).datos) as Record<

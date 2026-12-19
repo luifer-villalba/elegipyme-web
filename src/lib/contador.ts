@@ -5,9 +5,9 @@
 import type { Socio } from './ficha/vista'
 import { slugCiudad } from './ciudades'
 
-/** Con menos pymes el porcentaje no dice nada (D-046). */
+/** Con menos pymes el porcentaje no dice nada (D-049). */
 export const MINIMO_FACTURA = 10
-/** Por debajo de esto, "casi todas" sería mentira (D-046). */
+/** Por debajo de esto, "casi todas" sería mentira (D-049). */
 export const PORCENTAJE_FACTURA = 0.8
 
 export interface Cuenta {
