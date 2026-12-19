@@ -6,7 +6,7 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
 
 ## Tareas
 
-- [ ] **T1 Colección, helper y nota de arranque.**
+- [x] **T1 Colección, helper y nota de arranque.**
   - `src/lib/blog.ts` (nuevo): `esquemaNota(image)` (fábrica del Zod `.strict()` de la spec, con el `refine` de `imagenAlt`; recibe el helper `image` para que el test pase uno falso), tipo `Nota` (`id` + `data`), `ordenar`, `notasVisibles(notas, { produccion })`, `notasPublicadas(notas)`, `ID_VALIDO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/` y `notasDelBlog()` (usa `getCollection('blog')` y `EN_PRODUCCION` de `src/config.ts`; devuelve `{ visibles, publicadas }`).
   - `src/content.config.ts`: suma `blog: defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/blog' }), schema: ({ image }) => esquemaNota(image) })`. Confirmá la firma de `glob` y del `schema` en `node_modules/astro` (7.5.2) antes de escribirla.
   - `src/content/blog/como-encontrar-una-pyme.md` (nuevo) con `borrador: true` y el texto de la sección 6 de la spec: solo hechos de `docs/claims.md`, voseo, sin palabras prohibidas.

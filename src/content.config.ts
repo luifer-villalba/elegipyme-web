@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content'
-import type { Loader } from 'astro/loaders'
+import { glob, type Loader } from 'astro/loaders'
+import { esquemaNota } from './lib/blog'
 import { cargarFichas } from './lib/ficha/cargar'
 import { aVista, socioSchema } from './lib/ficha/vista'
 
@@ -23,5 +24,10 @@ function loaderFichas(): Loader {
 }
 
 export const collections = {
-  socios: defineCollection({ loader: loaderFichas(), schema: socioSchema })
+  socios: defineCollection({ loader: loaderFichas(), schema: socioSchema }),
+  /** Notas del blog: `src/content/blog/<id>.md`, el nombre del archivo es la URL. */
+  blog: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+    schema: ({ image }) => esquemaNota(image)
+  })
 }

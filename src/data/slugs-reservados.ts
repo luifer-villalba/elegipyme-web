@@ -5,6 +5,7 @@
  * columna Slug.
  */
 export const SLUGS_RESERVADOS = [
+  'blog',
   'buscar',
   'compran',
   'prensa',
