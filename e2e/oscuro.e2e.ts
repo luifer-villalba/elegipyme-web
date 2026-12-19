@@ -77,6 +77,7 @@ test.describe('modo oscuro a 360 px', () => {
     (p: Pantalla) =>
     async ({ page }: { page: Page }) => {
       await page.goto(p.ruta)
+      await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
       if (p.preparar) await p.preparar(page)
       sinProblemas(await revisarContraste(page))
     }
@@ -157,14 +158,14 @@ test.describe('el oscuro es a elección', () => {
     await page.goto('/sumate')
     const boton = page.locator('footer [data-tema-boton]')
     await expect(boton).toBeVisible()
-    await expect(boton).toHaveAttribute('aria-pressed', 'false')
-    await expect(boton).toHaveText(/Oscuro/)
+    await expect(boton).not.toHaveAttribute('aria-pressed')
+    await expect(boton).toHaveText(/Usar modo oscuro/)
     expect((await boton.boundingBox())?.height).toBeGreaterThanOrEqual(44)
 
     await boton.click()
     await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
-    await expect(boton).toHaveAttribute('aria-pressed', 'true')
-    await expect(boton).toHaveText(/Claro/)
+    await expect(boton).toHaveText(/Usar modo claro/)
+    expect((await boton.boundingBox())?.height).toBeGreaterThanOrEqual(44)
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#121022')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark')
     expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('oscuro')
@@ -172,16 +173,35 @@ test.describe('el oscuro es a elección', () => {
     await page.goto('/que-es')
     await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 16, 34)')
-    await expect(boton).toHaveAttribute('aria-pressed', 'true')
+    await expect(boton).toHaveText(/Usar modo claro/)
 
     await boton.click()
     expect(await page.locator('html').getAttribute('data-tema')).toBeNull()
-    await expect(boton).toHaveAttribute('aria-pressed', 'false')
-    await expect(boton).toHaveText(/Oscuro/)
+    await expect(boton).toHaveText(/Usar modo oscuro/)
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
     expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('claro')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+  })
+
+  test('al volver con "atrás" (bfcache) la página toma la elección nueva', async ({ page }) => {
+    await page.goto('/sumate')
+    await page.goto('/que-es')
+    await page.locator('footer [data-tema-boton]').click()
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    await page.goBack()
+    await expect(page).toHaveURL(/\/sumate/)
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    await expect(page.locator('footer [data-tema-boton]')).toHaveText(/Usar modo claro/)
+  })
+
+  test('con el oscuro elegido, el cartel se imprime en claro', async ({ page }) => {
+    await elegirOscuro(page)
+    await page.goto('/don-rubio-panificados/cartel')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    await page.emulateMedia({ media: 'print' })
+    // --color-texto de claro (#16132B): sobre el papel blanco se lee.
+    expect(await page.evaluate(() => getComputedStyle(document.body).color)).toBe('rgb(22, 19, 43)')
   })
 })
 

@@ -27,10 +27,29 @@ export function iniciarTema(boton: HTMLButtonElement): void {
   const texto = boton.querySelector<HTMLElement>('[data-tema-texto]')
   const pintar = () => {
     const oscuro = document.documentElement.dataset.tema === 'oscuro'
-    boton.setAttribute('aria-pressed', String(oscuro))
+    // El texto dice la acción (sin aria-pressed, que en el lector de pantalla se contradice con un nombre que cambia).
     emoji.textContent = oscuro ? '☀️' : '🌙'
-    if (texto) texto.textContent = oscuro ? 'Claro' : 'Oscuro'
+    if (texto) texto.textContent = oscuro ? 'Usar modo claro' : 'Usar modo oscuro'
   }
+  // Vuelve a leer la elección: al volver con "atrás" (bfcache) no corre el script del <head>,
+  // y otra pestaña pudo cambiarla.
+  const releer = () => {
+    let guardado: string | null = null
+    try {
+      guardado = localStorage.getItem('tema')
+    } catch {
+      // Sin localStorage queda el tema que ya tiene la página.
+      return
+    }
+    aplicarTema(guardado === 'oscuro' ? 'oscuro' : 'claro')
+    pintar()
+  }
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) releer()
+  })
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'tema') releer()
+  })
   boton.addEventListener('click', () => {
     const tema: Tema = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro'
     aplicarTema(tema)

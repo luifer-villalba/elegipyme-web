@@ -24,7 +24,7 @@ Degradé de marca (permitido ahora): `linear-gradient(135deg, #5B2EEA 0%, #D6246
 ### Modo oscuro (a elección, con el botón del pie)
 Fondo `#121022`, superficie `#1C1930`, texto `#F3F1FF` (16,77:1), secundario `#B9B4D6` (8,58:1 sobre superficie) y acento violeta `#A48BFF` (6,87:1 sobre el fondo).
 
-A elección (D-052): el sitio arranca siempre en claro y el botón "🌙 Oscuro" del pie lo prende (queda en `localStorage.tema`; un script en el `<head>` de `Base.astro` lo aplica antes de pintar). Los colores son los de D-051. Sale solo del bloque `:root[data-tema="oscuro"]` de `src/styles/tokens.css`: los mismos tokens con otro valor. Las pocas reglas de `global.css` que cambian en oscuro cuelgan de `:where([data-tema="oscuro"])`, sin sumar especificidad. `tests/contraste.test.ts` calcula el contraste de los pares de tokens en los dos modos y `e2e/oscuro.e2e.ts` recorre las pantallas clave en oscuro y en claro.
+A elección (D-052): el sitio arranca siempre en claro y el botón "🌙 Usar modo oscuro" del pie lo prende (prendido dice "☀️ Usar modo claro"; sin `aria-pressed`) (queda en `localStorage.tema`; un script en el `<head>` de `Base.astro` lo aplica antes de pintar). Los colores son los de D-051. Sale solo del bloque `:root[data-tema="oscuro"]` de `src/styles/tokens.css`, dentro de `@media screen` para que el cartel y los stickers se impriman en claro: los mismos tokens con otro valor. Las pocas reglas de `global.css` que cambian en oscuro cuelgan de `:where([data-tema="oscuro"])`, sin sumar especificidad. `tests/contraste.test.ts` calcula el contraste de los pares de tokens en los dos modos y `e2e/oscuro.e2e.ts` recorre las pantallas clave en oscuro y en claro.
 
 **Tokens nuevos** (fijos o con valor oscuro):
 

@@ -188,7 +188,7 @@ El dueño: "No me gusta el modo oscuro. Ponele modo claro default y que la gente
 | Tarea | Commit | Qué |
 |---|---|---|
 | T1 | 3be576d | Los bloques oscuros de `tokens.css` y `global.css` pasan de `@media (prefers-color-scheme: dark)` a `:root[data-tema="oscuro"]` y a `:where([data-tema="oscuro"]) …` (sin sumar especificidad). `Base.astro`: `color-scheme` claro, un solo `theme-color` y un script inline que prende el oscuro guardado antes de pintar. |
-| T2 | 64d1836 | Isla `src/islands/tema.ts` y botón "🌙 Oscuro" / "☀️ Claro" en la franja de abajo del pie, con `aria-pressed` y 44 px; oculto sin JS. Guarda `localStorage.tema`; no va a la analítica. |
+| T2 | 64d1836 | Isla `src/islands/tema.ts` y botón "🌙 Usar modo oscuro" / "☀️ Usar modo claro" en la franja de abajo del pie (al principio "Oscuro"/"Claro" con `aria-pressed`; lo cambió la revisión), 44 px; oculto sin JS. Guarda `localStorage.tema`; no va a la analítica. |
 | T3 | 7fa6c6d | El e2e prende el oscuro con `localStorage.tema` (y `contrasteEnOscuro`, con el atributo); pruebas nuevas: con el sistema en oscuro arranca en claro, el botón prende, sigue al navegar y vuelve, y sin JS no se ve. |
 | Arreglo T2 | a90a0f8 | `validate:build` no deja emojis en el HTML de las fichas y el "🌙" salía en todas: ahora el emoji lo agrega la isla (el botón está oculto sin JS). La regla no se tocó. |
 | T4 | (este commit) | D-052, D-051 marcada, guía visual, CLAUDE.md, ROADMAP (EP-106) y este reporte. |
@@ -197,7 +197,7 @@ El claro no cambió: capturas a 360 px de 11 pantallas, antes y después, iguale
 
 Verificación: lint, check (0 errores), 665 tests, build de 672 páginas y validate:build (200 fichas, 4 de muestra) en verde; e2e 52 de 52 (las 18 pantallas en oscuro y en claro con el botón incluido en el detector de contraste, alta y panel, y las 3 pruebas nuevas).
 
-Para mirar: el botón cambia su texto ("Oscuro" ↔ "Claro") y también `aria-pressed`, como pide el plan. Un lector de pantalla dice "Claro, botón, presionado", que puede confundir; si molesta, se deja el texto fijo ("Modo oscuro") con `aria-pressed`.
+Arreglado en la revisión: el botón decía "Oscuro" ↔ "Claro" con `aria-pressed` y el lector de pantalla leía "Claro, botón, presionado". Ahora dice la acción ("Usar modo oscuro" ↔ "Usar modo claro"), sin `aria-pressed`. La revisión también dejó el oscuro solo en pantalla (el cartel y los stickers se imprimen en claro) y hace que "atrás" (bfcache) y las otras pestañas tomen la elección nueva.
 
 ## 3. Decisiones
 
@@ -228,7 +228,7 @@ Para mirar: el botón cambia su texto ("Oscuro" ↔ "Claro") y también `aria-pr
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: tocá "🌙 Oscuro" abajo en el pie).
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: tocá "🌙 Usar modo oscuro" abajo en el pie).
 7. Confirmar o cambiar D-051 (modo oscuro) y lo marcado "a confirmar por el dueño", incluida la volanta "Lo que busca", que cambió en claro.
 5. Confirmar o cambiar D-049 (factura por defecto).
 6. Confirmar o cambiar D-050 (blog) y leer la primera nota (`src/content/blog/como-encontrar-una-pyme.md`) para sacarle el `borrador`.

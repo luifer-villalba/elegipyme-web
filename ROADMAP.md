@@ -33,7 +33,7 @@ En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014,
 
 ## Siguiente sesión
 
-0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12, y la 4 ("Qué es Elegí Pyme"), la 5 (factura por defecto), la 6 (listados), la 7 (blog), la 8 (alta y panel) y la 9 (modo oscuro) el 19/12 (`REPORTE.md`). Las partes 1 a 8 ya están en `main` (las 3 a 8 se publicaron el 19/12); la 9 está solo en `dev` y espera el OK para pasar. Espera al dueño: la frase de "quién lo hace" (D-045), confirmar D-049 (factura), D-050 (blog) y D-051 (modo oscuro), y leer la primera nota del blog para sacarle el `borrador`.
+0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12, y la 4 ("Qué es Elegí Pyme"), la 5 (factura por defecto), la 6 (listados), la 7 (blog), la 8 (alta y panel) y la 9 (modo oscuro) el 19/12 (`REPORTE.md`). Las partes 1 a 9 ya están en `main` (las 3 a 9 se publicaron el 19/12). Espera al dueño: la frase de "quién lo hace" (D-045), confirmar D-049 (factura), D-050 (blog) y D-051 (modo oscuro), y leer la primera nota del blog para sacarle el `borrador`.
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).

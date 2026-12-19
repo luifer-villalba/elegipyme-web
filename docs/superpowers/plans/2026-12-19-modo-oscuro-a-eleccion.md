@@ -5,7 +5,7 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
 ## Qué cambia
 
 - El sitio arranca **siempre en claro**, aunque el sistema esté en oscuro.
-- El oscuro se prende con un botón en el pie: "🌙 Oscuro". Prendido, dice "☀️ Claro".
+- El oscuro se prende con un botón en el pie: "🌙 Usar modo oscuro". Prendido, dice "☀️ Usar modo claro" (revisión: el texto dice la acción, sin `aria-pressed`).
 - Los colores oscuros no cambian (D-051): solo cambia **cuándo** se aplican.
 
 ## Tareas
@@ -25,8 +25,8 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
 - Una isla chica, `src/islands/tema.ts`, y un `<button>` en el pie de `Base.astro` (el pie es `banda-oscura`).
 - El botón:
   - Arranca con `hidden`, y la isla lo muestra.
-  - Usa `aria-pressed` y mide al menos 44 px (`.boton` o `min-h-11`).
-  - Dice "🌙 Oscuro" o "☀️ Claro". El emoji va con `aria-hidden`.
+  - No usa `aria-pressed` (el texto ya dice la acción) y mide al menos 44 px (`.boton` o `min-h-11`).
+  - Dice "🌙 Usar modo oscuro" o "☀️ Usar modo claro". El emoji va con `aria-hidden`.
 - Al tocarlo, cambia `data-tema`, `color-scheme` y `theme-color`, y guarda `localStorage.tema` como `'oscuro'` o `'claro'`.
 - La elección no va a la analítica.
 - Tiene que verse bien sobre la banda en los dos modos y pasar el detector de contraste.

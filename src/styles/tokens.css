@@ -134,26 +134,29 @@
 }
 
 /* Modo oscuro: lo elige la persona con el botón del pie; el sitio arranca en claro (D-052). */
-:root[data-tema="oscuro"] {
-  color-scheme: dark;
-  --color-papel: #121022;
-  --color-superficie: #1C1930;
-  --color-gris: #262240;
-  --color-beige: #2A2416;
+/* Solo en pantalla: al imprimir el cartel o los stickers va siempre en claro (el papel es blanco). */
+@media screen {
+  :root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --color-papel: #121022;
+    --color-superficie: #1C1930;
+    --color-gris: #262240;
+    --color-beige: #2A2416;
 
-  --color-texto: #F3F1FF;
-  --color-secundario: #B9B4D6;
-  --color-meta: #A9A4C8;
+    --color-texto: #F3F1FF;
+    --color-secundario: #B9B4D6;
+    --color-meta: #A9A4C8;
 
-  --color-borde: #2E2A4A;
-  --color-borde-control: #77729A;
+    --color-borde: #2E2A4A;
+    --color-borde-control: #77729A;
 
-  --color-accion-claro: #2C2356;
-  --color-linea-oscura: #3A3370;
-  --color-banda: #2A2257;
-  --color-accion-texto: #A48BFF;
-  --color-velo: rgb(18 16 34 / .6);
+    --color-accion-claro: #2C2356;
+    --color-linea-oscura: #3A3370;
+    --color-banda: #2A2257;
+    --color-accion-texto: #A48BFF;
+    --color-velo: rgb(18 16 34 / .6);
 
-  --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
-  --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
+    --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
+    --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
+  }
 }

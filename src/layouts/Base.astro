@@ -44,6 +44,8 @@ const hayCompras = loQueCompran(await todosLosSocios()).length > 0
 const hayBlog = (await notasDelBlog()).publicadas.length > 0
 const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
 // Prende el oscuro guardado por src/islands/tema.ts. En un try: localStorage puede fallar (modo privado, bloqueado).
+// Si algún día public/_headers suma una Content-Security-Policy, este script inline necesita su hash en
+// script-src ('sha256-…'), y el hash cambia si cambia este texto o COLOR_PAPEL_OSCURO.
 const temaGuardado = `try{if(localStorage.getItem('tema')==='oscuro'){document.documentElement.dataset.tema='oscuro';document.querySelector('meta[name=color-scheme]').content='dark';document.querySelector('meta[name=theme-color]').content=${JSON.stringify(COLOR_PAPEL_OSCURO)}}}catch(e){}`
 ---
 
@@ -149,8 +151,8 @@ const temaGuardado = `try{if(localStorage.getItem('tema')==='oscuro'){document.d
               <FranjaHechos clase="suave text-xs" />
               {/* Modo oscuro a elección (D-052): sin JS no se ve; la isla tema.ts lo muestra y le pone el emoji
                   (validate:build no deja emojis en el HTML de las fichas). */}
-              <button type="button" class="boton boton-tema" data-tema-boton aria-pressed="false" hidden>
-                <span data-tema-texto>Oscuro</span>
+              <button type="button" class="boton boton-tema" data-tema-boton hidden>
+                <span data-tema-texto>Usar modo oscuro</span>
               </button>
             </div>
           </div>

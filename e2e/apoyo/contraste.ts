@@ -236,6 +236,12 @@ export async function contrasteEnOscuro(page: Page, paso: string): Promise<void>
   await page.evaluate(() => {
     document.documentElement.dataset.tema = 'oscuro'
   })
+  // Si el atributo dejara de colgar los tokens, mediría el claro y pasaría sin avisar.
+  expect(
+    await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--color-papel').trim().toLowerCase()
+    )
+  ).toBe('#121022')
   // Hasta 1 s: una transición que no corre (fuera de pantalla, en pausa) no termina nunca.
   await page.evaluate(() =>
     Promise.race([
