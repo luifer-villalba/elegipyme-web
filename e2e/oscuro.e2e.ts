@@ -26,12 +26,14 @@ const PANTALLAS: Pantalla[] = [
   { nombre: 'rubro alimentos', ruta: '/rubro/alimentos' },
   { nombre: 'sumate', ruta: '/sumate' },
   { nombre: 'cargar paso 0', ruta: '/sumate/cargar' },
-  { nombre: 'qué es', ruta: '/que-es' }
+  { nombre: 'qué es', ruta: '/que-es' },
+  { nombre: 'ficha', ruta: '/don-rubio-panificados' },
+  // Ficha de muestra con fotos, frase, marcas y "Armá tu pedido" (solo existe en el build local).
+  { nombre: 'ficha con fotos', ruta: '/muestra-panificados-dona-rosa' }
 ]
 
-// T3 dejó estas con pocos problemas propios de cada página: la ficha es de T4; el resto, de T5.
+// T3 dejó estas con pocos problemas propios de cada página; son de T5.
 const PENDIENTES: Pantalla[] = [
-  { nombre: 'ficha', ruta: '/don-rubio-panificados' },
   {
     nombre: 'cargar paso 1',
     ruta: '/sumate/cargar',
