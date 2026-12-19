@@ -3,6 +3,7 @@
  * y el directorio entero en texto. Las fichas de muestra no entran nunca.
  */
 import { GRATIS, SITE_NAME, SITE_URL } from '../../config'
+import { PREGUNTAS } from '../../data/que-es'
 import { rubrosConSocios } from '../datos'
 import type { Socio } from '../ficha/vista'
 import { cabeceraCita, fichaEnMarkdown, fichaPublica, LICENCIA, lineaLicencia } from './ficha-publica'
@@ -22,6 +23,17 @@ const pymes = (n: number): string => (n === 1 ? '1 pyme' : `${n} pymes`)
 const publicas = (socios: Socio[]): Socio[] => socios.filter((s) => !s.muestra)
 const porNombre = (socios: Socio[]): Socio[] => [...socios].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
 
+/** «Qué es Elegí Pyme»: el link a /que-es y una línea por pregunta. La usan llms.txt y llms-full.txt. */
+export function seccionQueEs(): string[] {
+  return [
+    `## Qué es ${SITE_NAME}`,
+    '',
+    `Todo explicado en [Qué es ${SITE_NAME}](${SITE_URL}/que-es).`,
+    '',
+    ...PREGUNTAS.map((p) => `- ${p.pregunta} ${p.respuesta}`)
+  ]
+}
+
 /** El texto de /llms.txt. Sin ciudades, no hay sección de ciudades. */
 export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha: Date }): string {
   const socios = porNombre(publicas(opc.socios))
@@ -34,6 +46,8 @@ export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha:
     cabeceraCita(opc.fecha),
     '',
     `Los datos públicos del directorio son abiertos, con licencia ${LICENCIA.nombre} (${LICENCIA.url}). Para citar una pyme, nombrá a ${SITE_NAME} y enlazá su ficha.`,
+    '',
+    ...seccionQueEs(),
     '',
     '## Datos',
     '',
@@ -85,6 +99,8 @@ export function textoLlmsCompleto(socios: Socio[], fecha: Date): string {
     lineaLicencia,
     '',
     `${pymes(fichas.length)}. Cada ficha también está sola en ${SITE_URL}/<slug>.md, y todas juntas en ${SITE_URL}/datos/fichas.json.`,
+    '',
+    ...seccionQueEs(),
     '',
     ...fichas.flatMap((s) => [fichaEnSeccion(s, fecha), ''])
   ]

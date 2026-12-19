@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SITE_HOST, SITE_URL } from '../src/config'
+import { PREGUNTAS } from '../src/data/que-es'
 import muestras from '../src/data/fichas-muestra.json'
 import { cabeceraCita, fichaEnMarkdown, fichaPublica, LICENCIA } from '../src/lib/datos-abiertos/ficha-publica'
 import { textoLlms, textoLlmsCompleto } from '../src/lib/datos-abiertos/llms'
@@ -216,6 +217,11 @@ describe('textoLlms', () => {
     expect(resumen).toContain('directo por WhatsApp, sin intermediarios')
   })
 
+  it('enlaza /que-es y trae cada pregunta', () => {
+    expect(texto).toContain(`(${SITE_URL}/que-es)`)
+    for (const p of PREGUNTAS) expect(texto).toContain(`- ${p.pregunta} ${p.respuesta}`)
+  })
+
   it('un corchete en el nombre no rompe el link', () => {
     const t = textoLlms({ socios: [socio({ nombre: 'A [B] C' }, 'a-b-c')], ciudades: [], fecha: FECHA })
     expect(t).toContain(`[A \\[B\\] C](${SITE_URL}/a-b-c.md)`)
@@ -245,8 +251,9 @@ describe('textoLlmsCompleto', () => {
     expect(lineas.filter((l) => l === cabeceraCita(FECHA))).toHaveLength(1)
   })
 
-  it('una sección ## por ficha no muestra, ordenadas por nombre', () => {
+  it('una sección ## por ficha no muestra, ordenadas por nombre (después de «Qué es»)', () => {
     expect(lineas.filter((l) => l.startsWith('## '))).toEqual([
+      '## Qué es Elegí Pyme',
       '## Almacén Alfa',
       '## Ñandutí Hogar',
       '## Zapatería Zeta'
@@ -272,6 +279,12 @@ describe('textoLlmsCompleto', () => {
       .find((l) => l.includes('hashtag'))
     expect(sola).toBe('\\#hashtag de la casa')
     expect(enCompleto).toBe(sola)
+  })
+
+  it('enlaza /que-es y trae cada pregunta, antes de las fichas', () => {
+    expect(texto).toContain(`(${SITE_URL}/que-es)`)
+    for (const p of PREGUNTAS) expect(texto).toContain(`- ${p.pregunta} ${p.respuesta}`)
+    expect(texto.indexOf('## Qué es Elegí Pyme')).toBeLessThan(texto.indexOf('## Almacén Alfa'))
   })
 
   it('el mismo resumen que llms.txt', () => {

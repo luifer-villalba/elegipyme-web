@@ -23,7 +23,7 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
   - `src/pages/sitemap.xml.ts`: `'/que-es'` en las rutas fijas.
   - Verificá: `pnpm build && pnpm validate:build`; abrí `dist/que-es/index.html` y mirá que el JSON-LD esté y que no haya secciones vacías. Captura rápida a 360 px.
 
-- [ ] **T4 Enlaces: pie, inicio, `/prensa` y `llms.txt`.**
+- [x] **T4 Enlaces: pie, inicio, `/prensa` y `llms.txt`.**
   - `src/layouts/Base.astro`: "Qué es Elegí Pyme" primero en la `nav` del pie (`pie-link`).
   - `src/pages/index.astro`: link `.enlace` "Qué es Elegí Pyme" debajo de la lista de pasos (sección `titulo-pasos`), con `min-h-11`.
   - `src/pages/prensa.astro`: debajo de la lista de hechos, link "Más sobre qué es Elegí Pyme" a `/que-es`.
@@ -43,3 +43,4 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 - T1 hecha: `src/data/que-es.ts` (HECHOS y PREGUNTAS), `/prensa` lee HECHOS, `que-es` reservado, `tests/que-es.test.ts`.
 - T2 hecha: `organizacionLd()` (con `subjectOf` → AboutPage `/que-es`) compartida por `jsonLdSitio()` y la nueva `jsonLdQueEs(fecha)`; tests en `tests/schema.test.ts`.
 - T3 hecha: `src/pages/que-es.astro` (banda oscura → preguntas en tarjetas con ancla → datos abiertos con `cabeceraCita` → `LlamadoSumate`), JSON-LD `jsonLdQueEs(FECHA_BUILD)`, `/que-es` en el sitemap. Captura a 360 px pendiente para T5 (Chromium no arrancó en el entorno del agente).
+- T4 hecha: link a `/que-es` primero en el pie, debajo de los pasos del inicio y debajo de los hechos de `/prensa`; `seccionQueEs()` en `llms.txt` (después de la licencia) y en `llms-full.txt` (antes de las fichas). El test de las secciones `##` de `llms-full.txt` ahora espera también `## Qué es Elegí Pyme` primero.
