@@ -21,7 +21,7 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
   - `src/styles/global.css`: clase `.nota` para el cuerpo en Markdown (párrafos, h2/h3 Bricolage, listas, links `accion` subrayados, ancho ~65ch).
   - Verificá: `pnpm build` y que `dist/blog/index.html` y `dist/blog/como-encontrar-una-pyme/index.html` existen (build local, no de producción) y que con `CF_PAGES=1 CF_PAGES_BRANCH=main pnpm build` (sin D1 se usan las fichas de ejemplo; si `PERMITIR_EJEMPLO` lo frena, probalo con `notasVisibles` en el test y anotalo) no existe `dist/blog/`.
 
-- [ ] **T3 Pie, sitemap y `llms.txt`.**
+- [x] **T3 Pie, sitemap y `llms.txt`.**
   - `src/layouts/Base.astro`: link "Blog" en el pie, después de "Prensa", solo si `publicadas.length > 0`.
   - `src/pages/sitemap.xml.ts`: `/blog` y `/blog/<id>` de las publicadas.
   - `src/lib/datos-abiertos/llms.ts`: `textoLlms` recibe `notas` (opcional, por defecto `[]`) y suma `## Blog` con `- [título](SITE_URL/blog/id): bajada` solo si hay; `src/pages/llms.txt.ts` le pasa las publicadas.

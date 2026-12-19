@@ -4,6 +4,7 @@
  */
 import { GRATIS, SITE_NAME, SITE_URL } from '../../config'
 import { PREGUNTAS } from '../../data/que-es'
+import type { Nota } from '../blog'
 import { rubrosConSocios } from '../datos'
 import type { Socio } from '../ficha/vista'
 import { cabeceraCita, fichaEnMarkdown, fichaPublica, LICENCIA, lineaLicencia } from './ficha-publica'
@@ -34,8 +35,12 @@ export function seccionQueEs(): string[] {
   ]
 }
 
-/** El texto de /llms.txt. Sin ciudades, no hay sección de ciudades. */
-export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha: Date }): string {
+/**
+ * El texto de /llms.txt. Sin ciudades, no hay sección de ciudades; sin notas, no hay sección de blog.
+ * `notas` son solo las publicadas: quien llama nunca pasa borradores.
+ */
+export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha: Date; notas?: Nota[] }): string {
+  const notas = opc.notas ?? []
   const socios = porNombre(publicas(opc.socios))
   const ejemplo = socios[0]
   const lineas = [
@@ -69,6 +74,14 @@ export function textoLlms(opc: { socios: Socio[]; ciudades: CiudadLlms[]; fecha:
           '## Ciudades',
           '',
           ...opc.ciudades.map((c) => `- [${c.nombre}](${SITE_URL}/ciudad/${c.slug}): ${pymes(c.cantidad)}`)
+        ]
+      : []),
+    ...(notas.length > 0
+      ? [
+          '',
+          '## Blog',
+          '',
+          ...notas.map((n) => `- [${textoLink(n.data.titulo)}](${SITE_URL}/blog/${n.id}): ${n.data.bajada}`)
         ]
       : [])
   ]

@@ -207,6 +207,24 @@ describe('textoLlms', () => {
     expect(con).toContain(`- [Luque](${SITE_URL}/ciudad/luque): 3 pymes`)
   })
 
+  it('sin notas no hay sección de blog; con una, el link y la bajada', () => {
+    expect(texto).not.toContain('## Blog')
+    const nota = {
+      id: 'como-encontrar-una-pyme',
+      data: {
+        titulo: 'Cómo encontrar una pyme',
+        bajada: 'Buscá lo que necesitás y escribile directo por WhatsApp.',
+        fecha: new Date('2026-12-01'),
+        borrador: false
+      }
+    }
+    const con = textoLlms({ socios: reales, ciudades: [], fecha: FECHA, notas: [nota] })
+    expect(con).toContain('## Blog')
+    expect(con).toContain(
+      `- [Cómo encontrar una pyme](${SITE_URL}/blog/como-encontrar-una-pyme): Buscá lo que necesitás y escribile directo por WhatsApp.`
+    )
+  })
+
   it('sin undefined ni null', () => {
     expect(texto).not.toMatch(/undefined|null/)
   })

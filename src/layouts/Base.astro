@@ -10,6 +10,7 @@ import { jsonEnHtml } from '../lib/json'
 import { ciudadesConSocios } from '../lib/ciudades'
 import { todosLosSocios } from '../lib/datos'
 import { loQueCompran } from '../lib/busqueda/cruce'
+import { notasDelBlog } from '../lib/blog'
 import { cssRubros } from '../data/rubros'
 
 interface Props {
@@ -39,6 +40,8 @@ const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL
 // El link a /ciudad solo aparece si esa página existe (hay ciudades con pymes suficientes).
 const hayCiudades = ciudadesConSocios(await todosLosSocios()).length > 0
 const hayCompras = loQueCompran(await todosLosSocios()).length > 0
+// El link al blog solo con notas publicadas: los borradores no cuentan, ni siquiera fuera de producción.
+const hayBlog = (await notasDelBlog()).publicadas.length > 0
 const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
 ---
 
@@ -124,6 +127,7 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
                 <a href="/buscar" class="pie-link">Buscar</a>
                 {hayCompras && <a href="/compran" class="pie-link">Lo que compran las pymes</a>}
                 <a href="/prensa" class="pie-link">Prensa</a>
+                {hayBlog && <a href="/blog" class="pie-link">Blog</a>}
                 <a href="/sumate" class="pie-link">Sumá tu pyme. Es gratis</a>
                 <a href="/llms.txt" class="pie-link">Datos abiertos (CC BY 4.0)</a>
                 {PEDIDO_FORM_URL && (
