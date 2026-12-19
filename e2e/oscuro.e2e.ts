@@ -14,9 +14,7 @@ interface Pantalla {
   preparar?: (page: Page) => Promise<void>
 }
 
-const PANTALLAS: Pantalla[] = []
-
-const PENDIENTES: Pantalla[] = [
+const PANTALLAS: Pantalla[] = [
   { nombre: 'inicio', ruta: '/' },
   {
     nombre: 'buscar joyas',
@@ -25,10 +23,15 @@ const PENDIENTES: Pantalla[] = [
       await expect(page.locator('[data-resultados] li').first()).toBeVisible()
     }
   },
-  { nombre: 'ficha', ruta: '/don-rubio-panificados' },
   { nombre: 'rubro alimentos', ruta: '/rubro/alimentos' },
   { nombre: 'sumate', ruta: '/sumate' },
   { nombre: 'cargar paso 0', ruta: '/sumate/cargar' },
+  { nombre: 'qué es', ruta: '/que-es' }
+]
+
+// T3 dejó estas con pocos problemas propios de cada página: la ficha es de T4; el resto, de T5.
+const PENDIENTES: Pantalla[] = [
+  { nombre: 'ficha', ruta: '/don-rubio-panificados' },
   {
     nombre: 'cargar paso 1',
     ruta: '/sumate/cargar',
@@ -37,7 +40,6 @@ const PENDIENTES: Pantalla[] = [
       await page.click('[data-rubro="alimentos"]')
     }
   },
-  { nombre: 'qué es', ruta: '/que-es' },
   { nombre: 'blog', ruta: '/blog' },
   { nombre: 'nota del blog', ruta: '/blog/como-encontrar-una-pyme' }
 ]
@@ -64,6 +66,13 @@ test.describe('modo oscuro a 360 px', () => {
   test('el fondo de la página es el papel oscuro', async ({ page }) => {
     await page.goto('/')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 16, 34)')
+  })
+
+  test('la barra del navegador acompaña: theme-color para claro y para oscuro', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#121022')
+    await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#F6F5FB')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light dark')
   })
 
   test('el detector marca texto oscuro sobre fondo oscuro', async ({ page }) => {

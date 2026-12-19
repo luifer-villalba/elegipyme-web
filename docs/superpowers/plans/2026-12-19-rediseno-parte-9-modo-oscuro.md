@@ -36,7 +36,7 @@ Reglas de todas las tareas:
   - Corré solo este archivo: `pnpm test:e2e e2e/oscuro.e2e.ts 2>&1 | tail -80` (en segundo plano; tarda por el build). Va a fallar: **es lo esperado.** Pegá el resumen de problemas por página (cantidad y los 5 primeros) en "Avance" de este plan, para que T3 a T5 sepan qué arreglar.
   - Commit con el e2e en rojo, dicho en el mensaje ("queda en rojo hasta T5").
 
-- [ ] **T3 Base, CSS global y componentes comunes.**
+- [x] **T3 Base, CSS global y componentes comunes.**
   - `src/layouts/Base.astro`: `<meta name="color-scheme" content="light dark">`; dos `theme-color` con `media` (`COLOR_PAPEL` y `COLOR_PAPEL_OSCURO`).
   - `src/styles/global.css` (por partes, con `grep -n "color-"`):
     - `.banda-oscura` → fondo `var(--color-banda)`.
@@ -83,3 +83,4 @@ Reglas de todas las tareas:
 
 - 19/12: spec y plan escritos.
 - 19/12, T2: ninguna pantalla pasa en oscuro; las diez quedan en `PENDIENTES`. Problemas por pantalla (cuenta con repetidos de tarjetas): rubro alimentos 92, inicio 72, buscar joyas 41, ficha 36, qué es 31, sumate 24, blog 20, nota del blog 20, cargar paso 0 19, cargar paso 1 19. Lo que más se repite: `.boton-secundario` y `.volanta` en `#5B2EEA` sobre la banda (2,04:1); el sello "Socio Asomipymes" `#B0040E` sobre la tarjeta oscura (2,33:1); `.pildora-rubro` y su cantidad con texto claro sobre `rubro-claro` (~1,05:1); la banda oscura que hoy sale `#F3F1FF` con texto blanco (1,11:1: titulares, migas, logo del pie); `<b>` de los titulares en `#5B2EEA` o `#A48BFF` sobre la banda clara; `mark` claro sobre `#FFE08A` (1,16:1); `.dato-cabecera` y el `h1` de la ficha sobre `rubro-claro`; "Borrador" sobre `bg-sol` (1,38:1); links "Leé la nota"/"Sumate" en `#5B2EEA` sobre la tarjeta (2,46:1). Detalle en `.superpowers/sdd/2026-12-19-pendientes-autonomo/P9-T2-report.md`.
+- 19/12, T3: pasan a `PANTALLAS` inicio, buscar joyas, rubro alimentos, sumate, cargar paso 0 y qué es (0 problemas). Quedan en `PENDIENTES`: ficha 2 (`h1` y `.dato-cabecera` sobre `rubro-claro`, T4), cargar paso 1 1 (`summary` "Sumá hasta 2 rubros más" en `#5B2EEA`, `text-accion` en la página, T5), blog 2 ("Borrador" sobre `bg-sol` y "Leé la nota" en `#5B2EEA`, T5), nota del blog 1 ("Borrador", T5). Sumado el control de `theme-color` oscuro. El fondo del hero del inicio (`index.astro`) pasó a `--color-banda` porque el detector no lo mide (es un degradé) y en oscuro salía claro.

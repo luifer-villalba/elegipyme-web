@@ -50,7 +50,7 @@ export function fraseBusquedaHtml(
 
 /** Igual que Sello.astro. */
 const SELLO =
-  '<span class="inline-flex items-center rounded-sm border-2 border-marca bg-superficie px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-sello">Socio Asomipymes</span>'
+  '<span class="inline-flex items-center rounded-sm border-2 border-marca bg-blanco px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-sello">Socio Asomipymes</span>'
 
 export function tarjetaHtml(
   x: DatosTarjeta,
@@ -70,7 +70,7 @@ export function tarjetaHtml(
     : ''
   // Iniciales debajo y el logo encima: si el logo no carga, quedan las iniciales.
   const logo = x.logo
-    ? `<img src="${esc(x.logo)}" alt="Logo de ${esc(x.nombre)}" width="56" height="56" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full rounded-md border border-borde bg-superficie object-contain" onerror="this.remove()">`
+    ? `<img src="${esc(x.logo)}" alt="Logo de ${esc(x.nombre)}" width="56" height="56" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full rounded-md border border-borde bg-blanco object-contain" onerror="this.remove()">`
     : ''
   const avatar = `<span class="marco-avatar"><span class="relative inline-flex shrink-0 items-center justify-center rounded-md font-extrabold ${esc(x.avatar)}" style="width:56px;height:56px;font-size:20px"><span aria-hidden="true">${esc(x.iniciales)}</span>${logo}</span></span>`
   const frase = x.fraseHtml ? `<p class="recorte-2 mt-1 text-sm text-secundario">${x.fraseHtml}</p>` : ''

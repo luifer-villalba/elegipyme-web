@@ -45,7 +45,7 @@
 
   mark {
     background: var(--color-resaltado);
-    color: var(--color-texto);
+    color: var(--color-tinta);
     border-radius: 2px;
     padding: 0 1px;
   }
@@ -125,7 +125,7 @@
 
   .boton-secundario {
     background: var(--color-accion-claro);
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
     border-color: transparent;
   }
   .boton-secundario:hover {
@@ -143,7 +143,7 @@
     font: inherit;
   }
   .campo:focus-visible {
-    outline: 3px solid var(--color-accion);
+    outline: 3px solid var(--color-accion-texto);
     outline-offset: 2px;
   }
 
@@ -201,6 +201,28 @@
     background: var(--rubro-claro);
   }
 
+  /* Fondo suave del rubro, para poner texto encima. En claro es el pastel del
+     rubro; en oscuro, el rubro al 30 % sobre la superficie (el pastel con texto
+     claro no se lee). Se declara donde se define --rubro, porque una variable
+     con var() se resuelve en el elemento que la declara. El marco del avatar
+     sigue con --rubro-claro en los dos modos. */
+  :where([style*="--rubro"], [class*="rubro-"], .tarjeta-socio) {
+    --rubro-suave: var(--rubro-claro);
+  }
+  @media (prefers-color-scheme: dark) {
+    :where([style*="--rubro"], [class*="rubro-"], .tarjeta-socio) {
+      --rubro-suave: color-mix(in srgb, var(--rubro) 30%, var(--color-superficie));
+    }
+    /* En oscuro la sombra casi no se ve: las tarjetas suman un borde de 1 px
+       (con sombra inset, para no mover nada; el de .chip va abajo de .chip). */
+    .tarjeta,
+    .tarjeta-socio {
+      box-shadow:
+        inset 0 0 0 1px var(--color-borde),
+        var(--shadow-tarjeta);
+    }
+  }
+
   .chip {
     display: inline-flex;
     align-items: center;
@@ -221,6 +243,11 @@
   .chip[aria-pressed="true"] {
     background: var(--color-accion);
     color: var(--color-sobre-color);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip {
+      box-shadow: inset 0 0 0 1px var(--color-borde);
+    }
   }
 
   /* Fila de píldoras o chips: en el celular se desliza; desde sm, varias líneas. */
@@ -252,7 +279,7 @@
   }
 
   .enlace {
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
     font-weight: 700;
     text-decoration: underline;
   }
@@ -297,7 +324,7 @@
   }
   :is(.titular, .h1, .h2) b {
     font-weight: 800;
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
     text-decoration-line: underline;
     text-decoration-color: var(--color-sol);
     text-decoration-thickness: 0.18em;
@@ -353,9 +380,9 @@
     align-self: flex-start;
   }
 
-  /* Banda oscura: el hero y el llamado a socios. Tinta plena, texto blanco. */
+  /* Banda oscura: el hero y el llamado a socios. Tinta plena (violeta profundo en oscuro), texto blanco. */
   .banda-oscura {
-    background: var(--color-texto);
+    background: var(--color-banda);
     color: var(--color-sobre-color);
   }
   .banda-oscura :focus-visible,
@@ -377,7 +404,7 @@
     font-weight: 800;
     letter-spacing: var(--tracking-volanta);
     text-transform: uppercase;
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
   }
   .banda-oscura .volanta {
     background: var(--color-linea-oscura);
@@ -390,7 +417,7 @@
     font-size: var(--text-4xl);
     line-height: 1;
     font-weight: 800;
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
     letter-spacing: -0.04em;
   }
 
@@ -436,23 +463,23 @@
   .opcion:has(input:checked) {
     background: var(--color-accion-claro);
     box-shadow:
-      0 0 0 2px var(--color-accion),
+      0 0 0 2px var(--color-accion-texto),
       var(--shadow-tarjeta);
   }
   .opcion:has(input:focus-visible) {
-    outline: 3px solid var(--color-accion);
+    outline: 3px solid var(--color-accion-texto);
     outline-offset: 2px;
   }
 
   /* Zona para elegir el logo o las fotos. */
   .zona-archivo {
-    border: 2px dashed color-mix(in srgb, var(--color-accion) 40%, transparent);
+    border: 2px dashed color-mix(in srgb, var(--color-accion-texto) 40%, transparent);
     border-radius: var(--radius-xl);
     background: color-mix(in srgb, var(--color-accion-claro) 50%, transparent);
     cursor: pointer;
   }
   .zona-archivo:has(input:focus-visible) {
-    outline: 3px solid var(--color-accion);
+    outline: 3px solid var(--color-accion-texto);
     outline-offset: 2px;
   }
 
@@ -544,7 +571,7 @@
     margin-top: 0.6em;
   }
   .nota a {
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -552,6 +579,13 @@
   }
   .nota a:hover {
     color: var(--color-accion-hover);
+  }
+  /* En oscuro, el violeta del hover no se lee: el link pasa al texto claro. */
+  @media (prefers-color-scheme: dark) {
+    .enlace:hover,
+    .nota a:hover {
+      color: var(--color-texto);
+    }
   }
   .nota :is(ul, ol) {
     padding-left: 1.4em;
@@ -566,7 +600,7 @@
     margin-top: 0.4em;
   }
   .nota li::marker {
-    color: var(--color-accion);
+    color: var(--color-accion-texto);
   }
   .nota strong {
     font-weight: 800;

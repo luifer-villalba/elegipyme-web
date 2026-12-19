@@ -37,7 +37,8 @@ const { rubro, cantidad, href = `/rubro/${rubro.slug}` } = Astro.props
     min-height: 2.75rem;
     padding: 0.25rem 0.875rem 0.25rem 0.375rem;
     border-radius: 9999px;
-    background: var(--rubro-claro);
+    /* Pastel del rubro en claro; en oscuro, el rubro mezclado con la superficie (global.css). */
+    background: var(--rubro-suave, var(--rubro-claro));
     color: var(--color-texto);
     font-weight: 800;
     font-size: 0.9375rem;
@@ -53,14 +54,16 @@ const { rubro, cantidad, href = `/rubro/${rubro.slug}` } = Astro.props
     height: 1.75rem;
     border-radius: 9999px;
     background: var(--rubro);
-    color: #fff;
+    color: var(--color-blanco);
     flex-shrink: 0;
   }
   .pildora-rubro-cantidad {
     min-width: 1.5rem;
     padding: 0 0.375rem;
     border-radius: 9999px;
-    background: rgb(255 255 255 / 0.75);
+    /* Velo blanco en los dos modos: el número va en tinta. */
+    background: color-mix(in srgb, var(--color-blanco) 75%, transparent);
+    color: var(--color-tinta);
     font-size: 0.8125rem;
     text-align: center;
   }
