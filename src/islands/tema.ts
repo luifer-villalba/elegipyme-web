@@ -20,12 +20,15 @@ export function aplicarTema(tema: Tema, doc: Document = document): void {
 
 /** Muestra el botón (sin JS queda oculto) y lo deja listo para cambiar de tema. */
 export function iniciarTema(boton: HTMLButtonElement): void {
-  const emoji = boton.querySelector<HTMLElement>('[data-tema-emoji]')
+  // El emoji lo pone la isla: validate:build no deja emojis en el HTML de las fichas.
+  const emoji = document.createElement('span')
+  emoji.setAttribute('aria-hidden', 'true')
+  boton.prepend(emoji)
   const texto = boton.querySelector<HTMLElement>('[data-tema-texto]')
   const pintar = () => {
     const oscuro = document.documentElement.dataset.tema === 'oscuro'
     boton.setAttribute('aria-pressed', String(oscuro))
-    if (emoji) emoji.textContent = oscuro ? '☀️' : '🌙'
+    emoji.textContent = oscuro ? '☀️' : '🌙'
     if (texto) texto.textContent = oscuro ? 'Claro' : 'Oscuro'
   }
   boton.addEventListener('click', () => {
