@@ -19,13 +19,15 @@
 //   null ni ""), un .md por socio, llms*.txt con links que existen y páginas de
 //   ciudad con al menos 3 tarjetas.
 //
-// Uso: node scripts/validate-build.mjs
+// Uso: node scripts/validate-build.mjs  (DIST_DIR=carpeta para validar otra distinta de dist/)
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { seccionesVacias } from './secciones-vacias.mjs'
 
-const dist = fileURLToPath(new URL('../dist/', import.meta.url))
+const dist = process.env.DIST_DIR
+  ? resolve(process.env.DIST_DIR) + sep
+  : fileURLToPath(new URL('../dist/', import.meta.url))
 if (!existsSync(dist)) {
   console.error('No existe dist/: corré pnpm build antes.')
   process.exit(1)

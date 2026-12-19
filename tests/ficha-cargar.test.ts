@@ -45,6 +45,12 @@ describe('cargarFichas', () => {
     expect(r.fichas).toHaveLength(200)
   })
 
+  it('si una fila de D1 trae datos que no son JSON, frena el build y nombra la ficha', async () => {
+    const mala = { ...fila('rota'), datos: 'no es json {' }
+    const { f } = d1Falso([fila('pan-rosa'), mala])
+    await expect(cargarFichas({ cfg, f })).rejects.toThrow('La ficha "rota" tiene datos que no son JSON.')
+  })
+
   it('con D1 trae las fichas aprobadas', async () => {
     const { f, pedidos } = d1Falso([fila('pan-rosa'), fila('chipa-mary')])
     const r = await cargarFichas({ cfg, f })
