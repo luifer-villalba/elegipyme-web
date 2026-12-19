@@ -25,7 +25,7 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
   - `src/pages/ciudad/[ciudad]/[rubro].astro`: cabecera igual a la de `/rubro/<rubro>` (`header.sobre-rubro` con color, dos `TramaRubro`, `Migas sobreColor`, `h1.h1` con ícono, cantidad, link "Todas las pymes de {rubro}" con `min-h-11` y subrayado). Grilla `gap-4` en banda `bg-gris`.
   - Verificá: cadena completa + `pnpm build && pnpm validate:build`; revisá a 360 px que la fila "Por ciudad" se deslice y no rompa el ancho.
 
-- [ ] **T4 Ciudad y ciudades.**
+- [x] **T4 Ciudad y ciudades.**
   - `src/components/PildoraRubro.astro`: prop opcional `href` (por defecto `/rubro/<slug>`).
   - `src/pages/ciudad/[ciudad]/index.astro`: cabecera en `bg-superficie` con `Encabezado` (volanta "📍 Ciudad"); debajo, `h2` chico "Elegí un rubro" y `ul.fila-pildoras` con `PildoraRubro` (`cantidad`, `href=/ciudad/<ciudad>/<rubro>`), solo si hay rubros; grilla `gap-4` en banda `bg-gris`; **sacá** la sección "Por rubro en" con `TileRubro` (D-046).
   - `src/pages/ciudad/[...indice].astro`: cada ciudad como `a.tarjeta` con círculo de 40 px `bg-accion-claro` y `Icono mapa` en `text-accion`, nombre `font-display font-extrabold text-lg` y "N pymes"; grilla `gap-4` sobre `bg-gris`.

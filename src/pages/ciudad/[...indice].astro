@@ -1,6 +1,8 @@
 ---
 import Encabezado from '../../components/Encabezado.astro'
+import Icono from '../../components/Icono.astro'
 import Migas from '../../components/Migas.astro'
+import { ICONOS } from '../../components/iconos'
 import Base from '../../layouts/Base.astro'
 import { ciudadesConSocios } from '../../lib/ciudades'
 import { todosLosSocios } from '../../lib/datos'
@@ -15,19 +17,26 @@ const pymes = (n: number) => (n === 1 ? '1 pyme' : `${n} pymes`)
 ---
 
 <Base titulo="Pymes por ciudad" descripcion="Pymes por ciudad. Elegí la tuya y escribile directo por WhatsApp a la pyme que te sirve.">
-  <div class="contenedor seccion pb-0">
+  <div class="contenedor seccion">
     <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Ciudades' }]} />
     <Encabezado nivel="h1" clase="mt-3" titulo="Pymes" fuerte="por ciudad." bajada="Elegí tu ciudad y mirá qué pymes hay cerca." />
-    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  </div>
+  <div class="bg-gris">
+    <ul class="contenedor seccion grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         ciudades.map((c) => (
           <li>
-            <a
-              href={`/ciudad/${c.slug}`}
-              class="flex min-h-11 items-baseline justify-between gap-3 rounded-lg bg-superficie px-4 py-4 hover:bg-gris"
-            >
-              <span class="text-lg font-extrabold">{c.nombre}</span>
-              <span class="shrink-0 text-sm text-secundario">{pymes(c.cantidad)}</span>
+            <a href={`/ciudad/${c.slug}`} class="tarjeta flex min-h-11 items-center gap-3 p-4">
+              <span
+                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accion-claro text-accion"
+                aria-hidden="true"
+              >
+                <Icono paths={ICONOS.mapa} tamano={20} />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-display text-lg font-extrabold">{c.nombre}</span>
+                <span class="block text-sm text-secundario">{pymes(c.cantidad)}</span>
+              </span>
             </a>
           </li>
         ))

@@ -4,16 +4,19 @@ import Icono from './Icono.astro'
 
 /**
  * Píldora de rubro: el círculo con su color y su ícono, el nombre corto y,
- * si hay, cuántas pymes tiene. Se usa en el inicio y en /buscar vacío.
+ * si hay, cuántas pymes tiene. Se usa en el inicio, en /buscar vacío y en
+ * /ciudad/<ciudad> (con `href` a /ciudad/<ciudad>/<rubro>).
  */
 interface Props {
   rubro: Rubro
   cantidad?: number
+  /** Adónde lleva; por defecto, /rubro/<slug>. */
+  href?: string
 }
-const { rubro, cantidad } = Astro.props
+const { rubro, cantidad, href = `/rubro/${rubro.slug}` } = Astro.props
 ---
 
-<a href={`/rubro/${rubro.slug}`} class="pildora-rubro" style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
+<a href={href} class="pildora-rubro" style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
   <span class="pildora-rubro-icono" aria-hidden="true"><Icono paths={rubro.icono} tamano={16} /></span>
   <span>{rubro.corto}</span>
   {cantidad !== undefined && cantidad > 0 && (
@@ -26,6 +29,8 @@ const { rubro, cantidad } = Astro.props
 
 <style>
   .pildora-rubro {
+    /* relative: el texto para lectores no se escapa de la fila deslizable. */
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

@@ -3,8 +3,8 @@ import type { GetStaticPaths } from 'astro'
 import Encabezado from '../../../components/Encabezado.astro'
 import LlamadoPedido from '../../../components/LlamadoPedido.astro'
 import Migas from '../../../components/Migas.astro'
+import PildoraRubro from '../../../components/PildoraRubro.astro'
 import TarjetaSocio from '../../../components/TarjetaSocio.astro'
-import TileRubro from '../../../components/TileRubro.astro'
 import { RUBROS } from '../../../data/rubros'
 import Base from '../../../layouts/Base.astro'
 import { type Ciudad, ciudadesConSocios, slugCiudad } from '../../../lib/ciudades'
@@ -36,16 +36,37 @@ const rubros = ciudad.rubros.flatMap((r) => {
   titulo={`Pymes de ${ciudad.nombre}`}
   descripcion={`${ciudad.nombre}: ${ciudad.cantidad} pymes. Elegí una y escribile directo por WhatsApp.`}
 >
-  <div class="contenedor seccion">
-    <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Ciudades', href: '/ciudad' }, { texto: ciudad.nombre }]} />
-    <Encabezado
-      nivel="h1"
-      clase="mt-3"
-      titulo="Pymes de"
-      fuerte={`${ciudad.nombre}.`}
-      bajada={`${ciudad.cantidad} pymes. Elegí una y escribile directo.`}
-    />
-    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  <header class="bg-superficie">
+    <div class="contenedor py-8 md:py-12">
+      <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Ciudades', href: '/ciudad' }, { texto: ciudad.nombre }]} />
+      <Encabezado
+        nivel="h1"
+        clase="mt-3"
+        volanta="📍 Ciudad"
+        titulo="Pymes de"
+        fuerte={`${ciudad.nombre}.`}
+        bajada={`${ciudad.cantidad} pymes. Elegí una y escribile directo.`}
+      />
+      {
+        rubros.length > 0 && (
+          <section class="mt-6" aria-labelledby="titulo-elegi-rubro">
+            <h2 id="titulo-elegi-rubro" class="text-sm font-bold text-secundario">
+              Elegí un rubro
+            </h2>
+            <ul class="fila-pildoras mt-2">
+              {rubros.map(({ rubro, cantidad }) => (
+                <li>
+                  <PildoraRubro rubro={rubro} cantidad={cantidad} href={`/ciudad/${ciudad.slug}/${rubro.slug}`} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </header>
+  <div class="bg-gris">
+    <ul class="contenedor seccion grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         socios.map((s) => (
           <li>
@@ -55,27 +76,6 @@ const rubros = ciudad.rubros.flatMap((r) => {
       }
     </ul>
   </div>
-  {
-    rubros.length > 0 && (
-      <section class="bg-superficie" aria-labelledby="titulo-rubros-ciudad">
-        <div class="contenedor seccion">
-          <Encabezado id="titulo-rubros-ciudad" titulo="Por rubro en" fuerte={`${ciudad.nombre}.`} />
-          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {rubros.map(({ rubro, cantidad }) => (
-              <li>
-                <TileRubro
-                  rubro={rubro}
-                  nombre={rubro.nombre}
-                  detalle={`${cantidad} pymes`}
-                  href={`/ciudad/${ciudad.slug}/${rubro.slug}`}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
   <div class="contenedor seccion pb-0">
     <LlamadoPedido />
   </div>
