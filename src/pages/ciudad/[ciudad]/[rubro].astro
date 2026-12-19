@@ -47,25 +47,27 @@ const { ciudad, rubro, socios } = Astro.props as { ciudad: Ciudad; rubro: (typeo
     <TramaRubro rubro={rubro} clase="absolute inset-y-0 right-0 hidden w-1/2 md:block" />
     <TramaRubro rubro={rubro} sufijo="movil" clase="absolute inset-x-0 top-0 h-10 md:hidden" />
     <div class="contenedor relative pt-10 pb-8 md:py-12">
-      <Migas
-        sobreColor
-        migas={[
-          { texto: 'Inicio', href: '/' },
-          { texto: 'Ciudades', href: '/ciudad' },
-          { texto: ciudad.nombre, href: `/ciudad/${ciudad.slug}` },
-          { texto: rubro.nombre }
-        ]}
-      />
-      <h1 class="h1 mt-3 flex items-center gap-3 font-extrabold">
-        <Icono paths={rubro.icono} tamano={36} clase="shrink-0" />
-        <span>{rubro.nombre} en {ciudad.nombre}</span>
-      </h1>
-      <p class="mt-2 text-lg font-semibold">
-        {socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.
-      </p>
-      <a href={`/rubro/${rubro.slug}`} class="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4">
-        Todas las pymes de {rubro.nombre}
-      </a>
+      <div class="md:w-1/2 md:pr-6">
+        <Migas
+          sobreColor
+          migas={[
+            { texto: 'Inicio', href: '/' },
+            { texto: 'Ciudades', href: '/ciudad' },
+            { texto: ciudad.nombre, href: `/ciudad/${ciudad.slug}` },
+            { texto: rubro.nombre }
+          ]}
+        />
+        <h1 class="h1 mt-3 flex items-center gap-3 font-extrabold">
+          <Icono paths={rubro.icono} tamano={36} clase="shrink-0" />
+          <span>{rubro.nombre} en {ciudad.nombre}</span>
+        </h1>
+        <p class="mt-2 text-lg font-semibold">
+          {socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.
+        </p>
+        <a href={`/rubro/${rubro.slug}`} class="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4">
+          Todas las pymes de {rubro.nombre}
+        </a>
+      </div>
     </div>
   </header>
   <div class="bg-gris">
