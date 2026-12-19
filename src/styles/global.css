@@ -223,24 +223,23 @@
   :where([style*="--rubro"], [class*="rubro-"], .tarjeta-socio) {
     --rubro-suave: var(--rubro-claro);
   }
-  @media (prefers-color-scheme: dark) {
-    :where([style*="--rubro"], [class*="rubro-"], .tarjeta-socio) {
-      --rubro-suave: color-mix(in srgb, var(--rubro) 30%, var(--color-superficie));
-    }
-    /* En oscuro la sombra casi no se ve: las tarjetas suman un borde de 1 px
-       (con sombra inset, para no mover nada; el de .chip va abajo de .chip). */
-    .tarjeta,
-    .tarjeta-socio {
-      box-shadow:
-        inset 0 0 0 1px var(--color-borde),
-        var(--shadow-tarjeta);
-    }
+  /* Modo oscuro (D-052): las reglas cuelgan de [data-tema="oscuro"] en <html>, dentro de
+     :where() para no sumar especificidad (pesan lo mismo que cuando eran una media query). */
+  :where([data-tema="oscuro"]) :where([style*="--rubro"], [class*="rubro-"], .tarjeta-socio) {
+    --rubro-suave: color-mix(in srgb, var(--rubro) 30%, var(--color-superficie));
+  }
+  /* En oscuro la sombra casi no se ve: las tarjetas suman un borde de 1 px
+     (con sombra inset, para no mover nada; el de .chip va abajo de .chip). */
+  :where([data-tema="oscuro"]) :is(.tarjeta, .tarjeta-socio) {
+    box-shadow:
+      inset 0 0 0 1px var(--color-borde),
+      var(--shadow-tarjeta);
   }
   /* Al pasar el mouse o con el foco adentro, el borde de 1 px se queda: la regla
      de arriba es menos específica que :hover y :focus-within. */
-  @media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) and (hover: hover) {
-    .tarjeta-socio:hover,
-    .tarjeta-socio:focus-within {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    :where([data-tema="oscuro"]) .tarjeta-socio:hover,
+    :where([data-tema="oscuro"]) .tarjeta-socio:focus-within {
       box-shadow:
         inset 0 0 0 1px var(--color-borde),
         var(--shadow-flotante);
@@ -268,10 +267,8 @@
     background: var(--color-accion);
     color: var(--color-sobre-color);
   }
-  @media (prefers-color-scheme: dark) {
-    .chip {
-      box-shadow: inset 0 0 0 1px var(--color-borde);
-    }
+  :where([data-tema="oscuro"]) .chip {
+    box-shadow: inset 0 0 0 1px var(--color-borde);
   }
 
   /* Fila de píldoras o chips: en el celular se desliza; desde sm, varias líneas. */
@@ -610,11 +607,9 @@
     color: var(--color-accion-hover);
   }
   /* En oscuro, el violeta del hover no se lee: el link pasa al texto claro. */
-  @media (prefers-color-scheme: dark) {
-    .enlace:hover,
-    .nota a:hover {
-      color: var(--color-texto);
-    }
+  :where([data-tema="oscuro"]) .enlace:hover,
+  :where([data-tema="oscuro"]) .nota a:hover {
+    color: var(--color-texto);
   }
   .nota :is(ul, ol) {
     padding-left: 1.4em;

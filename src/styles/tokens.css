@@ -4,8 +4,8 @@
  * Los pares texto/fondo de estos tokens los controla tests/contraste.test.ts,
  * en claro y en oscuro (fórmula WCAG de src/lib/contraste.ts). Si cambiás un
  * color o sumás un par, corré ese test.
- * El modo oscuro vive en el bloque @media (prefers-color-scheme: dark) de abajo:
- * redefine solo los tokens que cambian. Paleta y criterios: docs/direccion-visual.md.
+ * El modo oscuro vive en el bloque :root[data-tema="oscuro"] de abajo: redefine
+ * solo los tokens que cambian. El atributo lo pone el botón del pie (D-052). Paleta y criterios: docs/direccion-visual.md.
  */
 @theme {
   --color-*: initial;
@@ -130,31 +130,30 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-/* Modo oscuro: lo elige el sistema, sin interruptor (spec parte 9, secciones 2 y 3). */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-papel: #121022;
-    --color-superficie: #1C1930;
-    --color-gris: #262240;
-    --color-beige: #2A2416;
+/* Modo oscuro: lo elige la persona con el botón del pie; el sitio arranca en claro (D-052). */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --color-papel: #121022;
+  --color-superficie: #1C1930;
+  --color-gris: #262240;
+  --color-beige: #2A2416;
 
-    --color-texto: #F3F1FF;
-    --color-secundario: #B9B4D6;
-    --color-meta: #A9A4C8;
+  --color-texto: #F3F1FF;
+  --color-secundario: #B9B4D6;
+  --color-meta: #A9A4C8;
 
-    --color-borde: #2E2A4A;
-    --color-borde-control: #77729A;
+  --color-borde: #2E2A4A;
+  --color-borde-control: #77729A;
 
-    --color-accion-claro: #2C2356;
-    --color-linea-oscura: #3A3370;
-    --color-banda: #2A2257;
-    --color-accion-texto: #A48BFF;
-    --color-velo: rgb(18 16 34 / .6);
+  --color-accion-claro: #2C2356;
+  --color-linea-oscura: #3A3370;
+  --color-banda: #2A2257;
+  --color-accion-texto: #A48BFF;
+  --color-velo: rgb(18 16 34 / .6);
 
-    --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
-    --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
-  }
+  --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
+  --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
 }

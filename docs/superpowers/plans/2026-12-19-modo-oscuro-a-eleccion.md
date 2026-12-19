@@ -10,7 +10,7 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
 
 ## Tareas
 
-### T1. El oscuro pasa a depender de un atributo
+### [x] T1. El oscuro pasa a depender de un atributo
 
 - En `tokens.css` y `global.css`, cada `@media (prefers-color-scheme: dark)` pasa a `:root[data-tema="oscuro"]`, o a `[data-tema="oscuro"] …` si va adentro de una regla. Si una media query combina el oscuro con otras condiciones (reduced-motion, hover), queda la media query de las otras condiciones y el selector del atributo adentro.
 - Actualizá los comentarios: `tokens.css:7` y `colores.ts:10`.

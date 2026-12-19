@@ -67,7 +67,7 @@ function resolver(tabla: Record<string, string>): Record<string, Valor> {
 }
 
 const crudoClaro = declaraciones(bloque(css, '@theme'))
-const crudoOscuro = { ...crudoClaro, ...declaraciones(bloque(css, '@media (prefers-color-scheme: dark)')) }
+const crudoOscuro = { ...crudoClaro, ...declaraciones(bloque(css, ':root[data-tema="oscuro"] {')) }
 const tokens: Record<Modo, Record<string, Valor>> = {
   claro: resolver(crudoClaro),
   oscuro: resolver(crudoOscuro)
