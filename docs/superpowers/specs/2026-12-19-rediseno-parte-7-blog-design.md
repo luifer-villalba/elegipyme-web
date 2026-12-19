@@ -44,6 +44,7 @@ El dueño pidió un blog del sitio con notas de Elegí Pyme (`ux-audit/ESTADO.md
 
 - Ruta `src/pages/blog/[nota].astro`, una página por nota visible.
 - `Migas` (Inicio → Blog → título), `Encabezado nivel="h1"` con volanta = fecha y bajada = `bajada`, imagen (si hay) con radio grande, y el cuerpo dentro de `.nota` (texto Manrope, ancho de lectura ~65ch, h2/h3 en Bricolage, links en `accion` subrayados, listas con viñeta). Las clases van en `src/styles/global.css`; no se suma `@tailwindcss/typography`.
+  - **Cambio a propósito (revisión, 19/12/2026):** la fecha no va como volanta sino en el slot de `Encabezado`, debajo de la bajada (`<time datetime>` en texto chico). Se lee mejor así: primero el título y de qué trata, después cuándo se escribió. Y el titular de la nota no lleva `<b>` (sin `fuerte`): es el `titulo` libre del frontmatter y no hay forma pareja de elegir qué parte resaltar.
 - Al final, una banda con el CTA "Buscá una pyme" (`/buscar`) y "Quiero mi ficha gratis" (`/sumate`): nada nuevo que afirmar.
 - `Base` con `titulo`, `descripcion = bajada`, `imagen` (la URL final de la imagen optimizada) e `imagenAlt`, `tipo` nuevo `'article'` y `noindex` si es borrador.
 - JSON-LD `BlogPosting` desde `jsonLdNota(nota)` en `src/lib/schema.ts`: `headline`, `description`, `datePublished`, `url`, `mainEntityOfPage`, `inLanguage`, `author` y `publisher` → `#organizacion`, `image` si hay.

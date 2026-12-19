@@ -37,9 +37,9 @@ const fechaLarga = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'lo
         {
           visibles.map((n) => (
             <li>
-              <a href={`/blog/${n.id}`} class="tarjeta flex h-full flex-col overflow-hidden">
-                {n.data.imagen && n.data.imagenAlt && (
-                  <Image src={n.data.imagen} alt={n.data.imagenAlt} widths={[360, 720]} sizes="(min-width: 48rem) 50vw, 100vw" class="aspect-[1200/630] w-full object-cover" />
+              <a href={`/blog/${n.id}`} class="tarjeta flex h-full flex-col overflow-hidden" data-tarjeta-borrador={n.data.borrador ? '' : undefined}>
+                {n.data.imagen && (
+                  <Image src={n.data.imagen} alt="" widths={[360, 720]} sizes="(min-width: 48rem) 50vw, 100vw" class="aspect-[1200/630] w-full object-cover" />
                 )}
                 <div class="flex flex-1 flex-col gap-2 p-5">
                   <p class="flex flex-wrap items-center gap-2 text-sm text-secundario">

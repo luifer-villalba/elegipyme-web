@@ -14,14 +14,17 @@
 // - Fichas de muestra (data-muestra): con noindex, fuera del sitemap y de
 //   slugs.json, y ninguna en un build de producción (build-info.json).
 // - Notas del blog en borrador (data-borrador): con noindex, fuera del sitemap y
-//   de llms.txt, y ninguna en un build de producción.
+//   de llms.txt, y ninguna en un build de producción. Tampoco su tarjeta en /blog
+//   (data-tarjeta-borrador) ni, en producción, una imagen de
+//   src/content/blog/imagenes/ en dist/_astro que ninguna página use.
 // - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
 //   aparece en el HTML, JSON, XML, vCard, texto ni Markdown de dist/.
 // - Datos abiertos: datos/fichas.json coherente (cantidad, sin muestras, sin
 //   null ni ""), un .md por socio, llms*.txt con links que existen y páginas de
 //   ciudad con al menos 3 tarjetas.
 //
-// Uso: node scripts/validate-build.mjs  (DIST_DIR=carpeta para validar otra distinta de dist/)
+// Uso: node scripts/validate-build.mjs  (DIST_DIR=carpeta para validar otra distinta de dist/;
+// IMAGENES_BLOG_DIR=carpeta para otra distinta de src/content/blog/imagenes/, en los tests)
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -163,6 +166,11 @@ for (const archivo of paginas) {
     if (new RegExp(`${escapado}(?![\\w/-])`).test(llms)) error(`${ruta}: nota en borrador en llms.txt`)
   }
 
+  // La tarjeta de un borrador en /blog: se ve en local, nunca en producción.
+  if (info.produccion && /<[^>]+\sdata-tarjeta-borrador(?=[\s=>])/.test(visible)) {
+    error(`${ruta}: tarjeta de una nota en borrador en un build de producción`)
+  }
+
   // Links internos (href y src), sin los externos ni los protocolos.
   for (const m of t.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
     if (!existe(m[1])) error(`${ruta}: link roto → ${m[1]}`)
@@ -209,6 +217,26 @@ if (info.produccion) {
   for (const nombre of readdirSync(dist)) {
     if (nombre === 'muestra' || nombre.startsWith('muestra-'))
       error(`/${nombre}: contenido de muestra en un build de producción`)
+  }
+}
+// En producción, ninguna imagen del blog en dist/_astro sin que la use alguna página:
+// sería la de un borrador, que se subiría con el nombre que le puso quien escribió la nota.
+// Astro la copia como <nombre>.<hash>.<ext> y sus versiones como <nombre>.<hash>_<otro>.<ext>.
+if (info.produccion) {
+  const carpetaImagenes = process.env.IMAGENES_BLOG_DIR
+    ? resolve(process.env.IMAGENES_BLOG_DIR)
+    : fileURLToPath(new URL('../src/content/blog/imagenes/', import.meta.url))
+  const nombres = existsSync(carpetaImagenes) ? readdirSync(carpetaImagenes).map((f) => f.replace(/\.[^.]+$/, '')) : []
+  const astro = join(dist, '_astro')
+  const delBlog = existsSync(astro) ? readdirSync(astro).filter((f) => nombres.some((n) => f.startsWith(`${n}.`))) : []
+  if (delBlog.length > 0) {
+    const textos = archivos(dist, ['.html', '.xml', '.json', '.txt', '.css', '.webmanifest']).map((f) =>
+      readFileSync(f, 'utf8')
+    )
+    for (const f of delBlog) {
+      if (!textos.some((t) => t.includes(`/_astro/${f}`)))
+        error(`/_astro/${f}: imagen del blog que ninguna página usa en un build de producción (¿de un borrador?)`)
+    }
   }
 }
 if (typeof info.muestras === 'number' && muestras !== info.muestras) {

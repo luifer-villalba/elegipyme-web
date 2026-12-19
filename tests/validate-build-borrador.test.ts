@@ -16,12 +16,34 @@ interface Opciones {
   produccion?: boolean
   sitemap?: string
   llms?: string
+  /** Páginas de más: ruta dentro de dist → HTML. */
+  extras?: Record<string, string>
+  /** Archivos en dist/_astro. */
+  astro?: string[]
+  /** Archivos en la carpeta de imágenes del blog (IMAGENES_BLOG_DIR). */
+  imagenes?: string[]
 }
 
 /** Arma un dist/ mínimo con una nota en /blog/prueba y corre el validador sobre esa carpeta. */
-function validar({ html = nota(), produccion = false, sitemap = '', llms = '' }: Opciones = {}) {
+function validar({
+  html = nota(),
+  produccion = false,
+  sitemap = '',
+  llms = '',
+  extras = {},
+  astro = [],
+  imagenes = []
+}: Opciones = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'dist-borrador-'))
-  carpetas.push(dir)
+  const carpetaImagenes = mkdtempSync(join(tmpdir(), 'imagenes-blog-'))
+  carpetas.push(dir, carpetaImagenes)
+  for (const f of imagenes) writeFileSync(join(carpetaImagenes, f), '')
+  for (const [ruta, contenido] of Object.entries(extras)) {
+    mkdirSync(join(dir, ruta, '..'), { recursive: true })
+    writeFileSync(join(dir, ruta), contenido)
+  }
+  if (astro.length > 0) mkdirSync(join(dir, '_astro'))
+  for (const f of astro) writeFileSync(join(dir, '_astro', f), '')
   mkdirSync(join(dir, 'datos'), { recursive: true })
   mkdirSync(join(dir, 'blog', 'prueba'), { recursive: true })
   writeFileSync(join(dir, 'blog', 'prueba', 'index.html'), html)
@@ -34,7 +56,10 @@ function validar({ html = nota(), produccion = false, sitemap = '', llms = '' }:
     join(dir, 'build-info.json'),
     JSON.stringify({ commit: 'abc', fecha: '2026-12-19', produccion, muestras: 0 })
   )
-  const r = spawnSync(process.execPath, [script], { env: { ...process.env, DIST_DIR: dir }, encoding: 'utf8' })
+  const r = spawnSync(process.execPath, [script], {
+    env: { ...process.env, DIST_DIR: dir, IMAGENES_BLOG_DIR: carpetaImagenes },
+    encoding: 'utf8'
+  })
   return { codigo: r.status, salida: `${r.stdout}${r.stderr}` }
 }
 
@@ -69,11 +94,14 @@ describe('validate:build y las notas en borrador', () => {
 
   it('una nota en borrador bien armada en local no dispara ninguno de esos errores', () => {
     const r = validar({
+      html: nota(`${noindex}<link rel="canonical" href="${sitio}/blog/prueba">`),
       sitemap: `<url><loc>${sitio}/blog/prueba-publicada</loc></url>`,
       llms: `- [Otra](${sitio}/blog/prueba-publicada)`
     })
-    // Otras reglas piden más archivos; acá solo importa que no acuse el borrador.
+    // Otras reglas piden más archivos; acá solo importa que no acuse el borrador
+    // ni dé ningún otro error sobre su página.
     expect(r.salida).not.toContain('nota en borrador')
+    expect(r.salida).not.toContain('/blog/prueba/index.html')
   })
 
   it('una nota publicada (sin data-borrador) no dispara la regla', () => {
@@ -83,5 +111,51 @@ describe('validate:build y las notas en borrador', () => {
       sitemap: `<url><loc>${sitio}/blog/prueba</loc></url>`
     })
     expect(r.salida).not.toContain('nota en borrador')
+  })
+})
+
+/** /blog con una tarjeta; `borrador` le pone data-tarjeta-borrador. */
+const lista = (borrador: boolean) =>
+  `<html><body><a href="/blog/prueba" class="tarjeta"${borrador ? ' data-tarjeta-borrador' : ''}>Nota</a></body></html>`
+
+describe('validate:build y la tarjeta de un borrador en /blog', () => {
+  const html = '<html><body><p>Nota publicada</p></body></html>'
+
+  it('frena si la tarjeta de un borrador sale en un build de producción', () => {
+    const r = validar({ html, produccion: true, extras: { 'blog/index.html': lista(true) } })
+    expect(r.codigo).not.toBe(0)
+    expect(r.salida).toContain('/blog/index.html: tarjeta de una nota en borrador en un build de producción')
+  })
+
+  it('en local la tarjeta del borrador no se acusa', () => {
+    const r = validar({ html, extras: { 'blog/index.html': lista(true) } })
+    expect(r.salida).not.toContain('tarjeta de una nota en borrador')
+  })
+
+  it('una tarjeta publicada no se acusa en producción', () => {
+    const r = validar({ html, produccion: true, extras: { 'blog/index.html': lista(false) } })
+    expect(r.salida).not.toContain('tarjeta de una nota en borrador')
+  })
+})
+
+describe('validate:build y las imágenes del blog en producción', () => {
+  const html = '<html><body><img src="/_astro/publicada.AbC123_x1.webp" alt="Una"></body></html>'
+  const base = { html, imagenes: ['borrador.jpg', 'publicada.jpg'] }
+
+  it('frena si una imagen del blog queda en dist/_astro sin que la use ninguna página', () => {
+    const r = validar({ ...base, produccion: true, astro: ['borrador.DOLfcojK.jpg', 'publicada.AbC123_x1.webp'] })
+    expect(r.codigo).not.toBe(0)
+    expect(r.salida).toContain('/_astro/borrador.DOLfcojK.jpg: imagen del blog que ninguna página usa')
+    expect(r.salida).not.toContain('/_astro/publicada.AbC123_x1.webp')
+  })
+
+  it('no acusa las imágenes que usa alguna página ni las que no son del blog', () => {
+    const r = validar({ ...base, produccion: true, astro: ['publicada.AbC123_x1.webp', 'otra.Zz9.jpg'] })
+    expect(r.salida).not.toContain('imagen del blog')
+  })
+
+  it('fuera de producción no mira las imágenes', () => {
+    const r = validar({ ...base, astro: ['borrador.DOLfcojK.jpg'] })
+    expect(r.salida).not.toContain('imagen del blog')
   })
 })

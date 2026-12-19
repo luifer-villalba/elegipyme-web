@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content'
 import { glob, type Loader } from 'astro/loaders'
+import { EN_PRODUCCION } from './config'
 import { esquemaNota } from './lib/blog'
 import { cargarFichas } from './lib/ficha/cargar'
 import { aVista, socioSchema } from './lib/ficha/vista'
@@ -23,11 +24,29 @@ function loaderFichas(): Loader {
   }
 }
 
+/**
+ * Loader de las notas: el `glob` de siempre y, en producción, saca los borradores del store.
+ * Así un borrador ni entra a la colección y su imagen no se importa (no llega a dist/_astro).
+ */
+function loaderBlog(): Loader {
+  const base = glob({ pattern: '*.md', base: './src/content/blog' })
+  return {
+    name: 'blog',
+    load: async (contexto) => {
+      await base.load(contexto)
+      if (!EN_PRODUCCION) return
+      for (const [id, entrada] of [...contexto.store.entries()]) {
+        if (entrada.data.borrador === true) contexto.store.delete(id)
+      }
+    }
+  }
+}
+
 export const collections = {
   socios: defineCollection({ loader: loaderFichas(), schema: socioSchema }),
   /** Notas del blog: `src/content/blog/<id>.md`, el nombre del archivo es la URL. */
   blog: defineCollection({
-    loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+    loader: loaderBlog(),
     schema: ({ image }) => esquemaNota(image)
   })
 }

@@ -7,8 +7,10 @@ import { SLUGS_RESERVADOS } from '../src/data/slugs-reservados'
 import { SITE_URL } from '../src/config'
 import { jsonLdBlog, jsonLdNota } from '../src/lib/schema'
 
+// Las de CLAUDE.md más "confiable" y "recomendado". Con límites de palabra (letras con tilde
+// incluidas, por eso la bandera u): "calidad" no agarra "localidad".
 const PROHIBIDAS =
-  /soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|confiable|recomendado|lo más buscado/i
+  /(?<!\p{L})(?:soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|confiable|recomendado|lo más buscado)(?!\p{L})/iu
 
 const CARPETA = join(process.cwd(), 'src/content/blog')
 
@@ -70,6 +72,18 @@ describe('esquema de la nota', () => {
     expect(esquema.safeParse({ ...VALIDA, autor: 'Alguien' }).success).toBe(false)
   })
 
+  it('la fecha solo AAAA-MM-DD: con hora y zona, o un día que no existe, no pasa', () => {
+    expect(esquema.safeParse(VALIDA).data?.fecha.toISOString()).toBe('2026-12-19T00:00:00.000Z')
+    // Lo que da el YAML con `fecha: 2026-12-19`.
+    expect(esquema.safeParse({ ...VALIDA, fecha: new Date('2026-12-19') }).success).toBe(true)
+    // `fecha: 2026-12-19T22:00:00-03:00` en el YAML: en UTC ya es el 20.
+    expect(esquema.safeParse({ ...VALIDA, fecha: new Date('2026-12-19T22:00:00-03:00') }).success).toBe(false)
+    for (const fecha of ['2026-12-19T22:00:00-03:00', '19/12/2026', '2026-2-1', '2026-02-30', 'mañana']) {
+      expect(esquema.safeParse({ ...VALIDA, fecha }).success, fecha).toBe(false)
+    }
+    expect(esquema.safeParse({ ...VALIDA, fecha: new Date(Number.NaN) }).success).toBe(false)
+  })
+
   it('rechaza un título o una bajada demasiado cortos', () => {
     expect(esquema.safeParse({ ...VALIDA, titulo: 'Corto' }).success).toBe(false)
     expect(esquema.safeParse({ ...VALIDA, bajada: 'Corta' }).success).toBe(false)
@@ -93,6 +107,13 @@ describe('archivos de src/content/blog', () => {
 
   it('ninguna nota usa palabras prohibidas', () => {
     for (const f of archivos) expect(readFileSync(join(CARPETA, f), 'utf8')).not.toMatch(PROHIBIDAS)
+  })
+
+  it('las palabras prohibidas se buscan como palabras enteras', () => {
+    expect('Buscá por localidad o por ciudad.').not.toMatch(PROHIBIDAS)
+    expect('Una pyme de calidad.').toMatch(PROHIBIDAS)
+    expect('Los líderes del rubro.').toMatch(PROHIBIDAS)
+    expect('Soluciones para tu casa.').toMatch(PROHIBIDAS)
   })
 
   it('/blog es un slug reservado', () => {
