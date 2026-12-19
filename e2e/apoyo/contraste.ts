@@ -228,10 +228,14 @@ export function tablaProblemas(problemas: ProblemaContraste[]): string {
 /**
  * Mide la pantalla como está, pero en oscuro, dentro de un flujo que corre en claro (alta,
  * panel): pasa a oscuro, espera que terminen las transiciones, mide y vuelve a claro.
+ * El oscuro es a elección (D-052): se prende con data-tema="oscuro" en <html>, como lo deja
+ * el botón del pie, sin recargar la página (el flujo tiene datos cargados).
  * Falla con la tabla de problemas si hay alguno.
  */
 export async function contrasteEnOscuro(page: Page, paso: string): Promise<void> {
-  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.evaluate(() => {
+    document.documentElement.dataset.tema = 'oscuro'
+  })
   // Hasta 1 s: una transición que no corre (fuera de pantalla, en pausa) no termina nunca.
   await page.evaluate(() =>
     Promise.race([
@@ -245,6 +249,8 @@ export async function contrasteEnOscuro(page: Page, paso: string): Promise<void>
     ])
   )
   const problemas = await revisarContraste(page)
-  await page.emulateMedia({ colorScheme: 'light' })
+  await page.evaluate(() => {
+    delete document.documentElement.dataset.tema
+  })
   expect(problemas, `Texto con poco contraste en oscuro (${paso}):\n${tablaProblemas(problemas)}`).toEqual([])
 }

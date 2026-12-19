@@ -31,7 +31,7 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
 - La elección no va a la analítica.
 - Tiene que verse bien sobre la banda en los dos modos y pasar el detector de contraste.
 
-### T3. Pruebas
+### [x] T3. Pruebas
 
 - **`e2e/apoyo/contraste.ts` y `e2e/oscuro.e2e.ts`:** el modo oscuro se prende con `localStorage.tema = 'oscuro'` (por `addInitScript`), no con `emulateMedia`/`colorScheme`. Las mismas pantallas tienen que dar 0 problemas.
 - **Pruebas nuevas en e2e:**

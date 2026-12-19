@@ -2,6 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 import { type ProblemaContraste, revisarContraste, tablaProblemas } from './apoyo/contraste'
 
 // Modo oscuro (parte 9): contraste del texto en las pantallas clave, a 360 px, en oscuro y en claro.
+// El oscuro es a elección (D-052): se prende con localStorage.tema = 'oscuro', como lo deja el botón del pie.
 // Cada pantalla es un test. Los pasos 1 a 6 del alta, el festejo y /admin se miden en oscuro dentro
 // de sus flujos (alta.e2e.ts y panel.e2e.ts, con contrasteEnOscuro), porque piden llenar el
 // formulario, mandarlo o simular el API del panel.
@@ -59,8 +60,18 @@ const PANTALLAS: Pantalla[] = [
 const sinProblemas = (problemas: ProblemaContraste[]) =>
   expect(problemas, `Texto con poco contraste en oscuro:\n${tablaProblemas(problemas)}`).toEqual([])
 
+/** Antes de cada página, la elección guardada por el botón del pie. */
+const elegirOscuro = (page: Page) =>
+  page.addInitScript(() => {
+    try {
+      localStorage.setItem('tema', 'oscuro')
+    } catch {
+      // about:blank (setContent) no tiene localStorage.
+    }
+  })
+
 test.describe('modo oscuro a 360 px', () => {
-  test.use({ colorScheme: 'dark' })
+  test.beforeEach(({ page }) => elegirOscuro(page))
 
   const revisar =
     (p: Pantalla) =>
@@ -76,11 +87,12 @@ test.describe('modo oscuro a 360 px', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 16, 34)')
   })
 
-  test('la barra del navegador acompaña: theme-color para claro y para oscuro', async ({ page }) => {
+  test('la barra del navegador acompaña: theme-color y color-scheme oscuros', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('meta[name="theme-color"][media*="dark"]')).toHaveAttribute('content', '#121022')
-    await expect(page.locator('meta[name="theme-color"][media*="light"]')).toHaveAttribute('content', '#F6F5FB')
-    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light dark')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1)
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#121022')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark')
   })
 
   test('el detector marca texto oscuro sobre fondo oscuro', async ({ page }) => {
@@ -126,5 +138,59 @@ test.describe('modo claro', () => {
   test('el fondo de la página sigue siendo el papel claro', async ({ page }) => {
     await page.goto('/')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+  })
+})
+
+test.describe('el oscuro es a elección', () => {
+  test.use({ colorScheme: 'dark' })
+
+  test('con el sistema en oscuro y sin elección, el sitio arranca en claro', async ({ page }) => {
+    await page.goto('/')
+    expect(await page.locator('html').getAttribute('data-tema')).toBeNull()
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1)
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
+  })
+
+  test('el botón del pie prende el oscuro, sigue al navegar y vuelve a claro', async ({ page }) => {
+    await page.goto('/sumate')
+    const boton = page.locator('footer [data-tema-boton]')
+    await expect(boton).toBeVisible()
+    await expect(boton).toHaveAttribute('aria-pressed', 'false')
+    await expect(boton).toHaveText(/Oscuro/)
+    expect((await boton.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+
+    await boton.click()
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    await expect(boton).toHaveAttribute('aria-pressed', 'true')
+    await expect(boton).toHaveText(/Claro/)
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#121022')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark')
+    expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('oscuro')
+
+    await page.goto('/que-es')
+    await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 16, 34)')
+    await expect(boton).toHaveAttribute('aria-pressed', 'true')
+
+    await boton.click()
+    expect(await page.locator('html').getAttribute('data-tema')).toBeNull()
+    await expect(boton).toHaveAttribute('aria-pressed', 'false')
+    await expect(boton).toHaveText(/Oscuro/)
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
+    expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('claro')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+  })
+})
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('no se ve el botón del modo oscuro', async ({ page }) => {
+    await page.goto('/sumate')
+    await expect(page.locator('footer [data-tema-boton]')).toHaveCount(1)
+    await expect(page.locator('footer [data-tema-boton]')).toBeHidden()
   })
 })
