@@ -11,7 +11,13 @@ import {
   guardarBorrador,
   leerBorrador
 } from '../../lib/alta/formulario/guardado'
-import { armarFicha, borradorVacio, type Borrador, type Imagenes } from '../../lib/alta/formulario/borrador'
+import {
+  armarFicha,
+  borradorVacio,
+  type Borrador,
+  fichaConDatos,
+  type Imagenes
+} from '../../lib/alta/formulario/borrador'
 import { corregirTexto } from '../../lib/alta/formulario/correcciones'
 import { armarFormulario, enviarFicha } from '../../lib/alta/formulario/envio'
 import { textoFin } from '../../lib/alta/formulario/fin'
@@ -157,6 +163,8 @@ export function iniciar(): void {
 
   function mostrar(paso: string, enfocar = true): void {
     actual = paso
+    // El motivo de no dar factura sale o se esconde según lo que eligió en el paso 5.
+    if (paso === '6') privados?.pintar()
     for (const s of secciones) s.hidden = s.dataset.paso !== paso
     const n = Number(paso)
     const enPasos = n >= 1 && n <= 6
@@ -165,7 +173,7 @@ export function iniciar(): void {
     if (enPasos) barra?.style.setProperty('--avance', String(n / 6))
     if (enPasos && b.paso !== n) {
       b.paso = n
-      if (Object.keys(b.ficha).length) guardarBorrador(almacen, b, new Date())
+      if (fichaConDatos(b.ficha)) guardarBorrador(almacen, b, new Date())
     }
     // Si arranca sin elegir en el aviso de reanudar, empieza de cero: se borra el borrador viejo con sus imágenes.
     const avisoReanudar = document.querySelector<HTMLElement>('[data-reanudar]')
@@ -493,6 +501,7 @@ export function iniciar(): void {
   const privados = paso6
     ? iniciarPrivados(paso6, {
         privado: () => b.privado,
+        ficha: () => b.ficha,
         poner: ponerPrivado,
         cambio,
         error: mostrarError,
@@ -572,7 +581,7 @@ export function iniciar(): void {
   // ---------- reanudar ----------
   const reanudar = document.querySelector<HTMLElement>('[data-reanudar]')
   const guardado = leerBorrador(almacen)
-  if (reanudar && guardado && Object.keys(guardado.ficha).length) {
+  if (reanudar && guardado && fichaConDatos(guardado.ficha)) {
     const texto = uno('[data-reanudar-texto]', reanudar)
     if (texto) texto.textContent = textoReanudar(guardado.ficha)
     reanudar.hidden = false

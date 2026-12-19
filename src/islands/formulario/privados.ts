@@ -4,6 +4,7 @@
  * (validate:build lo controla). Las claves viven solo en este archivo.
  */
 import type { Borrador } from '../../lib/alta/formulario/borrador'
+import type { Ficha } from '../../lib/ficha/esquema'
 import { corregirTexto, leerWhatsapp } from '../../lib/alta/formulario/correcciones'
 import { limpiarEmail } from '../../lib/ficha/limpieza'
 import type { Pintable } from './controles'
@@ -12,6 +13,8 @@ type Privado = Borrador['privado']
 
 export interface ContextoPrivado {
   privado: () => Privado
+  /** La ficha, para saber si dijo que no da factura. */
+  ficha: () => Partial<Ficha>
   poner: (clave: string, valor: unknown) => void
   cambio: (campo?: string) => void
   error: (campo: string, mensaje: string, tipo?: 'error' | 'aviso') => void
@@ -53,23 +56,38 @@ const errorDe = (clave: string) => el('p', { class: ERROR, 'data-error': clave, 
 function campoTexto(
   clave: string,
   etiqueta: string,
-  opciones: { ayuda?: string; tipo?: string; max?: number; autocomplete?: string; modo?: string } = {}
+  opciones: {
+    ayuda?: string
+    tipo?: string
+    max?: number
+    autocomplete?: string
+    modo?: string
+    largo?: boolean
+  } = {}
 ): HTMLElement {
   const describe = [opciones.ayuda ? `ayuda-${clave}` : '', `error-${clave}`].filter(Boolean).join(' ')
+  const control = opciones.largo
+    ? el('textarea', {
+        id: `i-${clave}`,
+        class: 'campo mt-1 min-h-28',
+        maxlength: String(opciones.max ?? 80),
+        'aria-describedby': describe
+      })
+    : el('input', {
+        id: `i-${clave}`,
+        class: 'campo mt-1',
+        type: opciones.tipo ?? 'text',
+        maxlength: String(opciones.max ?? 80),
+        autocomplete: opciones.autocomplete,
+        inputmode: opciones.modo,
+        'aria-describedby': describe
+      })
   return el(
     'div',
     { 'data-campo': clave },
     el('label', { for: `i-${clave}`, class: ETIQUETA }, etiqueta),
     ...(opciones.ayuda ? [el('p', { id: `ayuda-${clave}`, class: AYUDA }, opciones.ayuda)] : []),
-    el('input', {
-      id: `i-${clave}`,
-      class: 'campo mt-1',
-      type: opciones.tipo ?? 'text',
-      maxlength: String(opciones.max ?? 80),
-      autocomplete: opciones.autocomplete,
-      inputmode: opciones.modo,
-      'aria-describedby': describe
-    }),
+    control,
     errorDe(clave)
   )
 }
@@ -157,6 +175,16 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
         max: 15
       }),
       campoTexto('razonSocial', 'Razón social (opcional)', { max: 120 }),
+      // Solo si en el paso 5 dijo que no da factura.
+      el(
+        'div',
+        { 'data-motivo-factura': '', hidden: '' },
+        campoTexto('motivoSinFactura', '¿Por qué no das factura?', {
+          ayuda: 'Ejemplo: recién empiezo y todavía no tengo timbrado.',
+          max: 200,
+          largo: true
+        })
+      ),
       radios('esSocia', '¿Tu pyme es socia de Asomipymes?', SOCIA),
       el(
         'div',
@@ -174,7 +202,8 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
 
 export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintable {
   const uno = <T extends Element = HTMLInputElement>(sel: string) => raiz.querySelector<T>(sel)
-  const textos = ['contactoNombre', 'razonSocial', 'numeroSocia', 'comoSeEntero'] as const
+  const textos = ['contactoNombre', 'razonSocial', 'motivoSinFactura', 'numeroSocia', 'comoSeEntero'] as const
+  const motivoFactura = uno<HTMLElement>('[data-motivo-factura]')
 
   for (const clave of textos) {
     const input = uno(`#i-${clave}`)
@@ -274,6 +303,7 @@ export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintab
           r.checked = r.value === v[clave]
       }
       if (numeroSocia) numeroSocia.hidden = v.esSocia !== 'si'
+      if (motivoFactura) motivoFactura.hidden = ctx.ficha().factura !== false
       for (const clave of ['aceptaDatosReales', 'aceptaPublicacion'] as const) {
         const c = uno(`#i-${clave}`)
         if (c) c.checked = v[clave] === true

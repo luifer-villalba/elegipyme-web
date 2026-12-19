@@ -592,16 +592,17 @@ const TAMANOS = [
             <p class={error} data-error="pagos" id="error-pagos"></p>
           </fieldset>
 
-          <fieldset data-campo="factura" aria-describedby="error-factura">
-            <legend class={etiqueta}>¿Das factura? (opcional)</legend>
+          <fieldset data-campo="factura" aria-describedby="ayuda-factura error-factura">
+            <legend class={etiqueta}>¿Das factura?</legend>
+            <p id="ayuda-factura" class={ayuda}>Si no das factura, en el último paso te preguntamos por qué. Eso no se publica.</p>
             <div class="mt-2 flex flex-wrap gap-2">
-              <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
-                <input type="radio" name="factura" class="h-5 w-5" data-factura value="si" />
-                Sí
+              <label class="opcion px-3 py-2">
+                <input type="radio" name="factura" class="h-5 w-5" data-factura value="si" checked />
+                Sí, doy factura
               </label>
-              <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+              <label class="opcion px-3 py-2">
                 <input type="radio" name="factura" class="h-5 w-5" data-factura value="no" />
-                No
+                No doy factura
               </label>
             </div>
             <p class={error} data-error="factura" id="error-factura"></p>

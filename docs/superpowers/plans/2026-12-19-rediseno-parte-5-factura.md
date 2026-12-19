@@ -17,7 +17,7 @@ Cada tarea la hace un agente nuevo. Leé la spec y `CLAUDE.md` antes. Archivos l
   - Tests en `tests/alta-recibir.test.ts`: No sin motivo → rechazo con campo `motivoSinFactura`; No con motivo → se guarda con motivo; Sí con motivo → se guarda sin motivo; sin `factura` → rechazo con campo `factura`.
   - Verificá: `pnpm test -- alta-recibir` y `pnpm check`.
 
-- [ ] **T3 Formulario.**
+- [x] **T3 Formulario.**
   - `src/lib/alta/formulario/borrador.ts`: `borradorNuevo()` con `ficha: { factura: true }`. `armarPrivado`: si `b.ficha.factura !== false`, borrá `motivoSinFactura`.
   - `src/lib/alta/formulario/pasos.ts`: `'motivoSinFactura'` en `CAMPOS_POR_PASO[6]` (después de `razonSocial` o donde quede junto al documento); en `erroresDelPaso`, agregá el error de `faltaMotivoSinFactura(ficha, armarPrivado(b))`.
   - `src/islands/formulario/contacto.ts`: en `pintar()`, si `f.factura === undefined`, `ctx.poner('factura', true)` y marcá "Sí".

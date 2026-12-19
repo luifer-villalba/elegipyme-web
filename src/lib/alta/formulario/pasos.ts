@@ -1,4 +1,11 @@
-import { FALTA_DOCUMENTO, type Ficha, faltantesDeSolicitud, privadoSchema, solicitudSchema } from '../../ficha/esquema'
+import {
+  FALTA_DOCUMENTO,
+  type Ficha,
+  faltaMotivoSinFactura,
+  faltantesDeSolicitud,
+  privadoSchema,
+  solicitudSchema
+} from '../../ficha/esquema'
 import { leerDocumento } from './correcciones'
 import type { ErrorDeCampo } from '../recibir'
 import { armarFicha, armarPrivado, type Borrador, type Imagenes } from './borrador'
@@ -35,6 +42,7 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
     'contactoEmail',
     'documento',
     'razonSocial',
+    'motivoSinFactura',
     'esSocia',
     'numeroSocia',
     'comoSeEntero',
@@ -92,8 +100,11 @@ export function erroresDelPaso(paso: number, b: Borrador, imagenes: Imagenes): E
   const doc = b.privado.documento ? leerDocumento(b.privado.documento) : undefined
   if (doc && 'error' in doc) agregar('documento', doc.error)
   else if (!doc) agregar('documento', FALTA_DOCUMENTO)
-  const p = privadoSchema.safeParse(armarPrivado(b))
+  const privado = armarPrivado(b)
+  const p = privadoSchema.safeParse(privado)
   if (!p.success) for (const i of p.error.issues) agregar(primero(i.path.map(String).join('.')), mensajeDe(i))
+  const motivo = faltaMotivoSinFactura(ficha as Partial<Ficha>, privado)
+  if (motivo) agregar(motivo.campo, motivo.mensaje)
 
   const orden = CAMPOS_POR_PASO[paso] ?? []
   const vistos = new Set<string>()

@@ -122,7 +122,13 @@ export function iniciarContacto(raiz: HTMLElement, ctx: Contexto): Pintable {
         leerNumero(false, false)
       }
       pagos.pintar()
-      for (const r of factura) r.checked = f.factura === undefined ? false : (r.value === 'si') === f.factura
+      // Un borrador de antes, sin el dato, arranca con "Sí" como uno nuevo.
+      if (f.factura === undefined) {
+        ctx.poner('factura', true)
+        ctx.cambio('factura')
+      }
+      const da = ctx.ficha().factura !== false
+      for (const r of factura) r.checked = (r.value === 'si') === da
       pedir.forEach((input, i) => {
         input.value = f.comoPedir?.[i] ?? ''
       })

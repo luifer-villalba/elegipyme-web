@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { armarFicha, armarPrivado, borradorVacio } from '../src/lib/alta/formulario/borrador'
+import { armarFicha, armarPrivado, borradorVacio, fichaConDatos } from '../src/lib/alta/formulario/borrador'
 import { PASOS, CAMPOS_POR_PASO, erroresDelPaso, pasoDelCampo } from '../src/lib/alta/formulario/pasos'
 import { parsearTelefono } from '../src/lib/ficha/limpieza'
 import { privadoValido } from './apoyo/solicitud'
@@ -98,7 +98,37 @@ describe('pasos del formulario', () => {
     expect(armarPrivado(b).contactoWhatsapp).toBe(w)
   })
 
+  it('un borrador nuevo arranca con "Sí, doy factura"', () => {
+    expect(borradorVacio().ficha.factura).toBe(true)
+  })
+
+  it('el "Sí" que viene marcado no cuenta como dato escrito', () => {
+    expect(fichaConDatos(borradorVacio().ficha)).toBe(false)
+    expect(fichaConDatos({ factura: false })).toBe(true)
+    expect(fichaConDatos({ factura: true, nombre: 'X' })).toBe(true)
+  })
+
+  it('el paso 6 pide el motivo si dice que no da factura', () => {
+    const b = borradorVacio()
+    b.ficha = { factura: false }
+    b.privado = { ...privadoValido(), documento: '1234567' }
+    expect(erroresDelPaso(6, b, sinImagenes)).toEqual([
+      { campo: 'motivoSinFactura', mensaje: 'Contanos por qué no das factura.' }
+    ])
+    b.privado = { ...privadoValido(), documento: '1234567', motivoSinFactura: 'Recién empiezo y no tengo timbrado.' }
+    expect(erroresDelPaso(6, b, sinImagenes)).toEqual([])
+    expect(armarPrivado(b).motivoSinFactura).toBe('Recién empiezo y no tengo timbrado.')
+  })
+
+  it('con "Sí" no pide el motivo y armarPrivado lo descarta', () => {
+    const b = borradorVacio()
+    b.privado = { ...privadoValido(), motivoSinFactura: 'Algo que escribió antes de cambiar.' }
+    expect(campos(6, b)).not.toContain('motivoSinFactura')
+    expect(armarPrivado(b)).not.toHaveProperty('motivoSinFactura')
+  })
+
   it('pasoDelCampo ubica cada campo', () => {
+    expect(pasoDelCampo('motivoSinFactura')).toBe(6)
     expect(pasoDelCampo('fotos.2')).toBe(3)
     expect(pasoDelCampo('ruc')).toBe(6)
     expect(pasoDelCampo('nada')).toBeUndefined()

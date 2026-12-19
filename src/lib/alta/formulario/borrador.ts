@@ -16,8 +16,14 @@ export interface Imagenes {
   fotos: number
 }
 
+/** Un alta nueva arranca con "Sí, doy factura" marcado (D-046). */
 export function borradorVacio(): Borrador {
-  return { version: 1, paso: 1, ficha: {}, pies: [], privado: {} }
+  return { version: 1, paso: 1, ficha: { factura: true }, pies: [], privado: {} }
+}
+
+/** Si la pyme ya escribió algo: el "Sí" de factura que viene marcado no cuenta. */
+export function fichaConDatos(ficha: Partial<Ficha>): boolean {
+  return Object.keys(ficha).some((clave) => clave !== 'factura' || ficha.factura === false)
 }
 
 function vacio(v: unknown): boolean {
@@ -54,5 +60,7 @@ export function armarPrivado(b: Borrador): Record<string, unknown> {
     else if ('cedula' in leido) privado.cedula = leido.cedula
   }
   if (mismoWhatsapp && b.ficha.whatsapp) privado.contactoWhatsapp = b.ficha.whatsapp
+  // El motivo solo se manda si dice que no da factura.
+  if (b.ficha.factura !== false) delete privado.motivoSinFactura
   return sinVacios(privado)
 }
