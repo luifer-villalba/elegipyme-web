@@ -394,6 +394,19 @@
     letter-spacing: -0.04em;
   }
 
+  /* Círculo de 44 px con el número o el emoji de cada paso. */
+  .paso-circulo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: var(--color-accion-claro);
+    font-size: 1.375rem;
+  }
+
   /* Descripción de tarjeta: 2 líneas, alto fijo para que el cambio al azar no mueva nada. */
   .recorte-2 {
     display: -webkit-box;
@@ -455,7 +468,7 @@
   .barra-avance {
     height: 0.5rem;
     border-radius: var(--radius-full);
-    background: var(--color-gris);
+    background: var(--color-superficie);
     overflow: hidden;
   }
   .barra-avance > span {
@@ -466,15 +479,21 @@
     background: linear-gradient(90deg, var(--color-accion), var(--color-rosa));
   }
 
-  /* Rubro elegido en el formulario: anillo amarillo con separación. Va con
-     outline (no box-shadow) para que la utilidad shadow-tarjeta no lo pise;
-     con el foco encima, el anillo toma el color del foco. */
+  /* Rubros del formulario (botones): la sombra va en la pieza para que el
+     estado elegido la pueda sumar a su anillo. */
+  button.tile-rubro {
+    box-shadow: var(--shadow-tarjeta);
+  }
+  /* Rubro elegido: borde de tinta (da el contraste) y anillo amarillo por fuera.
+     El foco va con outline más afuera, así se ven los dos a la vez. */
   .tile-rubro[aria-pressed="true"] {
-    outline: 4px solid var(--color-sol);
-    outline-offset: 2px;
+    box-shadow:
+      0 0 0 2px var(--color-texto),
+      0 0 0 6px var(--color-sol),
+      var(--shadow-tarjeta);
   }
   .tile-rubro[aria-pressed="true"]:focus-visible {
-    outline-color: var(--color-texto);
+    outline-offset: 8px;
   }
 
   @media (prefers-reduced-motion: no-preference) {

@@ -27,9 +27,12 @@ interface Props {
   markdown?: string
   /** La página muestra datos privados (el panel): sin beacon de analítica. */
   privada?: boolean
+  /** El pie va pegado a la última sección, sin margen: para páginas que terminan en una superficie de color.
+   *  El main pasa a columna flex, así la última superficie puede crecer con flex-1 hasta el pie. */
+  pieJunto?: boolean
 }
 
-const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'website', jsonLd, noindex = false, desnudo = false, markdown, privada = false } =
+const { titulo, descripcion = SITE_DESCRIPTION, imagen, imagenAlt, tipo = 'website', jsonLd, noindex = false, desnudo = false, markdown, privada = false, pieJunto = false } =
   Astro.props
 const tituloCompleto = titulo ? `${titulo} · ${SITE_NAME}` : `${SITE_NAME}: encontrá la pyme y escribile directo`
 const canonica = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', SITE_URL).href
@@ -97,12 +100,12 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
         </header>
       )
     }
-    <main id="contenido" class="flex-1">
+    <main id="contenido" class={pieJunto ? 'flex flex-1 flex-col' : 'flex-1'}>
       <slot />
     </main>
     {
       !desnudo && (
-        <footer class="banda-oscura mt-12">
+        <footer class={pieJunto ? 'banda-oscura' : 'banda-oscura mt-12'}>
           <div class="contenedor pt-12 pb-8 md:pt-16">
             <div class="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
               <div class="max-w-xl">

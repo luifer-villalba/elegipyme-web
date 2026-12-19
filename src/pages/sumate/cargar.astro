@@ -50,8 +50,8 @@ const TAMANOS = [
 ] as const
 ---
 
-<Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex>
-  <div class="bg-gris">
+<Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex pieJunto>
+  <div class="flex-1 bg-gris">
   <div class="contenedor seccion">
     <div data-reanudar class="tarjeta mb-6 p-4" role="region" aria-label="Ficha a medio cargar" hidden>
       <p data-reanudar-texto class="font-semibold">Tenés una ficha a medio cargar.</p>
@@ -75,7 +75,7 @@ const TAMANOS = [
             <p data-progreso-texto class="font-bold">Paso 1 de 6: {paso(1).titulo}</p>
             <p data-guardado class="text-sm text-secundario" role="status" aria-live="polite"></p>
           </div>
-          <div class="barra-avance mt-2 bg-superficie" aria-hidden="true"><span data-progreso-barra></span></div>
+          <div class="barra-avance mt-2" aria-hidden="true"><span data-progreso-barra></span></div>
           <button type="button" class="boton boton-secundario mt-3 w-full lg:hidden" data-abrir-vista>Ver mi ficha</button>
         </div>
 
@@ -98,7 +98,7 @@ const TAMANOS = [
           <ul class="mt-3 grid gap-2.5">
             {
               TENER_A_MANO.map(([fuerte, resto, emoji]) => (
-                <li class="tarjeta flex items-start gap-3 p-3">
+                <li class="flex items-start gap-3 rounded-lg bg-papel p-3">
                   <span class="text-2xl leading-none" aria-hidden="true">{emoji}</span>
                   <span>
                     <strong>{fuerte}</strong>
@@ -145,7 +145,7 @@ const TAMANOS = [
                 RUBROS.map((r) => (
                   <button
                     type="button"
-                    class="tile-rubro relative flex min-h-20 flex-col justify-end overflow-hidden rounded-lg p-3 text-left font-bold text-sobre-color shadow-tarjeta"
+                    class="tile-rubro relative flex min-h-20 flex-col justify-end overflow-hidden rounded-lg p-3 text-left font-bold text-sobre-color"
                     style={`background-color:${r.color}`}
                     data-rubro={r.slug}
                     aria-pressed="false"
@@ -529,7 +529,7 @@ const TAMANOS = [
                 DIAS.map(([dia, nombre]) => (
                   <div class="tarjeta grid gap-2 px-3 py-2" data-dia={dia}>
                     <label class="flex min-h-11 items-center gap-3 font-semibold">
-                      <input type="checkbox" class="h-5 w-5" data-abre />
+                      <input type="checkbox" class="h-5 w-5 accent-accion" data-abre />
                       {nombre}
                     </label>
                     <div class="flex flex-wrap items-center gap-2" data-horas hidden>
@@ -759,19 +759,6 @@ const TAMANOS = [
   </div>
 </Base>
 
-<style>
-  .paso-circulo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    flex-shrink: 0;
-    border-radius: 9999px;
-    background: var(--color-accion-claro);
-    font-size: 1.375rem;
-  }
-</style>
 
 <script>
   import { iniciar } from '../../islands/formulario/index'
