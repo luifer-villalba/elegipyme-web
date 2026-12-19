@@ -6,7 +6,7 @@
  * Las dependencias se inyectan para probarlo sin Cloudflare.
  */
 import { REDES } from '../../data/redes'
-import { CAMPOS_PRIVADOS, type Ficha, privadoSchema, solicitudSchema } from '../ficha/esquema'
+import { CAMPOS_PRIVADOS, type Ficha, faltaMotivoSinFactura, privadoSchema, solicitudSchema } from '../ficha/esquema'
 import type { AvisoNuevo } from './avisos'
 import { buscarCandidatas, contarEnvios, cruzarPadron, guardarSolicitud, registrarEnvio } from './base'
 import { armarChequeos } from './chequeos'
@@ -203,12 +203,18 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
       })
     }
 
+    // El motivo de no dar factura solo se guarda si la pyme dijo que no da (D-046): con "Sí", se descarta antes de validar.
+    const privado = { ...leido.privado }
+    if (ficha.factura !== false) delete privado.motivoSinFactura
+
     const fichaOk = solicitudSchema.safeParse(ficha)
-    const privadoOk = privadoSchema.safeParse(leido.privado)
+    const privadoOk = privadoSchema.safeParse(privado)
     const deZod = (issues: { path: PropertyKey[]; message: string }[]) =>
       issues.map((i) => ({ campo: i.path.map(String).join('.'), mensaje: i.message }))
     if (!fichaOk.success) errores.push(...deZod(fichaOk.error.issues))
     if (!privadoOk.success) errores.push(...deZod(privadoOk.error.issues))
+    const sinMotivo = faltaMotivoSinFactura(ficha, privado)
+    if (sinMotivo) errores.push(sinMotivo)
     if (errores.length || !fichaOk.success || !privadoOk.success || !logo?.revisada.ok) {
       return responder(400, { ok: false, errores })
     }

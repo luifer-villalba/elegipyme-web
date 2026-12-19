@@ -13,7 +13,7 @@ Cada tarea la hace un agente nuevo. Leé la spec y `CLAUDE.md` antes. Archivos l
   - Tests: `tests/ficha-esquema.test.ts` (faltante de factura; las tres ramas de `faltaMotivoSinFactura`; mínimo y máximo del motivo) y `tests/panel-vista.test.ts` (la fila nueva sale con dato y no sale sin dato).
   - Verificá: `pnpm test -- ficha-esquema panel-vista validate-build-privados` y `pnpm check`.
 
-- [ ] **T2 Recibir en el servidor.** `src/lib/alta/recibir.ts`: después de los `safeParse` (cerca de la línea 206), si `faltaMotivoSinFactura(fichaOk.data, privadoOk.data)` devuelve error, sumalo a `errores` (misma forma que los de Zod). Si la ficha no tiene `factura === false`, borrá `motivoSinFactura` del privado antes de guardar y de `avisar`. `functions/api/solicitudes.ts` no cambia.
+- [x] **T2 Recibir en el servidor.** `src/lib/alta/recibir.ts`: después de los `safeParse` (cerca de la línea 206), si `faltaMotivoSinFactura(fichaOk.data, privadoOk.data)` devuelve error, sumalo a `errores` (misma forma que los de Zod). Si la ficha no tiene `factura === false`, borrá `motivoSinFactura` del privado antes de guardar y de `avisar`. `functions/api/solicitudes.ts` no cambia.
   - Tests en `tests/alta-recibir.test.ts`: No sin motivo → rechazo con campo `motivoSinFactura`; No con motivo → se guarda con motivo; Sí con motivo → se guarda sin motivo; sin `factura` → rechazo con campo `factura`.
   - Verificá: `pnpm test -- alta-recibir` y `pnpm check`.
 

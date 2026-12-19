@@ -242,6 +242,63 @@ describe('recibirSolicitud', () => {
     expect(await campos(res)).toEqual(['ruc'])
   })
 
+  describe('factura (D-046)', () => {
+    const motivo = 'Recién empiezo y todavía no tengo timbrado.'
+    const privadoGuardado = () =>
+      JSON.parse((db.sqlite.prepare('SELECT datos FROM privados').get() as { datos: string }).datos) as Record<
+        string,
+        unknown
+      >
+    const fichaCon = (factura: boolean) => {
+      const { logo: _, ...sinLogo } = fichaValida()
+      return { ...sinLogo, factura }
+    }
+
+    it('con "No" y sin motivo, pide el motivo y no guarda nada', async () => {
+      const res = await recibirSolicitud(armar({ ficha: fichaCon(false) }), deps())
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['motivoSinFactura'])
+      expect(contar('fichas')).toBe(0)
+    })
+
+    it('con "No" y un motivo, guarda el motivo solo en privados', async () => {
+      const avisos: { privado: Record<string, unknown> }[] = []
+      const res = await recibirSolicitud(
+        armar({ ficha: fichaCon(false), privado: { ...privadoValido(), motivoSinFactura: motivo } }),
+        deps({ avisar: (a) => avisos.push(a) })
+      )
+      expect(res.status).toBe(201)
+      expect(privadoGuardado().motivoSinFactura).toBe(motivo)
+      expect(datosGuardados().factura).toBe(false)
+      expect(JSON.stringify(datosGuardados())).not.toContain('timbrado')
+      expect(avisos[0].privado.motivoSinFactura).toBe(motivo)
+    })
+
+    it('con "Sí" y un motivo, lo descarta: ni se guarda ni se avisa', async () => {
+      const avisos: { privado: Record<string, unknown> }[] = []
+      const res = await recibirSolicitud(
+        armar({ ficha: fichaCon(true), privado: { ...privadoValido(), motivoSinFactura: 'corto' } }),
+        deps({ avisar: (a) => avisos.push(a) })
+      )
+      expect(res.status).toBe(201)
+      expect(privadoGuardado()).not.toHaveProperty('motivoSinFactura')
+      expect(avisos[0].privado).not.toHaveProperty('motivoSinFactura')
+    })
+
+    it('sin decir si da factura, pide la factura', async () => {
+      const { logo: _, factura: __, ...sinFactura } = fichaValida()
+      const res = await recibirSolicitud(armar({ ficha: sinFactura }), deps())
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['factura'])
+    })
+
+    it('un motivo mandado dentro de la ficha no cuenta: va en lo privado', async () => {
+      const res = await recibirSolicitud(armar({ ficha: { ...fichaCon(false), motivoSinFactura: motivo } }), deps())
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['motivoSinFactura'])
+    })
+  })
+
   it('un campo de fotos sin elegir no cuenta como foto', async () => {
     const res = await recibirSolicitud(
       armar({ fotos: [new File([], '', { type: 'application/octet-stream' })] }),
