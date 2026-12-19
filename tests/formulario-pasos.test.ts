@@ -64,29 +64,23 @@ describe('pasos del formulario', () => {
     expect(armarFicha(b, { logo: true, fotos: 2 })).toHaveProperty('logo')
   })
 
-  it('el paso 6 convierte el documento en ruc', () => {
+  it('el paso 6 ya no pide el RUC ni la cédula (D-053)', () => {
     const b = borradorVacio()
-    b.privado = { ...privadoValido(), cedula: undefined, documento: '80012345-6' }
-    expect(campos(6, b)).not.toContain('documento')
-    const p = armarPrivado(b)
-    expect(p.ruc).toBe('80012345-6')
-    expect(p).not.toHaveProperty('cedula')
+    b.privado = privadoValido()
+    expect(erroresDelPaso(6, b, sinImagenes)).toEqual([])
+    expect(CAMPOS_POR_PASO[6]).not.toContain('documento')
   })
 
-  it('un documento ilegible da un solo error en documento', () => {
-    const b = borradorVacio()
-    b.privado = { ...privadoValido(), cedula: undefined, documento: 'abc' }
-    const e = erroresDelPaso(6, b, sinImagenes).filter((x) => x.campo === 'documento')
-    expect(e).toHaveLength(1)
-    expect(e[0].mensaje).toContain('RUC')
-  })
-
-  it('el paso 6 sin documento lo pide una sola vez', () => {
-    const b = borradorVacio()
-    b.privado = { ...privadoValido(), cedula: undefined, ruc: undefined }
-    expect(erroresDelPaso(6, b, sinImagenes)).toEqual([
-      { campo: 'documento', mensaje: 'Escribí el RUC o la cédula de quien firma.' }
-    ])
+  it('un borrador viejo con documento carga sin errores y no lo manda', () => {
+    for (const documento of ['80012345-6', '1234567', 'abc']) {
+      const b = borradorVacio()
+      b.privado = { ...privadoValido(), documento }
+      expect(erroresDelPaso(6, b, sinImagenes)).toEqual([])
+      const p = armarPrivado(b)
+      expect(p).not.toHaveProperty('documento')
+      expect(p).not.toHaveProperty('ruc')
+      expect(p).not.toHaveProperty('cedula')
+    }
   })
 
   it('mismoWhatsapp copia el whatsapp de la ficha', () => {
@@ -111,11 +105,11 @@ describe('pasos del formulario', () => {
   it('el paso 6 pide el motivo si dice que no da factura', () => {
     const b = borradorVacio()
     b.ficha = { factura: false }
-    b.privado = { ...privadoValido(), documento: '1234567' }
+    b.privado = { ...privadoValido() }
     expect(erroresDelPaso(6, b, sinImagenes)).toEqual([
       { campo: 'motivoSinFactura', mensaje: 'Contanos por qué no das factura.' }
     ])
-    b.privado = { ...privadoValido(), documento: '1234567', motivoSinFactura: 'Recién empiezo y no tengo timbrado.' }
+    b.privado = { ...privadoValido(), motivoSinFactura: 'Recién empiezo y no tengo timbrado.' }
     expect(erroresDelPaso(6, b, sinImagenes)).toEqual([])
     expect(armarPrivado(b).motivoSinFactura).toBe('Recién empiezo y no tengo timbrado.')
   })
@@ -130,7 +124,6 @@ describe('pasos del formulario', () => {
   it('pasoDelCampo ubica cada campo', () => {
     expect(pasoDelCampo('motivoSinFactura')).toBe(6)
     expect(pasoDelCampo('fotos.2')).toBe(3)
-    expect(pasoDelCampo('ruc')).toBe(6)
     expect(pasoDelCampo('nada')).toBeUndefined()
   })
 })

@@ -34,7 +34,7 @@ Se quiere que crezca mucho y llegue a la prensa. Por eso:
 
 - **Cualquier pyme paraguaya** (D-001).
 - **"Socia de Asomipymes"**: marca que pone el dueño tras cruzar con el padrón. Solo dice que es socia.
-- **"Verificada"**: marca aparte, para cualquier pyme, socia o no, cuyo RUC/cédula y existencia confirmó el dueño (D-011).
+- **"Verificada"**: marca aparte, para cualquier pyme, socia o no, cuyo RUC/cédula y existencia confirmó el dueño (D-011). Desde D-053 el alta no pide RUC ni cédula: cómo se verifica queda a definir por el dueño.
 - Ninguna de las dos la puede encender la pyme.
 
 ## 3. La ficha
@@ -102,7 +102,7 @@ Dirección + punto en el mapa: R solo si "local a la calle"; botón "No quiero m
 
 Sección aparte con fondo distinto y título fijo: **"Esto no se publica. Es solo para confirmar que el negocio es tuyo."**
 
-Nombre y apellido de quien carga (O) · cargo: dueño/a, socio/a, encargado/a, familiar que ayuda (O) · WhatsApp de contacto, con "es el mismo de ventas" (O) · email (R) · RUC **o** cédula (O, D-008) · razón social (Op) · ¿Sos socia de Asomipymes? sí / no / quiero serlo (O) · número o nombre de socia (Op) · cómo te enteraste (Op) · casilla "los datos son reales y tengo permiso para usar el logo y las fotos" (O) · casilla de consentimiento de publicación (O).
+Nombre y apellido de quien carga (O) · cargo: dueño/a, socio/a, encargado/a, familiar que ayuda (O) · WhatsApp de contacto, con "es el mismo de ventas" (O) · email (R) · ~~RUC **o** cédula (O, D-008)~~ (ya no se pide, D-053) · razón social (Op) · ¿Sos socia de Asomipymes? sí / no / quiero serlo (O) · número o nombre de socia (Op) · cómo te enteraste (Op) · casilla "los datos son reales y tengo permiso para usar el logo y las fotos" (O) · casilla de consentimiento de publicación (O).
 
 "Quiero serlo" genera un contacto para el gremio (se exporta desde el panel).
 
@@ -131,7 +131,7 @@ Nombre y apellido de quien carga (O) · cargo: dueño/a, socio/a, encargado/a, f
 
 ### Pasos
 
-0. Entrada: "Cargá tu pyme en 10 minutos. Es gratis." Qué tener a mano (logo, 2–3 fotos, WhatsApp, RUC o cédula). Una ficha de ejemplo terminada. Link "¿No tenés logo? Te mostramos cómo hacer uno gratis".
+0. Entrada: "Cargá tu pyme en 10 minutos. Es gratis." Qué tener a mano (logo, 2–3 fotos, WhatsApp; el RUC o la cédula ya no, D-053). Una ficha de ejemplo terminada. Link "¿No tenés logo? Te mostramos cómo hacer uno gratis".
 1. **Tu negocio**: nombre, rubro, frase corta.
 2. **Qué ofrecés**: productos/servicios, descripción, le vendo a, lo que busco, precios (plegado, opcional).
 3. **Logo y fotos**: taller de logo + fotos de trabajos.

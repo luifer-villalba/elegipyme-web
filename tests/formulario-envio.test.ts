@@ -19,9 +19,8 @@ beforeAll(async () => {
 function borradorCompleto() {
   const b = borradorVacio()
   const { logo: _logo, ...ficha } = fichaValida()
-  const { cedula, ...privado } = privadoValido()
   b.ficha = ficha
-  b.privado = { ...privado, documento: cedula }
+  b.privado = privadoValido()
   b.pies = ['Mesa de chipa']
   return b
 }
@@ -56,7 +55,10 @@ describe('envío del formulario', () => {
     for (const clave of camposPrivados) expect(ficha).not.toHaveProperty(clave)
     expect(ficha).not.toHaveProperty('logo')
     expect(ficha.fotos).toEqual([{ pie: 'Mesa de chipa' }, {}])
-    expect(JSON.parse(String(form.get('privado'))).cedula).toBe('1234567')
+    const privado = JSON.parse(String(form.get('privado')))
+    expect(privado.contactoNombre).toBe('Rosa Benítez')
+    expect(privado).not.toHaveProperty('ruc')
+    expect(privado).not.toHaveProperty('cedula')
     const logo = form.get('logo') as File
     expect([logo.name, logo.type]).toEqual(['logo.png', 'image/png'])
     expect(form.getAll('fotos')).toHaveLength(2)

@@ -237,9 +237,9 @@ describe('recibirSolicitud', () => {
   })
 
   it('los errores de los datos privados también vuelven', async () => {
-    const { cedula: _, ...sinDocumento } = privadoValido()
-    const res = await recibirSolicitud(armar({ privado: sinDocumento }), deps())
-    expect(await campos(res)).toEqual(['ruc'])
+    const { contactoNombre: _, ...sinNombre } = privadoValido()
+    const res = await recibirSolicitud(armar({ privado: sinNombre }), deps())
+    expect(await campos(res)).toEqual(['contactoNombre'])
   })
 
   describe('factura (D-049)', () => {

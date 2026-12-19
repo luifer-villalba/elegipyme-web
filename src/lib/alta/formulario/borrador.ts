@@ -1,5 +1,4 @@
 import type { Ficha, Privado } from '../../ficha/esquema'
-import { leerDocumento } from './correcciones'
 
 export interface Borrador {
   version: 1
@@ -7,6 +6,7 @@ export interface Borrador {
   /** Nunca lleva `logo` ni `fotos`: las imágenes viven aparte. */
   ficha: Partial<Ficha>
   pies: string[]
+  /** `documento` solo puede venir de un borrador viejo: ya no se pide (D-053) y se descarta. */
   privado: Partial<Privado> & { documento?: string; mismoWhatsapp?: boolean }
   guardado?: string
 }
@@ -50,15 +50,11 @@ export function armarFicha(b: Borrador, imagenes: Imagenes): Record<string, unkn
 }
 
 export function armarPrivado(b: Borrador): Record<string, unknown> {
-  const { documento, mismoWhatsapp, ...resto } = b.privado
+  const { documento: _documento, mismoWhatsapp, ...resto } = b.privado
   const privado: Record<string, unknown> = { ...resto }
+  // El RUC y la cédula ya no se piden (D-053): no se mandan aunque vengan de un borrador viejo.
   delete privado.ruc
   delete privado.cedula
-  if (documento) {
-    const leido = leerDocumento(documento)
-    if ('ruc' in leido) privado.ruc = leido.ruc
-    else if ('cedula' in leido) privado.cedula = leido.cedula
-  }
   if (mismoWhatsapp && b.ficha.whatsapp) privado.contactoWhatsapp = b.ficha.whatsapp
   // El motivo solo se manda si dice que no da factura.
   if (b.ficha.factura !== false) delete privado.motivoSinFactura

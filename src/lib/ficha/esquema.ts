@@ -183,38 +183,33 @@ export const fichaGuardadaSchema = z.object({
   datos: fichaSchema
 })
 
-export const FALTA_DOCUMENTO = 'Escribí el RUC o la cédula de quien firma.'
-
-export const privadoSchema = z
-  .object({
-    contactoNombre: corto(80),
-    contactoCargo: z.enum(['dueno', 'socio', 'encargado', 'familiar']),
-    contactoWhatsapp: telefonoSchema,
-    contactoEmail: z.email('Revisá el email.').optional(),
-    ruc: z
-      .string()
-      .regex(/^\d{3,9}-\d$/, 'Escribí el RUC con el guion, como 80012345-6.')
-      .optional(),
-    cedula: z
-      .string()
-      .regex(/^\d{3,9}$/, 'Escribí la cédula solo con números.')
-      .optional(),
-    razonSocial: corto(120).optional(),
-    motivoSinFactura: z
-      .string()
-      .trim()
-      .min(10, 'Contá un poco más: al menos 10 letras.')
-      .max(200, 'Como mucho 200 letras.')
-      .optional(),
-    esSocia: z.enum(['si', 'no', 'quiero']),
-    numeroSocia: corto(20).optional(),
-    comoSeEntero: corto(120).optional(),
-    aceptaDatosReales: z.literal(true, 'Marcá la casilla para seguir.'),
-    aceptaPublicacion: z.literal(true, 'Marcá la casilla para seguir.')
-  })
-  .superRefine((p, ctx) => {
-    if (!p.ruc && !p.cedula) ctx.addIssue({ code: 'custom', path: ['ruc'], message: FALTA_DOCUMENTO })
-  })
+/** El RUC y la cédula ya no se piden (D-053); quedan opcionales por las solicitudes guardadas antes. */
+export const privadoSchema = z.object({
+  contactoNombre: corto(80),
+  contactoCargo: z.enum(['dueno', 'socio', 'encargado', 'familiar']),
+  contactoWhatsapp: telefonoSchema,
+  contactoEmail: z.email('Revisá el email.').optional(),
+  ruc: z
+    .string()
+    .regex(/^\d{3,9}-\d$/, 'Escribí el RUC con el guion, como 80012345-6.')
+    .optional(),
+  cedula: z
+    .string()
+    .regex(/^\d{3,9}$/, 'Escribí la cédula solo con números.')
+    .optional(),
+  razonSocial: corto(120).optional(),
+  motivoSinFactura: z
+    .string()
+    .trim()
+    .min(10, 'Contá un poco más: al menos 10 letras.')
+    .max(200, 'Como mucho 200 letras.')
+    .optional(),
+  esSocia: z.enum(['si', 'no', 'quiero']),
+  numeroSocia: corto(20).optional(),
+  comoSeEntero: corto(120).optional(),
+  aceptaDatosReales: z.literal(true, 'Marcá la casilla para seguir.'),
+  aceptaPublicacion: z.literal(true, 'Marcá la casilla para seguir.')
+})
 
 export type Ficha = z.infer<typeof fichaSchema>
 export type FichaGuardada = z.infer<typeof fichaGuardadaSchema>

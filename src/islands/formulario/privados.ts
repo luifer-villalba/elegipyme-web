@@ -170,10 +170,6 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
       radios('contactoCargo', '¿Qué sos en el negocio?', CARGOS),
       whatsapp,
       campoTexto('contactoEmail', 'Tu email (opcional)', { tipo: 'email', autocomplete: 'email', max: 120 }),
-      campoTexto('documento', 'RUC o cédula', {
-        ayuda: 'El RUC con el guion, como 80012345-6. La cédula, solo con números.',
-        max: 15
-      }),
       campoTexto('razonSocial', 'Razón social (opcional)', { max: 120 }),
       // Solo si en el paso 5 dijo que no da factura.
       el(
@@ -221,13 +217,6 @@ export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintab
       ctx.validar(clave)
     })
   }
-
-  const documento = uno('#i-documento')
-  documento?.addEventListener('input', () => {
-    ctx.poner('documento', documento.value.trim() || undefined)
-    ctx.cambio('documento')
-  })
-  documento?.addEventListener('change', () => ctx.validar('documento'))
 
   const email = uno('#i-contactoEmail')
   email?.addEventListener('change', () => {
@@ -293,7 +282,6 @@ export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintab
         const input = uno(`#i-${clave}`)
         if (input) input.value = (v[clave] as string | undefined) ?? ''
       }
-      if (documento) documento.value = v.documento ?? ''
       if (email) email.value = v.contactoEmail ?? ''
       if (mismo) mismo.checked = v.mismoWhatsapp === true
       if (otro) otro.hidden = v.mismoWhatsapp === true

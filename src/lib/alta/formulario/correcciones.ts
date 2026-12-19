@@ -46,11 +46,3 @@ export function leerWhatsapp(valor: string): LecturaWhatsapp {
   if (/^9\d{4,7}$/.test(local)) return { ok: false, mensaje: MSJ_DIGITO }
   return { ok: false, mensaje: MSJ_GENERAL }
 }
-
-/** RUC con guion (80012345-6) o cédula solo con números (se aceptan puntos). */
-export function leerDocumento(valor: string): { ruc: string } | { cedula: string } | { error: string } {
-  const t = valor.trim()
-  if (/^\d{5,9}-\d$/.test(t)) return { ruc: t }
-  if (/^\d{1,3}(\.\d{3})+$/.test(t) || /^\d{5,9}$/.test(t)) return { cedula: t.replace(/\./g, '') }
-  return { error: 'Escribí el RUC con el guion (80012345-6) o la cédula solo con números.' }
-}

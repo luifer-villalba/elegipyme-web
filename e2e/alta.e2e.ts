@@ -79,8 +79,8 @@ test.describe('alta de una pyme a 360 px', () => {
 
     await page.fill('#i-contactoNombre', 'Luis Benítez')
     await page.check('input[name="contactoCargo"][value="dueno"]')
-    await page.fill('#i-documento', '1234567')
-    await page.locator('#i-documento').blur()
+    // Ya no se pide el RUC ni la cédula (D-053).
+    await expect(page.locator('#i-documento')).toHaveCount(0)
     await page.check('input[name="esSocia"][value="no"]')
     await page.check('#i-aceptaDatosReales')
     await page.check('#i-aceptaPublicacion')

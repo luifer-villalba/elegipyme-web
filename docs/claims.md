@@ -35,6 +35,6 @@ Para sumar un hecho, primero va acá con su fuente.
 ## No usar
 
 - "Verificado", "garantizado", "confiable" o "recomendado": nada lo respalda.
-  Excepción: la marca "Verificada" de D-011 (confirmada por el dueño el 2026-12-17), solo en una ficha cuyo dueño confirmó RUC o cédula y que existe. No se usa como adjetivo suelto.
+  Excepción: la marca "Verificada" de D-011 (confirmada por el dueño el 2026-12-17), solo en una ficha cuyo dueño confirmó RUC o cédula y que existe. No se usa como adjetivo suelto. Desde D-053 el alta no pide RUC ni cédula: cómo se verifica queda a definir por el dueño.
 - "Lo más buscado" mientras la lista no salga de la analítica.
 - "Sin comisión": no está confirmado cómo trabaja cada socio.

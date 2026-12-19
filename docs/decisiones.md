@@ -15,7 +15,7 @@ Spec: `docs/superpowers/specs/2026-12-16-alta-de-pymes-design.md`.
 | D-005 | **Sin edición propia** al principio. El dueño edita cualquier ficha desde el panel desde el día uno. | Lanzar antes; la edición por link llega después. |
 | D-006 | Fotos de trabajos **recomendadas, no obligatorias** (mín. 2 para "Completa"). | Logo + fotos obligatorias suben mucho el abandono. |
 | D-007 | **Sin "logo con iniciales"** automático. El formulario ayuda con Canva, texto para IA y foto del cartel. | Vaciaría de sentido el logo obligatorio. |
-| D-008 | Se acepta **RUC o cédula**. | Que entre también quien recién empieza. |
+| D-008 | Se acepta **RUC o cédula**. *Reemplazada por D-053.* | Que entre también quien recién empieza. |
 | D-009 | A igual relevancia en el buscador, **primero la ficha más completa**. Solo desempate. | Motiva a completar sin ranking público. |
 | D-010 | **No se promete plazo de revisión**: "La revisamos y te avisamos por WhatsApp". | El dueño aprueba solo y las altas van a llegar en olas. |
 | D-011 | **Dos marcas separadas**: "Socia de Asomipymes" (es socia) y "Verificada" (el dueño confirmó RUC/cédula y que existe; para cualquier pyme). | Que el sello de socia no prometa calidad. |
@@ -180,3 +180,11 @@ Lo pidió el dueño en el chat el 19/12/2026: "No me gusta el modo oscuro. Ponel
 | # | Decisión | Por qué |
 |---|---|---|
 | D-052 | **El modo oscuro es a elección (botón en el pie); el sitio arranca en claro** (19/12/2026). Siempre arranca en claro, aunque el celular esté en oscuro. El botón "🌙 Usar modo oscuro" de la franja de abajo del pie prende el oscuro y pasa a decir "☀️ Usar modo claro" (el texto dice la acción; sin `aria-pressed`). Al imprimir (cartel, stickers) va siempre en claro. La elección queda en `localStorage.tema` del navegador y no va a la analítica. Sin JS no hay botón y el sitio queda en claro. Los colores oscuros son los de D-051; solo cambia cuándo se aplican: cuelgan de `data-tema="oscuro"` en `<html>`. Reemplaza la parte de D-051 que seguía a `prefers-color-scheme`. | Al dueño no le gusta el oscuro como arranque; así cada persona lo elige. |
+
+## 2026-12-19 · El alta sin cédula ni RUC
+
+Lo decidió el dueño en el chat el 19/12/2026: "Nadie va a querer meter su CI ahí, podés quitar esa opción".
+
+| # | Decisión | Por qué |
+|---|---|---|
+| D-053 | **El alta ya no pide el RUC ni la cédula** (19/12/2026). El campo sale del formulario (`/sumate/cargar`) y de "Tené a mano"; no queda ni como opcional. Las solicitudes guardadas antes que lo traen lo siguen mostrando en el panel, y el cruce con el padrón y la búsqueda de duplicados por RUC quedan para esas. Reemplaza a D-008. La marca "Verificada" de D-011 ya no puede apoyarse en el RUC o la cédula del formulario: **cómo se verifica una pyme queda a definir por el dueño**. | La gente no los quiere dar y frena el alta. |

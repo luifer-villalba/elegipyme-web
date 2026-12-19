@@ -31,7 +31,6 @@ const privadoValido = {
   contactoNombre: 'Rosa Benítez',
   contactoCargo: 'dueno',
   contactoWhatsapp: parsearTelefono('0981 234 567'),
-  cedula: '1234567',
   esSocia: 'si',
   aceptaDatosReales: true,
   aceptaPublicacion: true
@@ -152,10 +151,10 @@ describe('fichaSchema', () => {
 })
 
 describe('privadoSchema', () => {
-  it('pide RUC o cédula', () => {
-    const { cedula: _, ...sinDocumento } = privadoValido
-    expect(privadoSchema.safeParse(sinDocumento).success).toBe(false)
+  it('ya no pide RUC ni cédula (D-053), pero si vienen se revisan', () => {
     expect(privadoSchema.safeParse(privadoValido).success).toBe(true)
+    expect(privadoSchema.safeParse({ ...privadoValido, ruc: '80012345-6', cedula: '1234567' }).success).toBe(true)
+    expect(privadoSchema.safeParse({ ...privadoValido, ruc: '80012345' }).success).toBe(false)
   })
 
   it('las dos casillas tienen que estar marcadas', () => {

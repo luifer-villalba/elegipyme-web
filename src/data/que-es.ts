@@ -49,7 +49,7 @@ export const PREGUNTAS: Pregunta[] = [
     emoji: '📂',
     pregunta: '¿De dónde salen los datos?',
     respuesta:
-      'Lo que dice cada ficha lo carga la pyme y se revisa antes de publicarse. Cada ficha dice si la pyme es socia de Asomipymes. La cédula o el RUC no se publican.'
+      'Lo que dice cada ficha lo carga la pyme y se revisa antes de publicarse. Cada ficha dice si la pyme es socia de Asomipymes.'
   },
   {
     id: 'licencia',

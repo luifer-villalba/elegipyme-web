@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { corregirLink, corregirTexto, leerDocumento, leerWhatsapp } from '../src/lib/alta/formulario/correcciones'
+import { corregirLink, corregirTexto, leerWhatsapp } from '../src/lib/alta/formulario/correcciones'
 
 describe('corregirTexto', () => {
   it('pasa las mayúsculas sostenidas a oración y avisa', () => {
@@ -45,14 +45,4 @@ describe('leerWhatsapp', () => {
       mensaje: 'Al número le falta un dígito. Tiene que ser como 0981 123 456.'
     })
   })
-})
-
-describe('leerDocumento', () => {
-  it('cédula con puntos', () => expect(leerDocumento('1.234.567')).toEqual({ cedula: '1234567' }))
-  it('cédula sola', () => expect(leerDocumento('1234567')).toEqual({ cedula: '1234567' }))
-  it('RUC con guion', () => expect(leerDocumento('80012345-6')).toEqual({ ruc: '80012345-6' }))
-  it('otra cosa', () =>
-    expect(leerDocumento('hola')).toEqual({
-      error: 'Escribí el RUC con el guion (80012345-6) o la cédula solo con números.'
-    }))
 })

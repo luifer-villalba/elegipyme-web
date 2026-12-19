@@ -1,5 +1,4 @@
 import {
-  FALTA_DOCUMENTO,
   type Ficha,
   faltaFactura,
   faltaMotivoSinFactura,
@@ -7,7 +6,6 @@ import {
   privadoSchema,
   solicitudSchema
 } from '../../ficha/esquema'
-import { leerDocumento } from './correcciones'
 import type { ErrorDeCampo } from '../recibir'
 import { armarFicha, armarPrivado, type Borrador, type Imagenes } from './borrador'
 
@@ -41,7 +39,6 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
     'contactoCargo',
     'contactoWhatsapp',
     'contactoEmail',
-    'documento',
     'razonSocial',
     'motivoSinFactura',
     'esSocia',
@@ -73,10 +70,9 @@ function mensajeDe(i: { code: string; path: PropertyKey[]; message: string }): s
   return i.message
 }
 
-/** El campo del formulario al que apunta un error ("fotos.2" → "fotos", "ruc" → "documento"). */
+/** El campo del formulario al que apunta un error ("fotos.2" → "fotos"). */
 export function primero(campo: string): string {
-  const p = campo.split('.')[0] ?? ''
-  return p === 'ruc' || p === 'cedula' ? 'documento' : p
+  return campo.split('.')[0] ?? ''
 }
 
 export function pasoDelCampo(campo: string): number | undefined {
@@ -100,9 +96,6 @@ export function erroresDelPaso(paso: number, b: Borrador, imagenes: Imagenes): E
   const f = solicitudSchema.safeParse(ficha)
   if (!f.success) for (const i of f.error.issues) agregar(i.path.map(String).join('.'), mensajeDe(i))
 
-  const doc = b.privado.documento ? leerDocumento(b.privado.documento) : undefined
-  if (doc && 'error' in doc) agregar('documento', doc.error)
-  else if (!doc) agregar('documento', FALTA_DOCUMENTO)
   const privado = armarPrivado(b)
   const p = privadoSchema.safeParse(privado)
   if (!p.success) for (const i of p.error.issues) agregar(primero(i.path.map(String).join('.')), mensajeDe(i))

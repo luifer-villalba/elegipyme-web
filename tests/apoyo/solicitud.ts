@@ -28,7 +28,6 @@ export const privadoValido = (): Privado => ({
   contactoNombre: 'Rosa Benítez',
   contactoCargo: 'dueno',
   contactoWhatsapp: tel('0981 234 567'),
-  cedula: '1234567',
   esSocia: 'no',
   aceptaDatosReales: true,
   aceptaPublicacion: true
