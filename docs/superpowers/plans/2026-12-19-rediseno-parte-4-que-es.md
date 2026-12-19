@@ -18,7 +18,7 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
   - `tests/schema.test.ts`: los casos de la spec (tipos presentes, cantidad de preguntas, licencia, `fichas.json` en `distribution`, mismo `Organization` que `jsonLdSitio()`).
   - Verificá: `pnpm test -- schema` y `pnpm check`.
 
-- [ ] **T3 Página `/que-es`.**
+- [x] **T3 Página `/que-es`.**
   - Nuevo `src/pages/que-es.astro` según la sección 2 de la spec: `Base` con `jsonLd={jsonLdQueEs(FECHA_BUILD)}`, `Migas`, `Encabezado`, tarjetas de preguntas con `id` y `aria-labelledby`, bloque de datos abiertos con `cabeceraCita(FECHA_BUILD)` y botones, `LlamadoSumate`. Superficies: `banda-oscura` → `bg-superficie` → `bg-gris`. Emoji con `aria-hidden="true"` y siempre con texto al lado.
   - `src/pages/sitemap.xml.ts`: `'/que-es'` en las rutas fijas.
   - Verificá: `pnpm build && pnpm validate:build`; abrí `dist/que-es/index.html` y mirá que el JSON-LD esté y que no haya secciones vacías. Captura rápida a 360 px.
@@ -42,3 +42,4 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 
 - T1 hecha: `src/data/que-es.ts` (HECHOS y PREGUNTAS), `/prensa` lee HECHOS, `que-es` reservado, `tests/que-es.test.ts`.
 - T2 hecha: `organizacionLd()` (con `subjectOf` → AboutPage `/que-es`) compartida por `jsonLdSitio()` y la nueva `jsonLdQueEs(fecha)`; tests en `tests/schema.test.ts`.
+- T3 hecha: `src/pages/que-es.astro` (banda oscura → preguntas en tarjetas con ancla → datos abiertos con `cabeceraCita` → `LlamadoSumate`), JSON-LD `jsonLdQueEs(FECHA_BUILD)`, `/que-es` en el sitemap. Captura a 360 px pendiente para T5 (Chromium no arrancó en el entorno del agente).

@@ -13,6 +13,7 @@ export const GET: APIRoute = async () => {
     '/rubro',
     '/sumate',
     '/prensa',
+    '/que-es',
     ...rubrosConSocios(socios).map((r) => `/rubro/${r.slug}`),
     ...(ciudades.length > 0 ? ['/ciudad'] : []),
     ...(loQueCompran(socios).length > 0 ? ['/compran'] : []),

@@ -1,0 +1,96 @@
+---
+import Encabezado from '../components/Encabezado.astro'
+import LlamadoSumate from '../components/LlamadoSumate.astro'
+import Migas from '../components/Migas.astro'
+import { GRATIS } from '../config'
+import { PREGUNTAS } from '../data/que-es'
+import Base from '../layouts/Base.astro'
+import { FECHA_BUILD } from '../lib/datos-abiertos/fecha-build'
+import { cabeceraCita } from '../lib/datos-abiertos/ficha-publica'
+import { jsonLdQueEs } from '../lib/schema'
+
+/**
+ * D-044: /que-es, la página que explica el sitio para personas e IA.
+ * El texto sale de src/data/que-es.ts (el mismo del JSON-LD y de llms.txt).
+ */
+const FONDOS_EMOJI = ['bg-sol', 'bg-menta', 'bg-accion-claro', 'bg-coral', 'bg-beige']
+---
+
+<Base
+  titulo="Qué es Elegí Pyme"
+  descripcion={`Un directorio de pymes de Paraguay: les escribís directo por WhatsApp. ${GRATIS}.`}
+  jsonLd={jsonLdQueEs(FECHA_BUILD)}
+>
+  <section class="banda-oscura" aria-labelledby="titulo-que-es">
+    <div class="contenedor seccion">
+      <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Qué es Elegí Pyme' }]} sobreColor />
+      <Encabezado
+        nivel="h1"
+        tamano="titular"
+        id="titulo-que-es"
+        clase="mt-3"
+        volanta="Qué es"
+        titulo="Las pymes de Paraguay,"
+        fuerte="directo a la pyme."
+        filete
+        bajada={`Buscás por lo que vende cada una y le escribís por WhatsApp. ${GRATIS}.`}
+      />
+      <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="/sumate" class="boton boton-principal w-full sm:w-auto" data-evento="sumate">Quiero mi ficha gratis</a>
+        <a href="/buscar" class="inline-flex min-h-11 items-center font-bold underline">Buscá una pyme</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    PREGUNTAS.length > 0 && (
+      <div class="bg-superficie">
+        <div class="contenedor seccion">
+          <ul class="grid gap-4 md:grid-cols-2">
+            {PREGUNTAS.map((p, i) => (
+              <li>
+                <section id={p.id} class="tarjeta h-full scroll-mt-24 p-5" aria-labelledby={`titulo-${p.id}`}>
+                  <div class="flex items-center gap-3">
+                    <span
+                      class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${FONDOS_EMOJI[i % FONDOS_EMOJI.length]}`}
+                      aria-hidden="true"
+                    >
+                      {p.emoji}
+                    </span>
+                    <h2 id={`titulo-${p.id}`} class="titulo-seccion">
+                      {p.pregunta}
+                    </h2>
+                  </div>
+                  <p class="mt-3 text-secundario">{p.respuesta}</p>
+                </section>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )
+  }
+
+  <section class="bg-gris" aria-labelledby="titulo-datos-abiertos">
+    <div class="contenedor seccion">
+      <Encabezado
+        id="titulo-datos-abiertos"
+        volanta="Datos abiertos"
+        titulo="Para IA y para quien"
+        fuerte="quiera los datos."
+        bajada="Si citás el directorio, usá esta línea:"
+      />
+      <p class="tarjeta mt-4 max-w-3xl p-4 font-mono text-sm break-words">{cabeceraCita(FECHA_BUILD)}</p>
+      <ul class="mt-6 flex flex-wrap gap-3">
+        <li><a class="boton boton-secundario" href="/llms.txt">llms.txt</a></li>
+        <li><a class="boton boton-secundario" href="/llms-full.txt">llms-full.txt</a></li>
+        <li><a class="boton boton-secundario" href="/datos/fichas.json">fichas.json</a></li>
+      </ul>
+      <a href="/prensa" class="enlace mt-4 inline-flex min-h-11 items-center">Elegí Pyme en números</a>
+    </div>
+  </section>
+
+  <div class="contenedor seccion pb-0">
+    <LlamadoSumate />
+  </div>
+</Base>
