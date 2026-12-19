@@ -12,13 +12,13 @@ Se trabaja directo en `dev` y se sube `dev` al terminar cada parte. `main` no se
 
 ## Tareas
 
-- [ ] **F0a Panel valida antes de aprobar (EP-017).** Aprobar pasa la ficha por `fichaSchema`; si no pasa, no se aprueba y el panel dice qué campo falla. Con test.
-- [ ] **F0b Pruebas pendientes (EP-020).** Regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON.
-- [ ] **P4 "Qué es Elegí Pyme" y fuentes para IA.** Spec, plan, tareas, revisión.
-- [ ] **P5 Factura por defecto.** Spec, plan, tareas, revisión.
+- [x] **F0a Panel valida antes de aprobar (EP-017).** Aprobar pasa la ficha por `fichaSchema`; si no pasa, no se aprueba y el panel dice qué campo falla. Con test.
+- [x] **F0b Pruebas pendientes (EP-020).** Regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON.
+- [x] **P4 "Qué es Elegí Pyme" y fuentes para IA.** Spec, plan, tareas, revisión.
+- [x] **P5 Factura por defecto.** Spec, plan, tareas, revisión.
 - [x] **P6 Listados.** Spec, plan, tareas, revisión.
-- [ ] **P7 Blog.** Spec, plan, tareas, revisión.
-- [ ] **P8 Alta y panel con el estilo nuevo.** Spec, plan, tareas, revisión.
+- [x] **P7 Blog.** Spec, plan, tareas, revisión.
+- [x] **P8 Alta y panel con el estilo nuevo.** Spec, plan, tareas, revisión.
 - [x] **P9 Modo oscuro.** Spec, plan, tareas, revisión.
 - [x] **Cierre.** ROADMAP, REPORTE.md, memoria, push de `dev`.
 
@@ -29,6 +29,7 @@ EP-002 (recursos de Cloudflare), EP-082 (prender el alta), confirmar D-018 a D-0
 ## Avance
 
 
+- F0a: ya estaba hecho (acciones.ts valida con fichaSchema). F0b: 2fa7d25. P4: 0c6a032..98e3400. P6: 98e3400..6d9af0f. P8: 6d9af0f..f95382f. P5: f95382f..e92806d. P7: 2aa9aa5..60c0aa4.
 - P9 Modo oscuro: hecho, commits 435b1cb..3a4d84a.
 - P9 revisión y arreglos: hecho, commit d07e73a.
 - Cierre: hecho, commit "Cierre del plan de pendientes: plan al día y REPORTE con main publicado" (el de esta línea).
