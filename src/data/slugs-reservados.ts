@@ -8,6 +8,7 @@ export const SLUGS_RESERVADOS = [
   'buscar',
   'compran',
   'prensa',
+  'que-es',
   'rubro',
   'rubros',
   'sumate',

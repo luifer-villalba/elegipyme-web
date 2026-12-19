@@ -6,7 +6,7 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 
 ## Tareas
 
-- [ ] **T1 Contenido único y slug reservado.**
+- [x] **T1 Contenido único y slug reservado.**
   - Nuevo `src/data/que-es.ts`: exporta `HECHOS` (movido tal cual desde `src/pages/prensa.astro`) y `PREGUNTAS` (`{ id, emoji, pregunta, respuesta }[]`) con las cinco filas de la tabla de la spec. Usá `GRATIS` y `SITE_NAME` de `src/config.ts` y `LICENCIA.nombre` de `src/lib/datos-abiertos/ficha-publica.ts` en vez de repetir el texto. Dejá los dos `TODO` de la spec (quién lo hace, D-045; plazo de publicación).
   - `src/pages/prensa.astro` importa `HECHOS` de `que-es.ts` (sin cambiar lo que se ve todavía).
   - `'que-es'` en `src/data/slugs-reservados.ts`.
@@ -40,4 +40,4 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 
 ## Avance
 
-- (vacío)
+- T1 hecha: `src/data/que-es.ts` (HECHOS y PREGUNTAS), `/prensa` lee HECHOS, `que-es` reservado, `tests/que-es.test.ts`.

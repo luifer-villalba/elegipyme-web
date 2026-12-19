@@ -1,6 +1,7 @@
 ---
 import Encabezado from '../components/Encabezado.astro'
 import Migas from '../components/Migas.astro'
+import { HECHOS } from '../data/que-es'
 import Base from '../layouts/Base.astro'
 import { contarDirectorio, plural } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
@@ -20,14 +21,6 @@ const numeros = [
   { valor: cuenta.ciudades, una: 'ciudad', varias: 'ciudades', detalle: 'con al menos una pyme' },
   { valor: cuenta.rubros, una: 'rubro', varias: 'rubros', detalle: 'distintos' }
 ].filter((n) => n.valor > 0)
-
-const hechos = [
-  'Es gratis para siempre, para cualquier pyme.',
-  'Se le escribe a la pyme directo por WhatsApp, sin intermediarios.',
-  'No hace falta registrarse para buscar ni para escribir.',
-  'Lo que carga una pyme se revisa antes de publicarse.',
-  'Los datos públicos del directorio son abiertos (CC BY 4.0).'
-]
 ---
 
 <Base
@@ -67,7 +60,7 @@ const hechos = [
       <Encabezado id="titulo-que-es" volanta="Qué es" titulo="Un directorio de pymes," fuerte="directo a la pyme." />
       <ul class="mt-6 grid max-w-2xl gap-3">
         {
-          hechos.map((h) => (
+          HECHOS.map((h) => (
             <li class="flex gap-3">
               <span class="mt-2 h-2 w-2 shrink-0 rounded-sm bg-texto" aria-hidden="true" />
               {h}
