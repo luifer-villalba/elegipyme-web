@@ -131,3 +131,12 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-4-que-es-design.md`. Las
 |---|---|---|
 | D-044 | **`/que-es` es la página que explica el sitio** (para personas e IA), con preguntas y respuestas, JSON-LD `AboutPage` + `FAQPage` + `Dataset` y link desde el pie, el inicio, `/prensa` y `llms.txt`. `/prensa` queda para números y kit; los hechos se escriben una sola vez, en `src/data/que-es.ts`. | La gente llega desde Google e IA (respuesta 15): necesitan una página que diga qué es, qué es gratis, de dónde salen los datos y cómo citarlos, sin duplicar `/prensa`. |
 | D-045 | **"Quién lo hace" no se publica hasta que el dueño confirme la frase** (por ejemplo, "Elegí Pyme es un proyecto de Asomipymes") y se sume a `docs/claims.md`. Hasta entonces la página dice solo que cada ficha marca si la pyme es socia de Asomipymes. | Es lo primero que cita una IA y hoy no está en claims; con el alta abierta a cualquier pyme (D-015) no se puede deducir. |
+
+## 2026-12-19 · Listados: propuestas al dueño
+
+Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. Las tomó Claude; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-046 | **En `/ciudad/<ciudad>` los rubros pasan arriba, como píldoras, y se saca la grilla de rubros del final.** En `/rubro/<rubro>` se suma la fila "Por ciudad". | Quien entra a una ciudad quiere filtrar enseguida, desde el celular, sin bajar toda la lista. Las píldoras llevan a las mismas páginas que las baldosas. |
+| D-047 | **Cada tarjeta de pyme lleva el color de su rubro** (franja arriba, fondo del logo y punto), en todos los listados, la búsqueda, el inicio y "Otras pymes del rubro". | El color del rubro ya es la identidad de la ficha y de la portada; en las listas ayuda a ver de un vistazo qué es cada pyme. |

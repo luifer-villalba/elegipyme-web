@@ -16,7 +16,7 @@ Se trabaja directo en `dev` y se sube `dev` al terminar cada parte. `main` no se
 - [ ] **F0b Pruebas pendientes (EP-020).** Regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON.
 - [ ] **P4 "Qué es Elegí Pyme" y fuentes para IA.** Spec, plan, tareas, revisión.
 - [ ] **P5 Factura por defecto.** Spec, plan, tareas, revisión.
-- [ ] **P6 Listados.** Spec, plan, tareas, revisión.
+- [x] **P6 Listados.** Spec, plan, tareas, revisión.
 - [ ] **P7 Blog.** Spec, plan, tareas, revisión.
 - [ ] **P8 Alta y panel con el estilo nuevo.** Spec, plan, tareas, revisión.
 - [ ] **P9 Modo oscuro.** Spec, plan, tareas, revisión.

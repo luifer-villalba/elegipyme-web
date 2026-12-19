@@ -27,13 +27,13 @@ En producción (`main`): fase 0 (fichas desde D1, o las de ejemplo sin D1), fase
 
 En la rama `dev` (pasa a `main` cada 2 horas si todo da verde): fase 1A (EP-014, EP-015: `POST /api/solicitudes`), fase 1B (EP-010 a EP-013: el formulario `/sumate/cargar`) fase 1C (EP-016 a EP-018: el panel `/admin`) y **fase 1D (EP-019, EP-020: los emails de aviso y las pruebas E2E)**. Sin los recursos de Cloudflare, cada Function responde 503 y no guarda nada.
 
-**Rediseño (D-043)**, en 8 partes: 1 base visual · 2 inicio y búsqueda "buscá de una" · 3 ficha nueva · 4 "Qué es Elegí Pyme" y fuentes para IA · 5 factura por defecto · 6 listados · 7 blog · 8 alta y panel. Después, modo oscuro. La **parte 1 está hecha en `dev`** (paleta, Bricolage Grotesque, componentes, rubros vivos y sin chequeos automáticos de diseño). Plan: `docs/superpowers/plans/2026-12-18-rediseno-parte-1-base.md`. La **parte 4 está hecha en `dev`** (19/12): página `/que-es` con preguntas, JSON-LD `AboutPage` + `FAQPage` + `Dataset`, y links desde el pie, el inicio, `/prensa` y `llms*.txt` (D-044, D-045). Plan: `docs/superpowers/plans/2026-12-19-rediseno-parte-4-que-es.md`.
+**Rediseño (D-043)**, en 8 partes: 1 base visual · 2 inicio y búsqueda "buscá de una" · 3 ficha nueva · 4 "Qué es Elegí Pyme" y fuentes para IA · 5 factura por defecto · 6 listados · 7 blog · 8 alta y panel. Después, modo oscuro. La **parte 1 está hecha en `dev`** (paleta, Bricolage Grotesque, componentes, rubros vivos y sin chequeos automáticos de diseño). Plan: `docs/superpowers/plans/2026-12-18-rediseno-parte-1-base.md`. La **parte 4 está hecha en `dev`** (19/12): página `/que-es` con preguntas, JSON-LD `AboutPage` + `FAQPage` + `Dataset`, y links desde el pie, el inicio, `/prensa` y `llms*.txt` (D-044, D-045). Plan: `docs/superpowers/plans/2026-12-19-rediseno-parte-4-que-es.md`. La **parte 6 está hecha en `dev`** (19/12): tarjetas con el color de su rubro, fila "Por ciudad" en el rubro, píldoras de rubro arriba en cada ciudad y grillas sobre gris (D-046, D-047). Plan: `docs/superpowers/plans/2026-12-19-rediseno-parte-6-listados.md`.
 
 ---
 
 ## Siguiente sesión
 
-0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12, y la 4 ("Qué es Elegí Pyme") el 19/12 (`REPORTE.md`). Sigue la parte 5, factura por defecto. Espera al dueño: la frase de "quién lo hace" (D-045).
+0. Rediseño: partes 1 (base visual), 2 (inicio y búsqueda) y 3 (ficha) hechas el 18/12, y la 4 ("Qué es Elegí Pyme") y la 6 (listados) el 19/12 (`REPORTE.md`). Sigue la parte 8 (alta y panel), después la 5 (factura por defecto) y la 7 (blog), y después el modo oscuro. Espera al dueño: la frase de "quién lo hace" (D-045).
 1. El dueño crea R2, Turnstile, Access, el Deploy Hook y la cuenta de Resend, carga las variables y aplica las migraciones 0002 y 0003 (`docs/cloudflare-alta.md`, secciones 6, 7 y 8).
 2. El dueño confirma o cambia D-018 a D-041.
 3. Probar `/admin` con Access de verdad (el login real no se probó en local).

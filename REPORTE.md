@@ -45,9 +45,23 @@
 | T3 | 5f64b7d | Página `/que-es` y su entrada en el sitemap. |
 | T4 | 5f738b5 | Links desde el pie, el inicio, `/prensa`, `llms.txt` y `llms-full.txt`. |
 | Revisión | 5fd57ce | Arreglos de la revisión. |
-| T5 Cierre | (este commit) | Cadena en verde: lint, check, 566 tests, build de 670 páginas y validate:build. D-044 y D-045 en `docs/decisiones.md`; dos filas nuevas en `docs/claims.md` ("directorio de pymes de Paraguay" y "cada ficha dice si es socia"). **Capturas sin verificar**: el Chromium de Playwright no arranca en este entorno (falta `libasound.so.2`, una librería del sistema). |
+| T5 Cierre | (este commit) | Cadena en verde: lint, check, 566 tests, build de 670 páginas y validate:build. D-044 y D-045 en `docs/decisiones.md`; dos filas nuevas en `docs/claims.md` ("directorio de pymes de Paraguay" y "cada ficha dice si es socia"). Capturas del primer pliegue de `/que-es` a 390 y 1440 en `ux-audit/capturas/despues-parte-4/` (sacadas en el cierre de la parte 6, con `libasound.so.2` bajada en `~/.cache/elegipyme-libs`). |
 
 Espera al dueño: **la frase de "quién lo hace"** (D-045, por ejemplo "Elegí Pyme es un proyecto de Asomipymes"). Cuando la confirme, se suma a `docs/claims.md` y como pregunta en `src/data/que-es.ts`, y entra sola a la página, al JSON-LD y a `llms.txt`. También confirmar o cambiar D-044 y D-045, y mirar `/que-es` a 360 px.
+
+### Parte 6 · Listados (19/12)
+
+| Paso | Commit | Qué |
+|---|---|---|
+| T1 | 5f12e7d | `cssRubros`, `ciudadesDelRubro` y el rubro de cada compradora, con tests. |
+| T2 | 831bd34 | Tarjeta de pyme con el color de su rubro: franja, marco del logo y punto. |
+| T3 | e89a192 | Fila "Por ciudad" en el rubro, cabecera de color en rubro en ciudad y grillas sobre gris. |
+| T4 | 1854184 | "Elegí un rubro" con píldoras en la ciudad (sin la grilla de rubros del final) y `/ciudad` con tarjetas. |
+| T5 | 5fdbe10 | `/compran` con franja del rubro y etiquetas en su color claro; `/buscar` con `gap-4`. |
+| Revisión | 63bb442 | Arreglos de la revisión. |
+| T6 Cierre | (este commit) | Cadena en verde: lint, check, 573 tests, build de 670 páginas y validate:build. D-046 y D-047 en `docs/decisiones.md`. Capturas del primer pliegue a 390 y 1440 en `ux-audit/capturas/despues-parte-6/`. La grilla del inicio queda sobre blanco (anotado en la spec). |
+
+Espera al dueño: confirmar o cambiar D-046 (rubros como píldoras arriba en cada ciudad) y D-047 (color del rubro en cada tarjeta).
 
 ## 3. Decisiones
 

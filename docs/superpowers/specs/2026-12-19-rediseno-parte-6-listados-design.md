@@ -36,6 +36,7 @@ Mismo contenido y mismo orden que hoy (nada nuevo que pueda quedar vacío):
 ### 3. Grillas y superficies
 
 - Toda grilla de tarjetas pasa a `gap-4` (hoy `gap-3`) y vive sobre `bg-gris`, para que las tarjetas blancas se despeguen, como en la ficha. El llamado de pedido sigue abajo, en su propia superficie.
+- **Excepción: la grilla del inicio** queda con `gap-4` pero sobre blanco, porque la sección que sigue ("pasos") ya es gris y las dos se juntarían.
 - La fila de píldoras deslizable del inicio (`.fila-rubros`, hoy con estilos locales en `index.astro`) pasa a `global.css` como `.fila-pildoras`, para usarla también en las ciudades. El inicio cambia solo el nombre de la clase.
 
 ### 4. `/rubro/<rubro>`

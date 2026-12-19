@@ -36,10 +36,11 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
   - `src/pages/buscar.astro`: `data-resultados` y `data-lista-relacionados` pasan a `gap-4`. Nada más.
   - Verificá: cadena completa + build y `validate:build`; con `pnpm preview`, buscá "joyas" y mirá que las tarjetas tengan la franja de color.
 
-- [ ] **T6 Verificación y cierre.**
+- [x] **T6 Verificación y cierre.**
   - Cadena: `pnpm lint && pnpm check && pnpm test && pnpm build && pnpm validate:build`.
   - Capturas del primer pliegue (no página entera) a 390 y 1440 en `ux-audit/capturas/despues-parte-6/`: `/rubro/alimentos`, una `/ciudad/<ciudad>`, un `/ciudad/<ciudad>/<rubro>`, `/ciudad`, `/compran` (si se construye) y `/buscar?q=joyas` (esperá a que aparezcan las tarjetas). Serví `dist/` con `python3 -m http.server 4399` y el Chromium de Playwright.
   - Copiá D-046 y D-047 de la spec a `docs/decisiones.md` (con el próximo número libre si ya los tomó otra parte; corregí la spec si cambian).
   - `ROADMAP.md` (parte 6 hecha), `REPORTE.md` (una fila por tarea) y el avance de este plan y de `docs/superpowers/plans/2026-12-19-pendientes-autonomo.md` (P6).
 
 ## Avance
+- 19/12: T1 a T5, revisión y cierre hechos; cadena en verde (573 tests, 670 páginas). Capturas en `ux-audit/capturas/despues-parte-6/`.
