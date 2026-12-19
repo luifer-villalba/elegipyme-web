@@ -19,7 +19,7 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
   - Tests: `tests/tarjeta.test.ts` (la función `navegador` pasa `rubro: s.rubro`; nuevo caso: trae `rubro-<slug>` y `punto-rubro`; el de "mismo HTML" sigue igual) y los datos de `tests/analitica-termino.test.ts` suman `rubro`.
   - Verificá: `pnpm lint && pnpm check && pnpm test`; `pnpm build` y mirá en `dist/index.html` que esté el `<style>` con `.rubro-alimentos`.
 
-- [ ] **T3 Rubro y rubro en ciudad.**
+- [x] **T3 Rubro y rubro en ciudad.**
   - `src/styles/global.css`: `.fila-pildoras` (copiá `.fila-rubros` de `src/pages/index.astro`, que se borra ahí; el inicio usa la clase nueva).
   - `src/pages/rubro/[rubro].astro`: fila "Por ciudad" (`h2` chico "Por ciudad", `ul.fila-pildoras`, `a.chip` con `Icono mapa`, nombre y cantidad, a `/ciudad/<ciudad>/<rubro>`) con `ciudadesDelRubro(ciudadesConSocios(socios sin muestra), rubro.slug)`, pasada por props desde `getStaticPaths`; sin ciudades, no se renderiza nada. Grilla `gap-4` en banda `bg-gris` (`seccion`), llamado de pedido abajo.
   - `src/pages/ciudad/[ciudad]/[rubro].astro`: cabecera igual a la de `/rubro/<rubro>` (`header.sobre-rubro` con color, dos `TramaRubro`, `Migas sobreColor`, `h1.h1` con ícono, cantidad, link "Todas las pymes de {rubro}" con `min-h-11` y subrayado). Grilla `gap-4` en banda `bg-gris`.

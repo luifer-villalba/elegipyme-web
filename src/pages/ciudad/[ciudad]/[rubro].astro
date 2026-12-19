@@ -1,9 +1,10 @@
 ---
 import type { GetStaticPaths } from 'astro'
-import Encabezado from '../../../components/Encabezado.astro'
+import Icono from '../../../components/Icono.astro'
 import LlamadoPedido from '../../../components/LlamadoPedido.astro'
 import Migas from '../../../components/Migas.astro'
 import TarjetaSocio from '../../../components/TarjetaSocio.astro'
+import TramaRubro from '../../../components/TramaRubro.astro'
 import { RUBROS } from '../../../data/rubros'
 import Base from '../../../layouts/Base.astro'
 import { type Ciudad, ciudadesConSocios, slugCiudad } from '../../../lib/ciudades'
@@ -40,29 +41,35 @@ const { ciudad, rubro, socios } = Astro.props as { ciudad: Ciudad; rubro: (typeo
 
 <Base
   titulo={`${rubro.nombre} en ${ciudad.nombre}`}
-  descripcion={`${rubro.nombre} en ${ciudad.nombre}: ${socios.length} pymes. Elegí una y escribile directo por WhatsApp.`}
+  descripcion={`${rubro.nombre} en ${ciudad.nombre}: ${socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo por WhatsApp.`}
 >
-  <div class="contenedor seccion pb-0">
-    <Migas
-      migas={[
-        { texto: 'Inicio', href: '/' },
-        { texto: 'Ciudades', href: '/ciudad' },
-        { texto: ciudad.nombre, href: `/ciudad/${ciudad.slug}` },
-        { texto: rubro.nombre }
-      ]}
-    />
-    <Encabezado
-      nivel="h1"
-      clase="mt-3"
-      titulo={`${rubro.nombre} en`}
-      fuerte={`${ciudad.nombre}.`}
-      bajada={`${socios.length} pymes. Elegí una y escribile directo.`}
-    >
-      <a href={`/rubro/${rubro.slug}`} class="enlace mt-2 inline-flex min-h-11 items-center">
+  <header class="sobre-rubro relative overflow-hidden text-sobre-color" style={`background-color:${rubro.color}`}>
+    <TramaRubro rubro={rubro} clase="absolute inset-y-0 right-0 hidden w-1/2 md:block" />
+    <TramaRubro rubro={rubro} sufijo="movil" clase="absolute inset-x-0 top-0 h-10 md:hidden" />
+    <div class="contenedor relative pt-10 pb-8 md:py-12">
+      <Migas
+        sobreColor
+        migas={[
+          { texto: 'Inicio', href: '/' },
+          { texto: 'Ciudades', href: '/ciudad' },
+          { texto: ciudad.nombre, href: `/ciudad/${ciudad.slug}` },
+          { texto: rubro.nombre }
+        ]}
+      />
+      <h1 class="h1 mt-3 flex items-center gap-3 font-extrabold">
+        <Icono paths={rubro.icono} tamano={36} clase="shrink-0" />
+        <span>{rubro.nombre} en {ciudad.nombre}</span>
+      </h1>
+      <p class="mt-2 text-lg font-semibold">
+        {socios.length === 1 ? '1 pyme' : `${socios.length} pymes`}. Elegí una y escribile directo.
+      </p>
+      <a href={`/rubro/${rubro.slug}`} class="mt-2 inline-flex min-h-11 items-center font-bold underline underline-offset-4">
         Todas las pymes de {rubro.nombre}
       </a>
-    </Encabezado>
-    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    </div>
+  </header>
+  <div class="bg-gris">
+    <ul class="contenedor seccion grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         socios.map((s) => (
           <li>
@@ -71,8 +78,8 @@ const { ciudad, rubro, socios } = Astro.props as { ciudad: Ciudad; rubro: (typeo
         ))
       }
     </ul>
-    <div class="mt-12">
-      <LlamadoPedido />
-    </div>
+  </div>
+  <div class="contenedor seccion pb-0">
+    <LlamadoPedido />
   </div>
 </Base>

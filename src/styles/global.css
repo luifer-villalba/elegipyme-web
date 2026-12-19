@@ -223,6 +223,34 @@
     color: var(--color-sobre-color);
   }
 
+  /* Fila de píldoras o chips: en el celular se desliza; desde sm, varias líneas. */
+  .fila-pildoras {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 0.25rem 1rem 0.5rem;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .fila-pildoras::-webkit-scrollbar {
+    display: none;
+  }
+  .fila-pildoras > li {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  @media (min-width: 40rem) {
+    .fila-pildoras {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+      mask-image: none;
+    }
+  }
+
   .enlace {
     color: var(--color-accion);
     font-weight: 700;

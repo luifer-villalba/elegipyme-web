@@ -75,7 +75,7 @@ const datosAzar = {
         rubrosHero.length > 0 && (
           <div class="mt-6">
             <h2 class="suave text-sm font-bold">O elegí un rubro</h2>
-            <ul class="fila-rubros mt-2">
+            <ul class="fila-pildoras mt-2">
               {rubrosHero.map((r) => (
                 <li>
                   <PildoraRubro rubro={r} cantidad={r.cantidad} />
@@ -258,33 +258,6 @@ const datosAzar = {
   @keyframes flotar {
     to {
       transform: translate(1.5rem, 1rem) scale(1.08);
-    }
-  }
-  /* Rubros del hero: en el celular, una fila que se desliza; desde sm, varias líneas. */
-  .fila-rubros {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    margin-inline: -1rem;
-    padding: 0.25rem 1rem 0.5rem;
-    mask-image: linear-gradient(to right, #000 85%, transparent);
-  }
-  .fila-rubros::-webkit-scrollbar {
-    display: none;
-  }
-  .fila-rubros > li {
-    scroll-snap-align: start;
-    flex-shrink: 0;
-  }
-  @media (min-width: 40rem) {
-    .fila-rubros {
-      flex-wrap: wrap;
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
-      mask-image: none;
     }
   }
   .chip-claro {

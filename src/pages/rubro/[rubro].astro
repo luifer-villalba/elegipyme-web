@@ -6,16 +6,21 @@ import LlamadoPedido from '../../components/LlamadoPedido.astro'
 import Migas from '../../components/Migas.astro'
 import TarjetaSocio from '../../components/TarjetaSocio.astro'
 import TramaRubro from '../../components/TramaRubro.astro'
+import { ICONOS } from '../../components/iconos'
 import Base from '../../layouts/Base.astro'
+import { type CiudadDelRubro, ciudadesConSocios, ciudadesDelRubro } from '../../lib/ciudades'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
 import type { Socio } from '../../lib/ficha/vista'
 
 export const getStaticPaths = (async () => {
   const socios = await todosLosSocios()
+  // Las mismas ciudades que tienen página propia: así la fila nunca apunta a una que no existe.
+  const ciudades = ciudadesConSocios(socios.filter((s) => !s.muestra))
   return rubrosConSocios(socios).map((rubro) => ({
     params: { rubro: rubro.slug },
     props: {
       rubro,
+      porCiudad: ciudadesDelRubro(ciudades, rubro.slug),
       // Primero las fichas completas: son las que más ayudan a quien busca.
       socios: socios
         .filter((s) => s.rubro === rubro.slug)
@@ -24,8 +29,9 @@ export const getStaticPaths = (async () => {
   }))
 }) satisfies GetStaticPaths
 
-const { rubro, socios } = Astro.props as {
+const { rubro, porCiudad, socios } = Astro.props as {
   rubro: Awaited<ReturnType<typeof rubrosConSocios>>[number]
+  porCiudad: CiudadDelRubro[]
   socios: Socio[]
 }
 ---
@@ -45,11 +51,36 @@ const { rubro, socios } = Astro.props as {
       </p>
     </div>
   </header>
-  <div class="contenedor seccion pb-0">
+  <div class="contenedor py-8">
     <div class="max-w-2xl">
       <Buscador id="q-rubro" />
     </div>
-    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      porCiudad.length > 0 && (
+        <section class="mt-6" aria-labelledby="titulo-por-ciudad">
+          <h2 id="titulo-por-ciudad" class="text-sm font-bold text-secundario">
+            Por ciudad
+          </h2>
+          <ul class="fila-pildoras mt-2">
+            {porCiudad.map((c) => (
+              <li>
+                <a href={`/ciudad/${c.slug}/${rubro.slug}`} class="chip relative gap-2 whitespace-nowrap">
+                  <Icono paths={ICONOS.mapa} tamano={16} clase="shrink-0 text-accion" />
+                  {c.nombre}
+                  <span class="text-secundario">
+                    {c.cantidad}
+                    <span class="solo-lectores">{c.cantidad === 1 ? 'pyme' : 'pymes'}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+  <div class="bg-gris">
+    <ul class="contenedor seccion grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         socios.map((s) => (
           <li>
@@ -58,8 +89,8 @@ const { rubro, socios } = Astro.props as {
         ))
       }
     </ul>
-    <div class="mt-12">
-      <LlamadoPedido />
-    </div>
+  </div>
+  <div class="contenedor seccion pb-0">
+    <LlamadoPedido />
   </div>
 </Base>
