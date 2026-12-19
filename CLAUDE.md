@@ -21,6 +21,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Datos privados**: nunca mostrar, guardar en el índice ni mandar a la analítica el contacto, RUC, cédula, razón social ni nada de `src/lib/ficha/campos-privados.json`. Viven en la tabla `privados` de D1, que el build no lee; `validate:build` frena si una de esas claves aparece en `dist/`. No subas al repo datos reales de contacto.
 - **Analítica sin datos personales**: solo el slug del socio y el término buscado (cortado a 100 caracteres).
 - **Diseño colorido y alegre** (D-043): color vivo, radios grandes, sombras, degradés, movimiento suave (respetando `prefers-reduced-motion`), ilustraciones y emojis siempre con texto al lado. Guía en `docs/direccion-visual.md`. El rojo de marca (`marca`) solo en el logo y el sello.
+- **Modo oscuro**: sale solo de `tokens.css` (`prefers-color-scheme`). Texto violeta con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre violeta, WhatsApp o rubro, `blanco`. `e2e/oscuro.e2e.ts` lo controla.
 - **Controles de 44 px** (`min-h-11` o las clases `.boton`, `.campo` y `.chip`): es una recomendación. Radios de 8 a 28 px; Manrope para el texto y Bricolage Grotesque para los titulares.
 - **Mobile-first**: probá cada pantalla a 360 px de ancho.
 - **JS mínimo**: solo islas chicas en `src/islands/`. El índice del buscador se carga con `import()` recién cuando la persona escribe.

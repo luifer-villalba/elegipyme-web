@@ -136,6 +136,51 @@ Pendientes chicos (de la revisión, sin arreglar):
 
 Espera al dueño: confirmar o cambiar D-050 (blog en Markdown, sin `/blog` hasta que haya notas publicadas) y leer la primera nota para sacarle el `borrador`.
 
+### Parte 9 · Modo oscuro (19/12)
+
+**Dónde está:** solo en `dev`. `main` ya tiene publicadas las partes 3 a 8 (además de la 1 y la 2), pero la parte 9 todavía no está ahí: pasarla necesita el OK del dueño.
+
+| Paso | Commit | Qué |
+|---|---|---|
+| Spec y plan | 435b1cb | `docs/superpowers/specs/2026-12-19-rediseno-parte-9-modo-oscuro-design.md` y su plan. |
+| T1 | 860392e | Bloque `@media (prefers-color-scheme: dark)` en `tokens.css` con los valores oscuros, tokens nuevos (`blanco`, `tinta`, `banda`, `accion-texto`, `velo`) y `tests/contraste.test.ts`, que calcula el contraste de los pares de tokens en los dos modos. El borde de los campos en claro pasó de `#8C87A8` a `#8883A3` (2,87 → 3,03:1 sobre `gris`). |
+| T2 | fc09321 | Detector de contraste en el navegador (`e2e/apoyo/contraste.ts`) y `e2e/oscuro.e2e.ts`, que recorre las pantallas clave a 360 px. |
+| T3 | 0a13404 | `Base.astro` (`color-scheme` y `theme-color` doble), CSS global y componentes comunes en oscuro; el logo queda rojo y blanco y el sello, sobre blanco. |
+| T4 | 314f468 | La ficha: cabecera y píldoras de "Lo que ofrece" con `--rubro-suave` (el rubro al 30 % sobre la superficie), `.dato-cabecera` con `velo`. |
+| T5 | a99b640 | Alta, panel, blog, `/compran`, ciudades y 404 en oscuro; la lista de pendientes del e2e quedó vacía. |
+| Revisión | d07e73a | El detector mide también el texto sobre degradés (solo saltea fotos y `url(…)`); la franja de la tarjeta pasó a un `::before`; el e2e corre las mismas 18 pantallas también en claro; `alta.e2e.ts` y `panel.e2e.ts` miden el contraste en oscuro en cada paso (`contrasteEnOscuro`); más casos en el test de contraste (velo por rubro, hero, `.chip-claro`). |
+| T6 Cierre | (este commit) | Cadena en verde (ver abajo). D-051 en `docs/decisiones.md`, "Modo oscuro" completo en `docs/direccion-visual.md`, una línea en CLAUDE.md, EP-105 en el ROADMAP. Capturas a 360 y 1440, en claro y en oscuro, en `ux-audit/capturas/despues-parte-9/`. |
+
+Verificación del cierre: lint, check (0 errores), 665 tests, build de 672 páginas y validate:build (200 fichas, 4 de muestra) en verde; e2e 49 de 49 (las 18 pantallas en oscuro y en claro, más alta y panel con el oscuro medido en cada paso). Capturas del primer pliegue de las 9 pantallas del plan a 360 y 1440, en claro y en oscuro (36): sin desborde horizontal, el logo se ve rojo y blanco sobre oscuro, y las de claro de `/blog` y de la nota dan iguales byte a byte a las de la parte 7.
+
+Las portadas, el QR y los colores de `src/data/rubros.ts` no cambiaron: `git diff origin/main -- src/lib/portadas src/lib/compartir.ts src/data/rubros.ts` sale vacío.
+
+Lo que decidí sin el dueño (a confirmar por el dueño):
+
+- Los valores oscuros que faltaban en la guía: `gris` `#262240`, `beige` `#2A2416`, `meta` `#A9A4C8`, `borde` `#2E2A4A`, `borde-control` `#77729A`, `accion-claro` `#2C2356`, `linea-oscura` `#3A3370`.
+- Las bandas (hero, llamados, pie) en violeta profundo `#2A2257`, no negras.
+- El botón violeta queda igual en oscuro; solo el violeta como texto pasa a `#A48BFF`.
+- El rubro "suave" en oscuro es el rubro al 30 % sobre la superficie; el marco del logo del socio sigue claro.
+- El sello queda sobre blanco.
+- Volvió un test de contraste, acotado a los pares de tokens (D-043 había sacado `check-contrast`).
+
+Cambios que tocan el claro:
+
+- **El borde de los campos** (`borde-control`): estaba en 2,87:1 sobre `gris`, por debajo del 3:1. Pasó a `#8883A3` (3,03:1). Casi no se nota.
+- **La volanta "Lo que busca"** (`PymeAPyme.astro`, la caja blanca dentro de la banda, en la ficha con pedido): heredaba el fondo de la volanta de la banda y quedaba gris sobre gris oscuro, con 1,55:1. Ahora es la volanta común (violeta sobre violeta claro). Lo encontró el e2e en claro.
+
+Detalles que quedan así:
+
+- **En oscuro, la franja de color de la tarjeta tapa los 6 px de arriba del borde de 1 px.** La franja se ve hasta el borde. No se nota sobre el color.
+- **Antialias en las esquinas de las tarjetas en claro** (≤ 6/255 por canal), por la franja en `::before`. No se ve.
+
+Pendientes chicos (de la revisión, sin arreglar):
+
+- **La espera de 1 s de `contrasteEnOscuro`** (`e2e/apoyo/contraste.ts`): si una transición de color no termina en ese tiempo, mide con el color a mitad de camino (lo más probable, un falso positivo). Se podría cambiar por `document.getAnimations()` filtrando las `CSSTransition` y llamando a `.finish()`, que deja todo en su valor final sin depender del reloj.
+- **El selector de "Lo que busca"** (`.banda-oscura .bg-superficie .volanta`) depende de la clase `bg-superficie` de la caja: si alguien la cambia, vuelve el problema. El e2e en claro lo atrapa.
+
+Espera al dueño: confirmar o cambiar D-051 y lo marcado arriba, y dar el OK para pasar la parte 9 a `main`.
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -165,10 +210,12 @@ Espera al dueño: confirmar o cambiar D-050 (blog en Markdown, sin `/blog` hasta
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog) y 8 (alta y panel). Sigue el modo oscuro.
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 5 (factura por defecto), 6, 7 (blog), 8 (alta y panel) y 9 (modo oscuro: poné el celular en oscuro).
+7. Confirmar o cambiar D-051 (modo oscuro) y lo marcado "a confirmar por el dueño", incluida la volanta "Lo que busca", que cambió en claro.
+8. Dar el OK para pasar la parte 9 a `main`.
 5. Confirmar o cambiar D-049 (factura por defecto).
 6. Confirmar o cambiar D-050 (blog) y leer la primera nota (`src/content/blog/como-encontrar-una-pyme.md`) para sacarle el `borrador`.
-4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
+4. `main` ya tiene publicadas las partes 1 a 8 (las 3 a 8 se subieron el 19/12, con el OK del dueño). La parte 9 está solo en `dev`, sin push.
 
 ## 7. Cómo verificar
 
@@ -178,4 +225,4 @@ pnpm lint && pnpm check && pnpm test && pnpm build && node scripts/validate-buil
 pnpm preview   # mirar /, /buscar/?q=joyas, /avans/ y /sumate/
 ```
 
-Sin verificar: el modo oscuro (no existe todavía), `/admin` con fichas cargadas (en local solo se ve la cáscara) y los pasos 2 a 6 del alta (los recorre el e2e, pero no se capturaron) y lectores de pantalla.
+Sin verificar: el modo oscuro en un celular de verdad (se probó con Playwright), `/admin` con fichas cargadas (en local solo se ve la cáscara) y los pasos 2 a 6 del alta (los recorre el e2e, pero no se capturaron) y lectores de pantalla.

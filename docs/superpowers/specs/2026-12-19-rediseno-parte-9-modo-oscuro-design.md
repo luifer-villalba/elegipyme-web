@@ -106,7 +106,7 @@ En oscuro, `papel` → `superficie` → `gris` aclaran de a poco (1,10 y 1,23:1 
 - `tests/rubros-css.test.ts` no cambia (`cssRubros` sigue igual).
 - Capturas en oscuro y en claro a 360 y 1440 de las pantallas clave.
 
-## Decisión nueva (D-051, copiada a `docs/decisiones.md` en el cierre)
+## Decisión nueva (D-051, copiada a `docs/decisiones.md` en el cierre, T6)
 
 | # | Decisión | Por qué |
 |---|---|---|
