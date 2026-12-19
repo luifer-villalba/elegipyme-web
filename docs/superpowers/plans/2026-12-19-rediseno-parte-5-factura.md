@@ -26,7 +26,7 @@ Cada tarea la hace un agente nuevo. Leé la spec y `CLAUDE.md` antes. Archivos l
   - Tests en `tests/formulario-pasos.test.ts`: borrador nuevo con `factura: true`; paso 6 con No y sin motivo → error `motivoSinFactura`; con Sí no hay error y `armarPrivado` no trae el motivo.
   - Verificá: `pnpm test -- formulario-pasos`, `pnpm check`, `pnpm build && pnpm validate:build`. A mano en `pnpm dev`, a 360 px: el paso 5 arranca con "Sí"; con "No", el paso 6 pide el motivo y no deja seguir sin él.
 
-- [ ] **T4 Contador "casi todas dan factura".**
+- [x] **T4 Contador "casi todas dan factura".**
   - `src/lib/contador.ts`: `contarFactura(socios: Socio[]): { dan: number; total: number }` (sin muestra; `dan` = `s.ficha.factura === true`; `total` = todas las reales). `textoFactura(c)`: `undefined` si `total < 10` o `dan / total < 0.8`; "Todas dan factura: {total} de {total}" si son todas; si no, "Casi todas dan factura: {dan} de {total}". Constantes `MINIMO_FACTURA = 10` y `PORCENTAJE_FACTURA = 0.8` arriba del archivo.
   - `src/pages/index.astro` (la `dl data-contador`, ~línea 106) y `src/pages/prensa.astro` (~línea 50): un ítem más con `dt` "Factura" (`sr-only` en el inicio, como los otros) y el texto, dentro de `{texto && …}`.
   - `docs/claims.md`, tabla "Confirmados": fila "Cuántas pymes dan factura | Contador del inicio, `/prensa` | Se cuenta en el build; lo declara la pyme en el alta y lo revisa Asomipymes antes de publicar".

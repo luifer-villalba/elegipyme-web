@@ -14,7 +14,7 @@ import TileRubro from '../components/TileRubro.astro'
 import { textoTarjeta } from '../islands/tarjeta-html'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
 import { rubroPorSlug } from '../data/rubros'
-import { contarDirectorio, plural, volantaInicio } from '../lib/contador'
+import { contarDirectorio, contarFactura, plural, textoFactura, volantaInicio } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 import { claseAvatar, rubroYCiudad } from '../lib/presentacion'
 import { iniciales } from '../lib/texto'
@@ -22,6 +22,7 @@ import { jsonEnHtml } from '../lib/json'
 
 const socios = await todosLosSocios()
 const cuenta = contarDirectorio(socios)
+const factura = textoFactura(contarFactura(socios))
 const rubrosConPymes = rubrosConSocios(socios)
 const conSocios = new Map(rubrosConPymes.map((r) => [r.slug, r.cantidad]))
 // La fila del hero: los rubros con más pymes primero.
@@ -119,6 +120,12 @@ const datosAzar = {
                 <dt class="sr-only">Rubros</dt>
                 <dd class="text-2xl font-extrabold">{plural(cuenta.rubros, 'rubro', 'rubros')}</dd>
               </div>
+              {factura && (
+                <div class="flex items-baseline gap-2">
+                  <dt class="sr-only">Factura</dt>
+                  <dd class="text-2xl font-extrabold">{factura}</dd>
+                </div>
+              )}
             </dl>
           )
         }

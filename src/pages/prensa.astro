@@ -3,7 +3,7 @@ import Encabezado from '../components/Encabezado.astro'
 import Migas from '../components/Migas.astro'
 import { HECHOS } from '../data/que-es'
 import Base from '../layouts/Base.astro'
-import { contarDirectorio, plural } from '../lib/contador'
+import { contarDirectorio, contarFactura, plural, textoFactura } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 
 /**
@@ -12,6 +12,7 @@ import { rubrosConSocios, todosLosSocios } from '../lib/datos'
  */
 const reales = (await todosLosSocios()).filter((s) => !s.muestra)
 const cuenta = contarDirectorio(reales)
+const factura = textoFactura(contarFactura(reales))
 const rubros = rubrosConSocios(reales).sort((a, b) => b.cantidad - a.cantidad)
 const fecha = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())
 
@@ -50,6 +51,15 @@ const numeros = [
               </dd>
             </div>
           ))}
+          {factura && (
+            <div class="tarjeta col-span-2 p-4">
+              <dt class="sr-only">Factura</dt>
+              <dd>
+                <span class="block text-2xl font-extrabold sm:text-3xl">{factura}</span>
+                <span class="text-sm text-secundario">según lo que declara cada pyme</span>
+              </dd>
+            </div>
+          )}
         </dl>
       )
     }
