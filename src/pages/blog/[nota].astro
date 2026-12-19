@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { render } from 'astro:content'
+import { getImage, Image } from 'astro:assets'
+import Encabezado from '../../components/Encabezado.astro'
+import Migas from '../../components/Migas.astro'
+import { SITE_URL } from '../../config'
+import Base from '../../layouts/Base.astro'
+import { notasDelBlog } from '../../lib/blog'
+import { fechaNota, jsonLdNota } from '../../lib/schema'
+
+/** /blog/<id>: una página por nota visible (en producción, sin borradores). */
+export async function getStaticPaths() {
+  const { visibles } = await notasDelBlog()
+  return visibles.map((nota) => ({ params: { nota: nota.id }, props: { nota } }))
+}
+
+interface Props {
+  nota: CollectionEntry<'blog'>
+}
+const { nota } = Astro.props
+const { titulo, bajada, fecha, imagen, imagenAlt, borrador } = nota.data
+const { Content } = await render(nota)
+const fechaLarga = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(fecha)
+// og:image: la imagen recortada a 1200 × 630, como las portadas.
+const og = imagen ? await getImage({ src: imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined
+---
+
+<Base
+  titulo={titulo}
+  descripcion={bajada}
+  imagen={og?.src}
+  imagenAlt={og ? imagenAlt : undefined}
+  tipo="article"
+  pieJunto
+  noindex={borrador}
+  jsonLd={jsonLdNota(nota, og ? new URL(og.src, SITE_URL).href : undefined)}
+>
+  <article aria-labelledby="titulo-nota" data-borrador={borrador ? '' : undefined}>
+    <div class="seccion">
+      <div class="contenedor max-w-3xl">
+        <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog', href: '/blog' }, { texto: titulo }]} />
+        {
+          borrador && (
+            <p class="mt-3 inline-flex rounded-full bg-sol px-4 py-2 text-sm font-bold text-texto">Borrador: no sale en el sitio</p>
+          )
+        }
+        <Encabezado nivel="h1" id="titulo-nota" clase="mt-3" titulo={titulo} filete bajada={bajada}>
+          <p class="mt-2 text-sm text-secundario"><time datetime={fechaNota(fecha)}>{fechaLarga}</time></p>
+        </Encabezado>
+        {
+          imagen && imagenAlt && (
+            <Image src={imagen} alt={imagenAlt} widths={[360, 720, 1080]} sizes="(min-width: 48rem) 720px, 100vw" class="mt-6 w-full rounded-xl object-cover shadow-tarjeta" loading="eager" />
+          )
+        }
+      </div>
+    </div>
+    <div class="bg-superficie">
+      <div class="contenedor seccion max-w-3xl">
+        <div class="nota">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="flex-1 bg-gris" aria-labelledby="titulo-cierre-nota">
+    <div class="contenedor seccion">
+      <Encabezado id="titulo-cierre-nota" titulo="¿Necesitás algo?" fuerte="Escribile directo a la pyme." bajada="Buscá por lo que necesitás. Si tenés una pyme, sumá tu ficha." />
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="/buscar" class="boton boton-principal w-full sm:w-auto">Buscá una pyme</a>
+        <a href="/sumate" class="boton boton-secundario w-full sm:w-auto" data-evento="sumate">Quiero mi ficha gratis</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -4,6 +4,8 @@ import { z } from 'astro/zod'
 import { describe, expect, it } from 'vitest'
 import { esquemaNota, ID_VALIDO, type Nota, notasPublicadas, notasVisibles, ordenar } from '../src/lib/blog'
 import { SLUGS_RESERVADOS } from '../src/data/slugs-reservados'
+import { SITE_URL } from '../src/config'
+import { jsonLdBlog, jsonLdNota } from '../src/lib/schema'
 
 const PROHIBIDAS =
   /soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|confiable|recomendado|lo más buscado/i
@@ -95,5 +97,55 @@ describe('archivos de src/content/blog', () => {
 
   it('/blog es un slug reservado', () => {
     expect(SLUGS_RESERVADOS).toContain('blog')
+  })
+})
+
+/** El nodo que no es la Organization. */
+const nodo = (ld: Record<string, unknown>, tipo: string) =>
+  (ld['@graph'] as Record<string, unknown>[]).find((n) => n['@type'] === tipo) as Record<string, unknown>
+
+describe('JSON-LD del blog', () => {
+  const n = nota('como-buscar', '2026-12-19')
+
+  it('jsonLdNota sin imagen: BlogPosting con los campos de la spec y sin image', () => {
+    const posteo = nodo(jsonLdNota(n), 'BlogPosting')
+    const url = `${SITE_URL}/blog/como-buscar`
+    expect(posteo).toMatchObject({
+      headline: 'Nota como-buscar',
+      description: 'Una bajada',
+      datePublished: '2026-12-19',
+      url,
+      mainEntityOfPage: url,
+      inLanguage: 'es-PY',
+      author: { '@id': `${SITE_URL}/#organizacion` },
+      publisher: { '@id': `${SITE_URL}/#organizacion` }
+    })
+    expect(posteo).not.toHaveProperty('image')
+    expect(nodo(jsonLdNota(n), 'Organization')).toBeDefined()
+  })
+
+  it('jsonLdNota con imagen: la URL absoluta', () => {
+    const imagen = `${SITE_URL}/_astro/portada.webp`
+    expect(nodo(jsonLdNota(n, imagen), 'BlogPosting').image).toBe(imagen)
+  })
+
+  it('jsonLdBlog: un BlogPosting por nota, en el orden que llegan', () => {
+    const blog = nodo(jsonLdBlog([n, nota('otra', '2026-12-01')]), 'Blog')
+    expect(blog).toMatchObject({
+      url: `${SITE_URL}/blog`,
+      inLanguage: 'es-PY',
+      publisher: { '@id': `${SITE_URL}/#organizacion` }
+    })
+    expect(blog.blogPost).toEqual([
+      expect.objectContaining({
+        headline: 'Nota como-buscar',
+        url: `${SITE_URL}/blog/como-buscar`,
+        datePublished: '2026-12-19'
+      }),
+      expect.objectContaining({ headline: 'Nota otra', url: `${SITE_URL}/blog/otra`, datePublished: '2026-12-01' })
+    ])
+  })
+  it('jsonLdBlog sin notas publicadas: sin blogPost vacío', () => {
+    expect(nodo(jsonLdBlog([]), 'Blog')).not.toHaveProperty('blogPost')
   })
 })

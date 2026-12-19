@@ -175,3 +175,64 @@ export function jsonLdQueEs(fecha: Date): Record<string, unknown> {
     ]
   }
 }
+
+const URL_BLOG = `${SITE_URL}/blog`
+
+/** URL pública de una nota del blog. */
+export const urlNota = (id: string): string => `${URL_BLOG}/${id}`
+
+/** La fecha de una nota (AAAA-MM-DD, guardada a medianoche UTC) tal como se escribió. */
+export const fechaNota = (fecha: Date): string => fecha.toISOString().slice(0, 10)
+
+/** Lo que el JSON-LD necesita de una nota: el id y su frontmatter. */
+interface NotaLd {
+  id: string
+  data: { titulo: string; bajada: string; fecha: Date }
+}
+
+/** JSON-LD de /blog/<id>: Organization + BlogPosting. `imagenUrl` (absoluta) solo si la nota tiene imagen. */
+export function jsonLdNota(nota: NotaLd, imagenUrl?: string): Record<string, unknown> {
+  const url = urlNota(nota.id)
+  const posteo: Record<string, unknown> = {
+    '@type': 'BlogPosting',
+    '@id': `${url}#nota`,
+    headline: nota.data.titulo,
+    description: nota.data.bajada,
+    datePublished: fechaNota(nota.data.fecha),
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'es-PY',
+    author: { '@id': ID_ORGANIZACION },
+    publisher: { '@id': ID_ORGANIZACION },
+    isPartOf: { '@id': `${URL_BLOG}#blog` }
+  }
+  if (imagenUrl) posteo.image = imagenUrl
+  return { '@context': 'https://schema.org', '@graph': [organizacionLd(), posteo] }
+}
+
+/** JSON-LD de /blog: Organization + Blog con un BlogPosting por nota publicada. */
+export function jsonLdBlog(notas: readonly NotaLd[]): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizacionLd(),
+      {
+        '@type': 'Blog',
+        '@id': `${URL_BLOG}#blog`,
+        name: `Notas de ${SITE_NAME}`,
+        url: URL_BLOG,
+        inLanguage: 'es-PY',
+        publisher: { '@id': ID_ORGANIZACION },
+        ...(notas.length > 0 && {
+          blogPost: notas.map((n) => ({
+            '@type': 'BlogPosting',
+            '@id': `${urlNota(n.id)}#nota`,
+            headline: n.data.titulo,
+            url: urlNota(n.id),
+            datePublished: fechaNota(n.data.fecha)
+          }))
+        })
+      }
+    ]
+  }
+}

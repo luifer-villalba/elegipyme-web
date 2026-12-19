@@ -13,7 +13,7 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
   - `src/data/slugs-reservados.ts`: suma `'blog'`.
   - Test `tests/blog.test.ts`: orden, visibles/publicadas, esquema (falta `imagenAlt`, campo de más, válido), nombres de archivo de `src/content/blog/*.md` con `ID_VALIDO`, la nota de arranque es borrador, `'blog'` está en `SLUGS_RESERVADOS`.
 
-- [ ] **T2 Páginas y estilo.**
+- [x] **T2 Páginas y estilo.**
   - `src/lib/schema.ts`: `jsonLdNota(nota, imagenUrl?)` (`BlogPosting`) y `jsonLdBlog(notas)` (`Blog`), con los campos de la spec. Tests en `tests/blog.test.ts` (con y sin imagen).
   - `src/layouts/Base.astro`: `tipo` acepta `'article'`.
   - `src/pages/blog/[...lista].astro` (nuevo): `getStaticPaths` devuelve `[{ params: { lista: undefined } }]` solo si hay notas visibles. Lista de tarjetas según la sección 3 de la spec.
