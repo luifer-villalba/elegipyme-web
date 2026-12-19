@@ -105,7 +105,7 @@ export function filaHtml(f: FilaPanel): string {
     f.pendiente ? 'Pendiente de publicar' : '',
     alertas ? (alertas === 1 ? '1 alerta' : `${alertas} alertas`) : ''
   ].filter(Boolean)
-  const claseMarcas = alertas ? 'text-sm font-semibold text-accion' : 'text-sm font-semibold'
+  const claseMarcas = alertas ? 'text-sm font-semibold text-accion-texto' : 'text-sm font-semibold'
   return `<li><button type="button" class="tarjeta flex min-h-11 w-full flex-col items-start gap-1 p-4 text-left" data-abrir="${esc(f.id)}">
 <span class="font-display text-lg font-bold">${esc(f.nombre ?? f.id)}</span>
 ${meta.length ? `<span class="text-sm text-secundario">${meta.join(' · ')}</span>` : ''}

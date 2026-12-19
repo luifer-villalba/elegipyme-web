@@ -1,11 +1,9 @@
 import { expect, type Page, test } from '@playwright/test'
 import { type ProblemaContraste, revisarContraste, tablaProblemas } from './apoyo/contraste'
 
-// Modo oscuro (parte 9): contraste del texto en las pantallas clave, a 360 px.
-// PANTALLAS: las que ya pasan; cada una es un test. PENDIENTES: las que todavía fallan; quedan
-// como `fixme` para que la CI siga en verde. Cada tarea (T3 base y comunes, T4 la ficha, T5 el
-// resto) pasa de PENDIENTES a PANTALLAS las que deja en verde.
-// Para ver los problemas de las pendientes: OSCURO_PENDIENTES=1 pnpm test:e2e e2e/oscuro.e2e.ts
+// Modo oscuro (parte 9): contraste del texto en las pantallas clave, a 360 px. Cada pantalla es un test.
+// Los pasos 2 a 6 del alta, el festejo y /admin se revisaron con una corrida suelta (piden llenar el
+// formulario, mandarlo o simular el API del panel): ver el reporte de T5 de la parte 9.
 
 interface Pantalla {
   nombre: string
@@ -29,11 +27,7 @@ const PANTALLAS: Pantalla[] = [
   { nombre: 'qué es', ruta: '/que-es' },
   { nombre: 'ficha', ruta: '/don-rubio-panificados' },
   // Ficha de muestra con fotos, frase, marcas y "Armá tu pedido" (solo existe en el build local).
-  { nombre: 'ficha con fotos', ruta: '/muestra-panificados-dona-rosa' }
-]
-
-// T3 dejó estas con pocos problemas propios de cada página; son de T5.
-const PENDIENTES: Pantalla[] = [
+  { nombre: 'ficha con fotos', ruta: '/muestra-panificados-dona-rosa' },
   {
     nombre: 'cargar paso 1',
     ruta: '/sumate/cargar',
@@ -42,8 +36,23 @@ const PENDIENTES: Pantalla[] = [
       await page.click('[data-rubro="alimentos"]')
     }
   },
+  {
+    nombre: 'cargar paso 1 con errores',
+    ruta: '/sumate/cargar',
+    preparar: async (page) => {
+      await page.locator('[data-paso="0"] button[data-ir="1"]:not([data-guia-logo])').click()
+      await page.click('[data-paso="1"] [data-sig]')
+      await expect(page.locator('#error-nombre')).not.toBeEmpty()
+    }
+  },
   { nombre: 'blog', ruta: '/blog' },
-  { nombre: 'nota del blog', ruta: '/blog/como-encontrar-una-pyme' }
+  { nombre: 'nota del blog', ruta: '/blog/como-encontrar-una-pyme' },
+  { nombre: 'ciudades', ruta: '/ciudad/' },
+  { nombre: 'ciudad', ruta: '/ciudad/asuncion' },
+  { nombre: 'ciudad y rubro', ruta: '/ciudad/asuncion/alimentos' },
+  { nombre: 'prensa', ruta: '/prensa' },
+  { nombre: 'lo que compran', ruta: '/compran/' },
+  { nombre: 'página que no existe', ruta: '/no-existe-esta-pagina' }
 ]
 
 const sinProblemas = (problemas: ProblemaContraste[]) =>
@@ -60,10 +69,6 @@ test.describe('modo oscuro a 360 px', () => {
       sinProblemas(await revisarContraste(page))
     }
   for (const p of PANTALLAS) test(`contraste: ${p.nombre}`, revisar(p))
-  for (const p of PENDIENTES) {
-    if (process.env.OSCURO_PENDIENTES) test(`contraste (pendiente): ${p.nombre}`, revisar(p))
-    else test.fixme(`contraste (pendiente): ${p.nombre}`, revisar(p))
-  }
 
   test('el fondo de la página es el papel oscuro', async ({ page }) => {
     await page.goto('/')

@@ -37,7 +37,7 @@ const SOCIA = [
 
 const ETIQUETA = 'block font-bold'
 const AYUDA = 'mt-1 text-sm text-secundario'
-const ERROR = 'error mt-1 text-sm font-bold text-accion'
+const ERROR = 'error mt-1 text-sm font-bold text-accion-texto'
 const OPCION = 'opcion px-3 py-2'
 
 function el<K extends keyof HTMLElementTagNameMap>(

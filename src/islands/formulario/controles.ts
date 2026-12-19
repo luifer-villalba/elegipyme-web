@@ -14,7 +14,7 @@ export interface Contexto {
 }
 
 /** Píldora de cada etiqueta cargada (productos, lo que buscás, ciudades). */
-export const CLASE_ETIQUETA = 'flex items-center rounded-full bg-accion-claro pl-3 font-semibold text-accion'
+export const CLASE_ETIQUETA = 'flex items-center rounded-full bg-accion-claro pl-3 font-semibold text-accion-texto'
 
 /** Botón × para sacar una etiqueta: sigue de 44 px. */
 export const CLASE_QUITAR = 'min-h-11 min-w-11 text-lg font-bold'

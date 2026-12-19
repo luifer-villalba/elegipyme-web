@@ -44,11 +44,11 @@ const fechaLarga = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'lo
                 <div class="flex flex-1 flex-col gap-2 p-5">
                   <p class="flex flex-wrap items-center gap-2 text-sm text-secundario">
                     <time datetime={fechaNota(n.data.fecha)}>{fechaLarga.format(n.data.fecha)}</time>
-                    {n.data.borrador && <span class="rounded-full bg-sol px-3 py-1 text-xs font-bold text-texto">Borrador: no sale en el sitio</span>}
+                    {n.data.borrador && <span class="rounded-full bg-sol px-3 py-1 text-xs font-bold text-tinta">Borrador: no sale en el sitio</span>}
                   </p>
                   <h2 class="h2">{n.data.titulo}</h2>
                   <p class="text-secundario">{n.data.bajada}</p>
-                  <span class="mt-auto inline-flex min-h-11 items-center font-bold text-accion underline">Leé la nota</span>
+                  <span class="mt-auto inline-flex min-h-11 items-center font-bold text-accion-texto underline">Leé la nota</span>
                 </div>
               </a>
             </li>

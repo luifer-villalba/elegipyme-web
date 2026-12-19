@@ -67,7 +67,7 @@ const { rubro, porCiudad, socios } = Astro.props as {
             {porCiudad.map((c) => (
               <li>
                 <a href={`/ciudad/${c.slug}/${rubro.slug}`} class="chip relative gap-2 whitespace-nowrap">
-                  <Icono paths={ICONOS.mapa} tamano={16} clase="shrink-0 text-accion" />
+                  <Icono paths={ICONOS.mapa} tamano={16} clase="shrink-0 text-accion-texto" />
                   {c.nombre}
                   <span class="text-secundario">
                     {c.cantidad}

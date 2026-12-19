@@ -40,7 +40,7 @@ const COBERTURAS = [
 ] as const
 const etiqueta = 'block font-bold'
 const ayuda = 'mt-1 text-sm text-secundario'
-const error = 'error mt-1 text-sm font-bold text-accion'
+const error = 'error mt-1 text-sm font-bold text-accion-texto'
 const paso = (n: number) => PASOS[n - 1]
 const zona = 'zona-archivo flex min-h-24 flex-col items-center justify-center gap-1 p-4 text-center'
 const TAMANOS = [
@@ -161,7 +161,7 @@ const TAMANOS = [
           </fieldset>
 
           <details data-campo="rubrosSecundarios" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold text-accion">Sumá hasta 2 rubros más (opcional)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">Sumá hasta 2 rubros más (opcional)</summary>
             <div class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Rubros más" aria-describedby="error-rubrosSecundarios">
               {
                 RUBROS.map((r) => (
@@ -182,7 +182,7 @@ const TAMANOS = [
             <p class={error} data-error="frase" id="error-frase"></p>
           </div>
 
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="0">{paso(1).volver}</button>
             <button type="button" class="boton boton-principal" data-sig>{paso(1).seguir}</button>
@@ -243,7 +243,7 @@ const TAMANOS = [
           </fieldset>
 
           <details data-campo="busca" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold text-accion">Lo que buscás comprar (opcional, hasta 5)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">Lo que buscás comprar (opcional, hasta 5)</summary>
             <label for="i-busca" class="mt-3 block font-semibold">¿Qué necesitás comprarle a otras pymes?</label>
             <div class="mt-1.5 flex gap-2">
               <input id="i-busca" class="campo" type="text" maxlength="60" data-etiquetas="busca" data-max="5" aria-describedby="ayuda-busca error-busca" />
@@ -255,7 +255,7 @@ const TAMANOS = [
           </details>
 
           <details data-campo="precios" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold text-accion">Precios de referencia (opcional, hasta 5)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">Precios de referencia (opcional, hasta 5)</summary>
             <p class={ayuda}>Un precio "desde" ayuda a que te escriban. Ejemplo: Torta de cumpleaños, desde 120.000.</p>
             <ol class="mt-3 grid gap-3">
               {
@@ -280,7 +280,7 @@ const TAMANOS = [
             <p class={error} data-error="precios" id="error-precios"></p>
           </details>
 
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="1">{paso(2).volver}</button>
             <button type="button" class="boton boton-principal" data-sig>{paso(2).seguir}</button>
@@ -355,7 +355,7 @@ const TAMANOS = [
             </div>
 
             <details class="tarjeta px-4 py-1 open:pb-4">
-              <summary class="cursor-pointer py-2.5 font-bold text-accion">Qué no sirve como logo</summary>
+              <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">Qué no sirve como logo</summary>
               <ul class="mt-2 list-disc pl-5">
                 <li>Una foto tuya o de tu familia.</li>
                 <li>Una foto de un producto.</li>
@@ -364,7 +364,7 @@ const TAMANOS = [
             </details>
 
             <details data-sin-logo class="tarjeta px-4 py-1 open:pb-4">
-              <summary class="cursor-pointer py-2.5 font-bold text-accion">¿No tenés logo? Tres formas de conseguirlo</summary>
+              <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">¿No tenés logo? Tres formas de conseguirlo</summary>
               <ol class="mt-2 grid list-decimal gap-4 pl-5">
                 <li>
                   <p class="font-semibold">Armalo en Canva.</p>
@@ -401,7 +401,7 @@ const TAMANOS = [
             <p class={error} data-error="fotos" id="error-fotos" aria-live="polite"></p>
           </div>
 
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="2">{paso(3).volver}</button>
             <button type="button" class="boton boton-principal" data-sig>{paso(3).seguir}</button>
@@ -550,7 +550,7 @@ const TAMANOS = [
             <p class={error} data-error="horarios" id="error-horarios"></p>
           </fieldset>
 
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="3">{paso(4).volver}</button>
             <button type="button" class="boton boton-principal" data-sig>{paso(4).seguir}</button>
@@ -635,7 +635,7 @@ const TAMANOS = [
           </div>
 
           <details data-campo="redes" class="tarjeta px-4 py-1 open:pb-4">
-            <summary class="cursor-pointer py-2.5 font-bold text-accion">Redes, web y email (opcional)</summary>
+            <summary class="cursor-pointer py-2.5 font-bold text-accion-texto">Redes, web y email (opcional)</summary>
             <div class="mt-3 grid gap-4">
               {
                 REDES.map((red) => (
@@ -675,7 +675,7 @@ const TAMANOS = [
             </div>
           </details>
 
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="4">{paso(5).volver}</button>
             <button type="button" class="boton boton-principal" data-sig>{paso(5).seguir}</button>
@@ -698,7 +698,7 @@ const TAMANOS = [
 
           <div class="grid gap-3" data-casillas></div>
           <div data-turnstile></div>
-          <p class="font-bold text-accion" role="alert" data-aviso></p>
+          <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
           <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
             <button type="button" class="boton boton-secundario" data-ir="5">{paso(6).volver}</button>
             <button type="button" class="boton boton-principal" data-enviar>Enviar para revisión</button>

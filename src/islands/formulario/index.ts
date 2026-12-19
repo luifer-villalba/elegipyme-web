@@ -100,7 +100,7 @@ export function iniciar(): void {
     const p = uno(`[data-error="${campo}"]`)
     if (!p) return
     p.textContent = mensaje
-    p.classList.toggle('text-accion', tipo === 'error')
+    p.classList.toggle('text-accion-texto', tipo === 'error')
     p.classList.toggle('text-texto', tipo === 'aviso')
     const invalido = tipo === 'error' && mensaje !== ''
     for (const control of todos(`[data-campo="${campo}"] input, [data-campo="${campo}"] textarea`)) {

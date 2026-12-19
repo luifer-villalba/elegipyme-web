@@ -94,7 +94,7 @@ export function armarRevision(
         ...textosChequeos(d.chequeos).map((c) => {
           const li = document.createElement('li')
           li.textContent = c.texto
-          if (c.alerta) li.className = 'font-bold text-accion'
+          if (c.alerta) li.className = 'font-bold text-accion-texto'
           return li
         })
       )
