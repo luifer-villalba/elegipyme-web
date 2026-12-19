@@ -41,8 +41,7 @@ const etiqueta = 'block font-bold'
 const ayuda = 'mt-1 text-sm text-secundario'
 const error = 'error mt-1 text-sm font-bold text-accion'
 const paso = (n: number) => PASOS[n - 1]
-const zona =
-  'flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-borde-control bg-superficie p-4 text-center has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-texto'
+const zona = 'zona-archivo flex min-h-24 flex-col items-center justify-center gap-1 p-4 text-center'
 const TAMANOS = [
   [56, 'h-14 w-14', 'En el buscador'],
   [96, 'h-24 w-24', 'En tu ficha'],
@@ -219,7 +218,7 @@ const TAMANOS = [
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
               {
                 Object.entries(TEXTO_VENDE_A).map(([valor, texto]) => (
-                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                  <label class="opcion px-3 py-2">
                     <input type="checkbox" class="h-5 w-5" data-vende-a value={valor} />
                     {texto}
                   </label>
@@ -402,7 +401,7 @@ const TAMANOS = [
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
               {
                 ATENCION.map(([valor, texto]) => (
-                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                  <label class="opcion px-3 py-2">
                     <input type="checkbox" class="h-5 w-5" data-multi="atencion" value={valor} />
                     {texto}
                   </label>
@@ -465,7 +464,7 @@ const TAMANOS = [
             <div class="mt-2 grid gap-2">
               {
                 COBERTURAS.map(([valor, texto]) => (
-                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                  <label class="opcion px-3 py-2">
                     <input type="radio" name="cobertura" class="h-5 w-5" data-cobertura value={valor} />
                     {texto}
                   </label>
@@ -488,7 +487,7 @@ const TAMANOS = [
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
               {
                 Object.entries(TEXTO_ENVIO).map(([valor, texto]) => (
-                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                  <label class="opcion px-3 py-2">
                     <input type="checkbox" class="h-5 w-5" data-multi="envio" value={valor} />
                     {texto}
                   </label>
@@ -568,7 +567,7 @@ const TAMANOS = [
             <div class="mt-2 grid gap-2 sm:grid-cols-2">
               {
                 Object.entries(TEXTO_PAGOS).map(([valor, texto]) => (
-                  <label class="tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold">
+                  <label class="opcion px-3 py-2">
                     <input type="checkbox" class="h-5 w-5" data-multi="pagos" value={valor} />
                     {texto}
                   </label>
@@ -678,7 +677,7 @@ const TAMANOS = [
               <p class="text-secundario">Con esto tu ficha aparece mejor:</p>
               <ul class="mt-2 grid gap-2" data-lista-sugerencias></ul>
             </div>
-            <div class="rounded-lg border border-borde bg-papel p-4 lg:hidden" data-vista-revision></div>
+            <div class="marco-vista lg:hidden" data-vista-revision></div>
           </div>
 
           <div class="grid gap-3" data-casillas></div>
@@ -711,7 +710,7 @@ const TAMANOS = [
       </form>
 
       <aside class="hidden lg:block" aria-label="Así se ve tu ficha">
-        <div class="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-lg border border-borde bg-papel p-4">
+        <div class="marco-vista sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto">
           <p class="volanta text-secundario">Así se ve tu ficha</p>
           <div id="vista-previa" class="mt-3">
             <p class="text-secundario">Tu ficha va a aparecer acá mientras la cargás.</p>
@@ -720,7 +719,7 @@ const TAMANOS = [
       </aside>
     </div>
 
-    <dialog data-dialogo-vista class="m-auto w-[calc(100%-1rem)] max-w-xl rounded-lg bg-papel p-4" aria-labelledby="t-dialogo-vista">
+    <dialog data-dialogo-vista class="marco-vista m-auto w-[calc(100%-1rem)] max-w-xl shadow-flotante" aria-labelledby="t-dialogo-vista">
       <div class="flex items-center justify-between gap-2">
         <h2 id="t-dialogo-vista" class="text-lg font-extrabold">Así se ve tu ficha</h2>
         <button type="button" class="boton boton-secundario" data-cerrar-vista>Cerrar</button>

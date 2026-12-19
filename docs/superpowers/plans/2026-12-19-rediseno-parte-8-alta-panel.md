@@ -6,7 +6,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
 
 ## Tareas
 
-- [ ] **T1 Piezas de CSS y opciones.** En `src/styles/global.css` (capa `components`) agregá `.opcion`, `.zona-archivo`, `.marco-vista`, `.barra-avance` y `.tile-rubro[aria-pressed="true"]` como dice la spec (§1), con el movimiento dentro de `prefers-reduced-motion: no-preference`. Después reemplazá:
+- [x] **T1 Piezas de CSS y opciones.** En `src/styles/global.css` (capa `components`) agregá `.opcion`, `.zona-archivo`, `.marco-vista`, `.barra-avance` y `.tile-rubro[aria-pressed="true"]` como dice la spec (§1), con el movimiento dentro de `prefers-reduced-motion: no-preference`. Después reemplazá:
   - en `src/pages/sumate/cargar.astro`, cada `label` con `tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold` por `opcion px-3 py-2` (vende a, atención, cobertura, envío, pagos), **menos los dos de factura**; las filas de días del horario (`data-dia`) quedan en `tarjeta`, solo su `label` de "abre" toma `accent-color` vía `.opcion` si entra sin romper el diseño (si no, dejalo);
   - la constante `zona` por `zona-archivo` (mantené las clases de layout que no estén en la pieza nueva);
   - los tres marcos de vista previa (`aside` sticky, `data-vista-revision`, `dialog`) por `marco-vista` (el `aside` conserva `sticky top-4 max-h-[…] overflow-y-auto`; el `dialog` suma radio `xl` y `--shadow-flotante`);

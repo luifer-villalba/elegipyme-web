@@ -35,7 +35,7 @@ const SOCIA = [
 const ETIQUETA = 'block font-bold'
 const AYUDA = 'mt-1 text-sm text-secundario'
 const ERROR = 'error mt-1 text-sm font-bold text-accion'
-const OPCION = 'tarjeta flex min-h-11 items-center gap-3 px-3 py-2 font-semibold'
+const OPCION = 'opcion px-3 py-2'
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,

@@ -402,6 +402,99 @@
     overflow: hidden;
   }
 
+  /* Tarjeta de casilla o radio del formulario (parte 8). */
+  .opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: var(--spacing-control);
+    background: var(--color-superficie);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-tarjeta);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opcion input {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    accent-color: var(--color-accion);
+  }
+  .opcion:has(input:checked) {
+    background: var(--color-accion-claro);
+    box-shadow:
+      0 0 0 2px var(--color-accion),
+      var(--shadow-tarjeta);
+  }
+  .opcion:has(input:focus-visible) {
+    outline: 3px solid var(--color-accion);
+    outline-offset: 2px;
+  }
+
+  /* Zona para elegir el logo o las fotos. */
+  .zona-archivo {
+    border: 2px dashed color-mix(in srgb, var(--color-accion) 40%, transparent);
+    border-radius: var(--radius-xl);
+    background: color-mix(in srgb, var(--color-accion-claro) 50%, transparent);
+    cursor: pointer;
+  }
+  .zona-archivo:has(input:focus-visible) {
+    outline: 3px solid var(--color-accion);
+    outline-offset: 2px;
+  }
+
+  /* Marco de "Así se ve tu ficha" (aside, diálogo, revisión y panel). */
+  .marco-vista {
+    background: var(--color-papel);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-tarjeta);
+    padding: 1rem;
+  }
+
+  /* Barra del avance del formulario: el ancho sale de --avance (0 a 1). */
+  .barra-avance {
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background: var(--color-gris);
+    overflow: hidden;
+  }
+  .barra-avance > span {
+    display: block;
+    height: 100%;
+    width: calc(var(--avance, 0) * 100%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-accion), var(--color-rosa));
+  }
+
+  /* Rubro elegido en el formulario: anillo amarillo con separación. Va con
+     outline (no box-shadow) para que la utilidad shadow-tarjeta no lo pise;
+     con el foco encima, el anillo toma el color del foco. */
+  .tile-rubro[aria-pressed="true"] {
+    outline: 4px solid var(--color-sol);
+    outline-offset: 2px;
+  }
+  .tile-rubro[aria-pressed="true"]:focus-visible {
+    outline-color: var(--color-texto);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .opcion {
+      transition:
+        background-color var(--dur-corta) var(--ease-rebote),
+        box-shadow var(--dur-corta) var(--ease-rebote);
+    }
+    .barra-avance > span {
+      transition: width 400ms var(--ease-rebote);
+    }
+    .tile-rubro {
+      transition:
+        transform var(--dur-corta) var(--ease-rebote);
+    }
+    .tile-rubro[aria-pressed="true"] {
+      transform: scale(1.03);
+    }
+  }
+
   .solo-lectores {
     position: absolute;
     width: 1px;
