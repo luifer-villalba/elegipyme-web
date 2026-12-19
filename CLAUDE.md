@@ -54,6 +54,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - `migrations/`: tablas de D1. `docs/cloudflare-alta.md`: cómo crear los recursos en Cloudflare.
 - `src/data/fichas-ejemplo.json`: fichas de prueba cuando no hay D1.
 - `src/data/fichas-muestra.json` y `public/muestra/`: cuatro fichas de muestra inventadas con sus imágenes (D-014). Nunca salen en producción.
+- `src/content/blog/`: notas del blog en Markdown; el nombre del archivo es la URL y `borrador: true` las deja fuera de producción. Cómo escribir una: README.
 - `src/lib/busqueda/motor.ts`: buscador (Orama + sinónimos + corrector). `campos.ts` no importa nada de Node: lo usa el navegador.
 - `src/lib/portadas/`: portadas con Satori + resvg.
 - `src/data/rubros.ts`, `sinonimos.json`, `redes.ts`: lo que más se toca.

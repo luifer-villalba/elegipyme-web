@@ -13,6 +13,8 @@
 // - /build-info.json con commit y fecha.
 // - Fichas de muestra (data-muestra): con noindex, fuera del sitemap y de
 //   slugs.json, y ninguna en un build de producción (build-info.json).
+// - Notas del blog en borrador (data-borrador): con noindex, fuera del sitemap y
+//   de llms.txt, y ninguna en un build de producción.
 // - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
 //   aparece en el HTML, JSON, XML, vCard, texto ni Markdown de dist/.
 // - Datos abiertos: datos/fichas.json coherente (cantidad, sin muestras, sin
@@ -148,6 +150,17 @@ for (const archivo of paginas) {
     if (!t.includes('<meta name="robots" content="noindex"')) error(`${ruta}: ficha de muestra sin noindex`)
     if (slug && slugs.includes(slug)) error(`${ruta}: ficha de muestra en slugs.json`)
     if (slug && new RegExp(`/${slug}</loc>`).test(sitemap)) error(`${ruta}: ficha de muestra en el sitemap`)
+  }
+
+  // Notas del blog en borrador: se ven en local para revisarlas, nunca se publican ni se indexan.
+  if (/<[^>]+\sdata-borrador(?=[\s=>])/.test(visible)) {
+    const camino = ruta.replace(/\/index\.html$/, '').replace(/\.html$/, '')
+    const escapado = camino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    if (info.produccion) error(`${ruta}: nota en borrador en un build de producción`)
+    if (!t.includes('<meta name="robots" content="noindex"')) error(`${ruta}: nota en borrador sin noindex`)
+    if (new RegExp(`${escapado}/?</loc>`).test(sitemap)) error(`${ruta}: nota en borrador en el sitemap`)
+    const llms = existsSync(join(dist, 'llms.txt')) ? readFileSync(join(dist, 'llms.txt'), 'utf8') : ''
+    if (new RegExp(`${escapado}(?![\\w/-])`).test(llms)) error(`${ruta}: nota en borrador en llms.txt`)
   }
 
   // Links internos (href y src), sin los externos ni los protocolos.

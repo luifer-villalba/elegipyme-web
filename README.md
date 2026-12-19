@@ -131,12 +131,41 @@ Para que aparezca en la portada, sumá el slug a `RUBROS_INICIO` en `src/config.
 
 Están en `src/data/redes.ts`. Para sumar una (por ejemplo YouTube): agregá la columna a la planilla y un objeto a `REDES` con la columna, la URL base, los dominios aceptados y el ícono.
 
+## Escribir una nota del blog
+
+Cada nota es un archivo Markdown en `src/content/blog/`. El nombre del archivo es la URL: `como-encontrar-una-pyme.md` sale en `/blog/como-encontrar-una-pyme`. Una vez publicada, no le cambies el nombre (rompés los links que ya circulan).
+
+Arriba de todo va el frontmatter:
+
+```md
+---
+titulo: Cómo encontrar una pyme y escribirle directo
+bajada: Buscás lo que necesitás, elegís una pyme y le escribís por WhatsApp.
+fecha: 2026-12-19
+borrador: true
+---
+```
+
+| Campo | Obligatorio | Qué es |
+| --- | --- | --- |
+| `titulo` | sí | El titular, de 10 a 90 letras. |
+| `bajada` | sí | Una o dos frases que resumen la nota, de 40 a 200 letras. Sale en la lista y en los buscadores. |
+| `fecha` | sí | Fecha de la nota, `AAAA-MM-DD`. |
+| `imagen` | no | Portada de la nota y la imagen al compartirla. El archivo va en `src/content/blog/imagenes/` (por ejemplo `imagen: ./imagenes/portada.jpg`). |
+| `imagenAlt` | si hay `imagen` | Qué se ve en la imagen, para quien no la ve. |
+| `borrador` | no | `true` para que la nota no salga en producción. Se ve en local con `noindex` y no entra al sitemap, al pie ni a `llms.txt`. |
+
+Para verla, corré `pnpm dev` y abrí `/blog/<nombre-del-archivo>`. Cuando esté aprobada, sacale `borrador: true`.
+
+La nota solo afirma lo que está en `docs/claims.md` y no usa las palabras prohibidas de `CLAUDE.md`. `pnpm validate:build` frena si un borrador llega a producción, al sitemap o a `llms.txt`.
+
 ## Estructura
 
 ```
 src/
   config.ts         variables de entorno y constantes
-  content.config.ts loader de las fichas (Content Layer + Zod)
+  content.config.ts loader de las fichas y de las notas del blog (Content Layer + Zod)
+  content/blog/     notas del blog en Markdown (el nombre del archivo es la URL)
   data/             rubros, sinónimos, redes, fichas de ejemplo, redirecciones
   lib/ficha/        esquema de la ficha, limpieza, lectura de D1 y vista
   lib/alta/         recibir solicitudes: imágenes, chequeos, nivel y guardado en D1

@@ -27,7 +27,7 @@ Cada tarea la hace un agente nuevo. Antes de empezar: leé `CLAUDE.md` y la spec
   - `src/lib/datos-abiertos/llms.ts`: `textoLlms` recibe `notas` (opcional, por defecto `[]`) y suma `## Blog` con `- [título](SITE_URL/blog/id): bajada` solo si hay; `src/pages/llms.txt.ts` le pasa las publicadas.
   - Tests en `tests/datos-abiertos.test.ts`: sin notas no hay `## Blog`; con una, el link y la bajada.
 
-- [ ] **T4 `validate:build` y README.**
+- [x] **T4 `validate:build` y README.**
   - `scripts/validate-build.mjs`: igual que `data-muestra`, para `data-borrador`: error si `info.produccion`, si falta `noindex`, si la ruta está en `sitemap.xml` o en `llms.txt`. Sumalo a la lista de controles del comentario de arriba. Probalo a mano: build local (pasa) y un `dist` armado a mano o con `DIST_DIR` donde el sitemap trae el borrador (frena).
   - `README.md`: sección nueva "## Escribir una nota del blog" antes de "## Estructura": dónde va el archivo, el nombre es la URL y no se cambia, tabla del frontmatter, imágenes en `src/content/blog/imagenes/`, `borrador: true` para que no salga, cómo verla (`pnpm dev` → `/blog/<id>`), y que la nota solo afirma lo de `docs/claims.md` y no usa las palabras prohibidas de `CLAUDE.md`. Sumá `src/content/blog/` a "Estructura" y a "Dónde está cada cosa" de `CLAUDE.md`.
 
