@@ -69,3 +69,22 @@ export function ciudadesConSocios(socios: Socio[]): Ciudad[] {
   }
   return ciudades.sort(porCantidadYNombre)
 }
+
+export interface CiudadDelRubro {
+  slug: string
+  nombre: string
+  cantidad: number
+}
+
+/**
+ * Ciudades donde un rubro tiene página propia (/ciudad/<ciudad>/<rubro>), con
+ * la cantidad de pymes del rubro en cada una. Más pymes primero, empate por nombre.
+ */
+export function ciudadesDelRubro(ciudades: Ciudad[], rubroSlug: string): CiudadDelRubro[] {
+  const lista: CiudadDelRubro[] = []
+  for (const c of ciudades) {
+    const r = c.rubros.find((x) => x.slug === rubroSlug)
+    if (r) lista.push({ slug: c.slug, nombre: c.nombre, cantidad: r.cantidad })
+  }
+  return lista.sort(porCantidadYNombre)
+}

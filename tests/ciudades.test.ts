@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ciudadesConSocios, MINIMO_CIUDAD } from '../src/lib/ciudades'
+import { ciudadesConSocios, ciudadesDelRubro, MINIMO_CIUDAD } from '../src/lib/ciudades'
 import type { Ficha, FichaGuardada } from '../src/lib/ficha/esquema'
 import { aVista } from '../src/lib/ficha/vista'
 
@@ -66,5 +66,41 @@ describe('ciudadesConSocios', () => {
       ...['Asunción', 'Asunción', 'Asunción', 'Asunción'].map((c) => socio(c))
     ])
     expect(r.map((c) => c.nombre)).toEqual(['Asunción', 'Itá', 'Luque'])
+  })
+})
+
+describe('ciudadesDelRubro', () => {
+  const tres = (ciudad: string, rubro: string) => [socio(ciudad, rubro), socio(ciudad, rubro), socio(ciudad, rubro)]
+
+  it('solo las ciudades donde el rubro tiene página, con la cantidad del rubro', () => {
+    const ciudades = ciudadesConSocios([
+      ...tres('Luque', 'joyas'),
+      socio('Luque', 'joyas'),
+      ...tres('Luque', 'alimentos'),
+      ...tres('Itá', 'alimentos'),
+      socio('Itá', 'joyas')
+    ])
+    expect(ciudadesDelRubro(ciudades, 'joyas')).toEqual([{ slug: 'luque', nombre: 'Luque', cantidad: 4 }])
+  })
+
+  it('orden: más pymes del rubro primero, empate por nombre', () => {
+    const ciudades = ciudadesConSocios([
+      ...tres('Luque', 'alimentos'),
+      ...tres('Itá', 'alimentos'),
+      ...tres('Asunción', 'alimentos'),
+      socio('Asunción', 'alimentos'),
+      ...tres('Luque', 'joyas'),
+      ...tres('Luque', 'ropa')
+    ])
+    expect(ciudadesDelRubro(ciudades, 'alimentos').map((c) => [c.nombre, c.cantidad])).toEqual([
+      ['Asunción', 4],
+      ['Itá', 3],
+      ['Luque', 3]
+    ])
+  })
+
+  it('sin ciudades o sin el rubro, vacío', () => {
+    expect(ciudadesDelRubro([], 'joyas')).toEqual([])
+    expect(ciudadesDelRubro(ciudadesConSocios(tres('Luque', 'alimentos')), 'joyas')).toEqual([])
   })
 })

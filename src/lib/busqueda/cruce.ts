@@ -52,6 +52,8 @@ export function cruzar(socios: Socio[], dic: Sinonimos): Map<string, Cruce[]> {
 export interface Compradora {
   slug: string
   nombre: string
+  /** Slug del rubro, para el color de la tarjeta. */
+  rubro: string
   ciudad?: string
   busca: string[]
 }
@@ -60,5 +62,5 @@ export interface Compradora {
 export function loQueCompran(socios: Socio[]): Compradora[] {
   return socios
     .filter((s) => (s.ficha.busca ?? []).length > 0)
-    .map((s) => ({ slug: s.slug, nombre: s.nombre, ciudad: s.ciudad, busca: s.ficha.busca ?? [] }))
+    .map((s) => ({ slug: s.slug, nombre: s.nombre, rubro: s.rubro, ciudad: s.ciudad, busca: s.ficha.busca ?? [] }))
 }

@@ -4,7 +4,7 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
 
 ## Tareas
 
-- [ ] **T1 Helpers con test.**
+- [x] **T1 Helpers con test.**
   - `src/data/rubros.ts`: `cssRubros(): string`, una regla `.rubro-<slug>{--rubro:<color>;--rubro-claro:<claro>}` por cada `RUBROS`.
   - `src/lib/ciudades.ts`: `ciudadesDelRubro(ciudades: Ciudad[], rubroSlug: string)` → `{ slug, nombre, cantidad }[]` con la cantidad del rubro en esa ciudad (de `ciudad.rubros`), orden por cantidad desc y nombre (`localeCompare 'es'`).
   - `src/lib/busqueda/cruce.ts`: `Compradora` suma `rubro` (slug de `s.rubro`).

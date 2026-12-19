@@ -79,6 +79,6 @@ describe('lo que compran las pymes', () => {
       socio('b', { productos: ['Chipa'] }),
       socio('c', { busca: [] })
     ])
-    expect(lista).toEqual([{ slug: 'a', nombre: 'a', ciudad: 'Luque', busca: ['Chipa'] }])
+    expect(lista).toEqual([{ slug: 'a', nombre: 'a', rubro: 'alimentos', ciudad: 'Luque', busca: ['Chipa'] }])
   })
 })

@@ -236,6 +236,15 @@ export function rubroPorSlug(slug: string): Rubro {
   return r
 }
 
+/**
+ * CSS con el color de cada rubro: `.rubro-<slug>` define `--rubro` y
+ * `--rubro-claro`. Base.astro lo emite una vez en el <head>, así la tarjeta
+ * del navegador solo necesita el slug del rubro.
+ */
+export function cssRubros(): string {
+  return RUBROS.map((r) => `.rubro-${r.slug}{--rubro:${r.color};--rubro-claro:${r.claro}}`).join('\n')
+}
+
 /*
  * Tramas: el contenido de una baldosa de 120×120, en blanco. La opacidad
  * (22 %) la pone quien la dibuja. Solo trazos y formas simples: nada de
