@@ -390,6 +390,18 @@
     text-decoration: underline;
   }
 
+  /* Botón del modo oscuro, abajo en el pie (D-052): píldora sobre la banda, texto blanco. */
+  .boton-tema {
+    border-color: var(--color-sobre-oscuro-suave);
+    border-radius: var(--radius-full);
+    background: var(--color-linea-oscura);
+    color: var(--color-sobre-color);
+    font-size: var(--text-sm);
+  }
+  .boton-tema:hover {
+    text-decoration: underline;
+  }
+
   /* Cabecera de sección: volanta → titular → bajada, siempre igual. */
   .encabezado {
     display: flex;

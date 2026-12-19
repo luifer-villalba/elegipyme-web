@@ -20,7 +20,7 @@ Aprobado por el dueño el 19/12/2026 en el chat: "No me gusta el modo oscuro. Po
   - En el `<head>`, antes del CSS, un script inline chiquito: si `localStorage.getItem('tema') === 'oscuro'`, pone `data-tema="oscuro"` en `<html>`, cambia `color-scheme` a `dark` y `theme-color` a `COLOR_PAPEL_OSCURO`. Va dentro de un `try` por si `localStorage` falla.
 - Nada de esto puede tocar el modo claro.
 
-### T2. El botón en el pie
+### [x] T2. El botón en el pie
 
 - Una isla chica, `src/islands/tema.ts`, y un `<button>` en el pie de `Base.astro` (el pie es `banda-oscura`).
 - El botón:
