@@ -1,6 +1,8 @@
 /** Datos estructurados schema.org LocalBusiness de la ficha. Solo lo que existe: nada vacío. */
 import { GRATIS, SITE_NAME, SITE_URL } from '../config'
+import { PREGUNTAS } from '../data/que-es'
 import { rubroPorSlug } from '../data/rubros'
+import { fechaIso, LICENCIA } from './datos-abiertos/ficha-publica'
 import type { Cobertura, Horarios } from './ficha/esquema'
 import { TEXTO_PAGOS } from './ficha/textos'
 import type { Socio } from './ficha/vista'
@@ -89,31 +91,86 @@ export function datosEstructurados(s: Socio, portada: string): Record<string, un
   return datos
 }
 
+const ID_ORGANIZACION = `${SITE_URL}/#organizacion`
+const URL_QUE_ES = `${SITE_URL}/que-es`
+
+/** El nodo Organization, el mismo en el inicio y en /que-es. */
+function organizacionLd(): Record<string, unknown> {
+  return {
+    '@type': 'Organization',
+    '@id': ID_ORGANIZACION,
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/favicon.svg`,
+    description: `Directorio de pymes de Paraguay. ${GRATIS}.`,
+    subjectOf: { '@type': 'AboutPage', url: URL_QUE_ES }
+  }
+}
+
 /** JSON-LD del sitio (solo el inicio): Organization + WebSite con búsqueda. */
 export function jsonLdSitio(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organizacion`,
-        name: SITE_NAME,
-        url: SITE_URL,
-        logo: `${SITE_URL}/favicon.svg`,
-        description: `Directorio de pymes de Paraguay. ${GRATIS}.`
-      },
+      organizacionLd(),
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#sitio`,
         name: SITE_NAME,
         url: SITE_URL,
         inLanguage: 'es-PY',
-        publisher: { '@id': `${SITE_URL}/#organizacion` },
+        publisher: { '@id': ID_ORGANIZACION },
         potentialAction: {
           '@type': 'SearchAction',
           target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/buscar?q={search_term_string}` },
           'query-input': 'required name=search_term_string'
         }
+      }
+    ]
+  }
+}
+
+/** JSON-LD de /que-es: Organization + AboutPage + FAQPage (de PREGUNTAS) + Dataset de los datos abiertos. */
+export function jsonLdQueEs(fecha: Date): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizacionLd(),
+      {
+        '@type': 'AboutPage',
+        '@id': `${URL_QUE_ES}#pagina`,
+        url: URL_QUE_ES,
+        name: `Qué es ${SITE_NAME}`,
+        inLanguage: 'es-PY',
+        about: { '@id': ID_ORGANIZACION }
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${URL_QUE_ES}#preguntas`,
+        url: URL_QUE_ES,
+        inLanguage: 'es-PY',
+        mainEntity: PREGUNTAS.map((p) => ({
+          '@type': 'Question',
+          name: p.pregunta,
+          url: `${URL_QUE_ES}#${p.id}`,
+          acceptedAnswer: { '@type': 'Answer', text: p.respuesta }
+        }))
+      },
+      {
+        '@type': 'Dataset',
+        '@id': `${URL_QUE_ES}#datos`,
+        name: `Fichas de ${SITE_NAME}`,
+        description: `Las fichas públicas de las pymes de ${SITE_NAME}, en JSON y en texto. ${GRATIS}.`,
+        url: URL_QUE_ES,
+        inLanguage: 'es-PY',
+        isAccessibleForFree: true,
+        license: LICENCIA.url,
+        creator: { '@id': ID_ORGANIZACION },
+        dateModified: fechaIso(fecha),
+        distribution: [
+          { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE_URL}/datos/fichas.json` },
+          { '@type': 'DataDownload', encodingFormat: 'text/plain', contentUrl: `${SITE_URL}/llms-full.txt` }
+        ]
       }
     ]
   }

@@ -13,7 +13,7 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
   - Test nuevo `tests/que-es.test.ts`: ids únicos, ningún texto vacío, ninguna palabra prohibida de `CLAUDE.md` ni "—", "Sin datos", "Próximamente".
   - Verificá: `pnpm test -- que-es` y `pnpm check`.
 
-- [ ] **T2 JSON-LD de `/que-es`.**
+- [x] **T2 JSON-LD de `/que-es`.**
   - `src/lib/schema.ts`: extraé el nodo `Organization` de `jsonLdSitio()` a una función o constante; sumale `subjectOf: { '@type': 'AboutPage', url: SITE_URL + '/que-es' }`. Nueva `jsonLdQueEs(fecha: Date)` con `@graph`: ese `Organization`, `AboutPage`, `FAQPage` (de `PREGUNTAS`) y `Dataset` (licencia `LICENCIA.url`, `dateModified` con `fechaIso`, `distribution` con `/datos/fichas.json` y `/llms-full.txt`).
   - `tests/schema.test.ts`: los casos de la spec (tipos presentes, cantidad de preguntas, licencia, `fichas.json` en `distribution`, mismo `Organization` que `jsonLdSitio()`).
   - Verificá: `pnpm test -- schema` y `pnpm check`.
@@ -41,3 +41,4 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 ## Avance
 
 - T1 hecha: `src/data/que-es.ts` (HECHOS y PREGUNTAS), `/prensa` lee HECHOS, `que-es` reservado, `tests/que-es.test.ts`.
+- T2 hecha: `organizacionLd()` (con `subjectOf` → AboutPage `/que-es`) compartida por `jsonLdSitio()` y la nueva `jsonLdQueEs(fecha)`; tests en `tests/schema.test.ts`.

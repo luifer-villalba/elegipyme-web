@@ -4,7 +4,9 @@ import camposPrivados from '../src/lib/ficha/campos-privados.json'
 import type { Ficha, FichaGuardada } from '../src/lib/ficha/esquema'
 import { aVista } from '../src/lib/ficha/vista'
 import { GRATIS, SITE_URL } from '../src/config'
-import { datosEstructurados, jsonLdSitio } from '../src/lib/schema'
+import { PREGUNTAS } from '../src/data/que-es'
+import { LICENCIA } from '../src/lib/datos-abiertos/ficha-publica'
+import { datosEstructurados, jsonLdQueEs, jsonLdSitio } from '../src/lib/schema'
 
 const PORTADA = '/portadas/og/x.png'
 
@@ -110,5 +112,45 @@ describe('JSON-LD del sitio', () => {
 
   it('el WebSite tiene SearchAction hacia /buscar', () => {
     expect(nodo('WebSite')?.potentialAction?.target.urlTemplate).toBe(`${SITE_URL}/buscar?q={search_term_string}`)
+  })
+})
+
+describe('JSON-LD de /que-es', () => {
+  type Nodo = {
+    '@type': string
+    mainEntity?: { name: string; acceptedAnswer: { text: string } }[]
+    license?: string
+    dateModified?: string
+    distribution?: { contentUrl: string; encodingFormat: string }[]
+  }
+  const grafo = jsonLdQueEs(new Date('2026-12-19T15:00:00Z'))['@graph'] as Nodo[]
+  const nodo = (tipo: string) => grafo.find((n) => n['@type'] === tipo)
+
+  it('tiene Organization, AboutPage, FAQPage y Dataset', () => {
+    expect(grafo.map((n) => n['@type'])).toEqual(
+      expect.arrayContaining(['Organization', 'AboutPage', 'FAQPage', 'Dataset'])
+    )
+  })
+
+  it('el FAQPage tiene una pregunta por cada una de PREGUNTAS, con su respuesta', () => {
+    const preguntas = nodo('FAQPage')?.mainEntity ?? []
+    expect(preguntas).toHaveLength(PREGUNTAS.length)
+    expect(preguntas.map((p) => p.name)).toEqual(PREGUNTAS.map((p) => p.pregunta))
+    expect(preguntas.map((p) => p.acceptedAnswer.text)).toEqual(PREGUNTAS.map((p) => p.respuesta))
+  })
+
+  it('el Dataset lleva la licencia, la fecha del build y fichas.json en distribution', () => {
+    const datos = nodo('Dataset')
+    expect(datos?.license).toBe(LICENCIA.url)
+    expect(datos?.dateModified).toBe('2026-12-19')
+    expect(datos?.distribution?.map((d) => d.contentUrl)).toEqual(
+      expect.arrayContaining([`${SITE_URL}/datos/fichas.json`, `${SITE_URL}/llms-full.txt`])
+    )
+  })
+
+  it('la Organization es la misma que la del inicio y apunta a /que-es', () => {
+    const delInicio = (jsonLdSitio()['@graph'] as Nodo[]).find((n) => n['@type'] === 'Organization')
+    expect(nodo('Organization')).toEqual(delInicio)
+    expect(delInicio).toMatchObject({ subjectOf: { '@type': 'AboutPage', url: `${SITE_URL}/que-es` } })
   })
 })
