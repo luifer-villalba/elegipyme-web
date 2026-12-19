@@ -36,6 +36,19 @@
 | Spec y plan | 9948b40 | `docs/superpowers/specs/2026-12-18-rediseno-parte-3-ficha-design.md`. |
 | T1–T5 | (este commit) | Cada ficha toma el color de su rubro (`--rubro`, `--rubro-claro`). Cabecera: panel de color con el avatar montado sobre la portada, rubro en píldora, nombre en Bricolage y "Desde" y el lugar como chips. Cada bloque va en una tarjeta blanca sobre fondo gris con su ícono en un círculo del color del rubro (`TituloFicha.astro`). Al pie, "Otras pymes de {rubro}": hasta 4, primero las de la misma ciudad (`src/lib/otras.ts`, con 5 tests). |
 
+### Parte 4 · Qué es Elegí Pyme (19/12)
+
+| Paso | Commit | Qué |
+|---|---|---|
+| T1 | 6ad17f9 | `src/data/que-es.ts` (hechos y preguntas, escritos una sola vez) y `que-es` como slug reservado. |
+| T2 | b52639d | JSON-LD de `/que-es`: `AboutPage`, `FAQPage`, `Dataset` y el mismo `Organization` del sitio. |
+| T3 | 5f64b7d | Página `/que-es` y su entrada en el sitemap. |
+| T4 | 5f738b5 | Links desde el pie, el inicio, `/prensa`, `llms.txt` y `llms-full.txt`. |
+| Revisión | 5fd57ce | Arreglos de la revisión. |
+| T5 Cierre | (este commit) | Cadena en verde: lint, check, 566 tests, build de 670 páginas y validate:build. D-044 y D-045 en `docs/decisiones.md`; dos filas nuevas en `docs/claims.md` ("directorio de pymes de Paraguay" y "cada ficha dice si es socia"). **Capturas sin verificar**: el Chromium de Playwright no arranca en este entorno (falta `libasound.so.2`, una librería del sistema). |
+
+Espera al dueño: **la frase de "quién lo hace"** (D-045, por ejemplo "Elegí Pyme es un proyecto de Asomipymes"). Cuando la confirme, se suma a `docs/claims.md` y como pregunta en `src/data/que-es.ts`, y entra sola a la página, al JSON-LD y a `llms.txt`. También confirmar o cambiar D-044 y D-045, y mirar `/que-es` a 360 px.
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.

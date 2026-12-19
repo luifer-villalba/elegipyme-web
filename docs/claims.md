@@ -20,6 +20,8 @@ Para sumar un hecho, primero va acá con su fuente.
 | Lo que carga la pyme se revisa antes de publicarse | `/sumate/cargar` | Spec de alta (2026-12-16): toda solicitud queda pendiente hasta que el dueño la aprueba |
 | La cédula o el RUC no se publican | `/sumate/cargar` | Viven en la tabla `privados` de D1; `validate:build` frena si aparecen en `dist/` |
 | Cargar la ficha lleva unos 10 minutos | `/sumate/cargar` | Spec de alta (2026-12-16), estimación del formulario de 6 pasos |
+| Es un directorio de pymes de Paraguay | `/que-es`, `llms.txt`, JSON-LD del sitio y de `/que-es` | D-044; el sitio solo publica pymes de Paraguay |
+| Cada ficha dice si la pyme es socia de Asomipymes | `/que-es`, `llms.txt`, JSON-LD de `/que-es` | El sello de la ficha (campo `socia` de la ficha pública) |
 
 ## A confirmar (no se publica)
 

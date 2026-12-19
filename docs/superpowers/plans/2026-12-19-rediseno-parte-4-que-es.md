@@ -31,7 +31,7 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
   - `tests/datos-abiertos.test.ts`: los dos textos traen `(${SITE_URL}/que-es)` y cada pregunta de `PREGUNTAS`. Revisá que los tests existentes de `llms.txt` sigan pasando sin tocarles las expectativas.
   - Verificá: `pnpm test -- datos-abiertos`, `pnpm build && pnpm validate:build` (revisa que los links de `llms*.txt` existan).
 
-- [ ] **T5 Verificación y cierre.**
+- [x] **T5 Verificación y cierre.**
   - Cadena: `pnpm lint && pnpm check && pnpm test && pnpm build && pnpm validate:build` (salidas con `tail`).
   - Capturas a 390 y 1440 en `ux-audit/capturas/despues-parte-4/`: `/que-es` (pliegue y página entera), el pie y la sección de pasos del inicio. Servidor estático local sobre `dist/`, Chromium de Playwright, como en las partes anteriores.
   - Copiá D-044 y D-045 a `docs/decisiones.md` (con los próximos números libres si ya se usaron) bajo "2026-12-19 · Qué es Elegí Pyme".
@@ -44,3 +44,4 @@ Cada tarea la hace un agente nuevo: leé `CLAUDE.md` y la spec antes de tocar na
 - T2 hecha: `organizacionLd()` (con `subjectOf` → AboutPage `/que-es`) compartida por `jsonLdSitio()` y la nueva `jsonLdQueEs(fecha)`; tests en `tests/schema.test.ts`.
 - T3 hecha: `src/pages/que-es.astro` (banda oscura → preguntas en tarjetas con ancla → datos abiertos con `cabeceraCita` → `LlamadoSumate`), JSON-LD `jsonLdQueEs(FECHA_BUILD)`, `/que-es` en el sitemap. Captura a 360 px pendiente para T5 (Chromium no arrancó en el entorno del agente).
 - T4 hecha: link a `/que-es` primero en el pie, debajo de los pasos del inicio y debajo de los hechos de `/prensa`; `seccionQueEs()` en `llms.txt` (después de la licencia) y en `llms-full.txt` (antes de las fichas). El test de las secciones `##` de `llms-full.txt` ahora espera también `## Qué es Elegí Pyme` primero.
+- T5 hecha: cadena en verde (566 tests, 670 páginas, validate:build OK); D-044 y D-045 en `docs/decisiones.md`, dos filas en `docs/claims.md`, ROADMAP y REPORTE. Capturas sin verificar: Chromium no arranca (falta `libasound.so.2` del sistema).

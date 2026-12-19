@@ -122,3 +122,12 @@ Plan de EP-064: `docs/superpowers/plans/2026-12-17-ep-064-analitica-termino.md`.
 
 | D-042 | **Logo nuevo: un toldo de negocio a rayas sobre una pared de ladrillos** (elegido por el dueño el 17/12/2026, opción D). El rojo de marca va solo en dos paños del toldo; el resto toma el color del texto, así sirve sobre claro, sobre oscuro y en una sola tinta. Reemplaza al cuadrado rojo con el tilde. El favicon cambia a blanco en pestañas oscuras. | El tilde se leía como "verificado", que es una palabra prohibida. El toldo dice "acá hay un negocio abierto" y los ladrillos, que se levantó de a poco. Se probó de 16 px a cartel. |
 | D-043 | **Diseño colorido y alegre, sin reglas automáticas de diseño** (18/12/2026). El sitio pasa a color vivo, radios grandes, sombras, degradés, movimiento suave y emojis siempre con texto al lado, con Bricolage Grotesque en titulares y Manrope en texto. Se sacaron `check-tokens` y `check-contrast` y las reglas de colores por tokens, 12 px mínimo y contraste AA. Reemplaza lo visual del rebrand (`REBRAND.md`); el ángulo y los CTAs siguen. | El sitio parecía del 2015 y la ficha, triste; el dueño quiere moderno. |
+
+## 2026-12-19 · Qué es Elegí Pyme: propuestas al dueño
+
+Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-4-que-es-design.md`. Las tomó Claude; **esperan que el dueño las confirme o las cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-044 | **`/que-es` es la página que explica el sitio** (para personas e IA), con preguntas y respuestas, JSON-LD `AboutPage` + `FAQPage` + `Dataset` y link desde el pie, el inicio, `/prensa` y `llms.txt`. `/prensa` queda para números y kit; los hechos se escriben una sola vez, en `src/data/que-es.ts`. | La gente llega desde Google e IA (respuesta 15): necesitan una página que diga qué es, qué es gratis, de dónde salen los datos y cómo citarlos, sin duplicar `/prensa`. |
+| D-045 | **"Quién lo hace" no se publica hasta que el dueño confirme la frase** (por ejemplo, "Elegí Pyme es un proyecto de Asomipymes") y se sume a `docs/claims.md`. Hasta entonces la página dice solo que cada ficha marca si la pyme es socia de Asomipymes. | Es lo primero que cita una IA y hoy no está en claims; con el alta abierta a cualquier pyme (D-015) no se puede deducir. |
