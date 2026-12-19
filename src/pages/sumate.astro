@@ -36,36 +36,52 @@ const externo = destino === SIGNUP_FORM_URL ? { target: '_blank', rel: 'noopener
     </div>
   </section>
 
-  <div class="contenedor seccion pb-0">
+  <div class="contenedor seccion">
     <Encabezado volanta="Tu ficha" titulo="Lo que" fuerte="te llevás." />
     <ul class="mt-8 grid gap-3 sm:grid-cols-2">
       <li class="tarjeta p-4">
-        <p class="font-extrabold">Tu link corto</p>
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🔗</span>
+          <p class="font-extrabold">Tu link corto</p>
+        </div>
         <p class="mt-1 text-secundario">{SITE_HOST}/tu-pyme. Para la bio de Instagram, tus estados y tu firma.</p>
       </li>
       <li class="tarjeta p-4">
-        <p class="font-extrabold">Botón de WhatsApp</p>
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">💬</span>
+          <p class="font-extrabold">Botón de WhatsApp</p>
+        </div>
         <p class="mt-1 text-secundario">El mensaje te llega con “{MENSAJE_WHATSAPP}”. Sabés de dónde vino.</p>
       </li>
       <li class="tarjeta p-4">
-        <p class="font-extrabold">Cartel A5 con QR</p>
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🖨️</span>
+          <p class="font-extrabold">Cartel A5 con QR</p>
+        </div>
         <p class="mt-1 text-secundario">Lo imprimís y lo pegás en el mostrador. Escanean y te escriben.</p>
       </li>
       <li class="tarjeta p-4">
-        <p class="font-extrabold">Aparecés en el buscador</p>
+        <div class="flex items-center gap-3">
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🔎</span>
+          <p class="font-extrabold">Aparecés en el buscador</p>
+        </div>
         <p class="mt-1 text-secundario">Cuando alguien busca lo que hacés, aunque lo escriba distinto o con errores.</p>
       </li>
     </ul>
-
-    <Encabezado clase="mt-12" volanta="Cómo sumarte" titulo="Vos completás," fuerte="nosotros la armamos." />
-    {/* TODO: plazo real entre el formulario y la ficha publicada (por ejemplo, "en 48 horas"). Sin ese dato no se promete tiempo. */}
-    <p class="mt-3 text-secundario">Completá el formulario con los datos de tu pyme. Con eso armamos tu ficha.</p>
-    {
-      destino && (
-        <a href={destino} class="boton boton-principal mt-5 w-full sm:w-auto" {...externo} data-evento="sumate">
-          Completar el formulario
-        </a>
-      )
-    }
   </div>
+
+  <section class="bg-beige" aria-labelledby="titulo-como-sumarte">
+    <div class="contenedor seccion">
+      <Encabezado id="titulo-como-sumarte" volanta="Cómo sumarte" titulo="Vos completás," fuerte="nosotros la armamos." />
+      {/* TODO: plazo real entre el formulario y la ficha publicada (por ejemplo, "en 48 horas"). Sin ese dato no se promete tiempo. */}
+      <p class="mt-3 text-secundario">Completá el formulario con los datos de tu pyme. Con eso armamos tu ficha.</p>
+      {
+        destino && (
+          <a href={destino} class="boton boton-principal mt-5 w-full sm:w-auto" {...externo} data-evento="sumate">
+            Completar el formulario
+          </a>
+        )
+      }
+    </div>
+  </section>
 </Base>

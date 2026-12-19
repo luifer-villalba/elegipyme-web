@@ -29,7 +29,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
   - `details` opcionales (rubros de más, lo que buscás, precios, logo, redes): el `summary` suma `text-accion`. **No toques el `fieldset` de factura.**
   Verificá: `pnpm test` (incluye `tests/formulario-*.test.ts`), `pnpm build && pnpm validate:build`, `pnpm test:e2e`.
 
-- [ ] **T4 `/sumate`.** Archivo: `src/pages/sumate.astro`. En las cuatro tarjetas de "Lo que te llevás", un círculo de 44 px `bg-accion-claro` con un emoji (`aria-hidden`: 🔗, 💬, 🖨️, 🔎) a la izquierda del título; "Cómo sumarte" pasa a una sección propia con fondo `beige` (envolvé en `<section class="bg-beige">` con su `contenedor seccion`). Textos, links, `data-evento` y el `TODO` del plazo, iguales. Verificá a 360 px que no haya scroll horizontal.
+- [x] **T4 `/sumate`.** Archivo: `src/pages/sumate.astro`. En las cuatro tarjetas de "Lo que te llevás", un círculo de 44 px `bg-accion-claro` con un emoji (`aria-hidden`: 🔗, 💬, 🖨️, 🔎) a la izquierda del título; "Cómo sumarte" pasa a una sección propia con fondo `beige` (envolvé en `<section class="bg-beige">` con su `contenedor seccion`). Textos, links, `data-evento` y el `TODO` del plazo, iguales. Verificá a 360 px que no haya scroll horizontal.
 
 - [ ] **T5 `/admin`.** Archivos: `src/pages/admin/index.astro`, `src/lib/alta/panel/vista-panel.ts`.
   - Fondo `bg-gris` en el contenedor; el `h1` pasa a `Encabezado` (`nivel="h1"`, `tamano="h2"`, `titulo="Panel"`).
