@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { tarjetaHtml } from '../src/islands/tarjeta-html'
 
-const datos = { slug: 'panaderia', nombre: 'Panadería', meta: '', iniciales: 'P', avatar: '', whatsapp: '595981000000' }
+const datos = {
+  slug: 'panaderia',
+  nombre: 'Panadería',
+  rubro: 'alimentos',
+  meta: '',
+  iniciales: 'P',
+  avatar: '',
+  whatsapp: '595981000000'
+}
 const base = { iconoWa: '', mensaje: 'Hola', origen: 'busqueda' }
 
 describe('lo buscado viaja con los clics (EP-064)', () => {

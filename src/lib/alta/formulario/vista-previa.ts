@@ -173,13 +173,16 @@ function comoComprar(f: Datos): string {
 export function vistaPreviaHtml(f: Datos, imagenes: ImagenesVista): string {
   const nombre = txt(f.nombre)
   const logo = urlSegura(imagenes.logo)
-  const rubro = RUBROS.find((r) => r.slug === f.rubro)?.nombre
+  const rubroElegido = RUBROS.find((r) => r.slug === f.rubro)
+  const rubro = rubroElegido?.nombre
   const lugar = txt(f.ciudad)
   const tarjeta = nombre
     ? tarjetaHtml(
         {
           slug: '',
           nombre,
+          // Sin rubro elegido, la tarjeta queda con el violeta de acción.
+          rubro: rubroElegido?.slug ?? '',
           meta: [rubro, lugar].filter(Boolean).join(' · '),
           fraseHtml: txt(f.frase) ? esc(txt(f.frase) as string) : undefined,
           logo,

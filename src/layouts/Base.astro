@@ -10,6 +10,7 @@ import { jsonEnHtml } from '../lib/json'
 import { ciudadesConSocios } from '../lib/ciudades'
 import { todosLosSocios } from '../lib/datos'
 import { loQueCompran } from '../lib/busqueda/cruce'
+import { cssRubros } from '../data/rubros'
 
 interface Props {
   titulo?: string
@@ -61,6 +62,8 @@ const imagenAbsoluta = imagen ? new URL(imagen, SITE_URL).href : undefined
     {imagenAbsoluta && <meta property="og:image:height" content="630" />}
     {imagenAbsoluta && imagenAlt && <meta property="og:image:alt" content={imagenAlt} />}
     <meta name="twitter:card" content={imagenAbsoluta ? 'summary_large_image' : 'summary'} />
+    {/* El color de cada rubro (.rubro-<slug>), para las tarjetas de los listados. */}
+    <style is:inline set:html={cssRubros()} />
     {jsonLd && <script type="application/ld+json" set:html={jsonEnHtml(jsonLd)} />}
     {
       CF_ANALYTICS_TOKEN && !privada && (

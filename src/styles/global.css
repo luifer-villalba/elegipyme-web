@@ -161,6 +161,46 @@
     }
   }
 
+  /* Tarjeta de pyme en los listados (D-047): franja de 6 px con el color del
+     rubro, hecha con el fondo y sin overflow: hidden para no cortar los anillos
+     de foco. El color llega con la clase .rubro-<slug> (cssRubros, en Base);
+     si no hay regla para el slug, queda el violeta de acción. */
+  .tarjeta-socio {
+    --rubro: var(--color-accion);
+    --rubro-claro: var(--color-accion-claro);
+    background: linear-gradient(var(--rubro) 0 6px, var(--color-superficie) 6px);
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .tarjeta-socio {
+      transition:
+        transform var(--dur-corta) var(--ease-rebote),
+        box-shadow var(--dur-corta) ease;
+    }
+    .tarjeta-socio:hover,
+    .tarjeta-socio:focus-within {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-flotante);
+    }
+  }
+  .punto-rubro {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--rubro);
+  }
+  /* Cuadro claro detrás del avatar, para que un logo blanco no se pierda. */
+  .marco-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    background: var(--rubro-claro);
+  }
+
   .chip {
     display: inline-flex;
     align-items: center;

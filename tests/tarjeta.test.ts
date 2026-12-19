@@ -40,6 +40,7 @@ function navegador(s: Socio, iconoWa: string): string {
     {
       slug: s.slug,
       nombre: s.nombre,
+      rubro: s.rubro,
       meta: rubroYCiudad(s),
       fraseHtml: texto ? esc(texto) : undefined,
       whatsapp: s.telefono?.whatsapp,
@@ -67,6 +68,17 @@ describe('tarjeta de socio', () => {
     expect(html).toContain('Socio Asomipymes')
     expect(html).toContain('Ver ficha')
     expect(html).toContain('wa.me/595981000001')
+  })
+
+  it('lleva el color de su rubro: la clase rubro-<slug> y el punto', async () => {
+    const html = await astro(rosa)
+    expect(html).toContain(`rubro-${rosa.rubro}`)
+    expect(html).toContain('tarjeta-socio')
+    expect(html).toContain('punto-rubro')
+    expect(html).toContain('marco-avatar')
+    const nav = navegador(rosa, '')
+    expect(nav).toContain(`rubro-${rosa.rubro}`)
+    expect(nav).toContain('punto-rubro')
   })
 
   it('sin socia no hay sello', async () => {

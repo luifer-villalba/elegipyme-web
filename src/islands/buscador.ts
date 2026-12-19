@@ -43,6 +43,7 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
       {
         slug: d.id,
         nombre: d.nombre,
+        rubro: d.rubroSlug,
         meta: [d.rubro, d.ciudad].filter(Boolean).join(' · '),
         fraseHtml,
         whatsapp: d.whatsapp || undefined,

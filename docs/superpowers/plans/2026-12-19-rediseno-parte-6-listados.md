@@ -11,7 +11,7 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
   - Tests: `tests/rubros-css.test.ts` nuevo (una regla por rubro, trae `color` y `claro`, slugs `/^[a-z0-9-]+$/`); casos nuevos en `tests/ciudades.test.ts` (filtra, cantidad del rubro, orden, vacío); en `tests/cruce.test.ts` actualizá el `toEqual` con `rubro` (solo agregás el campo, no aflojes la aserción).
   - Verificá: `pnpm test` en verde.
 
-- [ ] **T2 La tarjeta nueva.**
+- [x] **T2 La tarjeta nueva.**
   - `src/layouts/Base.astro`: en el `<head>`, `<style is:inline set:html={cssRubros()} />`.
   - `src/styles/global.css`: `.tarjeta-socio` (variables por defecto `accion`/`accion-claro`, franja de 6 px con `linear-gradient` de fondo, sin `overflow: hidden`; hover/`focus-within` sube 2 px y pasa a `--shadow-flotante`, solo con `prefers-reduced-motion: no-preference` y `hover: hover`), `.punto-rubro` (10 px, `--rubro`, radio full) y `.marco-avatar` (64 px, `--rubro-claro`, radio md, centra el avatar).
   - `src/components/TarjetaSocio.astro`: clases `tarjeta tarjeta-socio rubro-<socio.rubro>`, avatar dentro de `.marco-avatar`, nombre con `font-display`, punto antes de `rubroYCiudad`. `gap`/padding como hoy.

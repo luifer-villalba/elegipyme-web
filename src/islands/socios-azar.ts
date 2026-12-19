@@ -9,6 +9,8 @@ export interface SocioAzar {
   s: string
   n: string
   r: string
+  /** Slug del rubro (el color de la tarjeta). */
+  u: string
   d?: string
   w?: string
   l?: string
@@ -59,6 +61,7 @@ export function iniciar(raiz: HTMLElement): void {
             {
               slug: x.s,
               nombre: x.n,
+              rubro: x.u,
               meta: x.r,
               fraseHtml: x.d ? esc(x.d) : undefined,
               whatsapp: x.w,
