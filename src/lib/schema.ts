@@ -103,7 +103,7 @@ function organizacionLd(): Record<string, unknown> {
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.svg`,
     description: `Directorio de pymes de Paraguay. ${GRATIS}.`,
-    subjectOf: { '@type': 'AboutPage', url: URL_QUE_ES }
+    subjectOf: { '@type': 'AboutPage', '@id': `${URL_QUE_ES}#pagina`, url: URL_QUE_ES }
   }
 }
 
@@ -160,7 +160,7 @@ export function jsonLdQueEs(fecha: Date): Record<string, unknown> {
         '@type': 'Dataset',
         '@id': `${URL_QUE_ES}#datos`,
         name: `Fichas de ${SITE_NAME}`,
-        description: `Las fichas públicas de las pymes de ${SITE_NAME}, en JSON y en texto. ${GRATIS}.`,
+        description: `Las fichas públicas de las pymes de ${SITE_NAME}, en JSON y en texto. Los datos públicos del directorio son abiertos, con licencia ${LICENCIA.nombre}.`,
         url: URL_QUE_ES,
         inLanguage: 'es-PY',
         isAccessibleForFree: true,

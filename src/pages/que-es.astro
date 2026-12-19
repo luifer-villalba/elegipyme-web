@@ -49,7 +49,7 @@ const FONDOS_EMOJI = ['bg-sol', 'bg-menta', 'bg-accion-claro', 'bg-coral', 'bg-b
           <ul class="grid gap-4 md:grid-cols-2">
             {PREGUNTAS.map((p, i) => (
               <li>
-                <section id={p.id} class="tarjeta h-full scroll-mt-24 p-5" aria-labelledby={`titulo-${p.id}`}>
+                <section id={p.id} class="tarjeta h-full scroll-mt-24 p-5" aria-labelledby={`titulo-pregunta-${p.id}`}>
                   <div class="flex items-center gap-3">
                     <span
                       class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${FONDOS_EMOJI[i % FONDOS_EMOJI.length]}`}
@@ -57,7 +57,7 @@ const FONDOS_EMOJI = ['bg-sol', 'bg-menta', 'bg-accion-claro', 'bg-coral', 'bg-b
                     >
                       {p.emoji}
                     </span>
-                    <h2 id={`titulo-${p.id}`} class="titulo-seccion">
+                    <h2 id={`titulo-pregunta-${p.id}`} class="titulo-seccion">
                       {p.pregunta}
                     </h2>
                   </div>

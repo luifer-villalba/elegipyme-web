@@ -3,7 +3,7 @@ import { HECHOS, PREGUNTAS } from '../src/data/que-es'
 import { SLUGS_RESERVADOS } from '../src/data/slugs-reservados'
 
 const PROHIBIDAS =
-  /soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|lo más buscado/i
+  /soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|confiable|recomendado|lo más buscado/i
 const RELLENO = /—|Sin datos|Próximamente|No disponible|undefined|null/
 
 describe('qué es Elegí Pyme', () => {
