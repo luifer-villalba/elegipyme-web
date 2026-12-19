@@ -31,7 +31,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
 
 - [x] **T4 `/sumate`.** Archivo: `src/pages/sumate.astro`. En las cuatro tarjetas de "Lo que te llevás", un círculo de 44 px `bg-accion-claro` con un emoji (`aria-hidden`: 🔗, 💬, 🖨️, 🔎) a la izquierda del título; "Cómo sumarte" pasa a una sección propia con fondo `beige` (envolvé en `<section class="bg-beige">` con su `contenedor seccion`). Textos, links, `data-evento` y el `TODO` del plazo, iguales. Verificá a 360 px que no haya scroll horizontal.
 
-- [ ] **T5 `/admin`.** Archivos: `src/pages/admin/index.astro`, `src/lib/alta/panel/vista-panel.ts`.
+- [x] **T5 `/admin`.** Archivos: `src/pages/admin/index.astro`, `src/lib/alta/panel/vista-panel.ts`.
   - Fondo `bg-gris` en el contenedor; el `h1` pasa a `Encabezado` (`nivel="h1"`, `tamano="h2"`, `titulo="Panel"`).
   - Revisión: el marco "Así queda la ficha" a `.marco-vista`; los bloques Chequeos, Datos de quien la cargó, Qué hacés e Historia, cada uno en `tarjeta p-5`; el `label` de Verificada a `opcion px-3 py-2`.
   - `filaHtml`: botón `tarjeta … p-4`, nombre con `font-display text-lg`, y la línea de marcas en `text-accion` cuando hay alertas (si no, como está). El texto unido no cambia: `tests/panel-vista.test.ts` queda igual y en verde.
