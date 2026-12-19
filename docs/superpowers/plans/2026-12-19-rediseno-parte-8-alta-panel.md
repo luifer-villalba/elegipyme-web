@@ -38,7 +38,7 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
   - Sin emojis, degradés ni animaciones (D-nueva A). El HTML sigue sin datos: nada de fichas ni privados en la página.
   Verificá: `pnpm test`, `pnpm build && pnpm validate:build`, `pnpm test:e2e`.
 
-- [ ] **T6 Verificación y cierre.**
+- [x] **T6 Verificación y cierre.**
   - Cadena `pnpm lint && pnpm check && pnpm test && pnpm build && pnpm validate:build` y `pnpm test:e2e` (salidas con `tail`).
   - Capturas a 390 y 1440 (pliegue) en `ux-audit/capturas/despues-parte-8/`: `/sumate`, `/sumate/cargar` portada, `/sumate/cargar` paso 1 con un rubro elegido y `/admin` (cáscara). Serví `dist/` en local (`python3 -m http.server` en un puerto libre) y sacá las capturas con el Chromium de Playwright, como en las partes anteriores.
   - Copiá D-nueva A a `docs/decisiones.md` con el **próximo número libre** (otras partes de hoy usan D-044 y siguientes; mirá el último antes de escribir) bajo "2026-12-19 · Alta y panel".
@@ -47,4 +47,6 @@ Reglas para todas las tareas: es solo visual. No cambies textos, `id`, `data-*`,
 
 ## Avance
 
-(vacío)
+- 19/12: T1 a T5 hechas (f88226c, 2c71d0c, 9db45ae, a2f85e8, 7449a22) y arreglos de la revisión (2843eec).
+- 19/12: la grilla de rubros pasó de `gap-2` a `gap-4` para que el foco del rubro elegido no pise al de al lado (5d66467).
+- 19/12: T6 cerrada. Cadena y e2e en verde, capturas en `ux-audit/capturas/despues-parte-8/`, D-048 en `docs/decisiones.md`, ROADMAP y REPORTE al día. Factura queda para la parte 5, con `.opcion`.

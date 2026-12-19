@@ -140,3 +140,11 @@ Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-6-listados-design.md`. L
 |---|---|---|
 | D-046 | **En `/ciudad/<ciudad>` los rubros pasan arriba, como píldoras, y se saca la grilla de rubros del final.** En `/rubro/<rubro>` se suma la fila "Por ciudad". | Quien entra a una ciudad quiere filtrar enseguida, desde el celular, sin bajar toda la lista. Las píldoras llevan a las mismas páginas que las baldosas. |
 | D-047 | **Cada tarjeta de pyme lleva el color de su rubro** (franja arriba, fondo del logo y punto), en todos los listados, la búsqueda, el inicio y "Otras pymes del rubro". | El color del rubro ya es la identidad de la ficha y de la portada; en las listas ayuda a ver de un vistazo qué es cada pyme. |
+
+## 2026-12-19 · Alta y panel: propuestas al dueño
+
+Spec: `docs/superpowers/specs/2026-12-19-rediseno-parte-8-alta-panel-design.md`. La tomó Claude; **espera que el dueño la confirme o la cambie**.
+
+| # | Propuesta | Por qué |
+|---|---|---|
+| D-048 | **El panel (`/admin`) usa los componentes nuevos (botones, campos, chips, tarjetas y titulares) pero sin emojis, degradés ni movimiento de más.** El alta sí lleva el tono alegre: emojis con texto, barra de avance de color y festejo al enviar. | El panel lo usa una sola persona para revisar rápido, y el color de fiesta ahí distrae. El alta es la primera impresión de la pyme. |

@@ -63,6 +63,29 @@ Espera al dueño: **la frase de "quién lo hace"** (D-045, por ejemplo "Elegí P
 
 Espera al dueño: confirmar o cambiar D-046 (rubros como píldoras arriba en cada ciudad) y D-047 (color del rubro en cada tarjeta).
 
+### Parte 8 · Alta y panel (19/12)
+
+| Paso | Commit | Qué |
+|---|---|---|
+| Spec y plan | a3640cb | `docs/superpowers/specs/2026-12-19-rediseno-parte-8-alta-panel-design.md` y su plan. |
+| T1 | f88226c | Piezas `.opcion`, `.zona-archivo`, `.marco-vista`, `.barra-avance` y rubro elegido; opciones y vistas previas del alta con las piezas nuevas. |
+| T2 | 2c71d0c | `Encabezado` enfocable, barra de avance, pasos del alta en tarjetas sobre gris y final con festejo. |
+| T3 | 9db45ae | Rubros como tile con sombra y anillo, etiquetas en píldora (una sola clase), 📷 en las zonas de archivo y `summary` en violeta. |
+| T4 | a2f85e8 | `/sumate` con emoji en círculo en cada tarjeta y "Cómo sumarte" sobre beige. |
+| T5 | 7449a22 | `/admin` sobre gris con `Encabezado`, revisión en tarjetas y `.marco-vista`, Verificada con `.opcion`, filas de la cola con nombre en display y alertas en violeta. |
+| Revisión | 2843eec | Arreglos de la revisión: prop `pieJunto` en `Base` (sin franja de papel antes del pie en `/sumate` y el alta), "Tené a mano" sobre papel, rubro elegido con borde de tinta y anillo `sol`, `.paso-circulo` en `global.css`. |
+| Foco del rubro | 5d66467 | La grilla de rubros pasa de `gap-2` a `gap-4`: el contorno del foco del rubro elegido pisaba unos 3 px al de al lado. Con `gap-3` todavía se montaba; con `gap-4` queda a 2,7 px del vecino a 390 y a 1,9 a 1440. |
+| T6 Cierre | (este commit) | Cadena en verde: lint, check, 573 tests, build de 670 páginas y validate:build; e2e 7 de 7 (alta y panel a 360 px). D-048 en `docs/decisiones.md`. Capturas del primer pliegue a 390 y 1440 en `ux-audit/capturas/despues-parte-8/`: `/sumate`, portada del alta, paso 1 con Alimentos elegido y con el foco encima, y `/admin` (cáscara: sin Functions dice "No se pudo cargar la lista", como siempre en local). |
+
+**Factura queda para la parte 5.** El `fieldset` de factura del paso 5 (`data-factura`, `error-factura`) no se tocó: lo rehace la parte 5 ("factura por defecto"), que tiene que armarlo con la clase `.opcion`. Hasta entonces son las dos únicas opciones del alta con el estilo viejo (`tarjeta flex min-h-11`).
+
+Pendientes chicos (de la revisión, sin arreglar):
+
+- M7: el envoltorio gris de `/admin` suma `min-h-dvh`, que no estaba en el plan. Se deja: el panel va sin pie (`desnudo`) y así el gris llega abajo de la pantalla aunque la cola esté vacía (se ve en la captura de 1440).
+- Rubro elegido sin ✓: la revisión lo sugirió como opcional y no se sumó, porque es una decisión de diseño. Hoy el elegido se distingue por el borde de tinta, el anillo amarillo y la escala.
+
+Espera al dueño: confirmar o cambiar D-048 (panel con los componentes nuevos, sin emojis, degradés ni movimiento de más; el alta, alegre) y mirar el alta y el panel a 360 px.
+
 ## 3. Decisiones
 
 - **Spec y plan de la parte 1 dados por aprobados.** El dueño aprobó el enfoque ("cambiar valores, no nombres de tokens") y después pasó a modo nocturno, que no deja preguntar.
@@ -92,7 +115,7 @@ Espera al dueño: confirmar o cambiar D-046 (rubros como píldoras arriba en cad
 
 1. ~~El merge programado corría `pnpm lint:tokens`~~: resuelto, el dueño aprobó el prompt nuevo sin ese paso.
 2. Mirar la parte 1 en `dev` (o en main después del merge) y decir si el rumbo va.
-3. Mirar las partes 2 (inicio y `/buscar`) y 3 (ficha). Siguen las partes 4 a 8; la próxima es "Qué es Elegí Pyme" con fuentes para IA.
+3. Mirar las partes 2 (inicio y `/buscar`), 3 (ficha), 4, 6 y 8 (alta y panel). Sigue la parte 5 (factura por defecto, con `.opcion`), después la 7 (blog) y después el modo oscuro.
 4. Los commits T1 a T6 están en `dev` local, sin push: los sube el merge programado cuando se arregle el punto 1.
 
 ## 7. Cómo verificar
@@ -103,4 +126,4 @@ pnpm lint && pnpm check && pnpm test && pnpm build && node scripts/validate-buil
 pnpm preview   # mirar /, /buscar/?q=joyas, /avans/ y /sumate/
 ```
 
-Sin verificar: el modo oscuro (no existe todavía), las pantallas de `/admin` y `/sumate/cargar` con el estilo nuevo (no se miraron) y lectores de pantalla.
+Sin verificar: el modo oscuro (no existe todavía), `/admin` con fichas cargadas (en local solo se ve la cáscara) y los pasos 2 a 6 del alta (los recorre el e2e, pero no se capturaron) y lectores de pantalla.
