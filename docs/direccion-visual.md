@@ -33,7 +33,9 @@ Base para los mockups de la Fase 4. Sale de las respuestas del dueño en el chec
 | `--color-menta` | `#3DDC97` | "abierto ahora" de fondo | con tinta 10,22:1 |
 | `--color-whatsapp` | `#0B7A43` | botón WhatsApp | texto blanco 5,41:1 |
 | `--color-borde-control` | `#8883A3` | bordes de campos | 3,61:1 sobre blanco, 3,03:1 sobre gris (≥ 3:1) |
-| `--color-marca` | `#E30613` | logo y sello, sin cambios | — |
+| `--color-marca` | `#E30613` | solo el sello (el logo usa `logo-*`, D-058) | — |
+| `--color-logo-rojo` | `#D52B1E` (en oscuro `#F0473A`) | toldos pares del logo de la ronda (D-058); sobre bandas de tinta, siempre `#F0473A` (`logo-rojo-oscuro`) | — |
+| `--color-logo-azul` | `#0038A8` (en oscuro `#5B8DEF`) | toldos impares y "Pymes" del logo; sobre bandas de tinta, siempre `#5B8DEF` (`logo-azul-oscuro`) | — |
 
 Degradé de marca (permitido ahora): `linear-gradient(135deg, var(--color-accion) 0%, #D6246E 100%)`, solo para fondos grandes con texto blanco en peso ≥ 700 y tamaño ≥ 24 px (el rosa da 4,84:1 con blanco).
 
@@ -48,7 +50,7 @@ A elección (D-052): el sitio arranca siempre en claro y el botón "Usar modo os
 
 | Token | Claro | Oscuro | Para qué |
 |---|---|---|---|
-| `--color-blanco` | `#FFFFFF` | `#FFFFFF` (fijo) | texto sobre terracota, WhatsApp, rubro y bandas; rayas del toldo del logo; fondo del sello |
+| `--color-blanco` | `#FFFFFF` | `#FFFFFF` (fijo) | texto sobre terracota, WhatsApp, rubro y bandas; fondo del sello |
 | `--color-tinta` | `#16132B` | `#16132B` (fijo) | texto sobre `sol`, `menta`, `coral`, `resaltado` y velos blancos |
 | `--color-banda` | `#16132B` | `#2A1A15` (terracota muy oscura) | fondo de `.banda-oscura` (hero, llamados, pie) |
 | `--color-accion-texto` | `#AD4325` | `#F29A7E` | links, texto terracota, `<b>` del titular, `.numero-paso`, foco y bordes de selección |
@@ -78,7 +80,7 @@ Sombras en oscuro: `--shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(
 
 **El rubro en oscuro.** El color plano con texto blanco y la trama no cambian (cabeceras de rubro, `TileRubro`, `PildoraRubro`, franja de la tarjeta, `.punto-rubro`). El "claro" del rubro no sirve con texto claro encima, así que `global.css` define `--rubro-suave`: `--rubro-claro` en claro y `color-mix(in srgb, var(--rubro) 30%, var(--color-superficie))` en oscuro (≥ 11,07:1 con `texto` en los 18 rubros). Lo usan la cabecera de la ficha, las píldoras de "Lo que ofrece" y las de `/compran`. El marco del logo del socio (`.marco-avatar`) sigue con `--rubro-claro`, porque muchos logos son oscuros.
 
-**Marca.** El logo queda rojo y blanco (las rayas del toldo en `blanco`). El sello va sobre `blanco` fijo, con texto `sello` y borde `marca`.
+**Marca.** El logo de Entre Pymes (D-058) es una ronda de 4 toldos en el rojo y el azul de la bandera, con "Entre **Pymes**" en Bricolage 800; en oscuro y en el pie usa `logo-rojo-oscuro` y `logo-azul-oscuro`. Los trazos viven en `src/components/marca.ts`; el favicon y los íconos se generan con `node scripts/iconos.mjs`. El sello va sobre `blanco` fijo, con texto `sello` y borde `marca`.
 
 **Lo que no cambia:** las portadas (Satori), el QR, el kit para imprimir y los colores de `src/data/rubros.ts`. Solo `COLOR_PAPEL_OSCURO` (`#121022`, para el `theme-color` oscuro) vive fuera del CSS.
 

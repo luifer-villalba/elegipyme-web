@@ -27,7 +27,7 @@ En `Base.astro` (el `<footer>`), junto con el punto 4 de T1:
 
 - Sale "Prensa" del pie. `/prensa` sigue y se linkea desde `/que-es` (si todavía no está).
 - Dos grupos con rótulo: **Encontrá** (Buscar, Todos los rubros, Por ciudad, Lo que compran las
-  pymes) y **Elegí Pyme** (Qué es Elegí Pyme, Blog, Datos abiertos). Por ciudad, Lo que compran y
+  pymes) y **Entre Pymes** (Qué es Entre Pymes, Blog, Datos abiertos). Por ciudad, Lo que compran y
   Blog siguen apareciendo solo si existen (`hayCiudades`, `hayCompras`, `hayBlog`).
 - "Sumá tu pyme. Es gratis" pasa a botón amarillo `sol` (texto `tinta`) debajo del lema.
 - La franja de abajo queda igual, más el ítem "🇵🇾 Hecho en Paraguay" de T1.
@@ -38,7 +38,7 @@ En `Base.astro` (el `<footer>`), junto con el punto 4 de T1:
 
 1. **Volanta del inicio** (`volantaInicio`, `src/lib/contador.ts`): "200 pymes de Paraguay ·
    socias de Asomipymes" (y sus variantes cuando no todas son socias o ninguna). Ajustar sus tests.
-2. **Título por defecto** (`Base.astro`): "Elegí Pyme: pymes de Paraguay, escribiles directo".
+2. **Título por defecto** (`Base.astro`): "Entre Pymes: pymes de Paraguay, escribiles directo".
 3. **Descripción** (`SITE_DESCRIPTION`, `src/config.ts`): empezar con "Pymes de Paraguay:".
    Que siga entrando en ~155 caracteres.
 4. **Pie** (`Base.astro:128`): "Las pymes de Paraguay, a un WhatsApp de distancia." y en la

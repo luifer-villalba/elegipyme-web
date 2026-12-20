@@ -1,4 +1,6 @@
-# Elegí Pyme
+# Entre Pymes
+
+> Antes se llamaba Elegí Pyme; nombre reemplazado por Entre Pymes (D-058). El proyecto de Pages, la D1 y el repo siguen como `elegipyme`.
 
 Directorio de los socios de Asomipymes: una ficha por socio con link corto, botón de WhatsApp y QR, y un buscador por lo que venden. Sitio 100 % estático (Astro + Tailwind 4), publicado en Cloudflare Pages.
 

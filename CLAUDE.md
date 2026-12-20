@@ -1,6 +1,6 @@
-# Elegí Pyme: reglas del proyecto
+# Entre Pymes: reglas del proyecto
 
-Directorio de socios de Asomipymes. Astro estático + Tailwind 4, fichas desde la base D1 de Cloudflare (solo las aprobadas; sin D1, las de ejemplo). Ver README.md para correrlo.
+Directorio de socios de Asomipymes; se llama Entre Pymes desde D-058 (antes Elegí Pyme; lo interno, como el proyecto de Pages, sigue como `elegipyme`). Astro estático + Tailwind 4, fichas desde la base D1 de Cloudflare (solo las aprobadas; sin D1, las de ejemplo). Ver README.md para correrlo.
 
 ## Idioma
 
@@ -20,7 +20,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Nada de relleno.** Si falta un dato, no se muestra su fila ni su botón. Nunca "—", "Sin datos", "No disponible", "Próximamente" ni texto genérico inventado. Cada campo opcional va dentro de un `{dato && …}`.
 - **Datos privados**: nunca mostrar, guardar en el índice ni mandar a la analítica el contacto, RUC, cédula, razón social ni nada de `src/lib/ficha/campos-privados.json`. Viven en la tabla `privados` de D1, que el build no lee; `validate:build` frena si una de esas claves aparece en `dist/`. No subas al repo datos reales de contacto.
 - **Analítica sin datos personales**: solo el slug del socio y el término buscado (cortado a 100 caracteres).
-- **Diseño colorido y alegre, estilo A** (D-043, D-056): color vivo y plano, un color por bloque; sin sombras salvo los logos montados; color plano, sin degradés; botones y chips en píldora; radios grandes en tarjetas; movimiento suave (respetando `prefers-reduced-motion`); íconos de línea con texto al lado, sin emojis (D-057). Guía en `docs/direccion-visual.md`. El rojo de marca (`marca`) solo en el logo y el sello.
+- **Diseño colorido y alegre, estilo A** (D-043, D-056): color vivo y plano, un color por bloque; sin sombras salvo los logos montados; color plano, sin degradés; botones y chips en píldora; radios grandes en tarjetas; movimiento suave (respetando `prefers-reduced-motion`); íconos de línea con texto al lado, sin emojis (D-057). Guía en `docs/direccion-visual.md`. El rojo de marca (`marca`) solo en el sello; el logo de la ronda usa solo los `logo-*` (D-058).
 - **Modo oscuro**: a elección con el botón del pie (D-052); el sitio arranca en claro. Sale solo de `tokens.css` (`:root[data-tema="oscuro"]`). Texto terracota con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre terracota, WhatsApp o rubro, `blanco`. `e2e/oscuro.e2e.ts` lo controla.
 - **Controles de 44 px** (`min-h-11` o las clases `.boton`, `.campo` y `.chip`): es una recomendación. Radios de 8 a 28 px; Manrope para el texto y Bricolage Grotesque para los titulares.
 - **Mobile-first**: probá cada pantalla a 360 px de ancho.

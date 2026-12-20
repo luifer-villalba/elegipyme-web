@@ -152,8 +152,21 @@ El sitio manda cuatro emails con Resend: al dueño cuando entra una ficha nueva,
 3. En **API Keys → Create API Key** elegí permiso **Sending access** solo para `elegipyme.org`. Copiá la clave: se ve una sola vez.
 4. En Pages → **Settings → Variables and Secrets**, en Production:
    - `RESEND_API_KEY`: la clave del paso 3. Marcala como **Encrypt**.
-   - `AVISOS_DE`: el remitente, por ejemplo `Elegí Pyme <avisos@elegipyme.org>`. Tiene que ser del dominio verificado.
+   - `AVISOS_DE`: el remitente, por ejemplo `Entre Pymes <avisos@entrepymes.com.py>`. Tiene que ser del dominio verificado.
    - `AVISOS_DUENIO`: tu email, para el aviso de ficha nueva.
    - `AVISOS_RESPONDER` (opcional): adónde llegan las respuestas de las pymes. Si no lo cargás, llegan a `AVISOS_DUENIO`.
    - `PUBLIC_SITE_URL`: `https://elegipyme.org`. Los links de los emails se arman con esto.
 5. Nuevo deploy. Cargá una ficha de prueba desde `/sumate/cargar` con tu email: te tienen que llegar el aviso de ficha nueva y el de "la recibimos". Después rechazala desde el panel.
+
+## 9. Dominio entrepymes.com.py (EP-111, D-058)
+
+El sitio ya usa `https://entrepymes.com.py` por defecto, pero el dominio todavía no está registrado. Estos pasos los hace el dueño:
+
+1. Comprar entrepymes.com.py en nic.py.
+2. En Cloudflare, agregar el sitio entrepymes.com.py y, en nic.py, poner los nameservers que te da Cloudflare.
+3. En Pages (`elegipyme-web`), Custom domains: agregar entrepymes.com.py y www.entrepymes.com.py.
+4. En Pages, Settings, Variables: cambiar `PUBLIC_SITE_URL` a `https://entrepymes.com.py` y volver a desplegar.
+5. En Turnstile, agregar el dominio al widget.
+6. En Access, agregar `entrepymes.com.py/admin` y `entrepymes.com.py/api/admin`.
+7. Si usás Resend, verificar el dominio y cambiar el remitente.
+8. `elegipyme-web.pages.dev` sigue andando, así que los QR ya impresos no se rompen.

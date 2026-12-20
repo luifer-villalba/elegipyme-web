@@ -1,3 +1,4 @@
+> Nombre reemplazado por Entre Pymes (D-058, 19/12/2026).
 > Reemplazado por D-043 (18/12/2026) en lo visual. El ángulo y los CTAs siguen.
 
 # Rebrand: "Directo a la pyme"
