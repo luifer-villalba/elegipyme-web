@@ -35,7 +35,7 @@ export const MAX_BYTES_PEDIDO = 40 * 1024 * 1024
 export interface Dependencias extends DepsControles {
   db?: BaseD1
   imagenes?: CajaR2
-  /** Dominio público del bucket, sin barra final: https://imagenes.elegipyme.org */
+  /** Dominio público del bucket, sin barra final: https://imagenes.entrepymes.com.py */
   urlImagenes?: string
   nuevoId: () => string
   /** Se llama una vez, con la solicitud ya guardada. La Function lo corre con waitUntil. */

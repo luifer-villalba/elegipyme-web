@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { aplicarEdicion, CAMPOS_EDITABLES, valorEnFormulario } from '../src/lib/alta/panel/edicion'
 import { linkEscribirle, mensajeParaPyme } from '../src/lib/alta/panel/mensajes'
 
-const SITIO = { nombre: 'Elegí Pyme', url: 'https://elegipyme.org/' }
+const SITIO = { nombre: 'Entre Pymes', url: 'https://entrepymes.com.py/' }
 
 describe('mensajeParaPyme', () => {
   it('saluda por el primer nombre y dice de qué ficha', () => {
     expect(mensajeParaPyme({ contacto: 'Rosa Benítez', negocio: 'Doña Rosa', estado: 'recibida' }, SITIO)).toBe(
-      'Hola, Rosa. Te escribo de Elegí Pyme por la ficha de Doña Rosa.'
+      'Hola, Rosa. Te escribo de Entre Pymes por la ficha de Doña Rosa.'
     )
   })
   it('sin nombre de contacto, solo "Hola."', () => {
@@ -34,12 +34,12 @@ describe('mensajeParaPyme', () => {
   })
   it('aprobada: el link a la ficha, sin doble barra', () => {
     expect(mensajeParaPyme({ negocio: 'X', estado: 'aprobada', slug: 'dona-rosa' }, SITIO)).toContain(
-      'Ya está publicada: https://elegipyme.org/dona-rosa'
+      'Ya está publicada: https://entrepymes.com.py/dona-rosa'
     )
   })
   it('aprobada pero pendiente de publicar: no manda un link que todavía no anda', () => {
     const m = mensajeParaPyme({ negocio: 'X', estado: 'aprobada', slug: 'dona-rosa', pendiente: true }, SITIO)
-    expect(m).toContain('Ya está aprobada. En unos minutos sale en https://elegipyme.org/dona-rosa')
+    expect(m).toContain('Ya está aprobada. En unos minutos sale en https://entrepymes.com.py/dona-rosa')
     expect(m).not.toContain('Ya está publicada')
   })
   it('rechazada: lleva el motivo', () => {

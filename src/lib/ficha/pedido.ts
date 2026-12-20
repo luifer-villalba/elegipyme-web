@@ -3,7 +3,7 @@
  * No importa nada de Node (ni config.ts): lo usa la isla del pedido.
  */
 
-const SALUDO = 'Hola, te encontré en Elegí Pyme.'
+const SALUDO = 'Hola, te encontré en Entre Pymes.'
 
 /** Sin items pregunta en general; con items, uno por renglón. */
 export function mensajePedido(items: string[]): string {

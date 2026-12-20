@@ -1,15 +1,15 @@
 ---
 titulo: Cómo publicar tu negocio en internet gratis, sin página web
-bajada: Cargá tu pyme en Elegí Pyme en unos 10 minutos y aparecé cuando alguien busca lo que hacés. Es gratis para siempre.
+bajada: Cargá tu pyme en Entre Pymes en unos 10 minutos y aparecé cuando alguien busca lo que hacés. Es gratis para siempre.
 fecha: 2026-12-20
 borrador: true
 ---
 
-Muchas pymes de Paraguay venden por WhatsApp y no tienen página web. No hace falta una para que te encuentren: con una ficha en Elegí Pyme ya tenés un lugar en internet donde se ve lo que hacés y cómo escribirte.
+Muchas pymes de Paraguay venden por WhatsApp y no tienen página web. No hace falta una para que te encuentren: con una ficha en Entre Pymes ya tenés un lugar en internet donde se ve lo que hacés y cómo escribirte.
 
 ## Qué es la ficha
 
-Es una página con el nombre de tu negocio, lo que ofrecés, tus horarios, dónde estás y un botón para que te escriban por WhatsApp. Elegí Pyme es un directorio de pymes de Paraguay, gratis para siempre, para cualquier pyme.
+Es una página con el nombre de tu negocio, lo que ofrecés, tus horarios, dónde estás y un botón para que te escriban por WhatsApp. Entre Pymes es un directorio de pymes de Paraguay, gratis para siempre, para cualquier pyme.
 
 ## Qué necesitás tener a mano
 

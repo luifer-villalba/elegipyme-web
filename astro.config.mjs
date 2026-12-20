@@ -3,7 +3,7 @@ import { rm } from 'node:fs/promises'
 import tailwindcss from '@tailwindcss/vite'
 import { EN_PRODUCCION } from './src/config'
 
-const site = (process.env.PUBLIC_SITE_URL || 'https://elegipyme.org').replace(/\/+$/, '')
+const site = (process.env.PUBLIC_SITE_URL || 'https://entrepymes.com.py').replace(/\/+$/, '')
 
 export default defineConfig({
   site,

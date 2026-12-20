@@ -92,7 +92,7 @@ describe('fichaPublica', () => {
 describe('cabeceraCita y LICENCIA', () => {
   it('la cabecera exacta', () => {
     expect(cabeceraCita(FECHA)).toBe(
-      `Fuente: Elegí Pyme (${SITE_HOST}) · Licencia CC BY 4.0 · Gratis para siempre, para cualquier pyme · Actualizado: 2026-12-17`
+      `Fuente: Entre Pymes (${SITE_HOST}) · Licencia CC BY 4.0 · Gratis para siempre, para cualquier pyme · Actualizado: 2026-12-17`
     )
   })
   it('la licencia', () => {
@@ -176,7 +176,7 @@ describe('textoLlms', () => {
 
   it('título, resumen, gratis y licencia', () => {
     const lineas = texto.split('\n')
-    expect(lineas[0]).toBe('# Elegí Pyme')
+    expect(lineas[0]).toBe('# Entre Pymes')
     expect(lineas.some((l) => /^> \S/.test(l))).toBe(true)
     expect(texto).toContain('Gratis para siempre, para cualquier pyme')
     expect(texto).toContain('CC BY 4.0')
@@ -264,14 +264,14 @@ describe('textoLlmsCompleto', () => {
   })
 
   it('abre con título y cabecera de cita, una sola vez', () => {
-    expect(lineas[0]).toMatch(/^# Elegí Pyme/)
+    expect(lineas[0]).toMatch(/^# Entre Pymes/)
     expect(lineas.filter((l) => l.startsWith('# '))).toHaveLength(1)
     expect(lineas.filter((l) => l === cabeceraCita(FECHA))).toHaveLength(1)
   })
 
   it('una sección ## por ficha no muestra, ordenadas por nombre (después de «Qué es»)', () => {
     expect(lineas.filter((l) => l.startsWith('## '))).toEqual([
-      '## Qué es Elegí Pyme',
+      '## Qué es Entre Pymes',
       '## Almacén Alfa',
       '## Ñandutí Hogar',
       '## Zapatería Zeta'
@@ -302,7 +302,7 @@ describe('textoLlmsCompleto', () => {
   it('enlaza /que-es y trae cada pregunta, antes de las fichas', () => {
     expect(texto).toContain(`(${SITE_URL}/que-es)`)
     for (const p of PREGUNTAS) expect(texto).toContain(`- ${p.pregunta} ${p.respuesta}`)
-    expect(texto.indexOf('## Qué es Elegí Pyme')).toBeLessThan(texto.indexOf('## Almacén Alfa'))
+    expect(texto.indexOf('## Qué es Entre Pymes')).toBeLessThan(texto.indexOf('## Almacén Alfa'))
   })
 
   it('el mismo resumen que llms.txt', () => {

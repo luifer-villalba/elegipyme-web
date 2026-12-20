@@ -1,5 +1,5 @@
 /**
- * Rubros de Elegí Pyme. Única fuente de nombres, colores, tramas e íconos.
+ * Rubros de Entre Pymes. Única fuente de nombres, colores, tramas e íconos.
  *
  * Para sumar un rubro: agregá una entrada, una trama en `tramas` y su ícono.
  * El `color` es vivo y lleva texto blanco encima (contraste ≥ 4,5:1); el

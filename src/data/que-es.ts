@@ -1,4 +1,4 @@
-// Contenido único de «Qué es Elegí Pyme»: lo usan /que-es y /prensa.
+// Contenido único de «Qué es Entre Pymes»: lo usan /que-es y /prensa.
 // Solo afirma lo que está en docs/claims.md.
 import { GRATIS, SITE_NAME } from '../config'
 import type { ICONOS } from '../components/iconos'
@@ -13,7 +13,7 @@ export const HECHOS = [
   'Los datos públicos del directorio son abiertos (CC BY 4.0).'
 ]
 
-// TODO (D-045): falta la frase de quién hace Elegí Pyme en docs/claims.md. Cuando el dueño la confirme,
+// TODO (D-045): falta la frase de quién hace Entre Pymes en docs/claims.md. Cuando el dueño la confirme,
 // se suma acá como una pregunta más y entra sola a /que-es, al JSON-LD y a llms.txt.
 export interface Pregunta {
   /** Ancla en /que-es (por ejemplo /que-es#licencia). */

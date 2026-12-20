@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const dist = new URL('../dist/', import.meta.url)
-const sitio = (process.env.PUBLIC_SITE_URL || 'https://elegipyme.org').replace(/\/+$/, '')
+const sitio = (process.env.PUBLIC_SITE_URL || 'https://entrepymes.com.py').replace(/\/+$/, '')
 const actuales = JSON.parse(readFileSync(new URL('slugs.json', dist), 'utf8'))
 const slugs = new Set(actuales.map((s) => s.slug))
 const { redirecciones } = JSON.parse(readFileSync(new URL('../src/data/redirecciones.json', import.meta.url), 'utf8'))

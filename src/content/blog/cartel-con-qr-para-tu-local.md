@@ -1,6 +1,6 @@
 ---
 titulo: Un cartel con QR para tu local, listo para imprimir
-bajada: Tu ficha de Elegí Pyme trae un cartel A5 con un código QR. Lo pegás en el mostrador, lo escanean con el celular y te escriben por WhatsApp.
+bajada: Tu ficha de Entre Pymes trae un cartel A5 con un código QR. Lo pegás en el mostrador, lo escanean con el celular y te escriben por WhatsApp.
 fecha: 2026-12-20
 borrador: true
 ---
@@ -20,7 +20,7 @@ Cada ficha publicada tiene su cartel A5 para imprimir, con el nombre de tu pyme 
 
 ## Qué pasa cuando lo escanean
 
-Se abre tu ficha, con tus horarios y el botón de WhatsApp. El mensaje te llega con "Hola, te encontré en Elegí Pyme".
+Se abre tu ficha, con tus horarios y el botón de WhatsApp. El mensaje te llega con "Hola, te encontré en Entre Pymes".
 
 ## Conseguí tu cartel
 

@@ -6,7 +6,7 @@ const PROHIBIDAS =
   /soluciones|calidad|innovaci[oó]n|pasi[oó]n|a tu medida|l[ií]deres|comprometidos|verificado|garantizado|confiable|recomendado|lo más buscado/i
 const RELLENO = /—|Sin datos|Próximamente|No disponible|undefined|null/
 
-describe('qué es Elegí Pyme', () => {
+describe('qué es Entre Pymes', () => {
   it('las preguntas tienen ids únicos', () => {
     const ids = PREGUNTAS.map((p) => p.id)
     expect(PREGUNTAS.length).toBeGreaterThan(0)

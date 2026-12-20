@@ -5,4 +5,4 @@
  */
 
 /** Mensaje que arranca la conversación de WhatsApp desde cualquier botón. */
-export const MENSAJE_WHATSAPP = 'Hola, te encontré en Elegí Pyme'
+export const MENSAJE_WHATSAPP = 'Hola, te encontré en Entre Pymes'

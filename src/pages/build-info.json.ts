@@ -6,7 +6,7 @@ import { cargarFichas } from '../lib/ficha/cargar'
 
 /**
  * Qué commit y cuándo se compiló el sitio: así se comprueba que el deploy
- * diario llegó (curl https://elegipyme.org/build-info.json).
+ * diario llegó (curl https://entrepymes.com.py/build-info.json).
  */
 export const GET: APIRoute = async () => {
   const socios = await todosLosSocios()

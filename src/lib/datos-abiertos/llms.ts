@@ -24,7 +24,7 @@ const pymes = (n: number): string => (n === 1 ? '1 pyme' : `${n} pymes`)
 const publicas = (socios: Socio[]): Socio[] => socios.filter((s) => !s.muestra)
 const porNombre = (socios: Socio[]): Socio[] => [...socios].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
 
-/** «Qué es Elegí Pyme»: el link a /que-es y una línea por pregunta. La usan llms.txt y llms-full.txt. */
+/** «Qué es Entre Pymes»: el link a /que-es y una línea por pregunta. La usan llms.txt y llms-full.txt. */
 export function seccionQueEs(): string[] {
   return [
     `## Qué es ${SITE_NAME}`,

@@ -9,7 +9,7 @@
  *
  * Las fichas de muestra (src/data/fichas-muestra.json) son pymes inventadas
  * para ver una ficha completa. Solo se cargan con las de ejemplo y fuera de
- * producción: nunca se publican en elegipyme.org.
+ * producción: nunca se publican en entrepymes.com.py.
  */
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

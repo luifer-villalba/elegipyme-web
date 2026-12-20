@@ -19,7 +19,7 @@ const { visibles, publicadas } = await notasDelBlog()
 const fechaLarga = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 ---
 
-<Base titulo="Blog" descripcion="Notas de Elegí Pyme: cómo usar el directorio y novedades del sitio." jsonLd={jsonLdBlog(publicadas)} noindex={publicadas.length === 0}>
+<Base titulo="Blog" descripcion="Notas de Entre Pymes: cómo usar el directorio y novedades del sitio." jsonLd={jsonLdBlog(publicadas)} noindex={publicadas.length === 0}>
   <section class="seccion" aria-labelledby="titulo-blog">
     <div class="contenedor">
       <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Blog' }]} />
@@ -29,7 +29,7 @@ const fechaLarga = new Intl.DateTimeFormat('es-PY', { day: 'numeric', month: 'lo
         clase="mt-3"
         volanta="Blog"
         titulo="Notas de"
-        fuerte="Elegí Pyme"
+        fuerte="Entre Pymes"
         filete
         bajada="Cómo usar el directorio y novedades del sitio."
       />

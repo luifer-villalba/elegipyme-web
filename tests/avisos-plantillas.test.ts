@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emailAprobada, emailCorreccion, emailNueva, emailRecibida } from '../src/lib/alta/avisos/plantillas'
 
-const sitio = { nombre: 'Elegí Pyme', url: 'https://elegipyme.org/' }
+const sitio = { nombre: 'Entre Pymes', url: 'https://entrepymes.com.py/' }
 const datos = {
   nombre: 'Chipería <script>alert(1)</script> & Hijos',
   rubro: 'alimentos',
@@ -49,7 +49,7 @@ describe('emails de aviso', () => {
     expect(nueva.asunto).toContain('Nueva ficha')
     for (const p of PRIVADOS) expect(nueva.texto).toContain(p)
     expect(nueva.texto).toContain('El WhatsApp no es un celular')
-    expect(nueva.texto).toContain('https://elegipyme.org/admin#ficha=abc')
+    expect(nueva.texto).toContain('https://entrepymes.com.py/admin#ficha=abc')
   })
 
   it('a la pyme: nunca RUC, cédula ni razón social', () => {
@@ -88,7 +88,7 @@ describe('emails de aviso', () => {
       sitio
     )
     expect(n.html).not.toContain('href="https://estafa.example')
-    expect(n.html).toContain('href="https://elegipyme.org/admin#ficha=a1"')
+    expect(n.html).toContain('href="https://entrepymes.com.py/admin#ficha=a1"')
   })
 
   it('corrección: motivo y nota; "Otro" no aparece', () => {
@@ -104,10 +104,10 @@ describe('emails de aviso', () => {
     // El build tarda unos minutos después de aprobar: el email no promete que ya está en línea.
     expect(a.asunto).not.toMatch(/publicada/i)
     expect(a.texto).toContain('en unos minutos')
-    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque')
-    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/cartel')
-    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/instagram.png')
-    expect(a.texto).toContain('https://elegipyme.org/chiperia-luque/estado.png')
+    expect(a.texto).toContain('https://entrepymes.com.py/chiperia-luque')
+    expect(a.texto).toContain('https://entrepymes.com.py/chiperia-luque/cartel')
+    expect(a.texto).toContain('https://entrepymes.com.py/chiperia-luque/instagram.png')
+    expect(a.texto).toContain('https://entrepymes.com.py/chiperia-luque/estado.png')
     expect(a.texto).toMatch(/Le podés sumar:[^\n]*fotos/)
     const completa = emailAprobada(
       {

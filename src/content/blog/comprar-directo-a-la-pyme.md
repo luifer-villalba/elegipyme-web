@@ -1,13 +1,13 @@
 ---
 titulo: Comprar directo a la pyme, sin intermediarios
-bajada: En Elegí Pyme le escribís a la pyme por WhatsApp, directo y sin registrarte. Así hablás con quien hace el trabajo.
+bajada: En Entre Pymes le escribís a la pyme por WhatsApp, directo y sin registrarte. Así hablás con quien hace el trabajo.
 fecha: 2026-12-20
 borrador: true
 ---
 
 Cuando comprás directo a una pyme, hablás con quien hace el trabajo. Le preguntás lo que necesitás, le mandás una foto de lo que querés y arreglan entre ustedes.
 
-## Cómo es en Elegí Pyme
+## Cómo es en Entre Pymes
 
 Cada ficha tiene un botón para escribirle a la pyme por WhatsApp. El mensaje va directo a su número, sin intermediarios. No hace falta registrarte ni crear una cuenta.
 

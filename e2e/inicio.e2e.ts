@@ -37,7 +37,7 @@ test('los 10 bloques del inicio van en orden', async ({ page }) => {
 
   const socios = main.locator('[data-bloque="cinta-socios"]')
   await expect(socios.locator('.cinta-coral.cinta-gigante')).toHaveCount(1)
-  await expect(socios.getByText('Ya están en Elegí Pyme')).toBeVisible()
+  await expect(socios.getByText('Ya están en Entre Pymes')).toBeVisible()
 
   const llamado = main.locator('[data-bloque="llamado"]')
   await expect(llamado.getByRole('link', { name: 'Quiero mi ficha gratis' })).toBeVisible()

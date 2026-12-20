@@ -27,7 +27,7 @@ export function urlComoLlegar(d: { texto: string; lat?: number; lng?: number }):
 
 export const rutaFicha = (slug: string) => `/${slug}`
 export const urlFicha = (slug: string) => `${SITE_URL}/${slug}`
-/** Link corto tal como se muestra y se copia: elegipyme.org/slug */
+/** Link corto tal como se muestra y se copia: entrepymes.com.py/slug */
 export const linkCorto = (slug: string) => `${SITE_HOST}/${slug}`
 
 /** Los avatares de iniciales alternan terracota, oliva y gris, de forma estable por slug. */

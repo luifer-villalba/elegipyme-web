@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { enviarEmail } from '../src/lib/alta/avisos/resend'
 
-const env = { RESEND_API_KEY: 're_prueba', AVISOS_DE: 'Elegí Pyme <avisos@ejemplo.local>' }
+const env = { RESEND_API_KEY: 're_prueba', AVISOS_DE: 'Entre Pymes <avisos@ejemplo.local>' }
 const email = { asunto: 'Hola', texto: 'Texto', html: '<p>Texto</p>' }
 
 describe('enviarEmail', () => {

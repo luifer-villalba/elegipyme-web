@@ -1,6 +1,6 @@
 ---
 titulo: Un link corto para la bio de Instagram de tu negocio
-bajada: Con tu ficha de Elegí Pyme tenés un link corto para poner en Instagram, en tus estados y en tu firma. Quien lo toca te escribe por WhatsApp.
+bajada: Con tu ficha de Entre Pymes tenés un link corto para poner en Instagram, en tus estados y en tu firma. Quien lo toca te escribe por WhatsApp.
 fecha: 2026-12-20
 borrador: true
 ---
@@ -9,7 +9,7 @@ Instagram deja poner un solo link en la bio. Si vendés por WhatsApp, ese link t
 
 ## Tu link corto
 
-Cuando tu ficha está publicada, tenés una dirección corta con el nombre de tu pyme, del estilo elegipyme.org/tu-pyme. Es fácil de recordar y de dictar por teléfono.
+Cuando tu ficha está publicada, tenés una dirección corta con el nombre de tu pyme, del estilo entrepymes.com.py/tu-pyme. Es fácil de recordar y de dictar por teléfono.
 
 ## Dónde ponerlo
 
@@ -20,7 +20,7 @@ Cuando tu ficha está publicada, tenés una dirección corta con el nombre de tu
 
 ## Qué ve quien lo toca
 
-Tu ficha: lo que ofrecés, tus horarios, dónde estás y el botón para escribirte por WhatsApp. El mensaje te llega con "Hola, te encontré en Elegí Pyme", así sabés de dónde vino.
+Tu ficha: lo que ofrecés, tus horarios, dónde estás y el botón para escribirte por WhatsApp. El mensaje te llega con "Hola, te encontré en Entre Pymes", así sabés de dónde vino.
 
 ## ¿Todavía no tenés ficha?
 

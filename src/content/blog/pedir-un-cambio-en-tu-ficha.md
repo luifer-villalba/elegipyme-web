@@ -1,6 +1,6 @@
 ---
 titulo: Cómo cambiar un dato de tu ficha o pedir la baja
-bajada: Si tu negocio aparece en Elegí Pyme y querés corregir algo o que no aparezca más, lo pedís desde la página Pedir un cambio.
+bajada: Si tu negocio aparece en Entre Pymes y querés corregir algo o que no aparezca más, lo pedís desde la página Pedir un cambio.
 fecha: 2026-12-20
 borrador: true
 ---

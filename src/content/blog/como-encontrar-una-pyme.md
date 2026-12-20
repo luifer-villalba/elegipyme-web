@@ -5,7 +5,7 @@ fecha: 2026-12-19
 borrador: true
 ---
 
-Elegí Pyme es un directorio de pymes de Paraguay. Acá te contamos cómo usarlo, paso a paso.
+Entre Pymes es un directorio de pymes de Paraguay. Acá te contamos cómo usarlo, paso a paso.
 
 ## 1. Buscá lo que necesitás
 
@@ -23,4 +23,4 @@ Desde la ficha le escribís a la pyme por WhatsApp, directo y sin intermediarios
 
 ## ¿Tenés una pyme?
 
-Elegí Pyme es gratis para siempre, para cualquier pyme. Si querés aparecer, cargá tu ficha en [Sumate](/sumate).
+Entre Pymes es gratis para siempre, para cualquier pyme. Si querés aparecer, cargá tu ficha en [Sumate](/sumate).

@@ -20,8 +20,8 @@ export interface AvisoNuevo {
 export function sitioDe(env: { PUBLIC_SITE_URL?: string }): Sitio {
   const url = env.PUBLIC_SITE_URL?.trim()
   return {
-    nombre: 'Elegí Pyme',
-    url: url && /^https:\/\/\S+$/.test(url) ? url.replace(/\/+$/, '') : 'https://elegipyme.org'
+    nombre: 'Entre Pymes',
+    url: url && /^https:\/\/\S+$/.test(url) ? url.replace(/\/+$/, '') : 'https://entrepymes.com.py'
   }
 }
 

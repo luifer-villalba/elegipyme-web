@@ -6,13 +6,13 @@ import type { Email } from './plantillas'
 
 export interface EntornoAvisos {
   RESEND_API_KEY?: string
-  /** Remitente verificado en Resend, como "Elegí Pyme <avisos@elegipyme.org>". */
+  /** Remitente verificado en Resend, como "Entre Pymes <avisos@entrepymes.com.py>". */
   AVISOS_DE?: string
   /** Email del dueño, para el aviso de ficha nueva. */
   AVISOS_DUENIO?: string
   /** Adónde van las respuestas de la pyme; si falta, al dueño. AVISOS_DE no tiene buzón. */
   AVISOS_RESPONDER?: string
-  /** Para armar los links de los emails; si falta, https://elegipyme.org. */
+  /** Para armar los links de los emails; si falta, https://entrepymes.com.py. */
   PUBLIC_SITE_URL?: string
 }
 

@@ -194,12 +194,12 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
         { 'data-numero-socia': '', hidden: '' },
         campoTexto('numeroSocia', 'Número o nombre de socia (opcional)', { max: 20 })
       ),
-      campoTexto('comoSeEntero', '¿Cómo te enteraste de Elegí Pyme? (opcional)', { max: 120 })
+      campoTexto('comoSeEntero', '¿Cómo te enteraste de Entre Pymes? (opcional)', { max: 120 })
     )
   )
   casillasFinales?.replaceChildren(
     casilla('aceptaDatosReales', 'Los datos son reales y tengo permiso para usar el logo y las fotos.'),
-    casilla('aceptaPublicacion', 'Acepto que publiquen la ficha en Elegí Pyme cuando la aprueben.')
+    casilla('aceptaPublicacion', 'Acepto que publiquen la ficha en Entre Pymes cuando la aprueben.')
   )
 }
 

@@ -1,6 +1,6 @@
 ---
 titulo: Dónde encontrar proveedores para tu pyme en Paraguay
-bajada: Imprenta, contador, limpieza o insumos. En Elegí Pyme encontrás otras pymes que le venden a empresas y les escribís directo.
+bajada: Imprenta, contador, limpieza o insumos. En Entre Pymes encontrás otras pymes que le venden a empresas y les escribís directo.
 fecha: 2026-12-20
 borrador: true
 ---
@@ -9,7 +9,7 @@ Una pyme también necesita proveedores: alguien que imprima las tarjetas, que ll
 
 ## Pyme a pyme
 
-En Elegí Pyme cada ficha dice a quién le vende la pyme. Las que le venden a empresas muestran lo que hace falta para comprarles: si dan factura, el pedido mínimo y cuánto pueden hacer.
+En Entre Pymes cada ficha dice a quién le vende la pyme. Las que le venden a empresas muestran lo que hace falta para comprarles: si dan factura, el pedido mínimo y cuánto pueden hacer.
 
 ## Rubros para empresas
 

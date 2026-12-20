@@ -1,5 +1,5 @@
 /*
- * Tokens de Elegí Pyme. Único lugar del CSS donde se escribe un color.
+ * Tokens de Entre Pymes. Único lugar del CSS donde se escribe un color.
  * La paleta de Tailwind está anulada: solo existe lo que se declara acá.
  * Los pares texto/fondo de estos tokens los controla tests/contraste.test.ts,
  * en claro y en oscuro (fórmula WCAG de src/lib/contraste.ts). Si cambiás un
@@ -62,7 +62,7 @@
   --color-whatsapp: #0B7A43;
   --color-whatsapp-hover: #096236;
 
-  /* Rojo de marca: SOLO el logo de Elegí Pyme y el borde del sello "Socio Asomipymes" */
+  /* Rojo de marca: SOLO el logo de Entre Pymes y el borde del sello "Socio Asomipymes" */
   --color-marca: #E30613;
   --color-sello: #B0040E;
 

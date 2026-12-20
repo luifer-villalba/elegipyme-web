@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { avisarAccion, avisarNueva } from '../src/lib/alta/avisos'
 
-const sitio = { nombre: 'Elegí Pyme', url: 'https://elegipyme.org' }
+const sitio = { nombre: 'Entre Pymes', url: 'https://entrepymes.com.py' }
 const env = {
   RESEND_API_KEY: 're_x',
-  AVISOS_DE: 'Elegí Pyme <avisos@ejemplo.local>',
+  AVISOS_DE: 'Entre Pymes <avisos@ejemplo.local>',
   AVISOS_DUENIO: 'duenio@ejemplo.local'
 }
 const datos = { nombre: 'Chipería Rosa', rubro: 'alimentos', ciudad: 'Luque' }
@@ -66,8 +66,10 @@ describe('avisarAccion', () => {
 describe('sitioDe', () => {
   it('usa PUBLIC_SITE_URL si es https y si no el dominio de siempre', async () => {
     const { sitioDe } = await import('../src/lib/alta/avisos')
-    expect(sitioDe({ PUBLIC_SITE_URL: 'https://prueba.elegipyme.org/' }).url).toBe('https://prueba.elegipyme.org')
-    expect(sitioDe({}).url).toBe('https://elegipyme.org')
-    expect(sitioDe({ PUBLIC_SITE_URL: 'http://x' }).url).toBe('https://elegipyme.org')
+    expect(sitioDe({ PUBLIC_SITE_URL: 'https://prueba.entrepymes.com.py/' }).url).toBe(
+      'https://prueba.entrepymes.com.py'
+    )
+    expect(sitioDe({}).url).toBe('https://entrepymes.com.py')
+    expect(sitioDe({ PUBLIC_SITE_URL: 'http://x' }).url).toBe('https://entrepymes.com.py')
   })
 })

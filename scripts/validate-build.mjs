@@ -471,6 +471,15 @@ for (const ruta of archivos(dist, ['.html', '.json', '.xml', '.vcf', '.txt', '.m
   for (const f of datos.fichas ?? []) revisar(f, f?.slug ?? '?')
 }
 
+// Nombre viejo: el sitio se llama Entre Pymes (D-058). No se buscan elegipyme-web.pages.dev ni elegipyme:borrador.
+{
+  const VIEJOS = ['Elegí Pyme', 'Elegi Pyme', 'elegipyme.org']
+  for (const ruta of archivos(dist, ['.html', '.json', '.txt', '.xml', '.md', '.vcf'])) {
+    const t = readFileSync(ruta, 'utf8')
+    for (const v of VIEJOS) if (t.includes(v)) error(`Nombre viejo "${v}" en ${rel(ruta)}`)
+  }
+}
+
 if (errores.length > 0) {
   console.error(`validate:build encontró ${errores.length} problema(s):\n${errores.slice(0, 100).join('\n')}`)
   if (errores.length > 100) console.error(`… y ${errores.length - 100} más.`)

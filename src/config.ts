@@ -25,10 +25,10 @@ function url(nombre: string, valor: string | undefined): string | undefined {
 
 const env = { ...process.env, ...import.meta.env } as Record<string, string | undefined>
 
-export const SITE_URL = (url('PUBLIC_SITE_URL', env.PUBLIC_SITE_URL) ?? 'https://elegipyme.org').replace(/\/+$/, '')
-/** El dominio tal como se muestra en el link corto: elegipyme.org/slug */
+export const SITE_URL = (url('PUBLIC_SITE_URL', env.PUBLIC_SITE_URL) ?? 'https://entrepymes.com.py').replace(/\/+$/, '')
+/** El dominio tal como se muestra en el link corto: entrepymes.com.py/slug */
 export const SITE_HOST = SITE_URL.replace(/^https:\/\//, '')
-export const SITE_NAME = 'Elegí Pyme'
+export const SITE_NAME = 'Entre Pymes'
 export const SITE_DESCRIPTION =
   'Escribí qué necesitás y encontrá la pyme socia de Asomipymes que lo tiene. Le escribís directo por WhatsApp, sin intermediarios.'
 
