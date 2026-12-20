@@ -1,0 +1,35 @@
+---
+/**
+ * Cinta de palabras que corre de costado (D-056). Es decoración: va aria-hidden y el
+ * texto ya está en la página. La lista va dos veces para que el loop no tenga salto.
+ * Se mueve solo con CSS y solo si la persona no pidió menos movimiento.
+ */
+interface Props {
+  items: string[]
+  tono?: 'tinta' | 'terracota' | 'coral'
+  tamano?: 'normal' | 'gigante'
+}
+const { items, tono = 'tinta', tamano = 'normal' } = Astro.props
+// Con pocas palabras la cinta se ve vacía: mejor no mostrarla.
+const mostrar = items.length >= 4
+const vueltas = [items, items]
+---
+
+{
+  mostrar && (
+    <div class:list={['cinta', `cinta-${tono}`, tamano === 'gigante' && 'cinta-gigante']} aria-hidden="true">
+      <div class="cinta-pista">
+        {vueltas.map((lista) => (
+          <span class:list={['cinta-tramo', tamano === 'gigante' && 'titular']}>
+            {lista.map((item) => (
+              <>
+                <span>{item}</span>
+                <span class="cinta-punto">·</span>
+              </>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}

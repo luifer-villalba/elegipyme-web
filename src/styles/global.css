@@ -369,6 +369,48 @@
     text-wrap: balance;
   }
 
+  /* Cinta de palabras que corre de costado (Cinta.astro). Quieta si se pide menos movimiento. */
+  .cinta {
+    overflow: hidden;
+    padding-block: 0.75rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .cinta-tinta {
+    background: var(--color-tinta);
+    color: var(--color-blanco);
+  }
+  .cinta-terracota {
+    background: var(--color-accion);
+    color: var(--color-blanco);
+  }
+  .cinta-coral {
+    background: var(--color-coral);
+    color: var(--color-tinta);
+  }
+  .cinta-pista {
+    display: flex;
+    width: max-content;
+  }
+  .cinta-tramo {
+    display: flex;
+    gap: 1.25rem;
+    padding-inline-end: 1.25rem;
+  }
+  .cinta-gigante {
+    padding-block: 1.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cinta-pista {
+      animation: cinta 40s linear infinite;
+    }
+    .cinta-gigante .cinta-pista {
+      animation-duration: 60s;
+    }
+  }
+
   .bajada {
     font-size: var(--text-bajada);
     line-height: var(--text-bajada--line-height);
@@ -682,5 +724,15 @@
 @media (width < 64rem) {
   body:has([data-barra-whatsapp]:not([hidden])) {
     padding-bottom: 4.5rem;
+  }
+}
+
+/* La lista va dos veces: correr la mitad deja todo igual que al principio. */
+@keyframes cinta {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
