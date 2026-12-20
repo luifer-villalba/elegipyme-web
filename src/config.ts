@@ -60,7 +60,16 @@ export const GRATIS = 'Gratis para siempre, para cualquier pyme'
 export { MENSAJE_WHATSAPP } from './lib/mensaje'
 
 /** Chips de "Probá con" en el inicio y en /buscar. Cada uno lleva a /buscar?q=… */
-export const LO_MAS_BUSCADO = ['Panadería', 'Ropa', 'Imprenta', 'Abogado', 'Contador', 'Muebles', 'Fumigación', 'Joyas']
+export const LO_MAS_BUSCADO = [
+  'Panadería',
+  'Chipa',
+  'Limpieza',
+  'Abogado',
+  'Contador',
+  'Muebles',
+  'Fumigación',
+  'Joyas'
+]
 
 /** Cuántos rubros entran en la fila "¿Ya sabés el rubro?" del inicio: los de más pymes. */
 export const RUBROS_INICIO = 6

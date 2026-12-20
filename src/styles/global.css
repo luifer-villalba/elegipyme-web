@@ -98,7 +98,8 @@
     .boton {
       transition:
         transform var(--dur-corta) var(--ease-rebote),
-        background-color var(--dur-corta) var(--ease-rebote);
+        background-color var(--dur-corta) var(--ease-rebote),
+        border-color var(--dur-corta) var(--ease-rebote);
     }
     .boton:active {
       transform: scale(0.97);

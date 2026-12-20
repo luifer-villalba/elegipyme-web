@@ -5,6 +5,8 @@ import { crearMotor, resaltar } from '../src/lib/busqueda/motor'
 import fichas from '../src/data/fichas-ejemplo.json'
 import type { FichaGuardada } from '../src/lib/ficha/esquema'
 import { aVista } from '../src/lib/ficha/vista'
+import { LO_MAS_BUSCADO, RUBROS_INICIO } from '../src/config'
+import { RUBROS } from '../src/data/rubros'
 
 const socios = (fichas as FichaGuardada[]).map((f) => aVista(f, 2026))
 const motor = crearMotor(socios.map(aDocumento), sinonimos)
@@ -111,5 +113,22 @@ describe('palabras del diccionario', () => {
     const r = motor.buscar('plomero')
     expect(r.correccion).toBeUndefined()
     expect(r.sugerencias).toEqual([])
+  })
+})
+
+describe('"Probá con" (LO_MAS_BUSCADO)', () => {
+  const normal = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+
+  it('cada término trae al menos una pyme', () => {
+    for (const t of LO_MAS_BUSCADO) expect(nombres(t).length, t).toBeGreaterThan(0)
+  })
+
+  it('no repite los rubros de la fila del inicio (los RUBROS_INICIO de más pymes)', () => {
+    const fila = RUBROS.map((r) => ({ ...r, cantidad: socios.filter((s) => s.rubro === r.slug).length }))
+      .filter((r) => r.cantidad > 0)
+      .sort((a, b) => b.cantidad - a.cantidad || a.corto.localeCompare(b.corto, 'es'))
+      .slice(0, RUBROS_INICIO)
+    const palabras = new Set(fila.flatMap((r) => normal(r.corto).split(/\s+/)))
+    for (const t of LO_MAS_BUSCADO) expect(palabras.has(normal(t)), t).toBe(false)
   })
 })
