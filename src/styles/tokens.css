@@ -16,6 +16,11 @@
   --color-superficie: #FFFFFF;
   --color-gris: #ECEAF5;
   --color-beige: #FFF6DB;
+  /* Crema del estilo A (D-056): fondo de la página, solo en claro.
+     Tinta 16,56:1, secundario 8,04:1 y accion-texto 5,33:1 encima. */
+  --color-crema: #FAF4EE;
+  /* Fondo de la página: crema en claro; en oscuro vuelve al papel */
+  --color-fondo-pagina: var(--color-crema);
 
   /* Texto */
   --color-texto: #16132B;
@@ -35,11 +40,6 @@
   --color-accion-sobre-oscuro: #F29A7E;
   /* Filete y separadores sobre tinta: adorno, no texto */
   --color-linea-oscura: #2E2A4A;
-  /* Degradé del hero del inicio, igual en los dos modos: de terracota quemada a
-     casi negro cálido. Blanco 12,37:1 sobre la punta clara (#5A2414) y 17,93:1
-     sobre la oscura; accion-sobre-oscuro 5,71:1 sobre la punta clara. */
-  --color-hero-desde: #5A2414;
-  --color-hero-hasta: #1E1512;
 
   /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, superficie,
      gris y beige: 3,03 sobre gris, el más justo. */
@@ -120,17 +120,18 @@
 
   /* Roles de display, fluidos (360 → 1280 px). Un valor por rol: no se arma
      el titular con text-4xl md:text-5xl a mano. */
-  --text-titular: clamp(2.5rem, 1.8rem + 3vw, 4rem);
-  --text-titular--line-height: 1.04;
+  /* Titulares del estilo A: angostos y en mayúscula, interlineado 0.92 (D-056). */
+  --text-titular: clamp(2.75rem, 0.5rem + 9.6vw, 8.25rem);
+  --text-titular--line-height: 0.92;
   --text-h1: clamp(1.875rem, 1.5rem + 1.7vw, 2.75rem);
-  --text-h1--line-height: 1.1;
+  --text-h1--line-height: 0.92;
   --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-h2--line-height: 1.15;
+  --text-h2--line-height: 0.92;
   --text-bajada: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
   --text-bajada--line-height: 1.55;
 
   /* Tracking por rol: los titulares grandes se ven sueltos a 0, se cierran un poco. */
-  --tracking-titular: -0.032em;
+  --tracking-titular: -0.01em;
   --tracking-h1: -0.026em;
   --tracking-h2: -0.02em;
   --tracking-volanta: 0.12em;
@@ -149,6 +150,7 @@
   :root[data-tema="oscuro"] {
     color-scheme: dark;
     --color-papel: #121022;
+    --color-fondo-pagina: var(--color-papel);
     --color-superficie: #1C1930;
     --color-gris: #262240;
     --color-beige: #2A2416;

@@ -53,12 +53,7 @@ const datosAzar = {
 ---
 
 <Base jsonLd={jsonLdSitio()}>
-  <section class="banda-oscura hero" aria-labelledby="titulo-inicio">
-    <div class="hero-manchas" aria-hidden="true">
-      <span class="mancha mancha-sol"></span>
-      <span class="mancha mancha-coral"></span>
-      <span class="mancha mancha-menta"></span>
-    </div>
+  <section class="banda-oscura bloque-color hero" aria-labelledby="titulo-inicio">
     <div class="contenedor relative pt-8 pb-10 sm:pt-14 sm:pb-14">
       <Encabezado nivel="h1" tamano="titular" id="titulo-inicio" volanta={volantaInicio(cuenta)} titulo="¿Qué estás" fuerte="buscando?">
         <div class="mt-5 max-w-2xl">
@@ -150,56 +145,12 @@ const datosAzar = {
     min-height: 14rem;
   }
   .hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(160deg, var(--color-hero-desde) 0%, var(--color-hero-hasta) 100%);
+    /* Estilo A: bloque plano de terracota, igual en los dos modos. */
+    background: var(--color-accion);
   }
-  .hero-manchas {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .mancha {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(60px);
-    opacity: 0.45;
-  }
-  .mancha-sol {
-    width: 16rem;
-    height: 16rem;
-    top: -5rem;
-    right: -4rem;
-    background: var(--color-sol);
-  }
-  .mancha-coral {
-    width: 14rem;
-    height: 14rem;
-    bottom: 2rem;
-    right: 20%;
-    background: var(--color-coral);
-    opacity: 0.35;
-  }
-  .mancha-menta {
-    width: 12rem;
-    height: 12rem;
-    top: 40%;
-    left: -6rem;
-    background: var(--color-menta);
-    opacity: 0.3;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .mancha {
-      animation: flotar 14s ease-in-out infinite alternate;
-    }
-    .mancha-coral {
-      animation-delay: -5s;
-    }
-  }
-  @keyframes flotar {
-    to {
-      transform: translate(1.5rem, 1rem) scale(1.08);
-    }
+  /* Sobre la terracota, el texto suave ("Probá con", los pasos) va en blanco: el lila no llega a 4,5:1. */
+  .hero :global(.suave) {
+    color: var(--color-blanco);
   }
   .paso-hero {
     display: inline-flex;
@@ -247,13 +198,13 @@ const datosAzar = {
     min-height: 2.25rem;
     padding: 0.25rem 0.875rem;
     border-radius: 9999px;
-    background: color-mix(in srgb, var(--color-blanco) 12%, transparent);
+    background: color-mix(in srgb, var(--color-tinta) 12%, transparent);
     color: var(--color-sobre-color);
     font-size: 0.875rem;
     font-weight: 700;
   }
   .chip-claro:hover {
-    background: color-mix(in srgb, var(--color-blanco) 22%, transparent);
+    background: color-mix(in srgb, var(--color-tinta) 22%, transparent);
   }
 </style>
 

@@ -1,4 +1,4 @@
-@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
 @import "@fontsource/manrope/400.css";
 @import "@fontsource/manrope/600.css";
 @import "@fontsource/manrope/700.css";
@@ -30,7 +30,7 @@
   }
 
   body {
-    background: var(--color-papel);
+    background: var(--color-fondo-pagina);
     color: var(--color-texto);
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -322,29 +322,30 @@
     letter-spacing: -0.01em;
   }
 
-  /* Titulares: fuente display en 800. La parte que importa va en <b>, en color
-     de acción con subrayado grueso amarillo sol. Es la firma de Elegí Pyme. */
+  /* Titulares del estilo A (D-056): display 800 angosta (eje de ancho al 75 %), en
+     mayúscula y apretada. La parte que importa va en <b>, en color de acción con
+     subrayado grueso amarillo sol; sobre un bloque de color, en sol sin subrayado. */
   .titular,
   .h1,
   .h2 {
     font-family: var(--font-display);
     font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    line-height: 0.92;
     text-wrap: balance;
   }
   .titular {
     font-size: var(--text-titular);
-    line-height: var(--text-titular--line-height);
     letter-spacing: var(--tracking-titular);
     max-width: 18ch;
   }
   .h1 {
     font-size: var(--text-h1);
-    line-height: var(--text-h1--line-height);
     letter-spacing: var(--tracking-h1);
   }
   .h2 {
     font-size: var(--text-h2);
-    line-height: var(--text-h2--line-height);
     letter-spacing: var(--tracking-h2);
   }
   :is(.titular, .h1, .h2) b {
@@ -358,6 +359,19 @@
   }
   .banda-oscura :is(.titular, .h1, .h2) b {
     color: var(--color-accion-sobre-oscuro);
+  }
+  .bloque-color :is(.titular, .h1, .h2) b {
+    color: var(--color-sol);
+    text-decoration-line: none;
+  }
+
+  /* Frase grande del estilo A: display 500 de ancho normal, sin mayúsculas. */
+  .frase {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
   .bajada {

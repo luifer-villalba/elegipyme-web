@@ -205,35 +205,29 @@ describe.each(MODOS)('cabecera de la ficha en modo %s: el velo sobre el fondo de
 })
 
 describe.each(MODOS)('hero del inicio en modo %s', (modo) => {
-  // .hero: degradé de --color-hero-desde a --color-hero-hasta. Se mide en la punta más clara
-  // (hero-desde), que es la peor para el texto blanco.
-  const punta = () => color(modo, 'hero-desde')
+  // .hero: bloque plano de terracota (accion), igual en los dos modos (estilo A).
+  const fondo = () => color(modo, 'accion')
 
-  it('hero-desde es la punta más clara del degradé', () => {
-    expect(contraste(color(modo, 'blanco'), punta())).toBeLessThan(
-      contraste(color(modo, 'blanco'), color(modo, 'hero-hasta'))
-    )
+  it('el texto blanco sobre la terracota llega a 4,5:1', () => {
+    const c = contraste(color(modo, 'blanco'), fondo())
+    expect(c, `blanco sobre ${rgbAHex(fondo())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('el texto blanco sobre la punta del degradé llega a 4,5:1', () => {
-    const c = contraste(color(modo, 'blanco'), punta())
-    expect(c, `blanco sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+  it('el sol de los titulares (texto grande, .bloque-color b) sobre la terracota llega a 3:1', () => {
+    const c = contraste(color(modo, 'sol'), fondo())
+    expect(c, `sol sobre ${rgbAHex(fondo())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
   })
 
-  it('la terracota clara de los titulares (texto grande) sobre la punta llega a 3:1', () => {
-    const c = contraste(color(modo, 'accion-sobre-oscuro'), punta())
-    expect(c, `accion-sobre-oscuro sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
+  it('el texto blanco de .chip-claro (tinta al 22 % al pasar el mouse) sobre la terracota llega a 4,5:1', () => {
+    const chip = componer(color(modo, 'tinta'), 0.22, fondo())
+    const c = contraste(color(modo, 'blanco'), chip)
+    expect(c, `blanco sobre chip-claro ${rgbAHex(chip)} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
   })
+})
 
-  it('el texto .suave (sobre-oscuro-suave: "Probá con", los pasos) sobre la punta llega a 4,5:1', () => {
-    const c = contraste(color(modo, 'sobre-oscuro-suave'), punta())
-    expect(c, `sobre-oscuro-suave sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
-  })
-
-  it('el texto blanco de .chip-claro (blanco al 22 % al pasar el mouse) sobre la punta llega a 4,5:1', () => {
-    const fondo = componer(color(modo, 'blanco'), 0.22, punta())
-    const c = contraste(color(modo, 'blanco'), fondo)
-    expect(c, `blanco sobre chip-claro ${rgbAHex(fondo)} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+describe('crema (solo en claro)', () => {
+  it('tinta, accion-texto y secundario sobre crema llegan a 4,5:1', () => {
+    expect(fallas(cruzar(['tinta', 'accion-texto', 'secundario'], ['crema']), 'claro', 4.5)).toEqual([])
   })
 })
 
@@ -292,10 +286,7 @@ describe('el modo claro no cambia sin querer', () => {
     banda: '#16132B',
     'accion-texto': '#AD4325',
     blanco: '#FFFFFF',
-    tinta: '#16132B',
-    // Degradé del hero (T1): igual en los dos modos.
-    'hero-desde': '#5A2414',
-    'hero-hasta': '#1E1512'
+    tinta: '#16132B'
   }
 
   it('los valores claros son los de antes', () => {
