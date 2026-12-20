@@ -62,8 +62,15 @@
   --color-whatsapp: #0B7A43;
   --color-whatsapp-hover: #096236;
 
-  /* Rojo de marca: SOLO el logo de Entre Pymes y el borde del sello "Socio Asomipymes" */
+  /* Rojo de marca: SOLO el sello "Socio Asomipymes" (el logo usa los colores logo-*, D-058) */
   --color-marca: #E30613;
+
+  /* Logo de Entre Pymes (D-058): la ronda de toldos en rojo y azul de la bandera. Solo en el logo.
+     Los -oscuro son fijos en los dos temas: el pie y las bandas de tinta. */
+  --color-logo-rojo: #D52B1E;
+  --color-logo-azul: #0038A8;
+  --color-logo-rojo-oscuro: #F0473A;
+  --color-logo-azul-oscuro: #5B8DEF;
   --color-sello: #B0040E;
 
   /* Acentos de la paleta alegre */
@@ -146,6 +153,8 @@
 @media screen {
   :root[data-tema="oscuro"] {
     color-scheme: dark;
+    --color-logo-rojo: #F0473A;
+    --color-logo-azul: #5B8DEF;
     --color-papel: #121022;
     --color-fondo-pagina: var(--color-papel);
     --color-superficie: #1C1930;

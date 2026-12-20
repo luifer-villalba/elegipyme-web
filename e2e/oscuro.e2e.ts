@@ -164,7 +164,7 @@ test.describe('el oscuro es a elección', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 244, 238)')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
     await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1)
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FAF4EE')
   })
 
   test('el botón del pie prende el oscuro, sigue al navegar y vuelve a claro', async ({ page }) => {
@@ -191,7 +191,7 @@ test.describe('el oscuro es a elección', () => {
     await boton.click()
     expect(await page.locator('html').getAttribute('data-tema')).toBeNull()
     await expect(boton).toHaveText(/Usar modo oscuro/)
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FAF4EE')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
     expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('claro')
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 244, 238)')
@@ -215,6 +215,24 @@ test.describe('el oscuro es a elección', () => {
     await page.emulateMedia({ media: 'print' })
     // --color-texto de claro (#16132B): sobre el papel blanco se lee.
     expect(await page.evaluate(() => getComputedStyle(document.body).color)).toBe('rgb(22, 19, 43)')
+  })
+})
+
+test.describe('logo de la ronda', () => {
+  const rellenoDe = (page: Page, donde: 'header' | 'footer') =>
+    page
+      .locator(`${donde} [data-logo] path`)
+      .first()
+      .evaluate((e) => getComputedStyle(e).fill)
+
+  test('el logo del pie usa los colores de oscuro, en claro y en oscuro', async ({ page }) => {
+    await page.goto('/')
+    expect(await rellenoDe(page, 'footer')).toBe('rgb(240, 71, 58)')
+    expect(await rellenoDe(page, 'header')).toBe('rgb(213, 43, 30)')
+    await elegirOscuro(page)
+    await page.goto('/')
+    expect(await rellenoDe(page, 'header')).toBe('rgb(240, 71, 58)')
+    expect(await rellenoDe(page, 'footer')).toBe('rgb(240, 71, 58)')
   })
 })
 

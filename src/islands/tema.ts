@@ -3,7 +3,7 @@
  * la elección queda en localStorage.tema ('oscuro' o 'claro') y el script del <head>
  * de Base.astro la aplica antes de pintar. No va a la analítica.
  */
-import { COLOR_PAPEL, COLOR_PAPEL_OSCURO } from '../styles/colores'
+import { COLOR_FONDO_CLARO, COLOR_PAPEL_OSCURO } from '../styles/colores'
 
 export type Tema = 'claro' | 'oscuro'
 
@@ -15,7 +15,7 @@ export function aplicarTema(tema: Tema, doc: Document = document): void {
   const esquema = doc.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
   if (esquema) esquema.content = tema === 'oscuro' ? 'dark' : 'light'
   const barra = doc.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-  if (barra) barra.content = tema === 'oscuro' ? COLOR_PAPEL_OSCURO : COLOR_PAPEL
+  if (barra) barra.content = tema === 'oscuro' ? COLOR_PAPEL_OSCURO : COLOR_FONDO_CLARO
 }
 
 /** Muestra el botón (sin JS queda oculto) y lo deja listo para cambiar de tema. */

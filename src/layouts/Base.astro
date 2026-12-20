@@ -5,7 +5,7 @@ import FranjaHechos from '../components/FranjaHechos.astro'
 import Logo from '../components/Logo.astro'
 import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
-import { COLOR_PAPEL, COLOR_PAPEL_OSCURO } from '../styles/colores'
+import { COLOR_FONDO_CLARO, COLOR_PAPEL_OSCURO } from '../styles/colores'
 import { jsonEnHtml } from '../lib/json'
 import { ciudadesConSocios } from '../lib/ciudades'
 import { todosLosSocios } from '../lib/datos'
@@ -60,11 +60,13 @@ const temaGuardado = `try{if(localStorage.getItem('tema')==='oscuro'){document.d
     {noindex && <meta name="robots" content="noindex" />}
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content={COLOR_PAPEL} />
+    <meta name="theme-color" content={COLOR_FONDO_CLARO} />
     {/* El sitio arranca en claro; si la persona eligió el oscuro con el botón del pie (D-052), se prende
         antes de pintar, para que no parpadee. Va después de los dos meta, que el script cambia. */}
     <script is:inline set:html={temaGuardado} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="es_PY" />
     <meta property="og:type" content={tipo} />
