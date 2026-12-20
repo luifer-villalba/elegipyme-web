@@ -34,11 +34,31 @@ describe('pasos del formulario', () => {
 
   it('el paso 6 vacío dice qué falta en cada dato, no un mensaje genérico', () => {
     const errores = Object.fromEntries(erroresDelPaso(6, borradorVacio(), sinImagenes).map((e) => [e.campo, e.mensaje]))
+    expect(errores.esDueno).toBe('Contanos si es tu negocio.')
     expect(errores.contactoNombre).toBe('Escribí tu nombre y apellido.')
-    expect(errores.contactoCargo).toBe('Elegí qué sos en el negocio.')
-    expect(errores.esSocia).toBe('Elegí si tu pyme es socia de Asomipymes.')
+    expect(errores.esSocia).toBe('Elegí si la pyme es socia de Asomipymes.')
     expect(errores.aceptaDatosReales).toBe('Marcá la casilla para seguir.')
     expect(errores.aceptaPublicacion).toBe('Marcá la casilla para seguir.')
+    expect(erroresDelPaso(6, borradorVacio(), sinImagenes)[0]?.campo).toBe('esDueno')
+  })
+
+  it('qué es en el negocio se pide solo si dijo que el negocio es suyo (T4)', () => {
+    const conDueno = (esDueno: boolean) => {
+      const b = borradorVacio()
+      b.privado = { esDueno }
+      return erroresDelPaso(6, b, sinImagenes).map((e) => e.campo)
+    }
+    expect(conDueno(true)).toContain('contactoCargo')
+    expect(conDueno(false)).not.toContain('contactoCargo')
+    expect(conDueno(false)).not.toContain('esDueno')
+  })
+
+  it('armarPrivado no manda qué es en el negocio si la pyme no es suya', () => {
+    const b = borradorVacio()
+    b.privado = { esDueno: false, contactoCargo: 'dueno' }
+    expect(armarPrivado(b)).toEqual({ esDueno: false })
+    b.privado = { esDueno: true, contactoCargo: 'dueno' }
+    expect(armarPrivado(b)).toEqual({ esDueno: true, contactoCargo: 'dueno' })
   })
 
   it('el paso 1 completo no tiene errores', () => {

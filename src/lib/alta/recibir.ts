@@ -8,6 +8,7 @@
 import { REDES } from '../../data/redes'
 import {
   CAMPOS_PRIVADOS,
+  faltaCargo,
   type Ficha,
   faltaFactura,
   faltaMotivoSinFactura,
@@ -184,6 +185,8 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
     // El motivo de no dar factura solo se guarda si la pyme dijo que no da (D-049): con "Sí", se descarta antes de validar.
     const privado = { ...leido.privado }
     if (ficha.factura !== false) delete privado.motivoSinFactura
+    // Qué es en el negocio solo lo cuenta quien dice que el negocio es suyo (T4): si no, se descarta.
+    if (privado.esDueno !== true) delete privado.contactoCargo
 
     const fichaOk = solicitudSchema.safeParse(ficha)
     const privadoOk = privadoSchema.safeParse(privado)
@@ -196,6 +199,8 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
     // Un motivo de solo espacios ya trae el error de Zod: no se suma un segundo para el mismo campo.
     const sinMotivo = faltaMotivoSinFactura(ficha, privado)
     if (sinMotivo && !errores.some((e) => e.campo === sinMotivo.campo)) errores.push(sinMotivo)
+    const sinCargo = faltaCargo(privado)
+    if (sinCargo) errores.push(sinCargo)
     if (errores.length || !fichaOk.success || !privadoOk.success || !logo?.revisada.ok) {
       return responder(400, { ok: false, errores })
     }

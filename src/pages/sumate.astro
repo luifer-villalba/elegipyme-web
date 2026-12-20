@@ -73,9 +73,15 @@ const externo = destino === SIGNUP_FORM_URL ? { target: '_blank', rel: 'noopener
 
   <section class="bg-beige" aria-labelledby="titulo-como-sumarte">
     <div class="contenedor seccion">
-      <Encabezado id="titulo-como-sumarte" volanta="Cómo sumarte" titulo="Vos completás," fuerte="nosotros la armamos." />
+      <Encabezado
+        id="titulo-como-sumarte"
+        volanta="Cómo sumarte"
+        titulo="Cargá una pyme."
+        fuerte="Es gratis."
+        bajada="La tuya o una que conozcas. La revisamos antes de publicarla."
+      />
       {/* TODO: plazo real entre el formulario y la ficha publicada (por ejemplo, "en 48 horas"). Sin ese dato no se promete tiempo. */}
-      <p class="mt-3 text-secundario">Completá el formulario con los datos de tu pyme. Con eso armamos tu ficha.</p>
+      <p class="mt-3 text-secundario">Completá el formulario con los datos de la pyme. Con eso armamos la ficha.</p>
       {
         destino && (
           <a href={destino} class="boton boton-principal mt-5 w-full sm:w-auto" {...externo} data-evento="sumate">

@@ -38,8 +38,8 @@ const detalle = (estado = 'recibida', eventos: object[] = []) => ({
     whatsapp: { whatsapp: '595981000000', llamar: '+595981000000', mostrar: '0981 000 000' }
   },
   privado: {
+    esDueno: false,
     contactoNombre: 'Persona de Prueba',
-    contactoCargo: 'dueno',
     contactoWhatsapp: { whatsapp: '595981000000', llamar: '+595981000000', mostrar: '0981 000 000' },
     cedula: '1234567',
     esSocia: 'no'
@@ -104,6 +104,13 @@ test.describe('panel a 360 px', () => {
     expect(sim.pedidos).toEqual([{ accion: 'aprobar' }])
     await expect(page.locator('[data-revision-estado]')).toContainText(/aprobada/i)
     await sinDesborde(page)
+  })
+
+  test('la revisión dice si quien cargó la ficha es del negocio', async ({ page }) => {
+    await armar(page, () => ({ status: 200, body: { ok: true } }))
+    const fila = page.locator('[data-privados] > div').first()
+    await expect(fila.locator('dt')).toHaveText('¿Es su negocio?')
+    await expect(fila.locator('dd')).toHaveText('No, la conoce')
   })
 
   test('Pedir corrección manda el motivo y la nota', async ({ page }) => {

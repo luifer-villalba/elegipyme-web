@@ -21,8 +21,13 @@ export interface ContextoPrivado {
   validar: (campo: string) => void
 }
 
-export const TITULO_PRIVADOS = 'Esto no se publica. Es solo para confirmar que el negocio es tuyo.'
+export const TITULO_PRIVADOS = 'Esto no se publica. Es para escribirte si hace falta.'
 
+// Cualquiera puede cargar una pyme, sea suya o no (T4). El valor del radio es texto: se guarda como boolean.
+const DUENO = [
+  ['si', 'Sí'],
+  ['no', 'No, la conozco']
+] as const
 const CARGOS = [
   ['dueno', 'Dueño o dueña'],
   ['socio', 'Socio o socia'],
@@ -166,8 +171,10 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
       'div',
       { class: 'grid gap-6 rounded-lg bg-gris p-4' },
       el('h3', { class: 'text-lg font-extrabold' }, TITULO_PRIVADOS),
+      radios('esDueno', '¿Es tu negocio?', DUENO),
       campoTexto('contactoNombre', 'Tu nombre y apellido', { autocomplete: 'name' }),
-      radios('contactoCargo', '¿Qué sos en el negocio?', CARGOS),
+      // Solo si dijo que el negocio es suyo.
+      el('div', { 'data-cargo': '', hidden: '' }, radios('contactoCargo', '¿Qué sos en el negocio?', CARGOS)),
       whatsapp,
       campoTexto('contactoEmail', 'Tu email (opcional)', { tipo: 'email', autocomplete: 'email', max: 120 }),
       campoTexto('razonSocial', 'Razón social (opcional)', { max: 120 }),
@@ -181,7 +188,7 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
           largo: true
         })
       ),
-      radios('esSocia', '¿Tu pyme es socia de Asomipymes?', SOCIA),
+      radios('esSocia', '¿La pyme es socia de Asomipymes?', SOCIA),
       el(
         'div',
         { 'data-numero-socia': '', hidden: '' },
@@ -192,7 +199,7 @@ export function dibujarPrivados(contenedor: HTMLElement, casillasFinales?: HTMLE
   )
   casillasFinales?.replaceChildren(
     casilla('aceptaDatosReales', 'Los datos son reales y tengo permiso para usar el logo y las fotos.'),
-    casilla('aceptaPublicacion', 'Acepto que publiquen mi ficha en Elegí Pyme cuando la aprueben.')
+    casilla('aceptaPublicacion', 'Acepto que publiquen la ficha en Elegí Pyme cuando la aprueben.')
   )
 }
 
@@ -252,6 +259,30 @@ export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintab
   numero?.addEventListener('change', () => leerNumero(true))
 
   const numeroSocia = uno<HTMLElement>('[data-numero-socia]')
+  const cargo = uno<HTMLElement>('[data-cargo]')
+  // "Quiero serlo" solo tiene sentido para quien es del negocio.
+  const quiero = uno<HTMLInputElement>('input[name="esSocia"][value="quiero"]')?.closest('label')
+  function mostrarSegunDueno(esDueno: boolean | undefined): void {
+    if (cargo) cargo.hidden = esDueno !== true
+    if (quiero) quiero.hidden = esDueno === false
+  }
+  for (const r of raiz.querySelectorAll<HTMLInputElement>('input[name="esDueno"]')) {
+    r.addEventListener('change', () => {
+      const esDueno = r.value === 'si'
+      ctx.poner('esDueno', esDueno)
+      if (!esDueno) {
+        ctx.poner('contactoCargo', undefined)
+        for (const c of raiz.querySelectorAll<HTMLInputElement>('input[name="contactoCargo"]')) c.checked = false
+        if (ctx.privado().esSocia === 'quiero') {
+          ctx.poner('esSocia', undefined)
+          for (const c of raiz.querySelectorAll<HTMLInputElement>('input[name="esSocia"]')) c.checked = false
+        }
+      }
+      mostrarSegunDueno(esDueno)
+      ctx.error('esDueno', '')
+      ctx.cambio('esDueno')
+    })
+  }
   for (const clave of ['contactoCargo', 'esSocia'] as const) {
     for (const r of raiz.querySelectorAll<HTMLInputElement>(`input[name="${clave}"]`)) {
       r.addEventListener('change', () => {
@@ -291,6 +322,9 @@ export function iniciarPrivados(raiz: HTMLElement, ctx: ContextoPrivado): Pintab
           r.checked = r.value === v[clave]
       }
       if (numeroSocia) numeroSocia.hidden = v.esSocia !== 'si'
+      for (const r of raiz.querySelectorAll<HTMLInputElement>('input[name="esDueno"]'))
+        r.checked = typeof v.esDueno === 'boolean' && r.value === (v.esDueno ? 'si' : 'no')
+      mostrarSegunDueno(v.esDueno)
       if (motivoFactura) motivoFactura.hidden = ctx.ficha().factura !== false
       for (const clave of ['aceptaDatosReales', 'aceptaPublicacion'] as const) {
         const c = uno(`#i-${clave}`)

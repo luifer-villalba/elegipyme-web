@@ -25,6 +25,7 @@ export const fichaValida = (): Ficha => ({
 })
 
 export const privadoValido = (): Privado => ({
+  esDueno: true,
   contactoNombre: 'Rosa Benítez',
   contactoCargo: 'dueno',
   contactoWhatsapp: tel('0981 234 567'),

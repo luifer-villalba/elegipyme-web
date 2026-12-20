@@ -6,6 +6,7 @@ import {
   faltantesDeSolicitud,
   fichaGuardadaSchema,
   fichaSchema,
+  faltaCargo,
   privadoSchema,
   solicitudSchema
 } from '../src/lib/ficha/esquema'
@@ -28,6 +29,7 @@ const solicitudValida = {
 }
 
 const privadoValido = {
+  esDueno: true,
   contactoNombre: 'Rosa Benítez',
   contactoCargo: 'dueno',
   contactoWhatsapp: parsearTelefono('0981 234 567'),
@@ -169,6 +171,17 @@ describe('privadoSchema', () => {
     expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(10) }).success).toBe(true)
     expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(200) }).success).toBe(true)
     expect(privadoSchema.safeParse({ ...privadoValido, motivoSinFactura: 'a'.repeat(201) }).success).toBe(false)
+  })
+
+  it('"¿Es tu negocio?" es obligatoria; quien la conoce no cuenta qué es en el negocio (T4)', () => {
+    const { esDueno: _esDueno, ...sinDueno } = privadoValido
+    expect(rutas(privadoSchema.safeParse(sinDueno))).toEqual(['esDueno'])
+    expect(privadoSchema.safeParse({ ...privadoValido, esDueno: 'si' }).success).toBe(false)
+    const { contactoCargo: _cargo, ...sinCargo } = privadoValido
+    expect(privadoSchema.safeParse({ ...sinCargo, esDueno: false }).success).toBe(true)
+    expect(faltaCargo({ ...sinCargo, esDueno: false })).toBeUndefined()
+    expect(faltaCargo({ ...sinCargo, esDueno: true })?.campo).toBe('contactoCargo')
+    expect(faltaCargo(privadoValido)).toBeUndefined()
   })
 
   it('sus claves son exactamente CAMPOS_PRIVADOS', () => {

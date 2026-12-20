@@ -18,7 +18,9 @@ Para sumar un hecho, primero va acá con su fuente.
 | Los datos públicos del directorio son abiertos (CC BY 4.0) | `llms.txt`, `/datos/fichas.json`, pie | D-016 |
 | Cantidad de socios y de pymes por rubro y por ciudad | Volanta y contador del inicio, rubros, ciudades, `/prensa` | Se cuenta en el build |
 | Cuántas pymes dan factura | Contador del inicio, `/prensa` | Se cuenta en el build; lo declara la pyme en el alta y lo revisa Asomipymes antes de publicar |
-| Lo que carga la pyme se revisa antes de publicarse | `/sumate/cargar` | Spec de alta (2026-12-16): toda solicitud queda pendiente hasta que el dueño la aprueba |
+| Lo que se carga se revisa antes de publicarse | `/sumate`, `/sumate/cargar`, `/que-es` | Spec de alta (2026-12-16): toda solicitud queda pendiente hasta que el dueño la aprueba |
+| Cualquiera puede cargar una pyme, sea suya o una que conozca | `/sumate`, `/sumate/cargar`, `/que-es` | Plan del 2026-12-19 (pedido del dueño, "como Google Maps"): el alta pregunta "¿Es tu negocio?" y acepta "No, la conozco" |
+| Quien es dueño de un negocio puede pedir un cambio o la baja de su ficha | Ficha ("¿Es tu negocio?"), `/pedir-cambio`, `/que-es` | Plan del 2026-12-19: el pedido llega al panel y la baja se hace con Rechazar |
 | La cédula o el RUC no se publican | `/sumate/cargar` | Viven en la tabla `privados` de D1; `validate:build` frena si aparecen en `dist/` |
 | Cargar la ficha lleva unos 10 minutos | `/sumate/cargar` | Spec de alta (2026-12-16), estimación del formulario de 6 pasos |
 | Es un directorio de pymes de Paraguay | `/que-es`, `llms.txt`, JSON-LD del sitio y de `/que-es` | D-044; el sitio solo publica pymes de Paraguay |

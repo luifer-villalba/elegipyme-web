@@ -242,6 +242,37 @@ describe('recibirSolicitud', () => {
     expect(await campos(res)).toEqual(['contactoNombre'])
   })
 
+  describe('"¿Es tu negocio?" (T4)', () => {
+    const privadoGuardado = () =>
+      JSON.parse((db.sqlite.prepare('SELECT datos FROM privados').get() as { datos: string }).datos) as Record<
+        string,
+        unknown
+      >
+
+    it('sin la respuesta, la pide y no guarda nada', async () => {
+      const { esDueno: _, ...sinDueno } = privadoValido()
+      const res = await recibirSolicitud(armar({ privado: sinDueno }), deps())
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['esDueno'])
+      expect(contar('fichas')).toBe(0)
+    })
+
+    it('con "Sí" y sin qué es en el negocio, lo pide', async () => {
+      const { contactoCargo: _, ...sinCargo } = privadoValido()
+      const res = await recibirSolicitud(armar({ privado: sinCargo }), deps())
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['contactoCargo'])
+    })
+
+    it('con "No, la conozco", la guarda solo en privados y descarta qué es en el negocio', async () => {
+      const res = await recibirSolicitud(armar({ privado: { ...privadoValido(), esDueno: false } }), deps())
+      expect(res.status).toBe(201)
+      expect(privadoGuardado().esDueno).toBe(false)
+      expect(privadoGuardado()).not.toHaveProperty('contactoCargo')
+      expect(datosGuardados()).not.toHaveProperty('esDueno')
+    })
+  })
+
   describe('factura (D-049)', () => {
     const motivo = 'Recién empiezo y todavía no tengo timbrado.'
     const privadoGuardado = () =>

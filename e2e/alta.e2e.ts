@@ -77,8 +77,14 @@ test.describe('alta de una pyme a 360 px', () => {
     await contrasteEnOscuro(page, 'paso 5')
     await page.click('[data-paso="5"] [data-sig]')
 
-    await page.fill('#i-contactoNombre', 'Luis Benítez')
+    // Cualquiera puede cargar una pyme (T4): quien es del negocio cuenta qué es en él; quien la conoce, no.
+    await expect(page.locator('input[name="contactoCargo"]').first()).toBeHidden()
+    await page.check('input[name="esDueno"][value="si"]')
     await page.check('input[name="contactoCargo"][value="dueno"]')
+    await page.check('input[name="esDueno"][value="no"]')
+    await expect(page.locator('input[name="contactoCargo"]').first()).toBeHidden()
+    await expect(page.locator('input[name="esSocia"][value="quiero"]')).toBeHidden()
+    await page.fill('#i-contactoNombre', 'Luis Benítez')
     // Ya no se pide el RUC ni la cédula (D-053).
     await expect(page.locator('#i-documento')).toHaveCount(0)
     await page.check('input[name="esSocia"][value="no"]')
@@ -95,11 +101,13 @@ test.describe('alta de una pyme a 360 px', () => {
     await sinDesborde(page)
     await contrasteEnOscuro(page, 'recibimos')
     expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.includes('borrador')))).toEqual([])
-    const filas = consultar<{ estado: string; n: number }>(
-      `SELECT f.estado, (SELECT COUNT(*) FROM privados p WHERE p.ficha_id = f.id) AS n FROM fichas f
-       WHERE json_extract(f.datos, '$.nombre') = '${nombre}'`
+    const filas = consultar<{ estado: string; n: number; esDueno: number; cargo: string | null }>(
+      `SELECT f.estado, (SELECT COUNT(*) FROM privados p WHERE p.ficha_id = f.id) AS n,
+       (SELECT json_extract(p.datos, '$.esDueno') FROM privados p WHERE p.ficha_id = f.id) AS esDueno,
+       (SELECT json_extract(p.datos, '$.contactoCargo') FROM privados p WHERE p.ficha_id = f.id) AS cargo
+       FROM fichas f WHERE json_extract(f.datos, '$.nombre') = '${nombre}'`
     )
-    expect(filas).toEqual([{ estado: 'recibida', n: 1 }])
+    expect(filas).toEqual([{ estado: 'recibida', n: 1, esDueno: 0, cargo: null }])
     expect(errores).toEqual([])
   })
 

@@ -49,7 +49,7 @@ const TAMANOS = [
 ] as const
 ---
 
-<Base titulo="Cargá tu pyme" descripcion="Armá la ficha de tu pyme paso a paso. Es gratis." noindex pieJunto>
+<Base titulo="Cargá una pyme" descripcion="La tuya o una que conozcas: armá la ficha paso a paso. Es gratis." noindex pieJunto>
   <div class="flex-1 bg-gris">
   <div class="contenedor seccion">
     <div data-reanudar class="tarjeta mb-6 p-4" role="region" aria-label="Ficha a medio cargar" hidden>
@@ -82,7 +82,7 @@ const TAMANOS = [
         </div>
 
         <noscript>
-          <p class="tarjeta p-4 font-semibold">Para cargar tu ficha tenés que tener JavaScript activado en el navegador.</p>
+          <p class="tarjeta p-4 font-semibold">Para cargar una ficha tenés que tener JavaScript activado en el navegador.</p>
         </noscript>
 
         <section data-paso="0" aria-labelledby="t-paso-0" class="tarjeta p-5 sm:p-8">
@@ -90,10 +90,10 @@ const TAMANOS = [
             nivel="h1"
             id="t-paso-0"
             enfocable
-            titulo="Cargá tu pyme."
+            titulo="Cargá una pyme."
             fuerte="Es gratis."
             filete
-            bajada="Armás la ficha de tu negocio paso a paso, con ejemplos. Nosotros la revisamos antes de publicarla."
+            bajada="La tuya o una que conozcas. La armás paso a paso, con ejemplos, y la revisamos antes de publicarla."
           />
           <p class="volanta mt-4">Te lleva unos 10 minutos</p>
           <h2 class="mt-6 text-xl font-extrabold">Tené a mano:</h2>
@@ -708,15 +708,15 @@ const TAMANOS = [
         </section>
 
         <section data-paso="fin" aria-labelledby="t-paso-fin" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
-          <Encabezado id="t-paso-fin" enfocable titulo="Recibimos" fuerte="tu ficha" />
+          <Encabezado id="t-paso-fin" enfocable titulo="Recibimos" fuerte="la ficha" />
           <div class="flex items-start gap-3">
             <span class="text-3xl leading-none" aria-hidden="true">🎉</span>
             <p class="text-lg" data-fin-aviso>La revisamos y te avisamos por WhatsApp.</p>
           </div>
           <div class="marco-vista grid gap-2">
-            <p class="font-semibold">Cuando la aprobemos, tu ficha va a estar en:</p>
+            <p class="font-semibold">Cuando la aprobemos, la ficha va a estar en:</p>
             <p class="break-all font-display text-xl font-extrabold" data-fin-link>{SITE_HOST}</p>
-            <p class="text-sm text-secundario">Todavía no funciona: se activa cuando aprobemos tu ficha.</p>
+            <p class="text-sm text-secundario">Todavía no funciona: se activa cuando aprobemos la ficha.</p>
           </div>
           <div>
             <h3 class="text-lg font-extrabold">Qué pasa ahora</h3>
@@ -731,7 +731,7 @@ const TAMANOS = [
               </li>
               <li class="flex items-center gap-4">
                 <span class="paso-circulo numero-paso" aria-hidden="true">3</span>
-                <span>Cuando la aprobamos, tu ficha sale en {SITE_NAME} y te mandamos el link.</span>
+                <span>Cuando la aprobamos, la ficha sale en {SITE_NAME} y te mandamos el link.</span>
               </li>
             </ol>
           </div>

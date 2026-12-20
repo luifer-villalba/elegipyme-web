@@ -183,10 +183,24 @@ export const fichaGuardadaSchema = z.object({
   datos: fichaSchema
 })
 
-/** El RUC y la cédula ya no se piden (D-053); quedan opcionales por las solicitudes guardadas antes. */
+/**
+ * Quien es del negocio cuenta qué es en él; quien carga una pyme que conoce, no (plan 2026-12-19, T4).
+ * Regla cruzada dentro de lo privado: la usan el formulario y el servidor.
+ */
+export function faltaCargo(privado: Record<string, unknown>): { campo: string; mensaje: string } | undefined {
+  if (privado.esDueno !== true || typeof privado.contactoCargo === 'string') return undefined
+  return { campo: 'contactoCargo', mensaje: 'Elegí qué sos en el negocio.' }
+}
+
+/**
+ * El RUC y la cédula ya no se piden (D-053); quedan opcionales por las solicitudes guardadas antes.
+ * esDueno: si quien carga es del negocio o lo conoce. Es obligatorio desde T4; las solicitudes
+ * de antes no lo tienen, y el panel las lee igual porque no pasan por este esquema.
+ */
 export const privadoSchema = z.object({
+  esDueno: z.boolean('Contanos si es tu negocio.'),
   contactoNombre: corto(80),
-  contactoCargo: z.enum(['dueno', 'socio', 'encargado', 'familiar']),
+  contactoCargo: z.enum(['dueno', 'socio', 'encargado', 'familiar']).optional(),
   contactoWhatsapp: telefonoSchema,
   contactoEmail: z.email('Revisá el email.').optional(),
   ruc: z

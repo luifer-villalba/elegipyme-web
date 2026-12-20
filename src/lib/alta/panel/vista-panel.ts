@@ -79,7 +79,10 @@ export function filasPrivados(p: unknown): { dt: string; dd: string; whatsapp?: 
   if (!p || typeof p !== 'object') return []
   const x = p as Record<string, unknown>
   const tel = x.contactoWhatsapp as { whatsapp?: string; mostrar?: string } | undefined
+  // Las solicitudes de antes de T4 no tienen esDueno: sin el dato, no hay fila.
+  const esDueno = x.esDueno === true ? 'Sí' : x.esDueno === false ? 'No, la conoce' : undefined
   const filas: { dt: string; dd: string | undefined; whatsapp?: string }[] = [
+    { dt: '¿Es su negocio?', dd: esDueno },
     { dt: 'Contacto', dd: texto(x.contactoNombre) },
     { dt: 'Qué es en el negocio', dd: CARGOS[String(x.contactoCargo)] },
     { dt: 'WhatsApp', dd: texto(tel?.mostrar), whatsapp: texto(tel?.whatsapp) },

@@ -45,6 +45,15 @@ describe('vista del panel', () => {
     ])
     expect(filasPrivados(null)).toEqual([])
   })
+  it('privados: "¿Es su negocio?" sale primero; una solicitud de antes, sin el dato, no la muestra', () => {
+    expect(filasPrivados({ esDueno: true, contactoNombre: 'Rosa' })[0]).toEqual({ dt: '¿Es su negocio?', dd: 'Sí' })
+    expect(filasPrivados({ esDueno: false, contactoNombre: 'Rosa' })[0]).toEqual({
+      dt: '¿Es su negocio?',
+      dd: 'No, la conoce'
+    })
+    expect(filasPrivados({ contactoNombre: 'Rosa' }).map((x) => x.dt)).toEqual(['Contacto'])
+    expect(filasPrivados({ esDueno: 'si', contactoNombre: 'Rosa' }).map((x) => x.dt)).toEqual(['Contacto'])
+  })
   it('privados: el motivo sin factura sale después de la razón social, y sin dato no sale', () => {
     const f = filasPrivados({ razonSocial: 'Rosa SRL', motivoSinFactura: 'Todavía no tengo timbrado.', esSocia: 'no' })
     expect(f.map((x) => x.dt)).toEqual(['Razón social', 'Por qué no da factura', 'Socia de Asomipymes'])

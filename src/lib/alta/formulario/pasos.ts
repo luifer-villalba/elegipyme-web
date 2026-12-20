@@ -1,5 +1,6 @@
 import {
   type Ficha,
+  faltaCargo,
   faltaFactura,
   faltaMotivoSinFactura,
   faltantesDeSolicitud,
@@ -35,6 +36,7 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
   4: ['atencion', 'ciudad', 'barrio', 'cobertura', 'envio', 'horarios', 'direccion'],
   5: ['whatsapp', 'pagos', 'factura', 'comoPedir', 'desde', 'redes', 'web', 'emailPublico'],
   6: [
+    'esDueno',
     'contactoNombre',
     'contactoCargo',
     'contactoWhatsapp',
@@ -52,10 +54,11 @@ export const CAMPOS_POR_PASO: Record<number, string[]> = {
 const FALTA: Record<string, string> = {
   nombre: 'Escribí el nombre de tu pyme.',
   rubro: 'Elegí un rubro de la lista.',
+  esDueno: 'Contanos si es tu negocio.',
   contactoNombre: 'Escribí tu nombre y apellido.',
   contactoCargo: 'Elegí qué sos en el negocio.',
   contactoWhatsapp: 'Escribí tu WhatsApp, o marcá que es el mismo de ventas.',
-  esSocia: 'Elegí si tu pyme es socia de Asomipymes.',
+  esSocia: 'Elegí si la pyme es socia de Asomipymes.',
   aceptaDatosReales: 'Marcá la casilla para seguir.',
   aceptaPublicacion: 'Marcá la casilla para seguir.'
 }
@@ -101,6 +104,8 @@ export function erroresDelPaso(paso: number, b: Borrador, imagenes: Imagenes): E
   if (!p.success) for (const i of p.error.issues) agregar(primero(i.path.map(String).join('.')), mensajeDe(i))
   const motivo = faltaMotivoSinFactura(ficha as Partial<Ficha>, privado)
   if (motivo) agregar(motivo.campo, motivo.mensaje)
+  const cargo = faltaCargo(privado)
+  if (cargo) agregar(cargo.campo, cargo.mensaje)
 
   const orden = CAMPOS_POR_PASO[paso] ?? []
   const vistos = new Set<string>()

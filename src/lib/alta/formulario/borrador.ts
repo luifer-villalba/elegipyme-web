@@ -58,5 +58,7 @@ export function armarPrivado(b: Borrador): Record<string, unknown> {
   if (mismoWhatsapp && b.ficha.whatsapp) privado.contactoWhatsapp = b.ficha.whatsapp
   // El motivo solo se manda si dice que no da factura.
   if (b.ficha.factura !== false) delete privado.motivoSinFactura
+  // Qué es en el negocio solo se manda si dijo que el negocio es suyo.
+  if (privado.esDueno !== true) delete privado.contactoCargo
   return sinVacios(privado)
 }

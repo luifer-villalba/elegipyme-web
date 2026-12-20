@@ -7,7 +7,8 @@ export const HECHOS = [
   'Es gratis para siempre, para cualquier pyme.',
   'Se le escribe a la pyme directo por WhatsApp, sin intermediarios.',
   'No hace falta registrarse para buscar ni para escribir.',
-  'Lo que carga una pyme se revisa antes de publicarse.',
+  'Cualquiera puede cargar una pyme, sea suya o no. Se revisa antes de publicarse.',
+  'Quien es dueño de un negocio puede pedir un cambio o la baja de su ficha.',
   'Los datos públicos del directorio son abiertos (CC BY 4.0).'
 ]
 
@@ -42,14 +43,20 @@ export const PREGUNTAS: Pregunta[] = [
     pregunta: '¿Cómo se arma una ficha?',
     // TODO: falta el plazo de publicación (como en /sumate).
     respuesta:
-      'La pyme completa el formulario (lleva unos 10 minutos). Se revisa antes de publicarse. Al publicarse tiene link corto, botón de WhatsApp, QR y cartel A5 para imprimir.'
+      'Cualquiera puede cargarla: la pyme misma o alguien que la conoce. Se completa el formulario (lleva unos 10 minutos) y se revisa antes de publicarse. Al publicarse tiene link corto, botón de WhatsApp, QR y cartel A5 para imprimir.'
   },
   {
     id: 'datos',
     emoji: '📂',
     pregunta: '¿De dónde salen los datos?',
     respuesta:
-      'Lo que dice cada ficha lo carga la pyme y se revisa antes de publicarse. Cada ficha dice si la pyme es socia de Asomipymes.'
+      'Lo que dice cada ficha lo carga la pyme o alguien que la conoce, y se revisa antes de publicarse. Cada ficha dice si la pyme es socia de Asomipymes.'
+  },
+  {
+    id: 'cambios',
+    emoji: '✏️',
+    pregunta: '¿Mi negocio ya está y quiero cambiar algo?',
+    respuesta: 'Al final de la ficha tocá “¿Es tu negocio?” y pedí un cambio o que la saquemos.'
   },
   {
     id: 'licencia',
