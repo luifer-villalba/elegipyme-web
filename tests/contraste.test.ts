@@ -116,12 +116,12 @@ describe('src/lib/contraste', () => {
     expect(contraste('#000000', '#FFFFFF')).toBeCloseTo(21, 5)
   })
 
-  it('el violeta de acción sobre blanco da 6,95:1', () => {
-    expect(contraste('#5B2EEA', '#FFFFFF').toFixed(2)).toBe('6.95')
+  it('la terracota de acción sobre blanco da 5,82:1', () => {
+    expect(contraste('#AD4325', '#FFFFFF').toFixed(2)).toBe('5.82')
   })
 
   it('el orden de los colores no importa', () => {
-    expect(contraste('#FFFFFF', '#5B2EEA')).toBe(contraste('#5B2EEA', '#FFFFFF'))
+    expect(contraste('#FFFFFF', '#AD4325')).toBe(contraste('#AD4325', '#FFFFFF'))
   })
 
   it('mezclarSrgb de blanco y negro al 50 % da #808080 (127,5 redondea para arriba, como Chrome)', () => {
@@ -205,16 +205,22 @@ describe.each(MODOS)('cabecera de la ficha en modo %s: el velo sobre el fondo de
 })
 
 describe.each(MODOS)('hero del inicio en modo %s', (modo) => {
-  // .hero: degradé de --color-banda a color-mix(in srgb, accion 45 %, banda). Se mide en la punta
-  // más clara, que es la peor para el texto blanco.
-  const punta = () => mezclarSrgb(color(modo, 'accion'), color(modo, 'banda'), 0.45)
+  // .hero: degradé de --color-hero-desde a --color-hero-hasta. Se mide en la punta más clara
+  // (hero-desde), que es la peor para el texto blanco.
+  const punta = () => color(modo, 'hero-desde')
+
+  it('hero-desde es la punta más clara del degradé', () => {
+    expect(contraste(color(modo, 'blanco'), punta())).toBeLessThan(
+      contraste(color(modo, 'blanco'), color(modo, 'hero-hasta'))
+    )
+  })
 
   it('el texto blanco sobre la punta del degradé llega a 4,5:1', () => {
     const c = contraste(color(modo, 'blanco'), punta())
     expect(c, `blanco sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
   })
 
-  it('el violeta claro de los titulares (texto grande) sobre la punta llega a 3:1', () => {
+  it('la terracota clara de los titulares (texto grande) sobre la punta llega a 3:1', () => {
     const c = contraste(color(modo, 'accion-sobre-oscuro'), punta())
     expect(c, `accion-sobre-oscuro sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
   })
@@ -238,19 +244,22 @@ describe('el modo claro no cambia sin querer', () => {
     secundario: '#4B4766',
     meta: '#5E5A78',
     'sobre-oscuro-suave': '#B9B4D6',
-    'accion-sobre-oscuro': '#A48BFF',
+    // Terracota en lugar del violeta (plan inicio B y terracota, T1): accion-sobre-oscuro,
+    // accion, accion-hover, accion-claro y accion-texto. Antes: #A48BFF, #5B2EEA, #4820C9,
+    // #E9E3FF y #5B2EEA.
+    'accion-sobre-oscuro': '#F29A7E',
     'linea-oscura': '#2E2A4A',
     borde: '#E3E0F0',
     // Era #8C87A8 (2,87:1 sobre gris); se oscureció lo mínimo para 3:1 en la parte 9 T1.
     'borde-control': '#8883A3',
-    accion: '#5B2EEA',
-    'accion-hover': '#4820C9',
+    accion: '#AD4325',
+    'accion-hover': '#8F361D',
     'sobre-color': '#FFFFFF',
     whatsapp: '#0B7A43',
     'whatsapp-hover': '#096236',
     marca: '#E30613',
     sello: '#B0040E',
-    'accion-claro': '#E9E3FF',
+    'accion-claro': '#FBECE5',
     sol: '#FFC93C',
     coral: '#FF7A59',
     menta: '#3DDC97',
@@ -259,7 +268,7 @@ describe('el modo claro no cambia sin querer', () => {
     oliva: '#0B7285',
     // Tokens nuevos de la parte 9: en claro valen lo mismo que lo que reemplazaron.
     banda: '#16132B',
-    'accion-texto': '#5B2EEA',
+    'accion-texto': '#AD4325',
     blanco: '#FFFFFF',
     tinta: '#16132B'
   }

@@ -8,7 +8,7 @@ import { cortarTermino } from '../lib/analitica'
 export interface DatosTarjeta {
   slug: string
   nombre: string
-  /** Slug del rubro: le da el color a la tarjeta (.rubro-<slug>, cssRubros). Vacío: violeta de acción. */
+  /** Slug del rubro: le da el color a la tarjeta (.rubro-<slug>, cssRubros). Vacío: terracota de acción. */
   rubro: string
   meta: string
   /** Frase (o descripción) en HTML ya escapado (puede traer <mark>). */

@@ -181,7 +181,7 @@ export function vistaPreviaHtml(f: Datos, imagenes: ImagenesVista): string {
         {
           slug: '',
           nombre,
-          // Sin rubro elegido, la tarjeta queda con el violeta de acción.
+          // Sin rubro elegido, la tarjeta queda con la terracota de acción.
           rubro: rubroElegido?.slug ?? '',
           meta: [rubro, lugar].filter(Boolean).join(' · '),
           fraseHtml: txt(f.frase) ? esc(txt(f.frase) as string) : undefined,

@@ -22,7 +22,7 @@
   --color-secundario: #4B4766;
   --color-meta: #5E5A78;
 
-  /* Fijos en los dos modos: blanco (texto sobre violeta, WhatsApp, rubro y
+  /* Fijos en los dos modos: blanco (texto sobre terracota, WhatsApp, rubro y
      bandas; fondo del sello) y tinta (texto sobre sol, menta, coral y resaltado) */
   --color-blanco: #FFFFFF;
   --color-tinta: #16132B;
@@ -30,22 +30,31 @@
   /* Bandas oscuras (hero, llamados y pie): fondo --color-banda, texto blanco y estos */
   --color-banda: #16132B;
   --color-sobre-oscuro-suave: #B9B4D6;
-  /* La palabra fuerte del titular sobre tinta (terracota aclarada, AA sobre --color-texto) */
-  --color-accion-sobre-oscuro: #A48BFF;
+  /* La palabra fuerte del titular sobre la banda: terracota aclarada.
+     8,35:1 sobre la banda clara (#16132B) y 7,72:1 sobre la oscura (#2A1A15). */
+  --color-accion-sobre-oscuro: #F29A7E;
   /* Filete y separadores sobre tinta: adorno, no texto */
   --color-linea-oscura: #2E2A4A;
+  /* Degradé del hero del inicio, igual en los dos modos: de terracota quemada a
+     casi negro cálido. Blanco 12,37:1 sobre la punta clara (#5A2414) y 17,93:1
+     sobre la oscura; accion-sobre-oscuro 5,71:1 sobre la punta clara. */
+  --color-hero-desde: #5A2414;
+  --color-hero-hasta: #1E1512;
 
   /* Bordes. El de controles llega a 3:1 (WCAG 1.4.11) sobre papel, superficie,
      gris y beige: 3,03 sobre gris, el más justo. */
   --color-borde: #E3E0F0;
   --color-borde-control: #8883A3;
 
-  /* Acción principal: terracota con texto blanco */
-  --color-accion: #5B2EEA;
-  --color-accion-hover: #4820C9;
+  /* Acción principal: terracota con texto blanco (5,82:1; el hover 7,74:1).
+     Igual en los dos modos. Queda cerca de Alimentos (#C2410C), que no se toca. */
+  --color-accion: #AD4325;
+  --color-accion-hover: #8F361D;
   --color-sobre-color: var(--color-blanco);
-  /* El violeta como texto o línea (links, <b> del titular, foco); en oscuro se aclara */
-  --color-accion-texto: #5B2EEA;
+  /* La terracota como texto o línea (links, <b> del titular, foco); en oscuro se aclara.
+     5,37:1 sobre papel, 5,82 sobre superficie, 4,90 sobre gris, 5,40 sobre beige
+     y 5,06 sobre accion-claro. */
+  --color-accion-texto: #AD4325;
   /* Píldoras translúcidas de la cabecera de la ficha, con texto --color-texto */
   --color-velo: rgb(255 255 255 / .8);
 
@@ -58,7 +67,8 @@
   --color-sello: #B0040E;
 
   /* Acentos de la paleta alegre */
-  --color-accion-claro: #E9E3FF;
+  /* Fondo terracota pálido (botón secundario, zonas de archivo): texto 15,69:1 */
+  --color-accion-claro: #FBECE5;
   --color-sol: #FFC93C;
   --color-coral: #FF7A59;
   --color-menta: #3DDC97;
@@ -67,7 +77,7 @@
   /* Resaltado de búsqueda */
   --color-resaltado: #FFE08A;
 
-  /* Avatares de iniciales: violeta, turquesa y gris (con texto oscuro) */
+  /* Avatares de iniciales: terracota (accion), turquesa y gris (con texto oscuro) */
   --color-oliva: #0B7285;
 
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
@@ -81,7 +91,7 @@
 
   /* Sombras */
   --shadow-tarjeta: 0 1px 2px rgb(22 19 43 / .06), 0 8px 24px rgb(22 19 43 / .08);
-  --shadow-boton: 0 2px 0 rgb(22 19 43 / .12), 0 6px 16px rgb(91 46 234 / .22);
+  --shadow-boton: 0 2px 0 rgb(22 19 43 / .12), 0 6px 16px rgb(173 67 37 / .22);
   --shadow-flotante: 0 12px 32px rgb(22 19 43 / .18);
 
   /* Movimiento */
@@ -150,10 +160,14 @@
     --color-borde: #2E2A4A;
     --color-borde-control: #77729A;
 
-    --color-accion-claro: #2C2356;
-    --color-linea-oscura: #3A3370;
-    --color-banda: #2A2257;
-    --color-accion-texto: #A48BFF;
+    /* Terracota oscura: texto 13,24:1 y accion-texto 6,82:1 encima */
+    --color-accion-claro: #3A2219;
+    /* Filete y fondo de la volanta en la banda: sobre-oscuro-suave 6,19:1 encima */
+    --color-linea-oscura: #4A2E24;
+    /* Terracota muy oscura: blanco 16,71:1, sobre-oscuro-suave 8,40:1 */
+    --color-banda: #2A1A15;
+    /* Terracota aclarada: 8,64:1 sobre papel, 7,88 sobre superficie, 7,00 sobre gris y 7,12 sobre beige */
+    --color-accion-texto: #F29A7E;
     --color-velo: rgb(18 16 34 / .6);
 
     --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);

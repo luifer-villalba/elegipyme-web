@@ -129,7 +129,8 @@
     border-color: transparent;
   }
   .boton-secundario:hover {
-    background: color-mix(in srgb, var(--color-accion) 16%, var(--color-accion-claro));
+    /* Al 8 %: la terracota como texto sigue en AA encima (4,52:1 en claro, 6,39 en oscuro) */
+    background: color-mix(in srgb, var(--color-accion) 8%, var(--color-accion-claro));
   }
 
   .campo {
@@ -167,7 +168,7 @@
      queda liso, así el detector de contraste del e2e mide el texto contra la
      superficie y no contra la franja, que no tiene texto encima. El color llega
      con la clase .rubro-<slug> (cssRubros, en Base); si no hay regla para el
-     slug, queda el violeta de acción. */
+     slug, queda la terracota de acción. */
   .tarjeta-socio {
     --rubro: var(--color-accion);
     --rubro-claro: var(--color-accion-claro);
@@ -413,7 +414,7 @@
     align-self: flex-start;
   }
 
-  /* Banda oscura: el hero y el llamado a socios. Tinta plena (violeta profundo en oscuro), texto blanco. */
+  /* Banda oscura: el hero y el llamado a socios. Tinta plena (terracota muy oscura en oscuro), texto blanco. */
   .banda-oscura {
     background: var(--color-banda);
     color: var(--color-sobre-color);
@@ -580,7 +581,7 @@
   }
 
   /* Cuerpo de una nota del blog (Markdown): Manrope a ancho de lectura,
-     subtítulos en Bricolage, links en violeta subrayados. Sin plugin de tipografía. */
+     subtítulos en Bricolage, links en terracota subrayados. Sin plugin de tipografía. */
   .nota {
     max-width: 65ch;
     font-size: var(--text-lg);
@@ -618,7 +619,7 @@
   .nota a:hover {
     color: var(--color-accion-hover);
   }
-  /* En oscuro, el violeta del hover no se lee: el link pasa al texto claro. */
+  /* En oscuro, la terracota del hover no se lee: el link pasa al texto claro. */
   :where([data-tema="oscuro"]) .enlace:hover,
   :where([data-tema="oscuro"]) .nota a:hover {
     color: var(--color-texto);

@@ -9,9 +9,9 @@ Base para los mockups de la Fase 4. Sale de las respuestas del dueño en el chec
 | `--color-superficie` | `#FFFFFF` | tarjetas | tinta 18,07:1 |
 | `--color-texto` (tinta) | `#16132B` | texto, bandas oscuras | — |
 | `--color-secundario` | `#4B4766` | texto secundario | 8,78:1 blanco · 8,10:1 fondo |
-| `--color-primario` | `#5B2EEA` | acción principal (violeta eléctrico) | texto blanco 6,95:1 |
-| `--color-primario-hover` | `#4820C9` | hover/pressed | 9,03:1 |
-| `--color-primario-claro` | `#E9E3FF` | fondos de chips, selección | tinta 14,54:1 |
+| `--color-primario` (`accion`) | `#AD4325` | acción principal (terracota; antes violeta `#5B2EEA`) | texto blanco 5,82:1 |
+| `--color-primario-hover` (`accion-hover`) | `#8F361D` | hover/pressed | 7,74:1 |
+| `--color-primario-claro` (`accion-claro`) | `#FBECE5` | fondos de chips, selección | tinta 15,69:1 |
 | `--color-sol` | `#FFC93C` | acento alegre (badges, estrellas, subrayados) | con tinta 11,76:1 (nunca texto blanco) |
 | `--color-coral` | `#FF7A59` | acento 2, ilustraciones | con tinta 7,04:1 |
 | `--color-menta` | `#3DDC97` | "abierto ahora" de fondo | con tinta 10,22:1 |
@@ -19,10 +19,12 @@ Base para los mockups de la Fase 4. Sale de las respuestas del dueño en el chec
 | `--color-borde-control` | `#8883A3` | bordes de campos | 3,61:1 sobre blanco, 3,03:1 sobre gris (≥ 3:1) |
 | `--color-marca` | `#E30613` | logo y sello, sin cambios | — |
 
-Degradé de marca (permitido ahora): `linear-gradient(135deg, #5B2EEA 0%, #D6246E 100%)`, solo para fondos grandes con texto blanco en peso ≥ 700 y tamaño ≥ 24 px (el rosa da 4,84:1 con blanco).
+Degradé de marca (permitido ahora): `linear-gradient(135deg, var(--color-accion) 0%, #D6246E 100%)`, solo para fondos grandes con texto blanco en peso ≥ 700 y tamaño ≥ 24 px (el rosa da 4,84:1 con blanco).
 
 ### Modo oscuro (a elección, con el botón del pie)
-Fondo `#121022`, superficie `#1C1930`, texto `#F3F1FF` (16,77:1), secundario `#B9B4D6` (8,58:1 sobre superficie) y acento violeta `#A48BFF` (6,87:1 sobre el fondo).
+Fondo `#121022`, superficie `#1C1930`, texto `#F3F1FF` (16,77:1), secundario `#B9B4D6` (8,58:1 sobre superficie) y acento terracota aclarada `#F29A7E` (8,64:1 sobre el fondo).
+
+**Terracota en lugar del violeta** (19/12/2026, plan `2026-12-19-inicio-b-y-terracota`): el color de acción pasó de violeta a terracota en los dos modos. El hero del inicio usa un degradé propio, `--color-hero-desde` `#5A2414` → `--color-hero-hasta` `#1E1512`, igual en claro y en oscuro (blanco 12,37:1 en la punta clara). La terracota queda cerca de Alimentos (`#C2410C`); no se tocó ningún rubro ni la `marca`.
 
 A elección (D-052): el sitio arranca siempre en claro y el botón "🌙 Usar modo oscuro" del pie lo prende (prendido dice "☀️ Usar modo claro"; sin `aria-pressed`) (queda en `localStorage.tema`; un script en el `<head>` de `Base.astro` lo aplica antes de pintar). Los colores son los de D-051. Sale solo del bloque `:root[data-tema="oscuro"]` de `src/styles/tokens.css`, dentro de `@media screen` para que el cartel y los stickers se impriman en claro: los mismos tokens con otro valor. Las pocas reglas de `global.css` que cambian en oscuro cuelgan de `:where([data-tema="oscuro"])`, sin sumar especificidad. `tests/contraste.test.ts` calcula el contraste de los pares de tokens en los dos modos y `e2e/oscuro.e2e.ts` recorre las pantallas clave en oscuro y en claro.
 
@@ -30,33 +32,33 @@ A elección (D-052): el sitio arranca siempre en claro y el botón "🌙 Usar mo
 
 | Token | Claro | Oscuro | Para qué |
 |---|---|---|---|
-| `--color-blanco` | `#FFFFFF` | `#FFFFFF` (fijo) | texto sobre violeta, WhatsApp, rubro y bandas; rayas del toldo del logo; fondo del sello |
+| `--color-blanco` | `#FFFFFF` | `#FFFFFF` (fijo) | texto sobre terracota, WhatsApp, rubro y bandas; rayas del toldo del logo; fondo del sello |
 | `--color-tinta` | `#16132B` | `#16132B` (fijo) | texto sobre `sol`, `menta`, `coral`, `resaltado` y velos blancos |
-| `--color-banda` | `#16132B` | `#2A2257` | fondo de `.banda-oscura` (hero, llamados, pie) |
-| `--color-accion-texto` | `#5B2EEA` | `#A48BFF` | links, texto violeta, `<b>` del titular, `.numero-paso`, foco y bordes de selección |
+| `--color-banda` | `#16132B` | `#2A1A15` (terracota muy oscura) | fondo de `.banda-oscura` (hero, llamados, pie) |
+| `--color-accion-texto` | `#AD4325` | `#F29A7E` | links, texto terracota, `<b>` del titular, `.numero-paso`, foco y bordes de selección |
 | `--color-velo` | `rgb(255 255 255 / .8)` | `rgb(18 16 34 / .6)` | píldoras translúcidas de la cabecera de la ficha |
 
-`--color-sobre-color` es `var(--color-blanco)`. `--color-accion` (relleno de botones y chips activos) no cambia: el botón violeta se ve igual en los dos modos; solo el violeta como texto o línea pasa a `accion-texto`.
+`--color-sobre-color` es `var(--color-blanco)`. `--color-accion` (relleno de botones y chips activos) no cambia: el botón terracota se ve igual en los dos modos; solo la terracota como texto o línea pasa a `accion-texto`.
 
 **Valores oscuros de los tokens que ya existían** (fórmula WCAG, con script):
 
 | Token | Claro | Oscuro | Contrastes en oscuro |
 |---|---|---|---|
-| `papel` | `#F6F5FB` | `#121022` | texto 16,77 · secundario 9,41 · meta 7,86 · accion-texto 6,87 |
-| `superficie` | `#FFFFFF` | `#1C1930` | texto 15,30 · secundario 8,58 · meta 7,17 · accion-texto 6,27 |
-| `gris` | `#ECEAF5` | `#262240` | texto 13,60 · secundario 7,62 · meta 6,38 · accion-texto 5,57 |
-| `beige` | `#FFF6DB` | `#2A2416` | texto 13,83 · secundario 7,75 · meta 6,48 · accion-texto 5,66 |
+| `papel` | `#F6F5FB` | `#121022` | texto 16,77 · secundario 9,41 · meta 7,86 · accion-texto 8,64 |
+| `superficie` | `#FFFFFF` | `#1C1930` | texto 15,30 · secundario 8,58 · meta 7,17 · accion-texto 7,88 |
+| `gris` | `#ECEAF5` | `#262240` | texto 13,60 · secundario 7,62 · meta 6,38 · accion-texto 7,00 |
+| `beige` | `#FFF6DB` | `#2A2416` | texto 13,83 · secundario 7,75 · meta 6,48 · accion-texto 7,12 |
 | `texto` | `#16132B` | `#F3F1FF` | — |
 | `secundario` | `#4B4766` | `#B9B4D6` | — |
 | `meta` | `#5E5A78` | `#A9A4C8` | — |
 | `borde` | `#E3E0F0` | `#2E2A4A` | adorno, sin mínimo |
 | `borde-control` | `#8883A3` | `#77729A` | ≥ 3:1 sobre papel, superficie, gris y beige en los dos modos |
-| `accion-claro` | `#E9E3FF` | `#2C2356` | texto 12,71 · accion-texto 5,21 |
-| `linea-oscura` | `#2E2A4A` | `#3A3370` | `sobre-oscuro-suave` encima 5,60 |
-| `sobre-oscuro-suave`, `accion-sobre-oscuro` | `#B9B4D6`, `#A48BFF` | iguales | 7,21 y 5,27 sobre la banda |
+| `accion-claro` | `#FBECE5` | `#3A2219` | texto 13,24 · accion-texto 6,82 |
+| `linea-oscura` | `#2E2A4A` | `#4A2E24` | `sobre-oscuro-suave` encima 6,19 |
+| `sobre-oscuro-suave`, `accion-sobre-oscuro` | `#B9B4D6`, `#F29A7E` | iguales | 8,40 y 7,72 sobre la banda |
 | `sol`, `coral`, `menta`, `resaltado`, `rosa`, `whatsapp`, `oliva`, `marca`, `sello` | — | iguales | con `tinta` o `blanco` encima |
 
-Sombras en oscuro: `--shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35)` y `--shadow-flotante: 0 12px 32px rgb(0 0 0 / .5)`. Como casi no se ven, `.tarjeta`, `.tarjeta-socio` y `.chip` suman un borde de 1 px `borde`. Las superficies se siguen separando por cambio de fondo: `papel` → `superficie` → `gris` aclaran de a poco y la banda es violeta profunda.
+Sombras en oscuro: `--shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35)` y `--shadow-flotante: 0 12px 32px rgb(0 0 0 / .5)`. Como casi no se ven, `.tarjeta`, `.tarjeta-socio` y `.chip` suman un borde de 1 px `borde`. Las superficies se siguen separando por cambio de fondo: `papel` → `superficie` → `gris` aclaran de a poco y la banda es terracota muy oscura.
 
 **El rubro en oscuro.** El color plano con texto blanco y la trama no cambian (cabeceras de rubro, `TileRubro`, `PildoraRubro`, franja de la tarjeta, `.punto-rubro`). El "claro" del rubro no sirve con texto claro encima, así que `global.css` define `--rubro-suave`: `--rubro-claro` en claro y `color-mix(in srgb, var(--rubro) 30%, var(--color-superficie))` en oscuro (≥ 11,07:1 con `texto` en los 18 rubros). Lo usan la cabecera de la ficha, las píldoras de "Lo que ofrece" y las de `/compran`. El marco del logo del socio (`.marco-avatar`) sigue con `--rubro-claro`, porque muchos logos son oscuros.
 
@@ -64,7 +66,7 @@ Sombras en oscuro: `--shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(
 
 **Lo que no cambia:** las portadas (Satori), el QR, el kit para imprimir y los colores de `src/data/rubros.ts`. Solo `COLOR_PAPEL_OSCURO` (`#121022`, para el `theme-color` oscuro) vive fuera del CSS.
 
-**Al escribir código:** texto violeta con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre violeta, WhatsApp o rubro, `blanco`.
+**Al escribir código:** texto terracota con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre terracota, WhatsApp o rubro, `blanco`.
 
 ## 2. Rubros vivos (reemplaza los colores "apagados" de `src/data/rubros.ts:4`)
 Cada rubro tiene un **color** (fondo con texto blanco, ≥ 4,5:1) y un **claro** (fondo con texto en tinta, ≥ 14:1). El color del rubro sobre su claro se usa solo para íconos o texto grande, porque en belleza, construcción y limpieza queda entre 3,76 y 4,16:1.
