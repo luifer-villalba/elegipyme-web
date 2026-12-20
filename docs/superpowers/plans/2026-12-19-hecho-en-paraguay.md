@@ -21,6 +21,19 @@ pestaña, la descripción en Google y el pie solo hablan de Asomipymes.
 - Nada de "orgullo", "lo mejor de" ni adjetivos: el dato y listo (lista de prohibidas de CLAUDE.md).
 - Cada lugar nuevo se suma a la fila del claim en `docs/claims.md`.
 
+## T0. Pie nuevo (aprobado por el dueño el 19/12/2026)
+
+En `Base.astro` (el `<footer>`), junto con el punto 4 de T1:
+
+- Sale "Prensa" del pie. `/prensa` sigue y se linkea desde `/que-es` (si todavía no está).
+- Dos grupos con rótulo: **Encontrá** (Buscar, Todos los rubros, Por ciudad, Lo que compran las
+  pymes) y **Elegí Pyme** (Qué es Elegí Pyme, Blog, Datos abiertos). Por ciudad, Lo que compran y
+  Blog siguen apareciendo solo si existen (`hayCiudades`, `hayCompras`, `hayBlog`).
+- "Sumá tu pyme. Es gratis" pasa a botón amarillo `sol` (texto `tinta`) debajo del lema.
+- La franja de abajo queda igual, más el ítem "🇵🇾 Hecho en Paraguay" de T1.
+- En el celular: 2 columnas, alineadas a la izquierda. Probar a 360 px, claro y oscuro.
+- e2e: el pie no tiene "Prensa", tiene los dos grupos y el botón lleva a `/sumate`.
+
 ## T1. Textos
 
 1. **Volanta del inicio** (`volantaInicio`, `src/lib/contador.ts`): "200 pymes de Paraguay ·
