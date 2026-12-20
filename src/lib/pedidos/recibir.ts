@@ -27,7 +27,9 @@ const NO_SE_PUDO_LEER: ErrorDeCampo = {
 }
 const FICHA_DESCONOCIDA: ErrorDeCampo = { campo: 'slug', mensaje: 'No encontramos esa ficha.' }
 
-/** Lee el JSON cortando apenas pasa el tope, aunque el pedido no diga su largo. */
+const MUY_GRANDE = Symbol('muy-grande')
+
+/** Lee el JSON cortando apenas pasa el tope, aunque el pedido no diga su largo (entonces da MUY_GRANDE). */
 async function leerJson(pedido: Request): Promise<unknown> {
   if (!pedido.headers.get('content-type')?.startsWith('application/json') || !pedido.body) return undefined
   const lector = pedido.body.getReader()
@@ -39,7 +41,7 @@ async function leerJson(pedido: Request): Promise<unknown> {
     total += value.byteLength
     if (total > MAX_BYTES_PEDIDO) {
       await lector.cancel()
-      return undefined
+      return MUY_GRANDE
     }
     trozos.push(value)
   }
@@ -67,6 +69,7 @@ export async function recibirPedido(pedido: Request, d: DependenciasPedido): Pro
     if ('rechazo' in control) return control.rechazo
 
     const cuerpo = await leerJson(pedido)
+    if (cuerpo === MUY_GRANDE) return responder(413, { ok: false, errores: [NO_SE_PUDO_LEER] })
     if (typeof cuerpo !== 'object' || cuerpo === null || Array.isArray(cuerpo)) {
       return responder(400, { ok: false, errores: [NO_SE_PUDO_LEER] })
     }

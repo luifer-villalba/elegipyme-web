@@ -46,8 +46,12 @@ const ayudaWhatsApp = WHATSAPP_AYUDA ? `https://wa.me/${WHATSAPP_AYUDA.replace(/
                 <a href="/buscar" class="boton boton-principal mt-3 w-full sm:w-auto">Buscar la ficha</a>
               </div>
 
-              <form id="pedido-cambio" class="mt-6" novalidate data-sitekey={TURNSTILE_SITE_KEY}>
-                <fieldset class="grid gap-6" data-campos>
+              <noscript>
+                <p class="mt-4 font-semibold">Para mandar el pedido tenés que tener JavaScript activado en el navegador.</p>
+              </noscript>
+
+              <form id="pedido-cambio" class="mt-6" method="post" novalidate data-sitekey={TURNSTILE_SITE_KEY}>
+                <fieldset class="grid gap-6" aria-label="Tu pedido" data-campos disabled>
                   <fieldset data-campo="motivo" aria-describedby="error-pedido-motivo">
                     <legend class={etiqueta}>¿Qué necesitás?</legend>
                     <div class="mt-2 grid gap-2">

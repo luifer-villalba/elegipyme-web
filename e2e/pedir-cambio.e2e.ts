@@ -2,9 +2,11 @@ import { readFileSync } from 'node:fs'
 import { expect, type Page, test } from '@playwright/test'
 import { contrasteEnOscuro, revisarContraste, tablaProblemas } from './apoyo/contraste'
 
-// Una ficha de ejemplo (el build de las pruebas no tiene D1): la primera de slugs.json.
+// Una ficha de ejemplo (el build de las pruebas no tiene D1): la primera de src/data/fichas-ejemplo.json.
 const ejemplo = JSON.parse(readFileSync('src/data/fichas-ejemplo.json', 'utf8')) as { slug?: string }[]
 const SLUG = ejemplo.map((f) => f.slug).find(Boolean) as string
+const muestras = JSON.parse(readFileSync('src/data/fichas-muestra.json', 'utf8')) as { slug?: string }[]
+const MUESTRA = muestras.map((f) => f.slug).find(Boolean) as string
 
 const sinDesborde = async (page: Page) =>
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
@@ -30,6 +32,37 @@ test.describe('pedir un cambio o la baja a 360 px', () => {
     const link = page.locator('[data-pedir-cambio] a')
     await expect(link).toHaveText('Pedí un cambio o que la saquemos')
     await expect(link).toHaveAttribute('href', `/pedir-cambio?ficha=${SLUG}`)
+  })
+
+  test('una ficha de muestra no trae el link', async ({ page }) => {
+    await page.goto(`/${MUESTRA}`)
+    await expect(page.locator('[data-muestra]')).toBeVisible()
+    await expect(page.locator('[data-pedir-cambio]')).toHaveCount(0)
+  })
+
+  test('un slug que no está en slugs.json manda a buscar la ficha y no deja enviar', async ({ page }) => {
+    await page.goto('/pedir-cambio?ficha=no-existe')
+    await expect(page.locator('[data-sin-ficha]')).toBeVisible()
+    await expect(page.locator('[data-enviar]')).toBeDisabled()
+  })
+
+  test('un 400 de la API se muestra al lado del campo', async ({ page }) => {
+    await turnstileDePrueba(page)
+    await page.route('**/api/pedidos', (r) =>
+      r.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ ok: false, errores: [{ campo: 'contacto', mensaje: 'Revisá el WhatsApp o el email.' }] })
+      })
+    )
+    await page.goto(`/pedir-cambio?ficha=${SLUG}`)
+    await expect(page.locator('[data-enviar]')).toBeEnabled()
+    await page.getByLabel('Cambiar un dato').check()
+    await page.fill('#pedido-contacto', 'llamame')
+    await page.click('[data-enviar]')
+    await expect(page.locator('#error-pedido-contacto')).toHaveText('Revisá el WhatsApp o el email.')
+    await expect(page.locator('#pedido-contacto')).toBeFocused()
+    await expect(page.locator('[data-listo]')).toBeHidden()
   })
 
   test('el formulario manda slug, motivo y contacto', async ({ page }) => {
@@ -81,4 +114,28 @@ test.describe('pedir un cambio o la baja a 360 px', () => {
     await contrasteEnClaro(page, 'sin ficha')
     await contrasteEnOscuro(page, 'sin ficha')
   })
+})
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  for (const [ruta, nombre, id] of [
+    [`/pedir-cambio?ficha=${SLUG}`, 'pedir-cambio', 'pedido-cambio'],
+    ['/sumate/cargar', 'sumate/cargar', 'formulario']
+  ]) {
+    test(`${nombre}: el formulario es POST y arranca deshabilitado`, async ({ page }) => {
+      await page.goto(ruta)
+      await expect(page.locator(`#${id}`)).toHaveAttribute('method', 'post')
+      await expect(page.locator(`#${id} [data-campos]`)).toHaveJSProperty('disabled', true)
+      // Ningún control del formulario se puede usar: no hay forma de mandarlo.
+      const habilitados = await page.evaluate(
+        (sel) =>
+          [...document.querySelectorAll(`${sel} :is(input, textarea, select, button)`)].filter(
+            (el) => !el.matches(':disabled')
+          ).length,
+        `#${id}`
+      )
+      expect(habilitados).toBe(0)
+    })
+  }
 })

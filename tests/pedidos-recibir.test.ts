@@ -140,6 +140,31 @@ describe('recibirPedido', () => {
     expect(await res.json()).toEqual({ ok: false, error: 'sin-base' })
   })
 
+  it('un cuerpo de más de 8 KB sin content-length también es un 413', async () => {
+    const bytes = new TextEncoder().encode(JSON.stringify({ ...valido(), mensaje: 'a'.repeat(MAX_BYTES_PEDIDO) }))
+    const flujo = new ReadableStream<Uint8Array>({
+      start(c) {
+        for (let i = 0; i < bytes.byteLength; i += 1024) c.enqueue(bytes.slice(i, i + 1024))
+        c.close()
+      }
+    })
+    const pedido = new Request('https://elegipyme.test/api/pedidos', {
+      method: 'POST',
+      body: flujo,
+      duplex: 'half',
+      headers: {
+        'content-type': 'application/json',
+        'CF-Connecting-IP': '203.0.113.7',
+        'cf-turnstile-response': 'token'
+      }
+    } as RequestInit)
+    expect(pedido.headers.get('content-length')).toBeNull()
+    const res = await recibirPedido(pedido, deps())
+    expect(res.status).toBe(413)
+    expect(await campos(res)).toEqual(['formulario'])
+    expect(pedidos()).toHaveLength(0)
+  })
+
   it('un cuerpo de más de 8 KB es un 413 y no guarda nada', async () => {
     const grande = JSON.stringify({ ...valido(), mensaje: 'a'.repeat(MAX_BYTES_PEDIDO) })
     const pedido = new Request('https://elegipyme.test/api/pedidos', {

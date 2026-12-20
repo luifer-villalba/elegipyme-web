@@ -362,6 +362,8 @@ else {
       if (!ids.has(id)) error(`/sumate/cargar: aria-describedby apunta a "${id}", que no existe`)
   }
   // El HTML no trae los campos privados: los dibuja la isla (además del control general de abajo).
+  // /pedir-cambio usa a propósito ids y names con prefijo ("pedido-contacto"): el contacto lo pone
+  // la persona y nunca está en dist/; el control general de abajo no se afloja por eso.
   for (const clave of camposPrivadosForm()) {
     if (t.includes(`data-campo="${clave}"`) || t.includes(`id="i-${clave}"`))
       error(`/sumate/cargar: el campo privado "${clave}" viene en el HTML`)

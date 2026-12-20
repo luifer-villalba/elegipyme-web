@@ -4,9 +4,18 @@
  */
 import { z } from 'astro/zod'
 import { limpiarEmail, parsearTelefono } from '../ficha/limpieza'
+import {
+  MAX_MENSAJE,
+  MOTIVOS,
+  MSJ_CONTACTO,
+  MSJ_CONTACTO_MAL,
+  MSJ_MENSAJE,
+  MSJ_MOTIVO,
+  MSJ_SLUG,
+  SLUG_PEDIDO
+} from './textos'
 
-export const MOTIVOS = ['cambio', 'baja', 'otro'] as const
-export const MAX_MENSAJE = 500
+export { MAX_MENSAJE, MOTIVOS }
 
 /** WhatsApp (queda como +595…) o email (queda en minúscula). undefined si no es ninguno. */
 export function limpiarContacto(v: string): string | undefined {
@@ -17,26 +26,23 @@ export function limpiarContacto(v: string): string | undefined {
 }
 
 export const pedidoSchema = z.object({
-  slug: z
-    .string()
-    .trim()
-    .regex(/^[a-z0-9-]{1,120}$/, 'No encontramos esa ficha.'),
-  motivo: z.enum(MOTIVOS, 'Elegí qué querés pedir.'),
+  slug: z.string().trim().regex(SLUG_PEDIDO, MSJ_SLUG),
+  motivo: z.enum(MOTIVOS, MSJ_MOTIVO),
   mensaje: z
     .string()
     .trim()
-    .max(MAX_MENSAJE, `Como mucho ${MAX_MENSAJE} letras.`)
+    .max(MAX_MENSAJE, MSJ_MENSAJE)
     .optional()
     .transform((m) => m || undefined),
   contacto: z
-    .string('Dejanos tu WhatsApp o tu email.')
+    .string(MSJ_CONTACTO)
     .trim()
-    .min(1, 'Dejanos tu WhatsApp o tu email.')
-    .max(120, 'Dejanos tu WhatsApp o tu email.')
+    .min(1, MSJ_CONTACTO)
+    .max(120, MSJ_CONTACTO)
     .transform((c, ctx) => {
       const limpio = limpiarContacto(c)
       if (!limpio) {
-        ctx.addIssue({ code: 'custom', message: 'Revisá el WhatsApp o el email.' })
+        ctx.addIssue({ code: 'custom', message: MSJ_CONTACTO_MAL })
         return z.NEVER
       }
       return limpio

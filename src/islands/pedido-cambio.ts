@@ -3,16 +3,11 @@
  * y manda el pedido a POST /api/pedidos con un token de Turnstile, como el alta.
  * El contacto viaja solo en el cuerpo del POST: nunca a la analítica ni al almacenamiento local.
  */
+import { MAX_MENSAJE, MSJ_CONTACTO, MSJ_MENSAJE, MSJ_MOTIVO, SLUG_PEDIDO } from '../lib/pedidos/textos'
 import { MSJ_SIN_VERIFICAR, pedirToken } from './formulario/enviar'
 
 /** El mismo nombre que lee la Function (ENCABEZADO_TURNSTILE); no se importa para no traer código del servidor. */
 const ENCABEZADO_TOKEN = 'cf-turnstile-response'
-const SLUG_VALIDO = /^[a-z0-9-]{1,120}$/
-const MAX_MENSAJE = 500
-
-const MSJ_MOTIVO = 'Elegí qué querés pedir.'
-const MSJ_CONTACTO = 'Dejanos tu WhatsApp o tu email.'
-const MSJ_MENSAJE = 'Como mucho 500 letras.'
 const MSJ_LIMITE = 'Mandaste muchos pedidos seguidos. Probá de nuevo en una hora.'
 const MSJ_FALLO = 'No pudimos mandar tu pedido. Probá de nuevo en un rato.'
 
@@ -24,7 +19,7 @@ interface ErrorDeCampo {
 /** El slug de ?ficha=, si tiene forma de slug. */
 export function slugDeLaUrl(busqueda: string): string | undefined {
   const slug = new URLSearchParams(busqueda).get('ficha')?.trim().toLowerCase()
-  return slug && SLUG_VALIDO.test(slug) ? slug : undefined
+  return slug && SLUG_PEDIDO.test(slug) ? slug : undefined
 }
 
 /** El nombre de la pyme según /slugs.json; null si el slug no está; undefined si no se pudo leer. */
@@ -61,6 +56,9 @@ export function iniciarPedidoCambio(): void {
     sinFicha()
     return
   }
+  // El fieldset viene deshabilitado en el HTML: sin JS (o antes de que cargue la isla) no se
+  // puede enviar, así el contacto nunca termina en la URL de un GET.
+  campos.disabled = false
   void nombreDe(slug).then((nombre) => {
     if (nombre === null) return sinFicha()
     const lugar = document.querySelector<HTMLElement>('[data-nombre]')

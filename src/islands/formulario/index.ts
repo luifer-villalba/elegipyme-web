@@ -72,6 +72,9 @@ function almacenSeguro(): Almacen | undefined {
 export function iniciar(): void {
   const form = document.querySelector<HTMLFormElement>('#formulario')
   if (!form) return
+  // El HTML trae los campos deshabilitados: sin la isla no se puede enviar nada.
+  const campos = form.querySelector<HTMLFieldSetElement>('[data-campos]')
+  if (campos) campos.disabled = false
   const datos = form.dataset
   const almacen = almacenSeguro()
   const imagenes: Imagenes = { logo: false, fotos: 0 }

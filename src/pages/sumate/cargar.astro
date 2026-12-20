@@ -63,12 +63,15 @@ const TAMANOS = [
     <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10">
       <form
         id="formulario"
+        method="post"
         novalidate
         data-sitekey={TURNSTILE_SITE_KEY}
         data-ayuda={WHATSAPP_AYUDA}
         data-sitio={SITE_URL}
         class="min-w-0"
       >
+        {/* Deshabilitado hasta que arranca la isla: sin JS no se puede enviar nada (ni quedan datos en la URL). */}
+        <fieldset class="contents" role="none" data-campos disabled>
         <div data-progreso class="mb-6" hidden>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <p data-progreso-texto class="font-bold">Paso 1 de 6: {paso(1).titulo}</p>
@@ -734,6 +737,7 @@ const TAMANOS = [
           </div>
           <a href="/" class="boton boton-secundario">Volver al inicio</a>
         </section>
+        </fieldset>
       </form>
 
       <aside class="hidden lg:block" aria-label="Así se ve tu ficha">
