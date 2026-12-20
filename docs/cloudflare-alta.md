@@ -107,6 +107,8 @@ pnpm wrangler d1 migrations apply elegipyme --remote
 
 Tiene que terminar con `0003_panel.sql ✅`. Suma la marca "pendiente de publicar" para las fichas aprobadas o editadas que todavía no salieron en el sitio.
 
+La misma orden aplica `0004_pedidos.sql` (D-054): la tabla de los pedidos de cambio o baja que llegan desde `/pedir-cambio`. Aplicarla en la base real es del dueño. Sin ella, `POST /api/pedidos` responde 503 y el panel no muestra la sección "Pedidos de cambio o baja"; el resto anda igual.
+
 ### 7.2 La puerta (Cloudflare Access)
 
 1. **Zero Trust** (hecho el 2026-12-19: el equipo es `tight-star-575c`, con ingreso por código al email, y la aplicación «Elegí Pyme panel» cubre `/admin` y `/api/admin` en `elegipyme-web.pages.dev`; cuando `elegipyme.org` esté en Cloudflare, sumá sus dos rutas a la misma aplicación. La primera vez pide elegir un nombre de equipo, por ejemplo `elegipyme`: es `ACCESS_EQUIPO`, sin `.cloudflareaccess.com`). El plan Free alcanza hasta 50 personas.
