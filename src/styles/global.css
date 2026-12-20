@@ -473,6 +473,12 @@
     background: var(--color-coral);
     color: var(--color-tinta);
   }
+  /* En oscuro la tinta se pierde contra el papel: la cinta pasa a superficie con borde. */
+  :root[data-tema="oscuro"] .cinta-tinta {
+    background: var(--color-superficie);
+    color: var(--color-texto);
+    border-block: 1px solid var(--color-borde-control);
+  }
   .cinta-pista {
     display: flex;
     width: max-content;

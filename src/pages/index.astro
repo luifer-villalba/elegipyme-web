@@ -107,7 +107,7 @@ const datosAzar = {
         <div class="logos-hero" aria-hidden="true" data-logos-hero>
           {logosHero.map((s) => (
             <span class="logo-montado">
-              <Avatar slug={s.slug} nombre={s.nombre} logo={s.logo} tamano={76} />
+              <Avatar slug={s.slug} nombre={s.nombre} logo={s.logo} tamano={76} carga="eager" />
             </span>
           ))}
         </div>
@@ -190,7 +190,7 @@ const datosAzar = {
     cintaSocios.length >= 4 && (
       <section class="bg-coral pt-8" aria-labelledby="titulo-ya-estan" data-bloque="cinta-socios">
         <div class="contenedor">
-          <h2 id="titulo-ya-estan" class="volanta text-tinta">Ya están en Elegí Pyme</h2>
+          <h2 id="titulo-ya-estan" class="volanta bg-tinta text-coral">Ya están en Elegí Pyme</h2>
         </div>
         <Cinta items={cintaSocios} tono="coral" tamano="gigante" />
       </section>

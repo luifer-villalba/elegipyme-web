@@ -28,6 +28,8 @@ const PANTALLAS: Pantalla[] = [
   { nombre: 'cargar paso 0', ruta: '/sumate/cargar' },
   { nombre: 'qué es', ruta: '/que-es' },
   { nombre: 'ficha', ruta: '/don-rubio-panificados' },
+  // Ficha estilo A con cinta, contacto al costado y "Otras pymes" con la tarjeta v2.
+  { nombre: 'ficha estilo A', ruta: '/andres-giammarinaro' },
   // Ficha de muestra con fotos, frase, marcas y "Armá tu pedido" (solo existe en el build local).
   { nombre: 'ficha con fotos', ruta: '/muestra-panificados-dona-rosa' },
   {
@@ -88,6 +90,17 @@ test.describe('modo oscuro a 360 px', () => {
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 16, 34)')
   })
 
+  test('la cinta tinta pasa a superficie con borde, así no desaparece sobre el papel', async ({ page }) => {
+    await page.goto('/')
+    const cinta = page.locator('[data-bloque="cinta-rubros"] .cinta-tinta')
+    const estilo = await cinta.evaluate((e) => {
+      const c = getComputedStyle(e)
+      return { fondo: c.backgroundColor, borde: c.borderTopWidth }
+    })
+    expect(estilo.fondo).toBe('rgb(28, 25, 48)')
+    expect(estilo.borde).not.toBe('0px')
+  })
+
   test('la barra del navegador acompaña: theme-color y color-scheme oscuros', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('data-tema', 'oscuro')
@@ -138,7 +151,7 @@ test.describe('modo claro', () => {
 
   test('el fondo de la página sigue siendo el papel claro', async ({ page }) => {
     await page.goto('/')
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 244, 238)')
   })
 })
 
@@ -148,7 +161,7 @@ test.describe('el oscuro es a elección', () => {
   test('con el sistema en oscuro y sin elección, el sitio arranca en claro', async ({ page }) => {
     await page.goto('/')
     expect(await page.locator('html').getAttribute('data-tema')).toBeNull()
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 244, 238)')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
     await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1)
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
@@ -181,7 +194,7 @@ test.describe('el oscuro es a elección', () => {
     await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#F6F5FB')
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
     expect(await page.evaluate(() => localStorage.getItem('tema'))).toBe('claro')
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(246, 245, 251)')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(250, 244, 238)')
   })
 
   test('al volver con "atrás" (bfcache) la página toma la elección nueva', async ({ page }) => {
