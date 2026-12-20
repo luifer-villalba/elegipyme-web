@@ -135,6 +135,7 @@ Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
 - [x] EP-106 · Modo oscuro a elección: el sitio arranca en claro y el botón "🌙 Oscuro" del pie prende el oscuro, guardado en `localStorage.tema` (hecho el 2026-12-19, D-052; en `dev`)
 - [x] EP-107 · Cualquiera carga una pyme; el dueño pide un cambio o la baja: "¿Es tu negocio?" en el alta (`esDueno`, privado), `/pedir-cambio` con el link en cada ficha, tabla `pedidos` (migración 0004) y sección "Pedidos de cambio o baja" en `/admin` (hecho el 2026-12-19, D-054; en `dev`; migración 0004 aplicada en la D1 real el 2026-12-19)
 - [x] EP-108 · Terracota en lugar del violeta (claro y oscuro) e inicio versión B: buscador, 3 pasos y "Probá con" en el hero, 2 al azar y fila de 6 rubros (hecho el 2026-12-19, D-055; en `dev`)
+- [x] EP-109 · Estilo A (inspirado en Too Good To Go) y sin emojis: fondo crema, titulares angostos, `.frase`, cintas, botones en píldora sin sombras, logos montados, tarjeta v2, inicio en 10 bloques y ficha en dos columnas con el contacto fijo (hecho el 2026-12-20, D-056 y D-057; en `dev`, sin revisión independiente por tarea)
 
 ## Después
 

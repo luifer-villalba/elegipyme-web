@@ -1,4 +1,20 @@
-# Dirección visual propuesta · "Colorida y alegre"
+# Dirección visual · Estilo A, colorido y plano
+
+## 0. Estilo A (D-056 y D-057, 20/12/2026)
+
+Inspirado en Too Good To Go. Lo que manda hoy; lo de abajo (paleta, rubros, oscuro) sigue valiendo salvo donde esta sección lo cambia.
+
+- **Un color por bloque, de lado a lado.** Cada sección tiene un solo fondo plano: terracota (`accion`) en el hero y el llamado final, crema (`fondo-pagina` `#FAF4EE`) en la frase y los pasos, `superficie` en "Al azar", `gris` en rubros, `coral` en la cinta de socios. En la ficha, la cabecera va en el color plano del rubro. Las secciones se separan por cambio de fondo, nunca por líneas ni degradés.
+- **Titulares angostos y en mayúscula** (Bricolage 800, `Encabezado.astro`). Sobre fondo claro el `<b>` va en `accion-texto` con subrayado `sol`; sobre un bloque de color el `<b>` va en `sol`. Sobre terracota la volanta es crema con texto `tinta` y la bajada va en `blanco`.
+- **`.frase`:** una frase grande de peso normal (Bricolage 500, de 28 a 48 px), sin `<b>`. Una por página como mucho.
+- **Cintas** (`Cinta.astro`): una fila de palabras que corre de lado a lado, `aria-hidden`, con la lista real en otra parte de la página. Tonos `tinta`, `terracota` y `coral`; `gigante` para la de socios. Quieta con `prefers-reduced-motion: reduce`. En oscuro la `cinta-tinta` pasa a `superficie` con borde.
+- **Píldoras planas:** botones (`.boton`) y chips (`.chip`, `.chip-crema` sobre terracota) con `--radius-full`, sin sombra. Cada bloque repite como mucho dos CTA de la lista de `CLAUDE.md`.
+- **Logos montados** (`.logo-montado`): el logo del socio con borde `superficie` de 3 px, radio 18 px, un poco girado (−4° a −6°) y la única sombra del sitio. Se monta sobre el borde inferior del bloque (hero del inicio, cabecera de la ficha).
+- **Tarjeta v2** (`TarjetaSocio`): franja del rubro arriba, logo montado, nombre, descripción corta, hasta 3 productos, datos (ciudad, abierto) y el WhatsApp chico.
+- **Sin emojis** (D-057): solo los íconos de línea de `src/components/iconos.ts`, siempre con texto al lado.
+- **Ficha en dos columnas** desde 64 rem: el contenido a la izquierda y la tarjeta de contacto (WhatsApp, Llamar, Cómo llegar, Guardar) a la derecha, fija al bajar. En el celular el contacto va primero y la barra de WhatsApp abajo.
+
+## Historia: la propuesta "Colorida y alegre"
 
 Base para los mockups de la Fase 4. Sale de las respuestas del dueño en el checkpoint 0 (ESTADO.md): colorida y alegre, paleta nueva, se habilitan radios grandes, sombras, degradés, movimiento sutil, ilustraciones, emojis y modo oscuro. Se mantienen el contraste AA, los controles ≥ 44 px, el texto ≥ 12 px y los colores solo por tokens. Contrastes calculados con un script (fórmula WCAG), no a ojo.
 
@@ -24,9 +40,9 @@ Degradé de marca (permitido ahora): `linear-gradient(135deg, var(--color-accion
 ### Modo oscuro (a elección, con el botón del pie)
 Fondo `#121022`, superficie `#1C1930`, texto `#F3F1FF` (16,77:1), secundario `#B9B4D6` (8,58:1 sobre superficie) y acento terracota aclarada `#F29A7E` (8,64:1 sobre el fondo).
 
-**Terracota en lugar del violeta** (19/12/2026, plan `2026-12-19-inicio-b-y-terracota`): el color de acción pasó de violeta a terracota en los dos modos. El hero del inicio usa un degradé propio, `--color-hero-desde` `#5A2414` → `--color-hero-hasta` `#1E1512`, igual en claro y en oscuro (blanco 12,37:1 en la punta clara). La terracota queda cerca de Alimentos (`#C2410C`); no se tocó ningún rubro ni la `marca`.
+**Terracota en lugar del violeta** (19/12/2026, plan `2026-12-19-inicio-b-y-terracota`): el color de acción pasó de violeta a terracota en los dos modos. El degradé del hero (`hero-desde` → `hero-hasta`) se reemplazó por terracota plana con D-056 (blanco 5,82:1). La terracota queda cerca de Alimentos (`#C2410C`); no se tocó ningún rubro ni la `marca`.
 
-A elección (D-052): el sitio arranca siempre en claro y el botón "🌙 Usar modo oscuro" del pie lo prende (prendido dice "☀️ Usar modo claro"; sin `aria-pressed`) (queda en `localStorage.tema`; un script en el `<head>` de `Base.astro` lo aplica antes de pintar). Los colores son los de D-051. Sale solo del bloque `:root[data-tema="oscuro"]` de `src/styles/tokens.css`, dentro de `@media screen` para que el cartel y los stickers se impriman en claro: los mismos tokens con otro valor. Las pocas reglas de `global.css` que cambian en oscuro cuelgan de `:where([data-tema="oscuro"])`, sin sumar especificidad. `tests/contraste.test.ts` calcula el contraste de los pares de tokens en los dos modos y `e2e/oscuro.e2e.ts` recorre las pantallas clave en oscuro y en claro.
+A elección (D-052): el sitio arranca siempre en claro y el botón "Usar modo oscuro" del pie (con ícono de luna) lo prende (prendido dice "Usar modo claro", con ícono de sol; sin `aria-pressed`) (queda en `localStorage.tema`; un script en el `<head>` de `Base.astro` lo aplica antes de pintar). Los colores son los de D-051. Sale solo del bloque `:root[data-tema="oscuro"]` de `src/styles/tokens.css`, dentro de `@media screen` para que el cartel y los stickers se impriman en claro: los mismos tokens con otro valor. Las pocas reglas de `global.css` que cambian en oscuro cuelgan de `:where([data-tema="oscuro"])`, sin sumar especificidad. `tests/contraste.test.ts` calcula el contraste de los pares de tokens en los dos modos y `e2e/oscuro.e2e.ts` recorre las pantallas clave en oscuro y en claro.
 
 **Tokens nuevos** (fijos o con valor oscuro):
 
@@ -93,11 +109,11 @@ Cada rubro tiene un **color** (fondo con texto blanco, ≥ 4,5:1) y un **claro**
 | Otros servicios | `#5F3DC4` | 7,12 | `#ECE6FF` |
 
 ## 3. Forma
-- Radios: `--radius-sm 8px` (chips de filtro, campos), `--radius-md 14px` (botones), `--radius-lg 20px` (tarjetas), `--radius-xl 28px` (cabecera de ficha, hero) y `--radius-full` para píldoras y badges.
-- Sombras: `--shadow-tarjeta: 0 1px 2px rgb(22 19 43 / .06), 0 8px 24px rgb(22 19 43 / .08)` y `--shadow-flotante: 0 12px 32px rgb(22 19 43 / .18)` (barra de WhatsApp).
+- Radios: `--radius-sm 8px` (campos), `--radius-full` para botones y chips (D-056), `--radius-lg 20px` (tarjetas), `--radius-xl 28px` (cabecera de ficha, hero) y `--radius-full` para píldoras y badges.
+- Sombras: con D-056 el sitio es plano; solo llevan sombra los logos montados (y la barra flotante de WhatsApp, que tapa contenido).
 - Movimiento: 150–220 ms `cubic-bezier(.2,.8,.2,1)` al tocar (scale .98) y al aparecer (fade + 8 px). Todo dentro de `@media (prefers-reduced-motion: no-preference)`. Sin librerías: CSS puro y una IntersectionObserver de pocas líneas si hace falta.
 - Ilustraciones: una por rubro, plana, a 2–3 colores (el color del rubro, su claro y sol o coral), para la cabecera de las fichas sin fotos y los estados vacíos. En los mockups se dibujan con SVG inline simple.
-- Emojis: permitidos con moderación en chips y rótulos (por ejemplo, "🟢 Abierto ahora" o "🔥 Lo que más piden"). Siempre con texto al lado: el emoji nunca carga el significado solo.
+- Íconos: sin emojis (D-057). Íconos de línea de `src/components/iconos.ts`, siempre con texto al lado: el ícono nunca carga el significado solo.
 
 ## 4. Tipografía: 3 combinaciones para elegir (DECIDIDO SIN EL USUARIO, revisable)
 | Opción | Titulares y nombres | Texto | Carácter |
@@ -108,9 +124,9 @@ Cada rubro tiene un **color** (fondo con texto blanco, ≥ 4,5:1) y un **claro**
 
 Escala propuesta para la ficha en el celular: nombre de la pyme 40 px (A) con interlineado 1,0 y tracking −0,03em; secciones 24 px/800; cuerpo 17 px.
 
-## 5. La ficha: estructura propuesta (390 px)
+## 5. La ficha: estructura propuesta en la Fase 4 (390 px; la de hoy está en la sección 0)
 1. **Cabecera "hero" a sangre** con el color del rubro de fondo (o el degradé rubro→rubro oscuro). Si hay fotos: carrusel con scroll-snap a 4:3, con los puntos encima. Si no hay fotos: ilustración grande del rubro. Logo de 96 px con borde blanco de 4 px y sombra, montado entre la cabecera y el cuerpo.
-2. Nombre enorme, frase y una fila de **badges píldora**: rubro · 🟢 Abierto ahora (menta) · Socia · Verificada · Desde 2009.
+2. Nombre enorme, frase y una fila de **badges píldora**: rubro · Abierto ahora (menta) · Socia · Verificada · Desde 2009.
 3. **WhatsApp** a todo el ancho, 56 px, con radio de 14 y sombra. Debajo, tres acciones redondas con ícono (Llamar, Cómo llegar, Guardar).
 4. **"Lo que vende"**: carrusel horizontal de tarjetas (foto o ícono del producto, nombre) en vez de pastillas grises.
 5. Bloques con **superficies distintas**: "Ahora mismo" en el claro del rubro, "Pyme a pyme" en tinta (banda oscura, es la oportunidad), "Cómo comprar" en blanco y "Confianza" con preguntas en acordeón.
