@@ -129,8 +129,10 @@
     border-color: transparent;
   }
   .boton-secundario:hover {
-    /* Al 8 %: la terracota como texto sigue en AA encima (4,52:1 en claro, 6,39 en oscuro) */
+    /* Al 8 %: la terracota como texto sigue en AA encima (4,52:1 en claro, 6,39 en oscuro).
+       El fondo solo casi no se nota: el borde terracota es lo que marca el hover (más de 3:1). */
     background: color-mix(in srgb, var(--color-accion) 8%, var(--color-accion-claro));
+    border-color: var(--color-accion-texto);
   }
 
   .campo {

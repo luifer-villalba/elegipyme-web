@@ -225,10 +225,32 @@ describe.each(MODOS)('hero del inicio en modo %s', (modo) => {
     expect(c, `accion-sobre-oscuro sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
   })
 
+  it('el texto .suave (sobre-oscuro-suave: "Probá con", los pasos) sobre la punta llega a 4,5:1', () => {
+    const c = contraste(color(modo, 'sobre-oscuro-suave'), punta())
+    expect(c, `sobre-oscuro-suave sobre ${rgbAHex(punta())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+  })
+
   it('el texto blanco de .chip-claro (blanco al 22 % al pasar el mouse) sobre la punta llega a 4,5:1', () => {
     const fondo = componer(color(modo, 'blanco'), 0.22, punta())
     const c = contraste(color(modo, 'blanco'), fondo)
     expect(c, `blanco sobre chip-claro ${rgbAHex(fondo)} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe.each(MODOS)('botón secundario al pasar el mouse en modo %s', (modo) => {
+  // .boton-secundario:hover (global.css): fondo terracota al 8 % sobre accion-claro y borde accion-texto.
+  const fondo = () => mezclarSrgb(color(modo, 'accion'), color(modo, 'accion-claro'), 0.08)
+
+  it('el texto accion-texto sobre el fondo del hover llega a 4,5:1', () => {
+    const c = contraste(color(modo, 'accion-texto'), fondo())
+    expect(c, `accion-texto sobre ${rgbAHex(fondo())} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it('el borde del hover se distingue del fondo del botón: 3:1', () => {
+    for (const base of [fondo(), color(modo, 'accion-claro')]) {
+      const c = contraste(color(modo, 'accion-texto'), base)
+      expect(c, `borde accion-texto sobre ${rgbAHex(base)} (${modo}): ${c.toFixed(2)}:1`).toBeGreaterThanOrEqual(3)
+    }
   })
 })
 
@@ -270,7 +292,10 @@ describe('el modo claro no cambia sin querer', () => {
     banda: '#16132B',
     'accion-texto': '#AD4325',
     blanco: '#FFFFFF',
-    tinta: '#16132B'
+    tinta: '#16132B',
+    // Degradé del hero (T1): igual en los dos modos.
+    'hero-desde': '#5A2414',
+    'hero-hasta': '#1E1512'
   }
 
   it('los valores claros son los de antes', () => {
