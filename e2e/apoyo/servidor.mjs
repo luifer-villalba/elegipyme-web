@@ -10,7 +10,12 @@ const correr = (cmd, args, env = {}) => {
 }
 
 rmSync(ESTADO, { recursive: true, force: true })
-if (!process.env.E2E_SIN_BUILD) correr('pnpm', ['build'], { PUBLIC_TURNSTILE_SITE_KEY: TURNSTILE.sitio })
+if (!process.env.E2E_SIN_BUILD)
+  correr('pnpm', ['build'], {
+    PUBLIC_TURNSTILE_SITE_KEY: TURNSTILE.sitio,
+    // Un formulario de pedido de prueba, para que el llamado final muestre "Publicar mi pedido".
+    PEDIDO_FORM_URL: 'https://example.com/pedido'
+  })
 correr('pnpm', ['exec', 'wrangler', 'd1', 'migrations', 'apply', 'DB', '--local', '--persist-to', ESTADO])
 
 const hijo = spawn(

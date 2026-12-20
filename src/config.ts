@@ -75,7 +75,10 @@ export const LO_MAS_BUSCADO = [
 export const RUBROS_INICIO = 6
 
 /** Cuántas pymes muestra "Al azar" en el inicio y cuánto pesa una ficha completa al sortear. */
-export const SOCIOS_AL_AZAR = 2
+export const SOCIOS_AL_AZAR = 3
 export const PESO_FICHA_COMPLETA = 3
+
+/** Cuántos nombres de pymes corren en la cinta gigante del inicio (con más, gira demasiado rápido). */
+export const SOCIOS_CINTA = 24
 
 export { SLUGS_RESERVADOS } from './data/slugs-reservados'

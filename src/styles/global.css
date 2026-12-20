@@ -418,6 +418,10 @@
     font-size: var(--text-h1);
     letter-spacing: var(--tracking-h1);
   }
+  /* Nombre de más de 24 caracteres en la cabecera de la ficha: más chico, así no pasa de 3 líneas. */
+  .h1-largo {
+    font-size: calc(var(--text-h1) * 0.72);
+  }
   .h2 {
     font-size: var(--text-h2);
     letter-spacing: var(--tracking-h2);
@@ -480,6 +484,10 @@
   }
   .cinta-gigante {
     padding-block: 1.25rem;
+  }
+  /* En la cinta de rubros, cada punto lleva el color de su rubro. */
+  .cinta-punto-rubro {
+    color: var(--rubro);
   }
   @media (prefers-reduced-motion: no-preference) {
     .cinta-pista {

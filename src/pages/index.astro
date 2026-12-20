@@ -4,17 +4,26 @@ import Buscador from '../components/Buscador.astro'
 import Encabezado from '../components/Encabezado.astro'
 import Icono from '../components/Icono.astro'
 import { ICONOS } from '../components/iconos'
-import LlamadoPedido from '../components/LlamadoPedido.astro'
+import Avatar from '../components/Avatar.astro'
+import Cinta from '../components/Cinta.astro'
 import { jsonLdSitio } from '../lib/schema'
-import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
 import TileRubro from '../components/TileRubro.astro'
 import { contenidoTarjeta } from '../lib/tarjeta'
-import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
+import {
+  GRATIS,
+  LO_MAS_BUSCADO,
+  MENSAJE_WHATSAPP,
+  PEDIDO_FORM_URL,
+  PESO_FICHA_COMPLETA,
+  RUBROS_INICIO,
+  SOCIOS_AL_AZAR,
+  SOCIOS_CINTA
+} from '../config'
 import { contarDirectorio, volantaInicio } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
 import { claseAvatar } from '../lib/presentacion'
-import { rubroPorSlug } from '../data/rubros'
+import { RUBROS, rubroPorSlug } from '../data/rubros'
 import { iniciales } from '../lib/texto'
 import { jsonEnHtml } from '../lib/json'
 
@@ -26,13 +35,29 @@ const rubrosInicio = [...rubrosConPymes]
   .sort((a, b) => b.cantidad - a.cantidad || a.corto.localeCompare(b.corto, 'es'))
   .slice(0, RUBROS_INICIO)
 const cantidadPymes = (n: number) => (n === 1 ? '1 pyme' : `${n} pymes`)
-const PASOS = ['Buscá', 'Elegí la pyme', 'Escribile por WhatsApp']
+const PASOS = [
+  { texto: 'Buscá', icono: ICONOS.buscar },
+  { texto: 'Elegí la pyme', icono: ICONOS.tienda },
+  { texto: 'Escribile por WhatsApp', icono: ICONOS.whatsapp }
+]
 
 // Las del HTML (para buscadores y sin JavaScript): fichas completas, en un orden estable.
 const orden = (slug: string) => [...slug].reduce((h, c) => (h * 33 + c.charCodeAt(0)) >>> 0, 5381)
 const base = [...socios]
   .sort((a, b) => Number(b.fichaCompleta) - Number(a.fichaCompleta) || orden(a.slug) - orden(b.slug))
   .slice(0, SOCIOS_AL_AZAR)
+
+// Los 3 logos montados sobre el borde del hero (solo en la computadora): socios con logo, en un
+// orden estable. Con menos de 3, no sale ninguno.
+const conLogo = socios.filter((s) => s.logo).sort((a, b) => orden(a.slug) - orden(b.slug))
+const logosHero = conLogo.length >= 3 ? conLogo.slice(0, 3) : []
+
+// Cinta de rubros: los 18, con el punto de su color. Cinta de socios: nombres de pymes publicadas.
+const cintaRubros = RUBROS.map((r) => ({ texto: r.corto, rubro: r.slug }))
+const cintaSocios = [...socios]
+  .sort((a, b) => orden(a.slug) - orden(b.slug))
+  .slice(0, SOCIOS_CINTA)
+  .map((s) => s.nombre)
 
 const datosAzar = {
   cuantos: SOCIOS_AL_AZAR,
@@ -54,33 +79,21 @@ const datosAzar = {
 }
 ---
 
-<Base jsonLd={jsonLdSitio()}>
-  <section class="banda-oscura bloque-color hero" aria-labelledby="titulo-inicio">
-    <div class="contenedor relative pt-8 pb-10 sm:pt-14 sm:pb-14">
+<Base jsonLd={jsonLdSitio()} pieJunto>
+  <section class="banda-oscura bloque-color hero relative" aria-labelledby="titulo-inicio" data-bloque="hero">
+    <div class="contenedor pt-8 pb-12 sm:pt-14 lg:pb-20">
       <Encabezado nivel="h1" tamano="titular" id="titulo-inicio" volanta={volantaInicio(cuenta)} titulo="¿Qué estás" fuerte="buscando?">
-        <div class="mt-5 max-w-2xl">
+        <div class="mt-6 max-w-2xl">
           <Buscador grande id="q-inicio" />
         </div>
-        <ol class="suave mt-4 flex max-w-2xl flex-wrap gap-x-4 gap-y-2 text-sm font-semibold" aria-label="Cómo funciona">
-          {
-            PASOS.map((paso, n) => (
-              <li class="flex items-center gap-2">
-                <span class="paso-hero" aria-hidden="true">
-                  {n + 1}
-                </span>
-                {paso}
-              </li>
-            ))
-          }
-        </ol>
       </Encabezado>
       <div class="mt-5 max-w-3xl">
-        <h2 class="suave text-sm font-bold">Probá con</h2>
+        <h2 class="text-sm font-bold">Probá con</h2>
         <ul class="mt-2 flex flex-wrap gap-2">
           {
             LO_MAS_BUSCADO.map((t) => (
               <li>
-                <a class="chip-claro" href={`/buscar?q=${encodeURIComponent(t)}`}>
+                <a class="chip-crema" href={`/buscar?q=${encodeURIComponent(t)}`}>
                   {t}
                 </a>
               </li>
@@ -89,18 +102,56 @@ const datosAzar = {
         </ul>
       </div>
     </div>
+    {
+      logosHero.length > 0 && (
+        <div class="logos-hero" aria-hidden="true" data-logos-hero>
+          {logosHero.map((s) => (
+            <span class="logo-montado">
+              <Avatar slug={s.slug} nombre={s.nombre} logo={s.logo} tamano={76} />
+            </span>
+          ))}
+        </div>
+      )
+    }
   </section>
 
-  <section class="bg-superficie" aria-labelledby="titulo-socios" data-socios-azar>
+  <div data-bloque="cinta-rubros">
+    <Cinta items={cintaRubros} tono="tinta" />
+  </div>
+
+  <section class="contenedor seccion pb-0" aria-label="Elegí Pyme en una frase">
+    <p class="frase max-w-4xl" data-bloque="frase">Las pymes de Paraguay, a un WhatsApp de distancia. Sin registrarte.</p>
+  </section>
+
+  <section class="contenedor seccion" aria-labelledby="titulo-pasos">
+    <h2 id="titulo-pasos" class="sr-only">Cómo funciona</h2>
+    <ol class="grid gap-6 sm:grid-cols-3" data-bloque="pasos">
+      {
+        PASOS.map((paso, n) => (
+          <li class="flex items-center gap-4 sm:flex-col sm:items-start">
+            <span class="paso-icono" aria-hidden="true">
+              <Icono paths={paso.icono} tamano={32} />
+            </span>
+            <span class="h2">
+              <span class="sr-only">{n + 1}. </span>
+              {paso.texto}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="bg-superficie" aria-labelledby="titulo-socios" data-socios-azar data-bloque="azar">
     <div class="contenedor seccion">
       <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <Encabezado id="titulo-socios" volanta="Al azar" titulo="Pymes que" fuerte="capaz no conocías." />
-        <button type="button" class="boton boton-secundario shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
+        <button type="button" class="boton boton-borde shrink-0 whitespace-nowrap text-sm" data-ver-otros hidden>
           <Icono paths={ICONOS.mezclar} />
           Mostrame otras
         </button>
       </div>
-      <ul class="mt-8 grid gap-4 sm:grid-cols-2" data-lista aria-live="polite">
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-lista aria-live="polite">
         {
           base.map((s) => (
             <li class="h-full">
@@ -115,7 +166,7 @@ const datosAzar = {
 
   {
     rubrosInicio.length > 0 && (
-      <section class="bg-gris" aria-labelledby="titulo-rubros">
+      <section class="bg-gris" aria-labelledby="titulo-rubros" data-bloque="rubros">
         <div class="contenedor seccion">
           <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <Encabezado id="titulo-rubros" volanta="Por rubro" titulo="¿Ya sabés" fuerte="el rubro?" />
@@ -135,10 +186,38 @@ const datosAzar = {
     )
   }
 
-  <div class="contenedor seccion flex flex-col gap-6 pb-0">
-    <LlamadoPedido />
-    <LlamadoSumate />
-  </div>
+  {
+    cintaSocios.length >= 4 && (
+      <section class="bg-coral pt-8" aria-labelledby="titulo-ya-estan" data-bloque="cinta-socios">
+        <div class="contenedor">
+          <h2 id="titulo-ya-estan" class="volanta text-tinta">Ya están en Elegí Pyme</h2>
+        </div>
+        <Cinta items={cintaSocios} tono="coral" tamano="gigante" />
+      </section>
+    )
+  }
+
+  <section class="banda-oscura bloque-color hero" aria-labelledby="llamado-sumate" data-bloque="llamado">
+    <div class="contenedor seccion">
+      <Encabezado
+        id="llamado-sumate"
+        volanta="Tu ficha, sin costo"
+        titulo="Que te encuentren"
+        fuerte="por lo que vendés"
+        bajada={`${GRATIS}: link corto, botón de WhatsApp y un cartel con QR para el mostrador.`}
+      />
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/sumate" class="boton boton-crema">Quiero mi ficha gratis</a>
+        {
+          PEDIDO_FORM_URL && (
+            <a href={PEDIDO_FORM_URL} class="boton boton-borde" target="_blank" rel="noopener" data-evento="pedido">
+              Publicar mi pedido
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -148,22 +227,51 @@ const datosAzar = {
   .hero {
     /* Estilo A: bloque plano de terracota, igual en los dos modos. */
     background: var(--color-accion);
-  }
-  /* Sobre la terracota, el texto suave ("Probá con", los pasos) va en blanco: el lila no llega a 4,5:1. */
-  .hero :global(.suave) {
     color: var(--color-blanco);
   }
-  .paso-hero {
+  /* Sobre la terracota la bajada va en blanco: el lila suave de la banda tinta no da contraste. */
+  .hero :global(.bajada) {
+    color: var(--color-blanco);
+  }
+  /* Sobre la terracota, la volanta va crema con texto tinta. */
+  .hero :global(.volanta) {
+    background: var(--color-crema);
+    color: var(--color-tinta);
+  }
+  /* 3 logos montados sobre el borde de abajo del hero, un poco girados. Solo desde lg. */
+  .logos-hero {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .logos-hero {
+      position: absolute;
+      right: max(var(--gutter), calc((100% - 76rem) / 2 + var(--gutter)));
+      bottom: -38px;
+      z-index: 1;
+      display: flex;
+      gap: 1rem;
+    }
+    .logos-hero > :nth-child(1) {
+      rotate: -6deg;
+    }
+    .logos-hero > :nth-child(2) {
+      rotate: 4deg;
+      translate: 0 -12px;
+    }
+    .logos-hero > :nth-child(3) {
+      rotate: -3deg;
+    }
+  }
+  .paso-icono {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 4rem;
+    height: 4rem;
     border-radius: 9999px;
     background: var(--color-sol);
     color: var(--color-tinta);
-    font-size: 0.75rem;
-    font-weight: 800;
   }
   /* Fila de rubros: en el celular se desliza de costado; desde lg entran los 6. */
   .fila-rubros {
@@ -193,19 +301,20 @@ const datosAzar = {
       padding-inline: 0;
     }
   }
-  .chip-claro {
+  /* "Probá con": chips crema con texto tinta sobre la terracota. */
+  .chip-crema {
     display: inline-flex;
     align-items: center;
-    min-height: 2.25rem;
-    padding: 0.25rem 0.875rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
     border-radius: 9999px;
-    background: color-mix(in srgb, var(--color-tinta) 12%, transparent);
-    color: var(--color-sobre-color);
+    background: var(--color-crema);
+    color: var(--color-tinta);
     font-size: 0.875rem;
     font-weight: 700;
   }
-  .chip-claro:hover {
-    background: color-mix(in srgb, var(--color-tinta) 22%, transparent);
+  .chip-crema:hover {
+    background: var(--color-blanco);
   }
 </style>
 

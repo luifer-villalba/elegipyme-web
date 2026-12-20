@@ -41,4 +41,12 @@ describe('Cinta', () => {
   it('sin emojis', async () => {
     expect(await cinta({ items: ITEMS, tono: 'terracota' })).not.toMatch(/\p{Extended_Pictographic}/u)
   })
+
+  it('en la cinta de rubros, cada punto lleva el color de su rubro', async () => {
+    const html = await cinta({
+      items: ['alimentos', 'joyeria', 'textil', 'salud'].map((r) => ({ texto: r.toUpperCase(), rubro: r }))
+    })
+    expect(html).toContain('cinta-punto rubro-alimentos cinta-punto-rubro')
+    expect(html.split('cinta-punto-rubro').length - 1).toBe(8)
+  })
 })
