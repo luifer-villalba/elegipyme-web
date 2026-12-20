@@ -1,0 +1,117 @@
+---
+/**
+ * /pedir-cambio?ficha=<slug>: el dueño de un negocio pide un cambio en su ficha o que la saquemos.
+ * La página es estática: la isla src/islands/pedido-cambio.ts lee el slug, pone el nombre de la
+ * pyme (de /slugs.json) y manda el pedido a POST /api/pedidos.
+ * El contacto de quien pide es privado: el input se llama "pedido-contacto" para que la clave
+ * privada no aparezca en el HTML (validate:build lo controla).
+ */
+import Encabezado from '../components/Encabezado.astro'
+import { TURNSTILE_SITE_KEY, WHATSAPP_AYUDA } from '../config'
+import Base from '../layouts/Base.astro'
+
+const MOTIVOS = [
+  ['cambio', 'Cambiar un dato'],
+  ['baja', 'Que saquen la ficha'],
+  ['otro', 'Otra cosa']
+] as const
+const etiqueta = 'block font-bold'
+const ayuda = 'mt-1 text-sm text-secundario'
+const error = 'error mt-1 text-sm font-bold text-accion-texto'
+const ayudaWhatsApp = WHATSAPP_AYUDA ? `https://wa.me/${WHATSAPP_AYUDA.replace(/\D/g, '')}` : undefined
+---
+
+<Base titulo="Pedí un cambio en tu ficha" descripcion="Si es tu negocio, pedí un cambio o que saquemos la ficha." noindex pieJunto>
+  <div class="flex-1 bg-gris">
+    <div class="contenedor seccion max-w-2xl">
+      <section class="tarjeta p-5 sm:p-8" aria-labelledby="t-pedir-cambio">
+        <Encabezado
+          nivel="h1"
+          id="t-pedir-cambio"
+          titulo="¿Es tu negocio?"
+          fuerte="Pedí un cambio."
+          bajada="Si cambió un dato o querés que saquemos la ficha, avisanos. Revisamos cada pedido antes de tocar la ficha."
+        />
+
+        {
+          TURNSTILE_SITE_KEY ? (
+            <>
+              <p class="mt-4 font-semibold" data-ficha hidden>
+                Ficha: <strong data-nombre></strong>
+              </p>
+
+              <div class="mt-4 rounded-md bg-accion-claro p-4" data-sin-ficha hidden>
+                <p class="font-semibold">No sabemos de qué ficha se trata.</p>
+                <p class="mt-1">Buscá la ficha de tu negocio y tocá “¿Es tu negocio?” al final.</p>
+                <a href="/buscar" class="boton boton-principal mt-3 w-full sm:w-auto">Buscar la ficha</a>
+              </div>
+
+              <form id="pedido-cambio" class="mt-6" novalidate data-sitekey={TURNSTILE_SITE_KEY}>
+                <fieldset class="grid gap-6" data-campos>
+                  <fieldset data-campo="motivo" aria-describedby="error-pedido-motivo">
+                    <legend class={etiqueta}>¿Qué necesitás?</legend>
+                    <div class="mt-2 grid gap-2">
+                      {MOTIVOS.map(([valor, texto]) => (
+                        <label class="opcion px-3 py-2">
+                          <input type="radio" name="motivo" class="h-5 w-5" value={valor} />
+                          {texto}
+                        </label>
+                      ))}
+                    </div>
+                    <p class={error} id="error-pedido-motivo" data-error></p>
+                  </fieldset>
+
+                  <div>
+                    <label for="pedido-mensaje" class={etiqueta}>Contanos</label>
+                    <p id="ayuda-pedido-mensaje" class={ayuda}>Opcional. Qué dato cambió o por qué querés sacar la ficha.</p>
+                    <textarea
+                      id="pedido-mensaje"
+                      name="pedido-mensaje"
+                      class="campo mt-1.5 min-h-28"
+                      maxlength="500"
+                      aria-describedby="ayuda-pedido-mensaje error-pedido-mensaje"></textarea>
+                    <p class={error} id="error-pedido-mensaje" data-error></p>
+                  </div>
+
+                  <div>
+                    <label for="pedido-contacto" class={etiqueta}>Tu WhatsApp o email para responderte</label>
+                    <p id="ayuda-pedido-contacto" class={ayuda}>No se publica. Lo usamos solo para responderte.</p>
+                    <input
+                      id="pedido-contacto"
+                      name="pedido-contacto"
+                      type="text"
+                      class="campo mt-1.5"
+                      maxlength="120"
+                      aria-describedby="ayuda-pedido-contacto error-pedido-contacto"
+                    />
+                    <p class={error} id="error-pedido-contacto" data-error></p>
+                  </div>
+
+                  <div data-turnstile></div>
+                  <p class="font-bold text-accion-texto" role="alert" data-aviso></p>
+                  <button type="submit" class="boton boton-principal w-full sm:w-auto" data-enviar>Enviar</button>
+                </fieldset>
+              </form>
+
+              <div class="mt-6 flex items-start gap-3" data-listo tabindex="-1" hidden>
+                <span class="text-3xl leading-none" aria-hidden="true">✅</span>
+                <p class="text-lg font-semibold">Listo. Lo vamos a revisar y te escribimos.</p>
+              </div>
+            </>
+          ) : (
+            ayudaWhatsApp && (
+              <a href={ayudaWhatsApp} class="boton boton-principal mt-6 w-full sm:w-auto" target="_blank" rel="noopener">
+                Escribinos por WhatsApp
+              </a>
+            )
+          )
+        }
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { iniciarPedidoCambio } from '../islands/pedido-cambio'
+  iniciarPedidoCambio()
+</script>

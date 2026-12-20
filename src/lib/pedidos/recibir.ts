@@ -82,7 +82,10 @@ export async function recibirPedido(pedido: Request, d: DependenciasPedido): Pro
     await guardarPedido(db, { ...leido.data, id, ipHash: control.hash })
     return responder(201, { ok: true, id })
   } catch (error) {
-    console.error('[pedidos]', error instanceof Error ? error.message : 'error desconocido')
+    const detalle = error instanceof Error ? error.message : 'error desconocido'
+    console.error('[pedidos]', detalle)
+    // Sin la migración 0004 aplicada no hay dónde guardar: es lo mismo que no tener base.
+    if (/no such table/i.test(detalle)) return responder(503, { ok: false, error: 'sin-base' })
     return responder(500, { ok: false, error: 'interno' })
   }
 }

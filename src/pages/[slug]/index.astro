@@ -128,6 +128,17 @@ const descripcion =
           </section>
         )
       }
+
+      {
+        !socio.muestra && socio.slug && (
+          <p class="mt-10 text-sm text-secundario" data-pedir-cambio>
+            ¿Es tu negocio?{' '}
+            <a href={`/pedir-cambio?ficha=${socio.slug}`} class="enlace inline-flex min-h-11 items-center">
+              Pedí un cambio o que la saquemos
+            </a>
+          </p>
+        )
+      }
     </div>
   </article>
   </div>

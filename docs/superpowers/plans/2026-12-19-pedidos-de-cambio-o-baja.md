@@ -31,7 +31,7 @@ Base: el commit e0f6799 de dev, donde el alta ya no pide cédula ni RUC (D-053).
   - las pruebas unitarias: pedido válido, sin Turnstile, slug desconocido, contacto vacío, mensaje largo y tope por IP.
 - `functions/api/pedidos.ts`: POST, un adaptador fino como `functions/api/solicitudes.ts`.
 
-## T2. Página y link en la ficha
+## [x] T2. Página y link en la ficha
 
 - `src/pages/pedir-cambio.astro`: página estática; el slug llega como `?ficha=<slug>`. Sumar `pedir-cambio` a los slugs reservados.
 - La página tiene el nombre de la pyme (lo pone la isla a partir de `/slugs.json` o del índice) y estos campos:

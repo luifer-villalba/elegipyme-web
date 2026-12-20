@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { onRequestPost } from '../functions/api/pedidos'
 import { hashIp } from '../src/lib/alta/controles'
-import { type DependenciasPedido, recibirPedido } from '../src/lib/pedidos/recibir'
+import { type DependenciasPedido, MAX_BYTES_PEDIDO, recibirPedido } from '../src/lib/pedidos/recibir'
 import { crearD1 } from './apoyo/d1-sqlite'
 
 let db: ReturnType<typeof crearD1>
@@ -131,6 +131,31 @@ describe('recibirPedido', () => {
 
   it('sin base responde 503', async () => {
     expect((await recibirPedido(armar(), deps({ db: undefined }))).status).toBe(503)
+  })
+
+  it('sin la tabla pedidos (migración sin aplicar) responde 503 sin-base, no 500', async () => {
+    db.sqlite.exec('DROP TABLE pedidos')
+    const res = await recibirPedido(armar(), deps())
+    expect(res.status).toBe(503)
+    expect(await res.json()).toEqual({ ok: false, error: 'sin-base' })
+  })
+
+  it('un cuerpo de más de 8 KB es un 413 y no guarda nada', async () => {
+    const grande = JSON.stringify({ ...valido(), mensaje: 'a'.repeat(MAX_BYTES_PEDIDO) })
+    const pedido = new Request('https://elegipyme.test/api/pedidos', {
+      method: 'POST',
+      body: grande,
+      headers: {
+        'content-type': 'application/json',
+        'content-length': String(new TextEncoder().encode(grande).byteLength),
+        'CF-Connecting-IP': '203.0.113.7',
+        'cf-turnstile-response': 'token'
+      }
+    })
+    const res = await recibirPedido(pedido, deps())
+    expect(res.status).toBe(413)
+    expect(await campos(res)).toEqual(['formulario'])
+    expect(pedidos()).toHaveLength(0)
   })
 })
 

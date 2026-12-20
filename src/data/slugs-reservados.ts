@@ -15,6 +15,7 @@ export const SLUGS_RESERVADOS = [
   'sumate',
   'pedido',
   'pedidos',
+  'pedir-cambio',
   'api',
   'portadas',
   'qr',
