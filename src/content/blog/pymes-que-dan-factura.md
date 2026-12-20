@@ -2,7 +2,6 @@
 titulo: Pymes que dan factura, para comprar desde tu empresa
 bajada: Si comprás para tu empresa, en la ficha de cada pyme ves si da factura, a quién le vende y si tiene pedido mínimo.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Cuando comprás para tu empresa necesitás saber algunas cosas antes de escribir: si la pyme da factura, si le vende a empresas y cuánto tenés que pedir como mínimo.

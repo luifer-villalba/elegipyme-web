@@ -2,7 +2,6 @@
 titulo: Cómo publicar tu negocio en internet gratis, sin página web
 bajada: Cargá tu pyme en Entre Pymes en unos 10 minutos y aparecé cuando alguien busca lo que hacés. Es gratis para siempre.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Muchas pymes de Paraguay venden por WhatsApp y no tienen página web. No hace falta una para que te encuentren: con una ficha en Entre Pymes ya tenés un lugar en internet donde se ve lo que hacés y cómo escribirte.

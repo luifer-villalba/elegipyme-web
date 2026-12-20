@@ -2,7 +2,6 @@
 titulo: ¿Conocés una pyme que vale la pena? Cargala vos
 bajada: En Entre Pymes cualquiera puede cargar una pyme, sea suya o una que conozca. Así le das una mano a la panadería del barrio o al taller de confianza.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Todos tenemos una pyme de confianza: la costurera que arregla todo, el taller que no te cobra de más, la panadería de la esquina. Muchas no están en internet porque no tienen tiempo de ocuparse.

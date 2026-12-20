@@ -2,7 +2,6 @@
 titulo: Un cartel con QR para tu local, listo para imprimir
 bajada: Tu ficha de Entre Pymes trae un cartel A5 con un código QR. Lo pegás en el mostrador, lo escanean con el celular y te escriben por WhatsApp.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Mucha gente que pasa por tu local no se lleva tu número. Un cartel con QR en el mostrador o en la vidriera lo resuelve: lo escanean con la cámara del celular y llegan a tu ficha.

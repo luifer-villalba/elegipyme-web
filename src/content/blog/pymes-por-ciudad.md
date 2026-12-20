@@ -2,7 +2,6 @@
 titulo: Pymes cerca tuyo, en Asunción, Central y todo el país
 bajada: Mirá las pymes de tu ciudad en Entre Pymes y fijate en cada ficha si llegan a donde estás. Le escribís directo por WhatsApp.
 fecha: 2026-12-20
-borrador: true
 ---
 
 A veces lo que necesitás está a pocas cuadras y no lo sabés. Entre Pymes es un directorio de pymes de Paraguay y las podés ver por ciudad.

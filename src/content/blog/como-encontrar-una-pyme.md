@@ -2,7 +2,6 @@
 titulo: Cómo encontrar una pyme y escribirle directo
 bajada: Buscás lo que necesitás, elegís una pyme de Paraguay y le escribís por WhatsApp. Sin registrarte y sin intermediarios.
 fecha: 2026-12-19
-borrador: true
 ---
 
 Entre Pymes es un directorio de pymes de Paraguay. Acá te contamos cómo usarlo, paso a paso.

@@ -2,7 +2,6 @@
 titulo: Los datos del directorio son abiertos, para que los uses
 bajada: Los datos públicos de Entre Pymes se pueden descargar y reutilizar con licencia CC BY 4.0. Solo tenés que citar la fuente.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Los datos públicos del directorio son abiertos. Si hacés un trabajo, una app o una investigación sobre pymes de Paraguay, los podés usar.

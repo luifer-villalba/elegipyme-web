@@ -99,10 +99,25 @@ describe('archivos de src/content/blog', () => {
     expect(malos).toEqual([])
   })
 
-  it('la nota de arranque es borrador hasta que el dueño la apruebe', () => {
-    const texto = readFileSync(join(CARPETA, 'como-encontrar-una-pyme.md'), 'utf8')
-    const frontmatter = texto.split('---')[1] ?? ''
-    expect(frontmatter).toMatch(/^borrador: true$/m)
+  // El dueño aprobó publicar las 11 notas el 2026-12-20 (D-059).
+  it('las notas aprobadas no son borrador', () => {
+    const aprobadas = [
+      'cargar-una-pyme-que-conoces.md',
+      'cartel-con-qr-para-tu-local.md',
+      'como-encontrar-una-pyme.md',
+      'comprar-directo-a-la-pyme.md',
+      'datos-abiertos-del-directorio.md',
+      'link-para-la-bio-de-instagram.md',
+      'pedir-un-cambio-en-tu-ficha.md',
+      'proveedores-para-tu-empresa.md',
+      'publicar-mi-negocio-gratis.md',
+      'pymes-por-ciudad.md',
+      'pymes-que-dan-factura.md'
+    ]
+    for (const f of aprobadas) {
+      const frontmatter = readFileSync(join(CARPETA, f), 'utf8').split('---')[1] ?? ''
+      expect(frontmatter, f).not.toMatch(/^borrador: true$/m)
+    }
   })
 
   it('ninguna nota usa palabras prohibidas', () => {

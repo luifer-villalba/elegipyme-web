@@ -2,7 +2,6 @@
 titulo: Un link corto para la bio de Instagram de tu negocio
 bajada: Con tu ficha de Entre Pymes tenés un link corto para poner en Instagram, en tus estados y en tu firma. Quien lo toca te escribe por WhatsApp.
 fecha: 2026-12-20
-borrador: true
 ---
 
 Instagram deja poner un solo link en la bio. Si vendés por WhatsApp, ese link tiene que llevar a un lugar donde se vea lo que hacés y desde donde te escriban sin vueltas.
