@@ -5,15 +5,16 @@ const datos = {
   slug: 'panaderia',
   nombre: 'Panadería',
   rubro: 'alimentos',
-  meta: '',
+  rubroNombre: 'Alimentos y bebidas',
+  contenido: { productos: [], masProductos: 0, lineas: [] },
   iniciales: 'P',
   avatar: '',
   whatsapp: '595981000000'
 }
-const base = { iconoWa: '', mensaje: 'Hola', origen: 'busqueda' }
+const base = { mensaje: 'Hola', origen: 'busqueda' }
 
 describe('lo buscado viaja con los clics (EP-064)', () => {
-  it('desde el buscador, WhatsApp y Ver ficha llevan el slug y el término', () => {
+  it('desde el buscador, WhatsApp y el link a la ficha llevan el slug y el término', () => {
     const html = tarjetaHtml(datos, { ...base, termino: '  chipa  ' })
     expect(html).toContain('data-evento="whatsapp" data-socio="panaderia" data-origen="busqueda" data-termino="chipa"')
     expect(html).toContain('data-evento="ficha" data-socio="panaderia" data-origen="busqueda" data-termino="chipa"')

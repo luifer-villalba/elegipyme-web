@@ -9,11 +9,12 @@ import { jsonLdSitio } from '../lib/schema'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import TarjetaSocio from '../components/TarjetaSocio.astro'
 import TileRubro from '../components/TileRubro.astro'
-import { textoTarjeta } from '../islands/tarjeta-html'
+import { contenidoTarjeta } from '../lib/tarjeta'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP, PESO_FICHA_COMPLETA, RUBROS_INICIO, SOCIOS_AL_AZAR } from '../config'
 import { contarDirectorio, volantaInicio } from '../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../lib/datos'
-import { claseAvatar, rubroYCiudad } from '../lib/presentacion'
+import { claseAvatar } from '../lib/presentacion'
+import { rubroPorSlug } from '../data/rubros'
 import { iniciales } from '../lib/texto'
 import { jsonEnHtml } from '../lib/json'
 
@@ -39,9 +40,10 @@ const datosAzar = {
   socios: socios.map((s) => ({
     s: s.slug,
     n: s.nombre,
-    r: rubroYCiudad(s),
+    c: contenidoTarjeta({ ...s, rubroNombre: rubroPorSlug(s.rubro).nombre }),
+    m: rubroPorSlug(s.rubro).nombre,
     u: s.rubro,
-    d: textoTarjeta(s),
+    f: s.foto,
     w: s.telefono?.whatsapp,
     l: s.logo,
     i: iniciales(s.nombre),
@@ -107,7 +109,6 @@ const datosAzar = {
           ))
         }
       </ul>
-      <template><Icono paths={ICONOS.whatsapp} /></template>
       <script type="application/json" set:html={jsonEnHtml(datosAzar)} />
     </div>
   </section>

@@ -17,6 +17,8 @@ const doc = (id: string, extra: Partial<DocBusqueda> = {}): DocBusqueda => ({
   avatar: '',
   socia: false,
   extra: '',
+  productos: [],
+  lineas: [],
   completitud: 0,
   ...extra
 })

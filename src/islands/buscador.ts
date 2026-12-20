@@ -6,6 +6,7 @@ import { cancelarBusquedaPendiente, registrarBusquedaSinResultados } from '../li
 import type { DocBusqueda } from '../lib/busqueda/campos'
 import { cuentaMarcas, filtrar, type Marca, opcionesLlega } from '../lib/busqueda/filtros'
 import type { Respuesta } from '../lib/busqueda/motor'
+import { iniciarAhoraTarjetas } from './ahora'
 import { cargarMotor } from './motor-compartido'
 import { esc, fraseBusquedaHtml, tarjetaHtml } from './tarjeta-html'
 
@@ -28,7 +29,6 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const selRubro = raiz.querySelector<HTMLSelectElement>('[data-filtro="rubro"]')
   const selCiudad = raiz.querySelector<HTMLSelectElement>('[data-filtro="ciudad"]')
   const botonesMarca = [...raiz.querySelectorAll<HTMLButtonElement>('[data-marca]')]
-  const iconoWa = q('[data-icono-wa]')?.innerHTML ?? ''
   const mensaje = raiz.dataset.mensaje ?? ''
   if (!form || !input || !elEstado || !elResultados) return
 
@@ -38,21 +38,27 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
   const tarjeta = (id: string, terminos: string[], titulo: 'h2' | 'h3') => {
     const d = motorListo?.motor.documento(id)
     if (!d || !motorListo) return ''
-    const fraseHtml = fraseBusquedaHtml(d, terminos, motorListo.resaltar)
     return `<li>${tarjetaHtml(
       {
         slug: d.id,
         nombre: d.nombre,
         rubro: d.rubroSlug,
-        meta: [d.rubro, d.ciudad].filter(Boolean).join(' · '),
-        fraseHtml,
+        rubroNombre: d.rubro,
+        contenido: {
+          productos: d.productos,
+          masProductos: d.masProductos ?? 0,
+          lineas: d.lineas,
+          ...(d.horarios && { horarios: d.horarios })
+        },
+        textoHtml: fraseBusquedaHtml(d, terminos, motorListo.resaltar) ?? '',
+        portada: d.portada,
         whatsapp: d.whatsapp || undefined,
         logo: d.logo || undefined,
         iniciales: d.iniciales,
         avatar: d.avatar,
         socia: d.socia
       },
-      { iconoWa, mensaje, origen: 'busqueda', titulo, termino: ultima?.consulta }
+      { mensaje, origen: 'busqueda', titulo, termino: ultima?.consulta }
     )}</li>`
   }
 
@@ -104,9 +110,11 @@ export function iniciarBusqueda(raiz: HTMLElement): void {
     }
 
     elResultados.innerHTML = filtrados.map((d) => tarjeta(d.id, r.resaltar, 'h2')).join('')
+    iniciarAhoraTarjetas(elResultados)
 
     if (elRelacionados && elListaRel) {
       elListaRel.innerHTML = r.relacionados.map((h) => tarjeta(h.id, [], 'h3')).join('')
+      iniciarAhoraTarjetas(elListaRel)
       elRelacionados.hidden = r.relacionados.length === 0
     }
 

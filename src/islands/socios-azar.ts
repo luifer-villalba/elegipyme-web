@@ -3,15 +3,21 @@
  * SEO y sin saltos de layout) por 4 al azar, con más chances para las fichas
  * completas. "Mostrame otras" vuelve a mezclar.
  */
-import { esc, tarjetaHtml } from './tarjeta-html'
+import type { ContenidoTarjeta } from '../lib/tarjeta'
+import { iniciarAhoraTarjetas } from './ahora'
+import { tarjetaHtml } from './tarjeta-html'
 
 export interface SocioAzar {
   s: string
   n: string
-  r: string
+  /** Lo que muestra la tarjeta (contenidoTarjeta). */
+  c: ContenidoTarjeta
+  /** Nombre del rubro. */
+  m: string
   /** Slug del rubro (el color de la tarjeta). */
   u: string
-  d?: string
+  /** Foto de portada. */
+  f?: string
   w?: string
   l?: string
   i: string
@@ -41,7 +47,6 @@ export function iniciar(raiz: HTMLElement): void {
   const datos = raiz.querySelector<HTMLScriptElement>('script[type="application/json"]')
   const lista = raiz.querySelector<HTMLElement>('[data-lista]')
   const boton = raiz.querySelector<HTMLButtonElement>('[data-ver-otros]')
-  const iconoWa = raiz.querySelector('template')?.innerHTML ?? ''
   if (!datos?.textContent || !lista) return
   const { socios, cuantos, mensaje } = JSON.parse(datos.textContent) as {
     socios: SocioAzar[]
@@ -62,18 +67,20 @@ export function iniciar(raiz: HTMLElement): void {
               slug: x.s,
               nombre: x.n,
               rubro: x.u,
-              meta: x.r,
-              fraseHtml: x.d ? esc(x.d) : undefined,
+              rubroNombre: x.m,
+              contenido: x.c,
+              portada: x.f,
               whatsapp: x.w,
               logo: x.l,
               iniciales: x.i,
               avatar: x.a,
               socia: x.o
             },
-            { iconoWa, mensaje, origen: 'inicio' }
+            { mensaje, origen: 'inicio' }
           )}</li>`
       )
       .join('')
+    iniciarAhoraTarjetas(lista)
   }
   mezclar()
   if (boton) {

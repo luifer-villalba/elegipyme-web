@@ -11,6 +11,7 @@ import { enLista, filasHorario } from '../../ficha/horario'
 import { nombreCorto } from '../../ficha/nombre'
 import { guaranies } from '../../ficha/pedido'
 import { TEXTO_ATENCION, TEXTO_CAPACIDAD, TEXTO_ENVIO, TEXTO_PAGOS, TEXTO_VENDE_A } from '../../ficha/textos'
+import { contenidoTarjeta } from '../../tarjeta'
 import { iniciales } from '../../texto'
 
 export const VISTA_VACIA = 'Tu ficha va a aparecer acá mientras la cargás.'
@@ -175,7 +176,6 @@ export function vistaPreviaHtml(f: Datos, imagenes: ImagenesVista): string {
   const logo = urlSegura(imagenes.logo)
   const rubroElegido = RUBROS.find((r) => r.slug === f.rubro)
   const rubro = rubroElegido?.nombre
-  const lugar = txt(f.ciudad)
   const tarjeta = nombre
     ? tarjetaHtml(
         {
@@ -183,13 +183,26 @@ export function vistaPreviaHtml(f: Datos, imagenes: ImagenesVista): string {
           nombre,
           // Sin rubro elegido, la tarjeta queda con la terracota de acción.
           rubro: rubroElegido?.slug ?? '',
-          meta: [rubro, lugar].filter(Boolean).join(' · '),
-          fraseHtml: txt(f.frase) ? esc(txt(f.frase) as string) : undefined,
+          rubroNombre: rubro ?? '',
+          contenido: contenidoTarjeta({
+            rubroNombre: rubro ?? '',
+            especialidad: txt(f.frase),
+            descripcion: txt(f.descripcion),
+            servicios: lista(f.productos),
+            ciudad: txt(f.ciudad),
+            barrio: txt(f.barrio),
+            ficha: {
+              horarios: f.horarios && typeof f.horarios === 'object' ? (f.horarios as Horarios) : undefined,
+              factura: f.factura === true,
+              desde: typeof f.desde === 'number' ? f.desde : undefined,
+              cobertura: f.cobertura && typeof f.cobertura === 'object' ? (f.cobertura as Cobertura) : undefined
+            }
+          }),
           logo,
           iniciales: iniciales(nombre),
           avatar: 'bg-accion text-sobre-color'
         },
-        { iconoWa: '', mensaje: '', origen: 'vista-previa' }
+        { mensaje: '', origen: 'vista-previa' }
       )
     : ''
   const bloques = [

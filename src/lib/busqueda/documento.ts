@@ -5,6 +5,7 @@
 import { rubroPorSlug } from '../../data/rubros'
 import { claseAvatar } from '../presentacion'
 import type { Socio } from '../ficha/vista'
+import { contenidoTarjeta } from '../tarjeta'
 import { iniciales } from '../texto'
 import type { DocBusqueda } from './campos'
 
@@ -13,13 +14,15 @@ export { PESOS } from './campos'
 
 export function aDocumento(s: Socio): DocBusqueda {
   const vendeA = s.ficha.vendeA ?? []
+  const rubro = rubroPorSlug(s.rubro).nombre
+  const tarjeta = contenidoTarjeta({ ...s, rubroNombre: rubro })
   return {
     id: s.slug,
     nombre: s.nombre,
     servicios: s.servicios.join(', '),
     especialidad: s.especialidad ?? '',
     descripcion: s.descripcion ?? '',
-    rubro: rubroPorSlug(s.rubro).nombre,
+    rubro,
     rubroSlug: s.rubro,
     ciudad: s.ciudad ?? '',
     whatsapp: s.telefono?.whatsapp ?? '',
@@ -33,6 +36,11 @@ export function aDocumento(s: Socio): DocBusqueda {
       ...(s.ficha.certificaciones ?? []),
       ...(s.ficha.rubrosSecundarios ?? []).map((r) => rubroPorSlug(r).nombre)
     ].join(', '),
+    productos: tarjeta.productos,
+    ...(tarjeta.masProductos > 0 && { masProductos: tarjeta.masProductos }),
+    lineas: tarjeta.lineas,
+    ...(tarjeta.horarios && { horarios: tarjeta.horarios }),
+    ...(s.foto && { portada: s.foto }),
     completitud: RANGO[s.nivel ?? 'ninguno'],
     ...(vendeA.includes('empresas') && { empresas: true }),
     ...(s.ficha.factura && { factura: true }),

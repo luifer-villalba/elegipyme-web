@@ -1,16 +1,17 @@
 ---
-import { textoTarjeta } from '../islands/tarjeta-html'
-import { rubroYCiudad, rutaFicha } from '../lib/presentacion'
+import { MENSAJE_WHATSAPP } from '../config'
+import { tarjetaHtml } from '../islands/tarjeta-html'
+import { rubroPorSlug } from '../data/rubros'
 import type { Socio } from '../lib/ficha/vista'
-import Avatar from './Avatar.astro'
-import BotonWhatsApp from './BotonWhatsApp.astro'
-import Sello from './Sello.astro'
+import { claseAvatar } from '../lib/presentacion'
+import { contenidoTarjeta } from '../lib/tarjeta'
+import { iniciales } from '../lib/texto'
 
 /**
- * Tarjeta de socio para listados: logo (o iniciales), nombre, frase (o
- * descripción), rubro y ciudad y el sello si es socia, con el color del rubro
- * (D-047). Lo que no existe no se muestra. src/islands/tarjeta-html.ts arma la
- * misma en el navegador.
+ * Tarjeta de pyme para listados (estilo A): franja del rubro, logo montado, nombre,
+ * frase, descripción, productos, datos con ícono, sello y el pie con "Ver ficha" y el
+ * WhatsApp redondo. Lo que no existe no se muestra. El HTML lo arma tarjetaHtml, la
+ * misma función que usan las islas: así la tarjeta del build y la del navegador son iguales.
  */
 interface Props {
   socio: Socio
@@ -18,38 +19,29 @@ interface Props {
   titulo?: 'h2' | 'h3'
 }
 const { socio, origen, titulo = 'h3' } = Astro.props
-const Titulo = titulo
-const texto = textoTarjeta(socio)
-const meta = rubroYCiudad(socio)
+const rubroNombre = rubroPorSlug(socio.rubro).nombre
+const html = tarjetaHtml(
+  {
+    slug: socio.slug,
+    nombre: socio.nombre,
+    rubro: socio.rubro,
+    rubroNombre,
+    contenido: contenidoTarjeta({ ...socio, rubroNombre }),
+    portada: socio.foto,
+    whatsapp: socio.telefono?.whatsapp,
+    logo: socio.logo,
+    iniciales: iniciales(socio.nombre),
+    avatar: claseAvatar(socio.slug),
+    socia: socio.socia
+  },
+  { mensaje: MENSAJE_WHATSAPP, origen, titulo }
+)
 ---
 
-<article class={`tarjeta tarjeta-socio rubro-${socio.rubro} flex h-full flex-col gap-3 p-4`} data-tarjeta-socio>
-  <div class="flex items-start gap-3">
-    <span class="marco-avatar"><Avatar slug={socio.slug} nombre={socio.nombre} logo={socio.logo} /></span>
-    <div class="min-w-0">
-      <Titulo class="font-display text-lg leading-tight font-extrabold break-words">
-        <a href={rutaFicha(socio.slug)} class="hover:underline">{socio.nombre}</a>
-      </Titulo>
-      {texto && <p class="recorte-2 mt-1 text-sm text-secundario">{texto}</p>}
-    </div>
-  </div>
-  {
-    (meta || socio.socia) && (
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {
-          meta && (
-            <p class="flex items-center gap-2 text-sm text-meta">
-              <i class="punto-rubro" aria-hidden="true" />
-              {meta}
-            </p>
-          )
-        }
-        {socio.socia && <Sello />}
-      </div>
-    )
-  }
-  <div class="mt-auto flex flex-wrap gap-2 pt-1">
-    {socio.telefono?.whatsapp && <BotonWhatsApp numero={socio.telefono.whatsapp} slug={socio.slug} origen={origen} clase="flex-1" />}
-    <a href={rutaFicha(socio.slug)} class="boton boton-secundario flex-1">Ver ficha</a>
-  </div>
-</article>
+<Fragment set:html={html} />
+
+<script>
+  // "Abierto ahora" de las tarjetas del build (inicio, rubro, ciudad, la ficha y las que la siguen).
+  import { iniciarAhoraTarjetas } from '../islands/ahora'
+  iniciarAhoraTarjetas(document)
+</script>

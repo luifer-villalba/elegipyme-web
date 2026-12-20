@@ -51,6 +51,21 @@ export function iniciarAhora(raiz: HTMLElement): void {
   activarCiudad(raiz)
 }
 
+/**
+ * "Abierto ahora" en las tarjetas: cada línea [data-ahora] trae sus horarios en data-horarios
+ * y llega oculta. Si se puede decidir, pone el texto y la muestra; si no, sigue oculta.
+ */
+export function iniciarAhoraTarjetas(raiz: ParentNode): void {
+  const ahora = new Date()
+  for (const linea of raiz.querySelectorAll<HTMLElement>('[data-ahora]')) {
+    const estado = estadoAhora(leer<Horarios>(linea.dataset.horarios), ahora)
+    const texto = linea.querySelector<HTMLElement>('[data-ahora-texto]')
+    if (!estado || !texto) continue
+    texto.textContent = estado.texto
+    linea.hidden = false
+  }
+}
+
 /** Lo mínimo de una fila de la tabla de horarios: así se prueba sin navegador. */
 export interface FilaDia {
   dataset: { dia?: string }

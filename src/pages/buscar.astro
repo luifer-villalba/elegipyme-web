@@ -1,7 +1,5 @@
 ---
 import Buscador from '../components/Buscador.astro'
-import Icono from '../components/Icono.astro'
-import { ICONOS } from '../components/iconos'
 import LlamadoPedido from '../components/LlamadoPedido.astro'
 import PildoraRubro from '../components/PildoraRubro.astro'
 import { LO_MAS_BUSCADO, MENSAJE_WHATSAPP } from '../config'
@@ -100,7 +98,6 @@ const rubros = rubrosConSocios(await todosLosSocios()).sort(
       <LlamadoPedido />
     </div>
 
-    <template data-icono-wa><Icono paths={ICONOS.whatsapp} /></template>
   </div>
 </Base>
 

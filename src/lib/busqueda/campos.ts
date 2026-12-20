@@ -22,6 +22,15 @@ export interface DocBusqueda {
   empresas?: true
   factura?: true
   mayor?: true
+  /** Lo que muestra la tarjeta (contenidoTarjeta). No se indexa: el texto ya está en servicios y en la ficha. */
+  productos: string[]
+  /** Los productos que no entran en la tarjeta; solo si hay. */
+  masProductos?: number
+  lineas: { icono: 'mapa' | 'envio' | 'abierto' | 'factura' | 'calendario'; texto: string }[]
+  /** Solo si la tarjeta lleva la línea de abierto. */
+  horarios?: Partial<Record<'lu' | 'ma' | 'mi' | 'ju' | 'vi' | 'sa' | 'do', { abre: string; cierra: string }[]>>
+  /** Foto de portada para la franja de la tarjeta, si hay. */
+  portada?: string
   /** Hasta dónde llega (igual que `Cobertura` de la ficha, repetido acá para no importar Zod). */
   cobertura?: { tipo: 'ciudad' | 'ciudades' | 'central' | 'pais'; ciudades?: string[] }
 }
