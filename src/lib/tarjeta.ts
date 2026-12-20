@@ -47,7 +47,10 @@ export function contenidoTarjeta(s: {
 
   const lineas: LineaTarjeta[] = []
   if (s.ciudad) lineas.push({ icono: 'mapa', texto: s.barrio ? `${s.ciudad} · ${s.barrio}` : s.ciudad })
-  else if (s.ficha.cobertura?.tipo === 'pais') lineas.push({ icono: 'envio', texto: 'Envía a todo el país' })
+  else {
+    const envio = textoEnvio(s.ficha.cobertura)
+    if (envio) lineas.push({ icono: 'envio', texto: envio })
+  }
   const conHorario = estadoAhora(s.ficha.horarios, UN_MOMENTO) !== undefined
   if (conHorario) lineas.push({ icono: 'abierto', texto: TEXTO_ABIERTO })
   if (s.ficha.factura === true) lineas.push({ icono: 'factura', texto: 'Da factura' })
@@ -63,4 +66,21 @@ export function contenidoTarjeta(s: {
   if (descripcion) contenido.descripcion = descripcion
   if (visibles.some((l) => l.icono === 'abierto')) contenido.horarios = s.ficha.horarios
   return contenido
+}
+
+/** Sin ciudad, la tarjeta dice hasta dónde envía. undefined si no hay cobertura útil. */
+export function textoEnvio(cobertura: Cobertura | undefined): string | undefined {
+  switch (cobertura?.tipo) {
+    case 'pais':
+      return 'Envía a todo el país'
+    case 'central':
+      return 'Envía a Asunción y Central'
+    case 'ciudades': {
+      const ciudades = cobertura.ciudades ?? []
+      if (ciudades.length === 0) return undefined
+      return ciudades.length === 1 ? `Envía a ${ciudades[0]}` : `Envía a ${ciudades.length} ciudades`
+    }
+    default:
+      return undefined
+  }
 }

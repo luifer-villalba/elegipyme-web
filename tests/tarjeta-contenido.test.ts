@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contenidoTarjeta } from '../src/lib/tarjeta'
+import type { Cobertura } from '../src/lib/ficha/esquema'
 
 const HORARIOS = { lu: [{ abre: '08:00', cierra: '18:00' }] }
 const base = { rubroNombre: 'Alimentos y bebidas', servicios: [], ficha: {} }
@@ -44,6 +45,14 @@ describe('contenidoTarjeta', () => {
     const pais = contenidoTarjeta({ ...base, ficha: { cobertura: { tipo: 'pais' } } })
     expect(pais.lineas[0]).toEqual({ icono: 'envio', texto: 'Envía a todo el país' })
     expect(contenidoTarjeta(base).lineas).toEqual([])
+  })
+
+  it('sin ciudad: también dice si envía a Central o a otras ciudades', () => {
+    const linea = (cobertura: Cobertura) => contenidoTarjeta({ ...base, ficha: { cobertura } }).lineas[0]?.texto
+    expect(linea({ tipo: 'central' })).toBe('Envía a Asunción y Central')
+    expect(linea({ tipo: 'ciudades', ciudades: ['Luque'] })).toBe('Envía a Luque')
+    expect(linea({ tipo: 'ciudades', ciudades: ['Luque', 'Limpio', 'Itá'] })).toBe('Envía a 3 ciudades')
+    expect(linea({ tipo: 'ciudad' })).toBeUndefined()
   })
 
   it('factura: false no da línea', () => {

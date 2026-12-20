@@ -3,10 +3,8 @@
  *
  * - og: 1200×630, la og:image de la ficha (WhatsApp, Facebook). PNG y no SVG:
  *   los scrapers de Meta no renderizan SVG.
- * - ficha: 1200×480, el encabezado de la ficha (solo color y trama: el texto
- *   ya está en el HTML).
  *
- * Si el socio tiene "Foto (URL)", las dos salen de la foto recortada. Si la
+ * Si el socio tiene "Foto (URL)", sale de la foto recortada. Si la
  * foto no se puede bajar, se usa la generada y el build lo avisa.
  *
  * El nombre del archivo lleva un hash del contenido: si cambia el nombre, el
@@ -24,7 +22,7 @@ import { actividad } from '../presentacion'
 import type { Socio } from '../ficha/vista'
 
 const VERSION = 1
-export const TAMANOS = { og: { ancho: 1200, alto: 630 }, ficha: { ancho: 1200, alto: 480 } } as const
+export const TAMANOS = { og: { ancho: 1200, alto: 630 } } as const
 export type TipoPortada = keyof typeof TAMANOS
 
 const require = createRequire(import.meta.url)

@@ -7,10 +7,9 @@ export const getStaticPaths = (async () => {
   const socios = await todosLosSocios()
   const rutas = []
   for (const socio of socios) {
-    for (const tipo of ['og', 'ficha'] as TipoPortada[]) {
-      const archivo = (await rutaPortada(socio, tipo)).replace('/portadas/', '')
-      rutas.push({ params: { archivo }, props: { socio, tipo } })
-    }
+    const tipo: TipoPortada = 'og'
+    const archivo = (await rutaPortada(socio, tipo)).replace('/portadas/', '')
+    rutas.push({ params: { archivo }, props: { socio, tipo } })
   }
   return rutas
 }) satisfies GetStaticPaths

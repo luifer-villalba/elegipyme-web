@@ -6,7 +6,7 @@ import { rubroPorSlug } from '../src/data/rubros'
 import { claseNombre, itemsCintaFicha } from '../src/lib/ficha/cabecera'
 import { type FichaGuardada, fichaGuardadaSchema } from '../src/lib/ficha/esquema'
 import { aVista, type Socio } from '../src/lib/ficha/vista'
-import { lugarCabecera, portadaCabecera } from '../src/lib/presentacion'
+import { lugarCabecera } from '../src/lib/presentacion'
 import Ficha from '../src/pages/[slug]/index.astro'
 
 describe('lugarCabecera', () => {
@@ -19,19 +19,6 @@ describe('lugarCabecera', () => {
   })
   it('sin datos, nada', () => {
     expect(lugarCabecera({})).toBeUndefined()
-  })
-})
-
-describe('portadaCabecera', () => {
-  const generada = '/portadas/x-ficha-abc.png'
-  it('la imagen local de muestra va tal cual', () => {
-    expect(portadaCabecera('/muestra/x-portada.svg', generada)).toBe('/muestra/x-portada.svg')
-  })
-  it('una foto externa pasa por la portada generada', () => {
-    expect(portadaCabecera('https://ejemplo.com/foto.jpg', generada)).toBe(generada)
-  })
-  it('sin foto, la portada generada', () => {
-    expect(portadaCabecera(undefined, generada)).toBe(generada)
   })
 })
 
