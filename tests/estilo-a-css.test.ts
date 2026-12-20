@@ -72,3 +72,34 @@ describe('tipografía del estilo A', () => {
     expect(b).toMatch(/text-decoration-line:\s*none;/)
   })
 })
+
+/** Reglas sin anidar `selector { cuerpo }` (las de adentro de un @media también). */
+function reglas(texto: string): { selector: string; cuerpo: string }[] {
+  return [...texto.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ selector: m[1].trim(), cuerpo: m[2] }))
+}
+
+describe('píldoras y sin sombras (estilo A)', () => {
+  it('box-shadow solo en .logo-montado y en los :focus-visible', () => {
+    const conSombra = reglas(global)
+      .filter((r) => /box-shadow\s*:/.test(r.cuerpo))
+      .map((r) => r.selector)
+      .filter((s) => !s.includes('.logo-montado') && !s.includes(':focus-visible'))
+    expect(conSombra).toEqual([])
+  })
+  it('no quedan tokens de sombra salvo el del logo montado', () => {
+    expect(tokens).not.toMatch(/--shadow-(tarjeta|boton|flotante)/)
+  })
+  it('.boton y .chip son píldoras', () => {
+    expect(regla(global, '.boton')).toMatch(/border-radius:\s*999px;/)
+    expect(regla(global, '.chip')).toMatch(/border-radius:\s*999px;/)
+  })
+  it('existen las variantes crema, blanco y borde', () => {
+    for (const v of ['.boton-crema', '.boton-blanco', '.boton-borde']) expect(global).toContain(v)
+  })
+  it('.logo-montado lleva sombra, borde de 3 px y radio de 18 px', () => {
+    const r = regla(global, '.logo-montado')
+    expect(r).toMatch(/box-shadow:\s*0 4px 14px rgb\(22 19 43 \/ \.18\);/)
+    expect(r).toMatch(/border:\s*3px solid var\(--color-superficie\);/)
+    expect(r).toMatch(/border-radius:\s*18px;/)
+  })
+})

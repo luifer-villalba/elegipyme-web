@@ -111,9 +111,10 @@ const visibleVacio = [
   [/<(p|dd|dt|h1|h2|h3|li|span|strong)\b[^>]*>\s*<\/\1>/, 'un elemento vacío'],
   [/href="(?:|#|undefined|null)"/, 'un link vacío'],
   [/(?:wa\.me\/|tel:|mailto:)(?:"|undefined|null|\?)/, 'un link de contacto sin número o correo'],
-  [/<a\b[^>]*>\s*<\/a>/, 'un link sin texto'],
-  [/(?!\u00A9|\u00AE|\u2122)\p{Extended_Pictographic}/u, 'un emoji']
+  [/<a\b[^>]*>\s*<\/a>/, 'un link sin texto']
 ]
+// Sitio sin emojis (D-057): en ninguna página, ni en las de muestra. © ® ™ no cuentan.
+const emoji = /(?!\u00A9|\u00AE|\u2122)\p{Extended_Pictographic}/u
 
 // Los avisos (role="status", aria-live) arrancan vacíos a propósito: se llenan con JS.
 function sinScripts(t) {
@@ -144,6 +145,8 @@ for (const archivo of paginas) {
   const visible = sinScripts(t)
   const slug = ruta.match(/^\/([^/]+)\/index\.html$/)?.[1]
   // En todas las páginas, no solo en las fichas.
+  const conEmoji = visible.match(emoji)
+  if (conEmoji) error(`${ruta}: un emoji → ${conEmoji[0]}`)
   for (const id of seccionesVacias(visible)) error(`${ruta}: la sección "${id}" tiene el título y nada más`)
 
   // Fichas de muestra: pymes inventadas que nunca se publican ni se indexan.

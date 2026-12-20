@@ -149,9 +149,11 @@ const temaGuardado = `try{if(localStorage.getItem('tema')==='oscuro'){document.d
           <div class="border-t border-linea-oscura">
             <div class="contenedor flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4">
               <FranjaHechos clase="suave text-xs" />
-              {/* Modo oscuro a elección (D-052): sin JS no se ve; la isla tema.ts lo muestra y le pone el emoji
-                  (validate:build no deja emojis en el HTML de las fichas). */}
+              {/* Modo oscuro a elección (D-052): sin JS no se ve; la isla tema.ts lo muestra y cambia el texto.
+                  Los dos íconos van en el HTML y el CSS muestra uno según el tema (D-057, sin emojis). */}
               <button type="button" class="boton boton-tema" data-tema-boton hidden>
+                <Icono paths={ICONOS.luna} clase="tema-icono-luna" />
+                <Icono paths={ICONOS.sol} clase="tema-icono-sol" />
                 <span data-tema-texto>Usar modo oscuro</span>
               </button>
             </div>

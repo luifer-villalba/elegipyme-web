@@ -9,6 +9,8 @@ import TramaRubro from '../../components/TramaRubro.astro'
 import { SITE_HOST, SITE_NAME, SITE_URL, TURNSTILE_SITE_KEY, WHATSAPP_AYUDA } from '../../config'
 import { RUBROS } from '../../data/rubros'
 import Encabezado from '../../components/Encabezado.astro'
+import Icono from '../../components/Icono.astro'
+import { ICONOS } from '../../components/iconos'
 import Base from '../../layouts/Base.astro'
 import { PASOS } from '../../lib/alta/formulario/pasos'
 import { CIUDADES } from '../../data/ciudades'
@@ -17,10 +19,10 @@ import { DIAS, PLANTILLAS } from '../../islands/formulario/horarios'
 import { TEXTO_ENVIO, TEXTO_PAGOS, TEXTO_VENDE_A } from '../../lib/ficha/textos'
 
 const TENER_A_MANO = [
-  ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo.', '🖼️'],
-  ['Tu número de WhatsApp de ventas.', 'Es donde te van a escribir los clientes.', '💬'],
-  ['Dos o más fotos de tus trabajos,', 'si tenés. No son obligatorias.', '📷'],
-  ['Tus horarios de atención.', '', '🕘']
+  ['El logo de tu negocio.', 'Si no tenés, te ayudamos a conseguirlo.', ICONOS.imagen],
+  ['Tu número de WhatsApp de ventas.', 'Es donde te van a escribir los clientes.', ICONOS.whatsapp],
+  ['Dos o más fotos de tus trabajos,', 'si tenés. No son obligatorias.', ICONOS.foto],
+  ['Tus horarios de atención.', '', ICONOS.reloj]
 ]
 const PRECIOS = [0, 1, 2, 3, 4]
 // Las etiquetas del formulario siguen la especificación ("Local a la calle"); la ficha usa TEXTO_ATENCION.
@@ -99,9 +101,9 @@ const TAMANOS = [
           <h2 class="mt-6 text-xl font-extrabold">Tené a mano:</h2>
           <ul class="mt-3 grid gap-2.5">
             {
-              TENER_A_MANO.map(([fuerte, resto, emoji]) => (
+              TENER_A_MANO.map(([fuerte, resto, icono]) => (
                 <li class="flex items-start gap-3 rounded-lg bg-papel p-3">
-                  <span class="text-2xl leading-none" aria-hidden="true">{emoji}</span>
+                  <Icono paths={icono} clase="shrink-0 text-accion-texto" tamano={24} />
                   <span>
                     <strong>{fuerte}</strong>
                     {resto && ` ${resto}`}
@@ -298,7 +300,7 @@ const TAMANOS = [
           <div data-campo="logo" class="grid gap-4">
             <h3 class="font-bold">Tu logo</h3>
             <label class={zona}>
-              <span class="text-3xl" aria-hidden="true">📷</span>
+              <Icono paths={ICONOS.imagen} clase="text-accion-texto" tamano={32} />
               <span class="font-bold">Tocá acá para elegir tu logo</span>
               <span class="text-sm text-secundario">Una imagen JPG, PNG, WebP o HEIC (la del iPhone).</span>
               <input
@@ -394,7 +396,7 @@ const TAMANOS = [
             <ol class="grid gap-3" data-lista-fotos aria-label="Fotos cargadas"></ol>
             <div data-elegir-fotos>
               <label class={zona}>
-                <span class="text-3xl" aria-hidden="true">📷</span>
+                <Icono paths={ICONOS.foto} clase="text-accion-texto" tamano={32} />
                 <span class="font-bold">Elegir fotos</span>
                 <span class="text-sm text-secundario">Podés elegir varias juntas.</span>
                 <input id="i-fotos" type="file" class="sr-only" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif" aria-describedby="error-fotos" />
@@ -710,7 +712,7 @@ const TAMANOS = [
         <section data-paso="fin" aria-labelledby="t-paso-fin" class="tarjeta grid gap-6 p-5 sm:p-8" hidden>
           <Encabezado id="t-paso-fin" enfocable titulo="Recibimos" fuerte="la ficha" />
           <div class="flex items-start gap-3">
-            <span class="text-3xl leading-none" aria-hidden="true">🎉</span>
+            <Icono paths={ICONOS.hecho} clase="shrink-0 text-accion-texto" tamano={32} />
             <p class="text-lg" data-fin-aviso>La revisamos y te avisamos por WhatsApp.</p>
           </div>
           <div class="marco-vista grid gap-2">
@@ -750,7 +752,7 @@ const TAMANOS = [
       </aside>
     </div>
 
-    <dialog data-dialogo-vista class="marco-vista m-auto w-[calc(100%-1rem)] max-w-xl shadow-flotante" aria-labelledby="t-dialogo-vista">
+    <dialog data-dialogo-vista class="marco-vista m-auto w-[calc(100%-1rem)] max-w-xl" aria-labelledby="t-dialogo-vista">
       <div class="flex items-center justify-between gap-2">
         <h2 id="t-dialogo-vista" class="text-lg font-extrabold">Así se ve tu ficha</h2>
         <button type="button" class="boton boton-secundario" data-cerrar-vista>Cerrar</button>

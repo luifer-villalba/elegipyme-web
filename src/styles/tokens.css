@@ -89,10 +89,7 @@
   --radius-xl: 28px;
   --radius-full: 9999px;
 
-  /* Sombras */
-  --shadow-tarjeta: 0 1px 2px rgb(22 19 43 / .06), 0 8px 24px rgb(22 19 43 / .08);
-  --shadow-boton: 0 2px 0 rgb(22 19 43 / .12), 0 6px 16px rgb(173 67 37 / .22);
-  --shadow-flotante: 0 12px 32px rgb(22 19 43 / .18);
+  /* Sin tokens de sombra (D-056): el sitio es plano y la única sombra, la de .logo-montado, vive en global.css. */
 
   /* Movimiento */
   --ease-rebote: cubic-bezier(.2, .8, .2, 1);
@@ -171,8 +168,5 @@
     /* Terracota aclarada: 8,64:1 sobre papel, 7,88 sobre superficie, 7,00 sobre gris y 7,12 sobre beige */
     --color-accion-texto: #F29A7E;
     --color-velo: rgb(18 16 34 / .6);
-
-    --shadow-tarjeta: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
-    --shadow-flotante: 0 12px 32px rgb(0 0 0 / .5);
   }
 }

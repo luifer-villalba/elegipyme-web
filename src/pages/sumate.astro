@@ -1,5 +1,7 @@
 ---
 import Encabezado from '../components/Encabezado.astro'
+import Icono from '../components/Icono.astro'
+import { ICONOS } from '../components/iconos'
 import Sello from '../components/Sello.astro'
 import { GRATIS, MENSAJE_WHATSAPP, SIGNUP_FORM_URL, SITE_HOST, TURNSTILE_SITE_KEY } from '../config'
 import Base from '../layouts/Base.astro'
@@ -42,28 +44,28 @@ const externo = destino === SIGNUP_FORM_URL ? { target: '_blank', rel: 'noopener
     <ul class="mt-8 grid gap-3 sm:grid-cols-2">
       <li class="tarjeta p-4">
         <div class="flex items-center gap-3">
-          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🔗</span>
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-accion-texto"><Icono paths={ICONOS.enlace} tamano={22} /></span>
           <p class="font-extrabold">Tu link corto</p>
         </div>
         <p class="mt-1 text-secundario">{SITE_HOST}/tu-pyme. Para la bio de Instagram, tus estados y tu firma.</p>
       </li>
       <li class="tarjeta p-4">
         <div class="flex items-center gap-3">
-          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">💬</span>
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-accion-texto"><Icono paths={ICONOS.whatsapp} tamano={22} /></span>
           <p class="font-extrabold">Botón de WhatsApp</p>
         </div>
         <p class="mt-1 text-secundario">El mensaje te llega con “{MENSAJE_WHATSAPP}”. Sabés de dónde vino.</p>
       </li>
       <li class="tarjeta p-4">
         <div class="flex items-center gap-3">
-          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🖨️</span>
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-accion-texto"><Icono paths={ICONOS.imprimir} tamano={22} /></span>
           <p class="font-extrabold">Cartel A5 con QR</p>
         </div>
         <p class="mt-1 text-secundario">Lo imprimís y lo pegás en el mostrador. Escanean y te escriben.</p>
       </li>
       <li class="tarjeta p-4">
         <div class="flex items-center gap-3">
-          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-xl" aria-hidden="true">🔎</span>
+          <span class="grid size-11 shrink-0 place-items-center rounded-full bg-accion-claro text-accion-texto"><Icono paths={ICONOS.buscar} tamano={22} /></span>
           <p class="font-extrabold">Aparecés en el buscador</p>
         </div>
         <p class="mt-1 text-secundario">Cuando alguien busca lo que hacés, aunque lo escriba distinto o con errores.</p>

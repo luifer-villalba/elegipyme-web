@@ -1,5 +1,7 @@
 ---
 import Encabezado from '../components/Encabezado.astro'
+import Icono from '../components/Icono.astro'
+import { ICONOS } from '../components/iconos'
 import LlamadoSumate from '../components/LlamadoSumate.astro'
 import Migas from '../components/Migas.astro'
 import { GRATIS } from '../config'
@@ -13,7 +15,8 @@ import { jsonLdQueEs } from '../lib/schema'
  * D-044: /que-es, la página que explica el sitio para personas e IA.
  * El texto sale de src/data/que-es.ts (el mismo del JSON-LD y de llms.txt).
  */
-const FONDOS_EMOJI = ['bg-sol', 'bg-menta', 'bg-accion-claro', 'bg-coral', 'bg-beige']
+// Fondo y color del ícono: sobre sol, menta y coral va tinta; sobre los claros, el texto que les corresponde.
+const FONDOS_ICONO = ['bg-sol text-tinta', 'bg-menta text-tinta', 'bg-accion-claro text-accion-texto', 'bg-coral text-tinta', 'bg-beige text-texto']
 ---
 
 <Base
@@ -52,10 +55,10 @@ const FONDOS_EMOJI = ['bg-sol', 'bg-menta', 'bg-accion-claro', 'bg-coral', 'bg-b
                 <section id={p.id} class="tarjeta h-full scroll-mt-24 p-5" aria-labelledby={`titulo-pregunta-${p.id}`}>
                   <div class="flex items-center gap-3">
                     <span
-                      class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl ${FONDOS_EMOJI[i % FONDOS_EMOJI.length]}`}
+                      class={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${FONDOS_ICONO[i % FONDOS_ICONO.length]}`}
                       aria-hidden="true"
                     >
-                      {p.emoji}
+                      <Icono paths={ICONOS[p.icono]} tamano={22} />
                     </span>
                     <h2 id={`titulo-pregunta-${p.id}`} class="titulo-seccion">
                       {p.pregunta}

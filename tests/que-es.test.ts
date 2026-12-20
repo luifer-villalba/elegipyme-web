@@ -14,7 +14,7 @@ describe('qué es Elegí Pyme', () => {
   })
 
   it('ningún texto vacío, sin palabras prohibidas ni relleno', () => {
-    const textos = [...HECHOS, ...PREGUNTAS.flatMap((p) => [p.id, p.emoji, p.pregunta, p.respuesta])]
+    const textos = [...HECHOS, ...PREGUNTAS.flatMap((p) => [p.id, p.pregunta, p.respuesta])]
     for (const t of textos) {
       expect(t.trim()).not.toBe('')
       expect(t).not.toMatch(PROHIBIDAS)

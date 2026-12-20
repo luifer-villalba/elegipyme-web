@@ -50,7 +50,7 @@ const og = imagen ? await getImage({ src: imagen, width: 1200, height: 630, fit:
         </Encabezado>
         {
           imagen && imagenAlt && (
-            <Image src={imagen} alt={imagenAlt} widths={[360, 720, 1080]} sizes="(min-width: 48rem) 720px, 100vw" class="mt-6 w-full rounded-xl object-cover shadow-tarjeta" loading="eager" />
+            <Image src={imagen} alt={imagenAlt} widths={[360, 720, 1080]} sizes="(min-width: 48rem) 720px, 100vw" class="mt-6 w-full rounded-xl object-cover" loading="eager" />
           )
         }
       </div>
