@@ -31,6 +31,11 @@ describe('otras pymes del rubro', () => {
     expect(otrasDelRubro(socios[0], socios, 10).map((x) => x.slug)).toEqual(['caro', 'beto', 'eva', 'fede'])
   })
 
+  it('por defecto da hasta 4 (la fila de la ficha estilo A)', () => {
+    const muchos = ['a', 'b', 'c', 'd', 'e', 'f'].map((n) => s(n, 'ropa', 'Luque'))
+    expect(otrasDelRubro(muchos[0], muchos)).toHaveLength(4)
+  })
+
   it('corta en la cantidad pedida', () => {
     expect(otrasDelRubro(socios[0], socios, 2)).toHaveLength(2)
   })

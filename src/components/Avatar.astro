@@ -12,8 +12,10 @@ interface Props {
   nombre: string
   logo?: string
   tamano?: number
+  /** `eager` para los logos que se ven sin bajar (hero, cabecera). */
+  carga?: 'lazy' | 'eager'
 }
-const { slug, nombre, logo, tamano = 56 } = Astro.props
+const { slug, nombre, logo, tamano = 56, carga = 'lazy' } = Astro.props
 const estilo = `width:${tamano}px;height:${tamano}px;font-size:${Math.round(tamano * 0.36)}px`
 ---
 
@@ -26,7 +28,7 @@ const estilo = `width:${tamano}px;height:${tamano}px;font-size:${Math.round(tama
         alt={`Logo de ${nombre}`}
         width={tamano}
         height={tamano}
-        loading="lazy"
+        loading={carga}
         decoding="async"
         class="absolute inset-0 h-full w-full rounded-md border border-borde bg-blanco object-contain"
         onerror="this.remove()"

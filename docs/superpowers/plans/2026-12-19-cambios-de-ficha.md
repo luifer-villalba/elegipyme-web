@@ -297,7 +297,7 @@
 
 ## Parte B: la ficha en dos columnas (variante A)
 
-### Tarea 9: dos columnas en la computadora
+### Tarea 9: dos columnas en la computadora (pasa al plan de estilo A)
 
 **Archivos:**
 - Crear: `src/components/ficha/ContactoLateral.astro`, con WhatsApp, Llamar, Cómo llegar y Contacto, usando la misma lógica y los mismos `data-evento` que `Cabecera.astro`.

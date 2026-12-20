@@ -1,0 +1,60 @@
+---
+import type { Socio } from '../../lib/ficha/vista'
+import { urlMaps } from '../../lib/presentacion'
+import BotonWhatsApp from '../BotonWhatsApp.astro'
+import Icono from '../Icono.astro'
+import { ICONOS } from '../iconos'
+
+/**
+ * Tarjeta de contacto de la ficha (columna derecha, fija al bajar en la computadora;
+ * primera en el celular): el WhatsApp grande y la fila de Llamar, Cómo llegar y
+ * Guardar contacto. Lo que falta no deja ni su botón; sin nada, no hay tarjeta.
+ */
+interface Props {
+  socio: Socio
+}
+const { socio } = Astro.props
+const tel = socio.telefono
+const maps = urlMaps(socio)
+const puedeGuardar = Boolean(tel || socio.email)
+---
+
+{
+  (tel || maps || puedeGuardar) && (
+    <div class="tarjeta p-4 sm:p-5" data-contacto>
+      {tel?.whatsapp && (
+        <div data-wa-principal>
+          <BotonWhatsApp numero={tel.whatsapp} slug={socio.slug} origen="ficha" texto="Escribile por WhatsApp" clase="w-full text-lg" />
+        </div>
+      )}
+      {(tel || maps || puedeGuardar) && (
+        <ul class:list={['grid grid-cols-3 gap-2', tel?.whatsapp && 'mt-3']}>
+          {tel && (
+            <li>
+              <a href={`tel:${tel.llamar}`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" data-evento="llamar" data-socio={socio.slug}>
+                <Icono paths={ICONOS.telefono} />
+                Llamar
+              </a>
+            </li>
+          )}
+          {maps && (
+            <li>
+              <a href={maps} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" target="_blank" rel="noopener">
+                <Icono paths={ICONOS.mapa} />
+                Cómo llegar
+              </a>
+            </li>
+          )}
+          {puedeGuardar && (
+            <li>
+              <a href={`/${socio.slug}/contacto.vcf`} download={`${socio.slug}.vcf`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm">
+                <Icono paths={ICONOS.contacto} />
+                Guardar contacto
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
+  )
+}

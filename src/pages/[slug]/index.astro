@@ -4,6 +4,7 @@ import AhoraMismo from '../../components/ficha/AhoraMismo.astro'
 import ArmaTuPedido from '../../components/ficha/ArmaTuPedido.astro'
 import BarraWhatsApp from '../../components/ficha/BarraWhatsApp.astro'
 import Cabecera from '../../components/ficha/Cabecera.astro'
+import Contacto from '../../components/ficha/Contacto.astro'
 import ComoComprar from '../../components/ficha/ComoComprar.astro'
 import Confianza from '../../components/ficha/Confianza.astro'
 import HorariosYDonde from '../../components/ficha/HorariosYDonde.astro'
@@ -11,6 +12,7 @@ import PymeAPyme from '../../components/ficha/PymeAPyme.astro'
 import QueOfrece from '../../components/ficha/QueOfrece.astro'
 import TituloFicha from '../../components/ficha/TituloFicha.astro'
 import Trabajos from '../../components/ficha/Trabajos.astro'
+import Cinta from '../../components/Cinta.astro'
 import Icono from '../../components/Icono.astro'
 import TarjetaSocio from '../../components/TarjetaSocio.astro'
 import { ICONOS } from '../../components/iconos'
@@ -20,7 +22,8 @@ import Base from '../../layouts/Base.astro'
 import { qrSvg } from '../../lib/compartir'
 import { crucesDe, todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
-import { linkCorto, portadaCabecera, urlFicha } from '../../lib/presentacion'
+import { itemsCintaFicha } from '../../lib/ficha/cabecera'
+import { linkCorto, urlFicha } from '../../lib/presentacion'
 import { otrasDelRubro } from '../../lib/otras'
 import { datosEstructurados } from '../../lib/schema'
 import type { Socio } from '../../lib/ficha/vista'
@@ -33,10 +36,10 @@ export const getStaticPaths = (async () => {
 const { socio, otras = [] } = Astro.props as { socio: Socio; otras?: Socio[] }
 const rubro = rubroPorSlug(socio.rubro)
 const portadaOg = await rutaPortada(socio, 'og')
-const portadaFicha = await rutaPortada(socio, 'ficha')
 const qr = await qrSvg(socio.slug)
 const cruces = await crucesDe(socio.slug)
 const tel = socio.telefono
+const cinta = itemsCintaFicha({ servicios: socio.servicios, ciudad: socio.ciudad, rubro: rubro.corto, desde: socio.ficha.desde })
 /** /pedir-cambio ofrece algo solo con Turnstile (formulario) o con el WhatsApp de ayuda. */
 const pedidosAbiertos = Boolean(TURNSTILE_SITE_KEY || WHATSAPP_AYUDA)
 const descripcion =
@@ -54,72 +57,80 @@ const descripcion =
   noindex={socio.muestra}
   markdown={socio.muestra ? undefined : `/${socio.slug}.md`}
 >
-  <div class="bg-gris pb-12">
-  <article class="contenedor max-w-3xl px-0 sm:px-4" style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
+  <article style={`--rubro:${rubro.color};--rubro-claro:${rubro.claro}`}>
     {
       socio.muestra && (
-        <p class="mx-4 mt-4 rounded-md border border-borde-control bg-superficie p-4 text-sm font-semibold sm:mx-0" data-muestra>
+        <p class="contenedor py-3 text-sm font-semibold" data-muestra>
           Ficha de muestra: este negocio no existe. Así se ve una ficha completa.
         </p>
       )
     }
-    <Cabecera socio={socio} portada={portadaCabecera(socio.foto, portadaFicha)} />
+    <Cabecera socio={socio} />
+    <Cinta items={cinta} tono="tinta" />
 
-    <div class="px-4 pt-4 sm:px-0">
-      <QueOfrece ficha={socio.ficha} slug={socio.slug} />
-      <AhoraMismo ficha={socio.ficha} />
-      <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
-      <Trabajos ficha={socio.ficha} />
-      <PymeAPyme ficha={socio.ficha} cruces={cruces} />
+    <div class="bg-gris pb-12">
+      <div class="contenedor grid gap-x-8 pt-14 lg:grid-cols-[1fr_22rem] lg:items-start lg:pt-10">
+        <aside class="lg:sticky lg:top-4 lg:order-2" aria-label="Contacto">
+          <Contacto socio={socio} />
+        </aside>
+        <div class="min-w-0 lg:order-1">
+          <QueOfrece ficha={socio.ficha} slug={socio.slug} />
+          <AhoraMismo ficha={socio.ficha} />
+          <ArmaTuPedido ficha={socio.ficha} slug={socio.slug} />
+          <Trabajos ficha={socio.ficha} />
+          <PymeAPyme ficha={socio.ficha} cruces={cruces} />
 
-      <ComoComprar ficha={socio.ficha} />
-      <HorariosYDonde ficha={socio.ficha} slug={socio.slug} />
-      <Confianza ficha={socio.ficha} />
+          <ComoComprar ficha={socio.ficha} />
+          <HorariosYDonde ficha={socio.ficha} slug={socio.slug} />
+          <Confianza ficha={socio.ficha} />
 
-      <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="compartir" data-compartir>
-        <TituloFicha id="compartir" icono={ICONOS.copiar}>Pasá el dato</TituloFicha>
-        <p class="mt-1 text-secundario">¿Conocés a alguien que lo necesita? Mandale el link.</p>
-        <div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div class="flex-1">
-            <p class="text-sm font-bold text-meta">Link corto</p>
-            <div class="mt-1 flex flex-wrap items-center gap-2">
-              <p class="min-w-0 flex-1 text-lg font-extrabold break-all" data-link={urlFicha(socio.slug)}>{linkCorto(socio.slug)}</p>
-              <button type="button" class="boton boton-principal shrink-0" data-copiar>
-                <Icono paths={ICONOS.copiar} />
-                <span data-copiar-texto>Copiar</span>
-              </button>
+          <section class="tarjeta mt-4 p-5 sm:p-6" aria-labelledby="compartir" data-compartir>
+            <TituloFicha id="compartir" icono={ICONOS.copiar}>Pasá el dato</TituloFicha>
+            <p class="mt-1 text-secundario">¿Conocés a alguien que lo necesita? Mandale el link.</p>
+            <div class="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
+              <div class="flex-1">
+                <p class="text-sm font-bold text-meta">Link corto</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2">
+                  <p class="min-w-0 flex-1 text-lg font-extrabold break-all" data-link={urlFicha(socio.slug)}>{linkCorto(socio.slug)}</p>
+                  <button type="button" class="boton boton-principal shrink-0" data-copiar>
+                    <Icono paths={ICONOS.copiar} />
+                    <span data-copiar-texto>Copiar</span>
+                  </button>
+                </div>
+                <p class="mt-1 min-h-6 text-sm text-secundario" role="status" data-copiar-estado></p>
+                <a href={`/${socio.slug}/cartel`} class="boton boton-secundario mt-3">
+                  <Icono paths={ICONOS.imprimir} />
+                  Imprimir cartel con QR
+                </a>
+              </div>
+              <div class="flex flex-col items-center gap-2">
+                <div class="w-40" set:html={qr} role="img" aria-label={`Código QR de ${linkCorto(socio.slug)}`} />
+                <div class="flex gap-2">
+                  <a href={`/${socio.slug}/qr.png`} download={`qr-${socio.slug}.png`} class="boton boton-secundario px-3 text-sm">
+                    <Icono paths={ICONOS.descargar} />
+                    PNG
+                  </a>
+                  <a href={`/${socio.slug}/qr.svg`} download={`qr-${socio.slug}.svg`} class="boton boton-secundario px-3 text-sm">
+                    <Icono paths={ICONOS.descargar} />
+                    SVG
+                  </a>
+                </div>
+              </div>
             </div>
-            <p class="mt-1 min-h-6 text-sm text-secundario" role="status" data-copiar-estado></p>
-            <a href={`/${socio.slug}/cartel`} class="boton boton-secundario mt-3">
-              <Icono paths={ICONOS.imprimir} />
-              Imprimir cartel con QR
-            </a>
-          </div>
-          <div class="flex flex-col items-center gap-2">
-            <div class="w-40" set:html={qr} role="img" aria-label={`Código QR de ${linkCorto(socio.slug)}`} />
-            <div class="flex gap-2">
-              <a href={`/${socio.slug}/qr.png`} download={`qr-${socio.slug}.png`} class="boton boton-secundario px-3 text-sm">
-                <Icono paths={ICONOS.descargar} />
-                PNG
-              </a>
-              <a href={`/${socio.slug}/qr.svg`} download={`qr-${socio.slug}.svg`} class="boton boton-secundario px-3 text-sm">
-                <Icono paths={ICONOS.descargar} />
-                SVG
-              </a>
-            </div>
-          </div>
+          </section>
+
         </div>
-      </section>
+      </div>
 
       {
         otras.length > 0 && (
-          <section class="mt-10" aria-labelledby="t-otras">
+          <section class="contenedor mt-10" aria-labelledby="t-otras">
             <TituloFicha id="t-otras" icono={rubro.icono}>
               Otras pymes de {rubro.corto}
             </TituloFicha>
-            <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+            <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {otras.map((o) => (
-                <li>
+                <li class="h-full">
                   <TarjetaSocio socio={o} origen="ficha-otras" />
                 </li>
               ))}
@@ -132,19 +143,20 @@ const descripcion =
         )
       }
 
-      {
-        !socio.muestra && socio.slug && pedidosAbiertos && (
-          <p class="mt-10 text-sm text-secundario" data-pedir-cambio>
-            ¿Es tu negocio?{' '}
-            <a href={`/pedir-cambio?ficha=${socio.slug}`} class="enlace inline-flex min-h-11 items-center">
-              Pedí un cambio o que la saquemos
-            </a>
-          </p>
-        )
-      }
+      <div class="contenedor">
+        {
+          !socio.muestra && socio.slug && pedidosAbiertos && (
+            <p class="mt-10 text-sm text-secundario" data-pedir-cambio>
+              ¿Es tu negocio?{' '}
+              <a href={`/pedir-cambio?ficha=${socio.slug}`} class="enlace inline-flex min-h-11 items-center">
+                Pedí un cambio o que la saquemos
+              </a>
+            </p>
+          )
+        }
+      </div>
     </div>
   </article>
-  </div>
   {tel?.whatsapp && <BarraWhatsApp numero={tel.whatsapp} slug={socio.slug} />}
 </Base>
 

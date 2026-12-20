@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { beforeAll, describe, expect, it } from 'vitest'
 import ArmaTuPedido from '../src/components/ficha/ArmaTuPedido.astro'
-import Cabecera from '../src/components/ficha/Cabecera.astro'
+import Contacto from '../src/components/ficha/Contacto.astro'
 import HorariosYDonde from '../src/components/ficha/HorariosYDonde.astro'
 import Ficha from '../src/pages/[slug]/index.astro'
 import ejemplo from '../src/data/fichas-ejemplo.json'
@@ -32,8 +32,8 @@ function conTelefonos(tels: { whatsapp?: typeof WA; fijo?: typeof FIJO }) {
 describe('Pyme solo con teléfono fijo (sin WhatsApp)', () => {
   const socio = conTelefonos({ fijo: FIJO })
 
-  it('la cabecera tiene "Llamar" al fijo y "Guardar contacto", sin botón de WhatsApp', async () => {
-    const html = await container.renderToString(Cabecera, { props: { socio, portada: '/x.png' } })
+  it('la tarjeta de contacto tiene "Llamar" al fijo y "Guardar contacto", sin botón de WhatsApp', async () => {
+    const html = await container.renderToString(Contacto, { props: { socio } })
     expect(html).toContain('href="tel:+59521000000"')
     expect(html).toContain('Llamar')
     expect(html).toContain('Guardar contacto')

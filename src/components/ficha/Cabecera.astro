@@ -1,123 +1,98 @@
 ---
 import { rubroPorSlug } from '../../data/rubros'
+import { claseNombre } from '../../lib/ficha/cabecera'
 import type { Socio } from '../../lib/ficha/vista'
-import { lugarCabecera, urlMaps } from '../../lib/presentacion'
+import { lugarCabecera } from '../../lib/presentacion'
 import Avatar from '../Avatar.astro'
-import PildoraRubro from '../PildoraRubro.astro'
-import BotonWhatsApp from '../BotonWhatsApp.astro'
 import Icono from '../Icono.astro'
 import { ICONOS } from '../iconos'
+import TramaRubro from '../TramaRubro.astro'
 import Marcas from './Marcas.astro'
 
 /**
- * Bloque A de la ficha: portada con el logo encima (o las iniciales), rubro,
- * nombre, frase, marcas, "Desde" y lugar; abajo, WhatsApp y la fila de acciones.
- * Cada dato que falta no deja ni su fila.
+ * Cabecera de la ficha estilo A (D-056): bloque de lado a lado en el color plano del
+ * rubro, todo el texto en blanco. Rubro con su ícono, el nombre, la frase, la píldora
+ * del lugar y el sello. La trama va a la derecha (computadora) o en una franja de
+ * 24 px arriba (celular), nunca debajo del texto. El logo se monta sobre el borde de abajo.
  */
 interface Props {
   socio: Socio
-  /** Imagen de la portada: la foto local o la generada. */
-  portada: string
 }
-const { socio, portada } = Astro.props
+const { socio } = Astro.props
 const rubro = rubroPorSlug(socio.rubro)
 const frase = socio.ficha.frase
-const desde = socio.ficha.desde
 const lugar = lugarCabecera(socio)
-const maps = urlMaps(socio)
-const tel = socio.telefono
-const puedeGuardar = Boolean(tel || socio.email)
 ---
 
-<header>
-  <div class="sm:mt-6">
-    <img src={portada} alt="" width="1200" height="480" class="aspect-[5/2] w-full bg-gris object-cover sm:rounded-lg" fetchpriority="high" />
+<header class="cabecera-ficha relative text-sobre-color" style={`background-color:${rubro.color}`}>
+  <div class="h-6 overflow-hidden lg:hidden" data-trama-franja>
+    <TramaRubro rubro={rubro} clase="block" sufijo="franja" />
+  </div>
+  <div class="absolute inset-y-0 right-0 hidden w-1/3 overflow-hidden lg:block" data-trama-lado>
+    <TramaRubro rubro={rubro} clase="absolute inset-0" sufijo="lado" />
   </div>
 
-  <div class="px-4 sm:px-0">
-    <div class="identidad relative -mt-10 rounded-xl px-4 pb-5 sm:px-6 lg:-mt-14">
-      <div class="logo-montado relative -mt-8 lg:-mt-10">
-        <Avatar slug={socio.slug} nombre={socio.nombre} logo={socio.logo} tamano={104} />
-      </div>
-
-      <div class="flex flex-col items-start gap-2 pt-3">
-        <PildoraRubro rubro={rubro} />
-        <h1 class="h1 break-words">{socio.nombre}</h1>
-        {frase && <p class="text-lg text-secundario">{frase}</p>}
-        <Marcas socia={socio.socia} verificada={socio.verificada} />
-        {
-          (desde || lugar) && (
-            <ul class="mt-1 flex flex-wrap gap-2 text-sm font-bold">
-              {desde && (
-                <li class="dato-cabecera">
-                  <Icono paths={ICONOS.sello} tamano={16} />
-                  Desde {desde}
-                </li>
-              )}
-              {lugar && (
-                <li class="dato-cabecera">
-                  <Icono paths={ICONOS.mapa} tamano={16} />
-                  {lugar}
-                </li>
-              )}
-            </ul>
-          )
-        }
-      </div>
+  <div class="contenedor relative pt-6 pb-24 lg:pt-12 lg:pb-14">
+    <div class="flex max-w-2xl flex-col items-start gap-3 lg:max-w-[60%]">
+      <p class="inline-flex items-center gap-2 text-sm font-extrabold tracking-wide uppercase">
+        <Icono paths={rubro.icono} tamano={20} />
+        {rubro.nombre}
+      </p>
+      <h1 class={`${claseNombre(socio.nombre)} break-words`}>{socio.nombre}</h1>
+      {frase && <p class="text-lg font-semibold">{frase}</p>}
+      {
+        lugar && (
+          <p class="pildora-cabecera" data-pildora-ciudad>
+            <Icono paths={ICONOS.mapa} tamano={16} />
+            {lugar}
+          </p>
+        )
+      }
+      <Marcas socia={socio.socia} verificada={socio.verificada} />
     </div>
+  </div>
 
-    {
-      tel?.whatsapp && (
-        <div class="mt-6" data-wa-principal>
-          <BotonWhatsApp numero={tel.whatsapp} slug={socio.slug} origen="ficha" texto="Escribile por WhatsApp" clase="w-full text-lg" />
-        </div>
-      )
-    }
-
-    {
-      (tel || maps || puedeGuardar) && (
-        <ul class="mt-3 grid grid-cols-3 gap-2">
-          {tel && (
-            <li>
-              <a href={`tel:${tel.llamar}`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" data-evento="llamar" data-socio={socio.slug}>
-                <Icono paths={ICONOS.telefono} />
-                Llamar
-              </a>
-            </li>
-          )}
-          {maps && (
-            <li>
-              <a href={maps} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm" target="_blank" rel="noopener">
-                <Icono paths={ICONOS.mapa} />
-                Cómo llegar
-              </a>
-            </li>
-          )}
-          {puedeGuardar && (
-            <li>
-              <a href={`/${socio.slug}/contacto.vcf`} download={`${socio.slug}.vcf`} class="boton boton-secundario h-full w-full flex-col gap-1 text-sm">
-                <Icono paths={ICONOS.contacto} />
-                Guardar contacto
-              </a>
-            </li>
-          )}
-        </ul>
-      )
-    }
+  <div class="logo-cabecera">
+    <span class="logo-montado">
+      <Avatar slug={socio.slug} nombre={socio.nombre} logo={socio.logo} tamano={104} carga="eager" />
+    </span>
   </div>
 </header>
 
 <style>
-  .identidad {
-    background: var(--rubro-suave, var(--color-gris));
-  }
-  .dato-cabecera {
+  .pildora-cabecera {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
     min-height: 2rem;
-    padding: 0.25rem 0.75rem;
+    padding: 0.25rem 0.875rem;
     border-radius: 9999px;
-    background: var(--color-velo);
+    background: var(--color-crema);
+    color: var(--color-tinta);
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+  /* El logo, montado sobre el borde de abajo: a la izquierda en el celular,
+     sobre la trama a la derecha desde lg. */
+  .logo-cabecera {
+    position: absolute;
+    bottom: -44px;
+    left: var(--gutter);
+    z-index: 1;
+  }
+  .logo-cabecera .logo-montado {
+    rotate: -4deg;
+  }
+  @media (min-width: 64rem) {
+    .logo-cabecera {
+      top: 50%;
+      bottom: auto;
+      left: auto;
+      right: calc(100% / 6);
+      translate: 50% -50%;
+    }
+    .logo-cabecera .logo-montado {
+      rotate: -6deg;
+    }
   }
 </style>
