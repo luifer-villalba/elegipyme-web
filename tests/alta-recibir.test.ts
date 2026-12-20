@@ -271,6 +271,16 @@ describe('recibirSolicitud', () => {
       expect(privadoGuardado()).not.toHaveProperty('contactoCargo')
       expect(datosGuardados()).not.toHaveProperty('esDueno')
     })
+
+    it('con "No, la conozco" y "Quiero ser socia", descarta ese valor y no guarda nada', async () => {
+      const res = await recibirSolicitud(
+        armar({ privado: { ...privadoValido(), esDueno: false, esSocia: 'quiero' } }),
+        deps()
+      )
+      expect(res.status).toBe(400)
+      expect(await campos(res)).toEqual(['esSocia'])
+      expect(contar('fichas')).toBe(0)
+    })
   })
 
   describe('factura (D-049)', () => {

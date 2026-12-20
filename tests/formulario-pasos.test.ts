@@ -61,6 +61,16 @@ describe('pasos del formulario', () => {
     expect(armarPrivado(b)).toEqual({ esDueno: true, contactoCargo: 'dueno' })
   })
 
+  it('armarPrivado no manda "Quiero ser socia" si la pyme no es suya', () => {
+    const b = borradorVacio()
+    b.privado = { esDueno: false, esSocia: 'quiero' }
+    expect(armarPrivado(b)).toEqual({ esDueno: false })
+    b.privado = { esDueno: false, esSocia: 'no' }
+    expect(armarPrivado(b)).toEqual({ esDueno: false, esSocia: 'no' })
+    b.privado = { esDueno: true, esSocia: 'quiero' }
+    expect(armarPrivado(b)).toEqual({ esDueno: true, esSocia: 'quiero' })
+  })
+
   it('el paso 1 completo no tiene errores', () => {
     const b = borradorVacio()
     b.ficha = { nombre: 'Panadería Don Luis', rubro: 'alimentos', frase: 'Pan casero para almacenes' }

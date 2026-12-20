@@ -60,5 +60,7 @@ export function armarPrivado(b: Borrador): Record<string, unknown> {
   if (b.ficha.factura !== false) delete privado.motivoSinFactura
   // Qué es en el negocio solo se manda si dijo que el negocio es suyo.
   if (privado.esDueno !== true) delete privado.contactoCargo
+  // "Quiero ser socia" solo se manda si dijo que el negocio es suyo.
+  if (privado.esDueno === false && privado.esSocia === 'quiero') delete privado.esSocia
   return sinVacios(privado)
 }

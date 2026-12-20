@@ -187,6 +187,8 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
     if (ficha.factura !== false) delete privado.motivoSinFactura
     // Qué es en el negocio solo lo cuenta quien dice que el negocio es suyo (T4): si no, se descarta.
     if (privado.esDueno !== true) delete privado.contactoCargo
+    // "Quiero ser socia" solo lo dice quien es del negocio: si dijo que no es suyo, se descarta.
+    if (privado.esDueno === false && privado.esSocia === 'quiero') delete privado.esSocia
 
     const fichaOk = solicitudSchema.safeParse(ficha)
     const privadoOk = privadoSchema.safeParse(privado)
