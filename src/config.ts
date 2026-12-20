@@ -59,14 +59,14 @@ export const GRATIS = 'Gratis para siempre, para cualquier pyme'
 
 export { MENSAJE_WHATSAPP } from './lib/mensaje'
 
-/** Chips de "Lo más buscado" en el inicio. Cada uno lleva a /buscar?q=… */
+/** Chips de "Probá con" en el inicio y en /buscar. Cada uno lleva a /buscar?q=… */
 export const LO_MAS_BUSCADO = ['Panadería', 'Ropa', 'Imprenta', 'Abogado', 'Contador', 'Muebles', 'Fumigación', 'Joyas']
 
-/** Los 6 rubros del bloque "Buscá por rubro" del inicio (slugs de src/data/rubros.ts). */
-export const RUBROS_INICIO = ['alimentos', 'gastronomia', 'ropa', 'construccion', 'belleza', 'automotor']
+/** Cuántos rubros entran en la fila "¿Ya sabés el rubro?" del inicio: los de más pymes. */
+export const RUBROS_INICIO = 6
 
-/** Cuántos socios muestra "Conocé a nuestros socios" y cuánto pesa una ficha completa al sortear. */
-export const SOCIOS_AL_AZAR = 4
+/** Cuántas pymes muestra "Al azar" en el inicio y cuánto pesa una ficha completa al sortear. */
+export const SOCIOS_AL_AZAR = 2
 export const PESO_FICHA_COMPLETA = 3
 
 export { SLUGS_RESERVADOS } from './data/slugs-reservados'
