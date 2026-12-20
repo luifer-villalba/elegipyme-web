@@ -33,6 +33,19 @@ test.describe('a 360 px', () => {
       expect(ancho).toBeLessThanOrEqual(visible)
     })
   }
+
+  test('cada nombre de la cinta va en una sola línea', async ({ page }) => {
+    await page.goto('/')
+    const partidos = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.cinta-tramo > span:not(.cinta-punto)')]
+        .filter((e) => {
+          const alto = Number.parseFloat(getComputedStyle(e).lineHeight) || e.offsetHeight
+          return e.getClientRects().length > 1 || e.offsetHeight > alto * 1.5
+        })
+        .map((e) => e.textContent)
+    )
+    expect(partidos).toEqual([])
+  })
 })
 
 test.describe('capturas', () => {

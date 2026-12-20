@@ -483,10 +483,14 @@
     display: flex;
     width: max-content;
   }
+  /* Cada nombre va en una sola línea: sin el max-width de .titular, que la apretaba y los montaba. */
   .cinta-tramo {
     display: flex;
+    flex: none;
+    max-width: none;
     gap: 1.25rem;
     padding-inline-end: 1.25rem;
+    white-space: nowrap;
   }
   .cinta-gigante {
     padding-block: 1.25rem;
