@@ -17,8 +17,8 @@
 //   de llms.txt, y ninguna en un build de producción. Tampoco su tarjeta en /blog
 //   (data-tarjeta-borrador) ni, en producción, una imagen de
 //   src/content/blog/imagenes/ en dist/_astro que ninguna página use.
-// - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json
-//   aparece en el HTML, JSON, XML, vCard, texto ni Markdown de dist/.
+// - Ningún dato privado: ninguna clave de src/lib/ficha/campos-privados.json ni de
+//   src/lib/pedidos/campos-privados.json aparece en el HTML, JSON, XML, vCard, texto ni Markdown de dist/.
 // - Datos abiertos: datos/fichas.json coherente (cantidad, sin muestras, sin
 //   null ni ""), un .md por socio, llms*.txt con links que existen y páginas de
 //   ciudad con al menos 3 tarjetas.
@@ -393,9 +393,11 @@ function camposPrivadosForm() {
 }
 
 // ---------- datos privados ----------
-const camposPrivados = JSON.parse(
-  readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')
-)
+// Las del alta y las de los pedidos de cambio o baja (el contacto de quien pide).
+const camposPrivados = [
+  ...JSON.parse(readFileSync(new URL('../src/lib/ficha/campos-privados.json', import.meta.url), 'utf8')),
+  ...JSON.parse(readFileSync(new URL('../src/lib/pedidos/campos-privados.json', import.meta.url), 'utf8'))
+]
 // Claves que puede traer una ficha en dist/datos/fichas.json: las de FichaPublica
 // (src/lib/datos-abiertos/ficha-publica.ts) más las de sus objetos anidados
 // (precios: que/desde_gs; redes: nombre/url). Si FichaPublica crece, sumá la clave acá.

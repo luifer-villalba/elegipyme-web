@@ -5,6 +5,7 @@
  */
 import { avisarNueva, sitioDe } from '../../src/lib/alta/avisos'
 import type { EntornoAvisos } from '../../src/lib/alta/avisos/resend'
+import { verificadorTurnstile } from '../../src/lib/alta/controles'
 import { recibirSolicitud } from '../../src/lib/alta/recibir'
 import type { BaseD1, CajaR2 } from '../../src/lib/alta/tipos'
 
@@ -14,22 +15,6 @@ interface Entorno extends EntornoAvisos {
   IMAGENES_URL?: string
   TURNSTILE_SECRET?: string
   SAL_IP?: string
-}
-
-const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
-
-function verificador(secreto: string | undefined) {
-  return async (token: string, ip: string): Promise<boolean> => {
-    if (!secreto || !token) return false
-    const form = new FormData()
-    form.set('secret', secreto)
-    form.set('response', token)
-    form.set('remoteip', ip)
-    const res = await fetch(SITEVERIFY, { method: 'POST', body: form })
-    if (!res.ok) return false
-    const json = (await res.json()) as { success?: boolean }
-    return json.success === true
-  }
 }
 
 export const onRequestPost = ({
@@ -47,7 +32,7 @@ export const onRequestPost = ({
     db: listo.DB,
     imagenes: env.IMAGENES,
     urlImagenes: env.IMAGENES_URL?.replace(/\/+$/, ''),
-    verificarTurnstile: verificador(env.TURNSTILE_SECRET),
+    verificarTurnstile: verificadorTurnstile(env.TURNSTILE_SECRET),
     sal: env.SAL_IP ?? '',
     ahora: () => new Date(),
     nuevoId: () => crypto.randomUUID(),

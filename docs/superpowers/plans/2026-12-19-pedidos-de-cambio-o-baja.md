@@ -13,7 +13,7 @@ Base: el commit e0f6799 de dev, donde el alta ya no pide cédula ni RUC (D-053).
 - **Sin relleno.** Si la ficha no tiene slug, no hay link de pedido.
 - **Idioma y forma.** Voseo, controles de 44 px, mobile-first a 360 px, JS solo en islas chicas.
 
-## T1. Tabla y lógica de los pedidos
+## [x] T1. Tabla y lógica de los pedidos
 
 - `migrations/0004_pedidos.sql`: tabla `pedidos` con estas columnas:
   - `id` TEXT PK

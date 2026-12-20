@@ -15,31 +15,27 @@ import {
   solicitudSchema
 } from '../ficha/esquema'
 import type { AvisoNuevo } from './avisos'
-import { buscarCandidatas, contarEnvios, cruzarPadron, guardarSolicitud, registrarEnvio } from './base'
+import { buscarCandidatas, cruzarPadron, guardarSolicitud } from './base'
 import { armarChequeos } from './chequeos'
+import { controlarEnvio, type DepsControles, responder } from './controles'
 import { type ImagenRevisada, MAX_BYTES_IMAGEN, revisarImagen } from './imagen'
 import { calcularNivel } from './nivel'
 import type { BaseD1, CajaR2 } from './tipos'
 
-export const MAX_ENVIOS_POR_HORA = 5
+export { ENCABEZADO_TURNSTILE, hashIp, MAX_ENVIOS_POR_HORA } from './controles'
+
 const MAX_FOTOS = 8
 /**
  * Tope del pedido entero. El formulario achica las imágenes en el navegador antes de subirlas,
  * así que nueve imágenes reales entran de sobra; el tope cuida la memoria del Worker.
  */
 export const MAX_BYTES_PEDIDO = 40 * 1024 * 1024
-/** El formulario manda el token de Turnstile en este encabezado, para verificarlo antes de leer el cuerpo. */
-export const ENCABEZADO_TURNSTILE = 'cf-turnstile-response'
 
-export interface Dependencias {
+export interface Dependencias extends DepsControles {
   db?: BaseD1
   imagenes?: CajaR2
   /** Dominio público del bucket, sin barra final: https://imagenes.elegipyme.org */
   urlImagenes?: string
-  verificarTurnstile: (token: string, ip: string) => Promise<boolean>
-  /** Sal secreta para el hash de la IP. */
-  sal: string
-  ahora: () => Date
   nuevoId: () => string
   /** Se llama una vez, con la solicitud ya guardada. La Function lo corre con waitUntil. */
   avisar?: (a: AvisoNuevo) => void
@@ -50,12 +46,6 @@ export interface ErrorDeCampo {
   mensaje: string
 }
 
-const responder = (estado: number, cuerpo: object) =>
-  new Response(JSON.stringify(cuerpo), {
-    status: estado,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
-  })
-
 const DEMASIADO_GRANDE = {
   ok: false,
   errores: [{ campo: 'fotos', mensaje: 'Las imágenes pesan demasiado juntas. Probá con menos fotos.' }]
@@ -65,16 +55,6 @@ const NO_SE_PUDO_LEER: ErrorDeCampo = {
   campo: 'formulario',
   mensaje: 'No pudimos leer lo que mandaste. Recargá la página y probá de nuevo.'
 }
-
-/** SHA-256 de la sal más la IP, en hexadecimal. La IP no se guarda nunca. */
-export async function hashIp(sal: string, ip: string): Promise<string> {
-  const datos = new TextEncoder().encode(sal + ip)
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', datos))
-  return Array.from(hash, (b) => b.toString(16).padStart(2, '0')).join('')
-}
-
-/** Formato de datetime('now') de SQLite, en UTC. */
-const comoSqlite = (d: Date) => d.toISOString().replace('T', ' ').slice(0, 19)
 
 type Archivo = File
 
@@ -156,17 +136,8 @@ export async function recibirSolicitud(pedido: Request, d: Dependencias): Promis
   try {
     if (Number(pedido.headers.get('content-length')) > MAX_BYTES_PEDIDO) return responder(413, DEMASIADO_GRANDE)
 
-    const ip = pedido.headers.get('CF-Connecting-IP') ?? 'desconocida'
-    const token = pedido.headers.get(ENCABEZADO_TURNSTILE) ?? ''
-    if (!(await d.verificarTurnstile(token, ip))) return responder(403, { ok: false, error: 'turnstile' })
-
-    // Se anota antes de contar: así cuentan también los rechazados y los que llegan juntos.
-    const hash = await hashIp(d.sal, ip)
-    await registrarEnvio(db, hash)
-    const haceUnaHora = comoSqlite(new Date(d.ahora().getTime() - 60 * 60 * 1000))
-    if ((await contarEnvios(db, hash, haceUnaHora)) > MAX_ENVIOS_POR_HORA) {
-      return responder(429, { ok: false, error: 'limite' })
-    }
+    const control = await controlarEnvio(pedido, db, d)
+    if ('rechazo' in control) return control.rechazo
 
     const form = await leerFormulario(pedido)
     if (form === GRANDE) return responder(413, DEMASIADO_GRANDE)
