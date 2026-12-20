@@ -44,10 +44,13 @@ describe('nombre de la cabecera', () => {
 })
 
 describe('cinta de la ficha', () => {
-  it('junta productos, ciudad, rubro y "Desde {año}"', () => {
-    expect(itemsCintaFicha({ servicios: ['Aros', 'Anillos'], ciudad: 'Luque', rubro: 'Joyería', desde: 2010 })).toEqual(
-      ['Aros', 'Anillos', 'Luque', 'Joyería', 'Desde 2010']
-    )
+  it('junta productos, ciudad, rubro y "Escribile por WhatsApp" si tiene WhatsApp', () => {
+    expect(
+      itemsCintaFicha({ servicios: ['Aros', 'Anillos'], ciudad: 'Luque', rubro: 'Joyería', whatsapp: true })
+    ).toEqual(['Aros', 'Anillos', 'Luque', 'Joyería', 'Escribile por WhatsApp'])
+  })
+  it('sin WhatsApp no promete escribirle', () => {
+    expect(itemsCintaFicha({ servicios: ['Aros'], rubro: 'Joyería', whatsapp: false })).toEqual(['Aros', 'Joyería'])
   })
   it('lo que falta no entra (la cinta sale sola con 4 o más)', () => {
     expect(itemsCintaFicha({ servicios: [], rubro: 'Joyería' })).toEqual(['Joyería'])
@@ -120,6 +123,32 @@ describe('Página de la ficha en dos columnas', () => {
     expect(contacto).toBeGreaterThan(-1)
     expect(contacto).toBeLessThan(html.indexOf('aria-labelledby="compartir"'))
     expect(html).toMatch(/<aside[^>]*class="[^"]*lg:sticky[^"]*lg:order-2/)
+  })
+  it('"Desde {año}" se ve en la cabecera, no solo en la cinta (que es aria-hidden)', async () => {
+    const html = await pagina({ desde: 2010 })
+    expect(html).toMatch(/data-desde[^>]*>[\s\S]*?Desde 2010/)
+    expect(await pagina({ desde: undefined })).not.toContain('data-desde')
+  })
+  it('en el celular el logo montado cae en una franja gris, no encima de la cinta', async () => {
+    const html = await pagina()
+    const franja = html.search(/<div[^>]*data-lugar-logo/)
+    expect(franja).toBeGreaterThan(html.indexOf('</header>'))
+    expect(franja).toBeLessThan(html.indexOf('class="cinta cinta-tinta"'))
+    expect(html).toMatch(/<div[^>]*class="[^"]*\bpt-14\b[^"]*\blg:pt-0\b[^"]*"[^>]*data-lugar-logo/)
+    // La grilla ya no repite el aire del logo.
+    expect(html).not.toMatch(/class="contenedor grid[^"]*\bpt-14\b/)
+  })
+  it('sin teléfono, email ni ciudad no queda un <aside aria-label="Contacto"> vacío ni la columna', async () => {
+    expect(await pagina()).toContain('aria-label="Contacto"')
+    const sin = await pagina({
+      whatsapp: undefined,
+      fijo: undefined,
+      emailPublico: undefined,
+      ciudad: undefined,
+      barrio: undefined
+    })
+    expect(sin).not.toContain('aria-label="Contacto"')
+    expect(sin).not.toContain('lg:grid-cols-[1fr_22rem]')
   })
   it('la cinta sale con 4 o más ítems y no con menos', async () => {
     expect(await pagina()).toContain('class="cinta cinta-tinta"')

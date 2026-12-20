@@ -38,6 +38,10 @@ test('los 10 bloques del inicio van en orden', async ({ page }) => {
   const socios = main.locator('[data-bloque="cinta-socios"]')
   await expect(socios.locator('.cinta-coral.cinta-gigante')).toHaveCount(1)
   await expect(socios.getByText('Ya están en Entre Pymes')).toBeVisible()
+  // La cinta es aria-hidden: el lector de pantalla tiene los nombres en una lista.
+  const nombres = socios.getByRole('listitem')
+  expect(await nombres.count()).toBeGreaterThanOrEqual(4)
+  await expect(nombres.first()).not.toBeEmpty()
 
   const llamado = main.locator('[data-bloque="llamado"]')
   await expect(llamado.getByRole('link', { name: 'Quiero mi ficha gratis' })).toBeVisible()

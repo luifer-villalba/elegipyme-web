@@ -193,6 +193,12 @@ const datosAzar = {
           <h2 id="titulo-ya-estan" class="volanta bg-tinta text-coral">Ya están en Entre Pymes</h2>
         </div>
         <Cinta items={cintaSocios} tono="coral" tamano="gigante" />
+        {/* La cinta es aria-hidden: los mismos nombres, para el lector de pantalla. */}
+        <ul class="sr-only text-tinta" data-socios-lista>
+          {cintaSocios.map((nombre) => (
+            <li>{nombre}</li>
+          ))}
+        </ul>
       </section>
     )
   }

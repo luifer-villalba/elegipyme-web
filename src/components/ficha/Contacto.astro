@@ -1,6 +1,6 @@
 ---
 import type { Socio } from '../../lib/ficha/vista'
-import { urlMaps } from '../../lib/presentacion'
+import { hayContacto, urlMaps } from '../../lib/presentacion'
 import BotonWhatsApp from '../BotonWhatsApp.astro'
 import Icono from '../Icono.astro'
 import { ICONOS } from '../iconos'
@@ -20,7 +20,7 @@ const puedeGuardar = Boolean(tel || socio.email)
 ---
 
 {
-  (tel || maps || puedeGuardar) && (
+  hayContacto(socio) && (
     <div class="tarjeta p-4 sm:p-5" data-contacto>
       {tel?.whatsapp && (
         <div data-wa-principal>

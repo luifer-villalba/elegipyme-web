@@ -22,6 +22,7 @@ const { socio } = Astro.props
 const rubro = rubroPorSlug(socio.rubro)
 const frase = socio.ficha.frase
 const lugar = lugarCabecera(socio)
+const desde = socio.ficha.desde
 ---
 
 <header class="cabecera-ficha relative text-sobre-color" style={`background-color:${rubro.color}`}>
@@ -45,6 +46,14 @@ const lugar = lugarCabecera(socio)
           <p class="pildora-cabecera" data-pildora-ciudad>
             <Icono paths={ICONOS.mapa} tamano={16} />
             {lugar}
+          </p>
+        )
+      }
+      {
+        desde && (
+          <p class="pildora-cabecera" data-desde>
+            <Icono paths={ICONOS.calendario} tamano={16} />
+            Desde {desde}
           </p>
         )
       }

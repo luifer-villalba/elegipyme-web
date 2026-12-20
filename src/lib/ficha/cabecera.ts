@@ -11,9 +11,15 @@ const PRODUCTOS_MAXIMO = 6
 
 /**
  * Palabras de la cinta de la ficha: lo que ofrece (corto), la ciudad, el rubro y
- * "Desde {año}". Lo que falta no entra; la cinta sale sola con 4 o más.
+ * "Escribile por WhatsApp" (solo si tiene). Lo que falta no entra; la cinta sale sola con 4 o más.
+ * La cinta es aria-hidden: todo lo que dice tiene que estar también en otra parte de la ficha.
  */
-export function itemsCintaFicha(d: { servicios: string[]; ciudad?: string; rubro: string; desde?: number }): string[] {
+export function itemsCintaFicha(d: {
+  servicios: string[]
+  ciudad?: string
+  rubro: string
+  whatsapp?: boolean
+}): string[] {
   const productos = d.servicios.filter((p) => p.length <= LARGO_MAXIMO).slice(0, PRODUCTOS_MAXIMO)
-  return [...productos, ...(d.ciudad ? [d.ciudad] : []), d.rubro, ...(d.desde ? [`Desde ${d.desde}`] : [])]
+  return [...productos, ...(d.ciudad ? [d.ciudad] : []), d.rubro, ...(d.whatsapp ? ['Escribile por WhatsApp'] : [])]
 }

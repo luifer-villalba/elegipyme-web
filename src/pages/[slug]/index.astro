@@ -23,7 +23,7 @@ import { qrSvg } from '../../lib/compartir'
 import { crucesDe, todosLosSocios } from '../../lib/datos'
 import { rutaPortada } from '../../lib/portadas/portadas'
 import { itemsCintaFicha } from '../../lib/ficha/cabecera'
-import { linkCorto, urlFicha } from '../../lib/presentacion'
+import { hayContacto, linkCorto, urlFicha } from '../../lib/presentacion'
 import { otrasDelRubro } from '../../lib/otras'
 import { datosEstructurados } from '../../lib/schema'
 import type { Socio } from '../../lib/ficha/vista'
@@ -39,7 +39,8 @@ const portadaOg = await rutaPortada(socio, 'og')
 const qr = await qrSvg(socio.slug)
 const cruces = await crucesDe(socio.slug)
 const tel = socio.telefono
-const cinta = itemsCintaFicha({ servicios: socio.servicios, ciudad: socio.ciudad, rubro: rubro.corto, desde: socio.ficha.desde })
+const conContacto = hayContacto(socio)
+const cinta = itemsCintaFicha({ servicios: socio.servicios, ciudad: socio.ciudad, rubro: rubro.corto, whatsapp: Boolean(socio.telefono?.whatsapp) })
 /** /pedir-cambio ofrece algo solo con Turnstile (formulario) o con el WhatsApp de ayuda. */
 const pedidosAbiertos = Boolean(TURNSTILE_SITE_KEY || WHATSAPP_AYUDA)
 const descripcion =
@@ -66,13 +67,25 @@ const descripcion =
       )
     }
     <Cabecera socio={socio} />
+    {/* En el celular el logo sobresale 44 px de la cabecera: cae en esta franja gris, no sobre la cinta. */}
+    <div class="bg-gris pt-14 lg:pt-0" data-lugar-logo aria-hidden="true"></div>
     <Cinta items={cinta} tono="tinta" />
 
     <div class="bg-gris pb-12">
-      <div class="contenedor grid gap-x-8 pt-14 lg:grid-cols-[1fr_22rem] lg:items-start lg:pt-10">
-        <aside class="lg:sticky lg:top-4 lg:order-2" aria-label="Contacto">
-          <Contacto socio={socio} />
-        </aside>
+      <div
+        class:list={[
+          'contenedor grid gap-x-8 lg:pt-10',
+          cinta.length >= 4 ? 'pt-8' : 'pt-0',
+          conContacto && 'lg:grid-cols-[1fr_22rem] lg:items-start',
+        ]}
+      >
+        {
+          conContacto && (
+            <aside class="lg:sticky lg:top-4 lg:order-2" aria-label="Contacto">
+              <Contacto socio={socio} />
+            </aside>
+          )
+        }
         <div class="min-w-0 lg:order-1">
           <QueOfrece ficha={socio.ficha} slug={socio.slug} />
           <AhoraMismo ficha={socio.ficha} />

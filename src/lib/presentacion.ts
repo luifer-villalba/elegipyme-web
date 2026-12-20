@@ -19,6 +19,11 @@ export function urlMaps(s: Socio): string | undefined {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 }
 
+/** La tarjeta de contacto de la ficha sale si hay teléfono, mapa (ciudad) o email; sin nada, no hay columna. */
+export function hayContacto(s: Socio): boolean {
+  return Boolean(s.telefono || urlMaps(s) || s.email)
+}
+
 /** "Cómo llegar" a una dirección: con el punto del mapa si está, si no con el texto. */
 export function urlComoLlegar(d: { texto: string; lat?: number; lng?: number }): string {
   const q = d.lat !== undefined && d.lng !== undefined ? `${d.lat},${d.lng}` : `${d.texto}, Paraguay`
