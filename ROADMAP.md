@@ -133,7 +133,8 @@ Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
 - [x] EP-104 · Blog: notas en Markdown, `/blog`, `/blog/<nota>` con JSON-LD `BlogPosting`, y pie, sitemap y `llms.txt` solo con notas publicadas (hecho el 2026-12-19, D-050; la primera nota espera el OK del dueño para salir del borrador)
 - [x] EP-105 · Modo oscuro automático (`prefers-color-scheme`, sin interruptor): tokens oscuros en `tokens.css`, `--rubro-suave`, test de contraste en los dos modos y `e2e/oscuro.e2e.ts` (hecho el 2026-12-19, D-051; en `dev`, falta pasarlo a `main`)
 - [x] EP-106 · Modo oscuro a elección: el sitio arranca en claro y el botón "🌙 Oscuro" del pie prende el oscuro, guardado en `localStorage.tema` (hecho el 2026-12-19, D-052; en `dev`)
-- [x] EP-107 · Cualquiera carga una pyme; el dueño pide un cambio o la baja: "¿Es tu negocio?" en el alta (`esDueno`, privado), `/pedir-cambio` con el link en cada ficha, tabla `pedidos` (migración 0004) y sección "Pedidos de cambio o baja" en `/admin` (hecho el 2026-12-19, D-054; en `dev`, falta aplicar la migración 0004 en la D1 real)
+- [x] EP-107 · Cualquiera carga una pyme; el dueño pide un cambio o la baja: "¿Es tu negocio?" en el alta (`esDueno`, privado), `/pedir-cambio` con el link en cada ficha, tabla `pedidos` (migración 0004) y sección "Pedidos de cambio o baja" en `/admin` (hecho el 2026-12-19, D-054; en `dev`; migración 0004 aplicada en la D1 real el 2026-12-19)
+- [x] EP-108 · Terracota en lugar del violeta (claro y oscuro) e inicio versión B: buscador, 3 pasos y "Probá con" en el hero, 2 al azar y fila de 6 rubros (hecho el 2026-12-19, D-055; en `dev`)
 
 ## Después
 
