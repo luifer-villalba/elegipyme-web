@@ -61,6 +61,7 @@ async function armar(page: Page, responder: Simulado['responder']): Promise<Simu
     const url = new URL(pedido.url())
     const json = (status: number, body: object) =>
       ruta.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (url.pathname === '/api/admin/pedidos') return json(200, { ok: true, pedidos: [] })
     if (url.pathname === '/api/admin/fichas') {
       const fichas = url.searchParams.get('pendiente')
         ? []
@@ -131,5 +132,86 @@ test.describe('panel a 360 px', () => {
     const href = await page.getAttribute('[data-escribirle]', 'href')
     expect(href).toMatch(/^https:\/\/wa\.me\/595981000000\?text=/)
     await sinDesborde(page)
+  })
+})
+
+// Pedidos de cambio o baja: la lista, "Marcar atendido" y "Abrir ficha".
+const pedidoFila = (id: string, estado: 'nuevo' | 'atendido', ficha: string | null) => ({
+  id,
+  slug: 'chiperia-dona-rosa',
+  motivo: 'baja',
+  mensaje: 'Cerramos el local en enero.',
+  contacto: '+595981000000',
+  estado,
+  creado: '2026-12-18 09:00:00',
+  ficha,
+  nombre: 'Chipería Doña Rosa'
+})
+
+async function armarConPedidos(page: Page, pedidos: object[] | 'sin-tabla') {
+  const enviados: { ruta: string; cuerpo: unknown }[] = []
+  let atendido = false
+  await page.route('**/api/admin/**', async (ruta: Route) => {
+    const pedido = ruta.request()
+    const url = new URL(pedido.url())
+    const json = (status: number, body: object) =>
+      ruta.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
+    if (url.pathname === '/api/admin/pedidos') {
+      // Sin la tabla, la Function responde la lista vacía.
+      if (pedidos === 'sin-tabla') return json(200, { ok: true, pedidos: [] })
+      return json(200, {
+        ok: true,
+        pedidos: atendido ? pedidos.map((p) => ({ ...p, estado: 'atendido' })) : pedidos
+      })
+    }
+    if (url.pathname.startsWith('/api/admin/pedidos/') && pedido.method() === 'POST') {
+      enviados.push({ ruta: url.pathname, cuerpo: pedido.postDataJSON() })
+      atendido = true
+      return json(200, { ok: true })
+    }
+    if (url.pathname === '/api/admin/fichas') {
+      const fichas = url.searchParams.get('pendiente') ? [] : [fila('a1', 'Chipería Doña Rosa')]
+      return json(200, { ok: true, fichas })
+    }
+    return json(200, { ok: true, ficha: detalle('aprobada') })
+  })
+  await page.goto('/admin/')
+  await expect(page.locator('[data-abrir="a1"]').first()).toBeVisible()
+  return enviados
+}
+
+test.describe('pedidos de cambio o baja en el panel a 360 px', () => {
+  test('muestra el pedido y Marcar atendido manda la acción', async ({ page }) => {
+    const enviados = await armarConPedidos(page, [pedidoFila('p1', 'nuevo', 'a1')])
+    const seccion = page.locator('[data-pedidos]')
+    await expect(seccion.getByRole('heading', { name: 'Pedidos de cambio o baja' })).toBeVisible()
+    const tarjeta = seccion.locator('[data-pedido="p1"]')
+    await expect(tarjeta).toContainText('Chipería Doña Rosa')
+    await expect(tarjeta).toContainText('Pide la baja · 18/12/2026')
+    await expect(tarjeta).toContainText('Cerramos el local en enero.')
+    await expect(tarjeta.locator('a')).toHaveAttribute('href', 'https://wa.me/595981000000')
+    await contrasteEnOscuro(page, 'pedidos del panel')
+    await sinDesborde(page)
+    await tarjeta.getByRole('button', { name: 'Marcar atendido' }).click()
+    await expect(page.locator('[data-aviso]')).toHaveText('Listo: el pedido quedó atendido.')
+    expect(enviados).toEqual([{ ruta: '/api/admin/pedidos/p1', cuerpo: { accion: 'atendido' } }])
+    await expect(tarjeta).toContainText('Atendido')
+    await expect(tarjeta.getByRole('button', { name: 'Marcar atendido' })).toHaveCount(0)
+  })
+
+  test('Abrir ficha lleva a la revisión, donde se edita o se rechaza', async ({ page }) => {
+    await armarConPedidos(page, [pedidoFila('p1', 'nuevo', 'a1')])
+    await page.locator('[data-pedido="p1"]').getByRole('button', { name: 'Abrir ficha' }).click()
+    await expect(page.locator('[data-revision-titulo]')).toHaveText('Chipería Doña Rosa')
+    await expect(page.locator('[data-pedidos]')).toBeHidden()
+    await expect(page.locator('[data-form-motivo="rechazar"]')).toBeAttached()
+    await page.click('[data-volver]')
+    await expect(page.locator('[data-pedidos]')).toBeVisible()
+  })
+
+  test('sin pedidos (o sin la tabla) la sección no aparece y la cola anda', async ({ page }) => {
+    await armarConPedidos(page, 'sin-tabla')
+    await expect(page.locator('[data-pedidos]')).toBeHidden()
+    await expect(page.locator('[data-lista] [data-abrir="a1"]')).toBeVisible()
   })
 })
