@@ -1,6 +1,6 @@
 # Estilo A (inspirado en Too Good To Go) y sitio sin emojis: diseño
 
-Fecha: 20/12/2026. Estado: **esperando la aprobación del dueño**.
+Fecha: 20/12/2026. Estado: **aprobado por el dueño (20/12/2026)**.
 
 Maqueta aprobada: canvas "Estilo inspirado en Too Good To Go: propuesta", tableros `inicio-tg-a` y `ficha-tg-a`
 (https://claude.ai/artifact/HxJGNR5p8EQ2Cfsuvh58Ai). Review: `.ux-review/estilo/review.md`.
@@ -93,7 +93,7 @@ Este es el orden de arriba hacia abajo. Todo lo que hoy sale de datos sigue sali
    - **Tarjeta de pyme (versión 2, 20/12/2026):** primero conocerla, después escribirle. Es una sola tarjeta para todo el sitio: inicio, "Otras pymes" de la ficha y las listas de rubro, ciudad y búsqueda. Tablero "Tarjeta de pyme, versión 2" del canvas.
      1. Franja del color del rubro (84 px) con el ícono de `rubros.ts` y el nombre del rubro arriba a la derecha, en `blanco`. Si la pyme tiene foto de portada, la foto va en la franja.
      2. Logo o iniciales (`Avatar`, 68 px) montados sobre el borde de la franja, con sombra.
-     3. Nombre (800) y, debajo, la frase (`especialidad`), cortada a 2 líneas. Si la frase es igual al rubro, no sale.
+     3. Nombre (800). Debajo, la frase (`especialidad`) en negrita, cortada a 2 líneas; si es igual al rubro, no sale. Después, la descripción en gris, cortada a 3 líneas; si es igual a la frase, no sale. Sin frase, la descripción va directo bajo el nombre (hoy 169 de las 200 fichas de ejemplo tienen descripción y ninguna tiene frase). En los resultados de búsqueda manda `fraseBusquedaHtml`: el texto donde está lo buscado, con `<mark>`.
      4. Hasta 3 productos (`servicios`) en chips chicos y "+N" si hay más.
      5. Hasta 3 datos con ícono de línea, en este orden y solo si hay dato: ciudad y barrio (o, sin ciudad, hasta dónde envía), "Abierto ahora" o "Cerrado" si cargó horario (lo pone la isla `ahora.ts`; sin JS, la línea no sale), "Da factura" y "Desde {año}".
      6. Sello de socio, como hoy.
