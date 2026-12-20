@@ -89,9 +89,17 @@ Este es el orden de arriba hacia abajo. Todo lo que hoy sale de datos sigue sali
 3. **Cinta de rubros:** tinta, con los nombres de los 18 rubros y sus puntos de color.
 4. **Frase:** "Las pymes de Paraguay, a un WhatsApp de distancia. Sin registrarte." Todo está en `docs/claims.md`.
 5. **Pasos:** los 3 de hoy ("Buscá", "Elegí la pyme", "Escribile por WhatsApp"), cada uno con su ícono de línea grande y el titular angosto.
-6. **Al azar:** "Pymes que **capaz no conocías.**", con 2 tarjetas y "Mostrame otras" como botón de borde.
-   - **Tarjeta:** franja del color del rubro con el logo o las iniciales, el nombre, el rubro y, si se sabe, la ciudad.
-   - Si lo que ofrece es igual al rubro, esa línea no sale.
+6. **Al azar:** "Pymes que **capaz no conocías.**", con 3 tarjetas (una debajo de otra en el celular) y "Mostrame otras" como botón de borde.
+   - **Tarjeta de pyme (versión 2, 20/12/2026):** primero conocerla, después escribirle. Es una sola tarjeta para todo el sitio: inicio, "Otras pymes" de la ficha y las listas de rubro, ciudad y búsqueda. Tablero "Tarjeta de pyme, versión 2" del canvas.
+     1. Franja del color del rubro (84 px) con el ícono de `rubros.ts` y el nombre del rubro arriba a la derecha, en `blanco`. Si la pyme tiene foto de portada, la foto va en la franja.
+     2. Logo o iniciales (`Avatar`, 68 px) montados sobre el borde de la franja, con sombra.
+     3. Nombre (800) y, debajo, la frase (`especialidad`), cortada a 2 líneas. Si la frase es igual al rubro, no sale.
+     4. Hasta 3 productos (`servicios`) en chips chicos y "+N" si hay más.
+     5. Hasta 3 datos con ícono de línea, en este orden y solo si hay dato: ciudad y barrio (o, sin ciudad, hasta dónde envía), "Abierto ahora" o "Cerrado" si cargó horario (lo pone la isla `ahora.ts`; sin JS, la línea no sale), "Da factura" y "Desde {año}".
+     6. Sello de socio, como hoy.
+     7. Abajo, separado por un filete: "Ver ficha" con flecha en `accion-texto` y, a la derecha, WhatsApp como botón redondo de 44 px con el ícono, `aria-label` "Escribile por WhatsApp a {nombre}". Si la pyme no tiene WhatsApp, el botón no sale.
+     - Toda la tarjeta es el link a la ficha (el link del nombre se estira con `::after`); el botón de WhatsApp queda por encima y es su propio link.
+     - Las tarjetas de una fila miden lo mismo y "Ver ficha" queda siempre abajo.
 7. **Por rubro:** "¿Ya sabés **el rubro?**", con 6 tiles del color del rubro, cada uno con su ícono de `rubros.ts`, el nombre y la cantidad, más "Los 18 rubros".
 8. **Cinta de socios, gigante y coral:** volanta "Ya están en Elegí Pyme" y los nombres de las pymes publicadas. Se muestra con 4 nombres o más.
 9. **Llamado final:** bloque terracota con la volanta "Tu ficha, sin costo", el titular "Que te encuentren **por lo que vendés**" y la frase "Gratis para siempre, para cualquier pyme: link corto, botón de WhatsApp y un cartel con QR para el mostrador.".
