@@ -1,7 +1,7 @@
 # Plan: que se note que es de Paraguay
 
 Pedido por el dueño el 19/12/2026: "falta decir que la app y las pymes son para uso paraguayo".
-Pendiente de su aprobación.
+Aprobado por el dueño el 19/12/2026.
 
 ## Lo que ya está (no se toca)
 

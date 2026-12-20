@@ -21,7 +21,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Datos privados**: nunca mostrar, guardar en el índice ni mandar a la analítica el contacto, RUC, cédula, razón social ni nada de `src/lib/ficha/campos-privados.json`. Viven en la tabla `privados` de D1, que el build no lee; `validate:build` frena si una de esas claves aparece en `dist/`. No subas al repo datos reales de contacto.
 - **Analítica sin datos personales**: solo el slug del socio y el término buscado (cortado a 100 caracteres).
 - **Diseño colorido y alegre** (D-043): color vivo, radios grandes, sombras, degradés, movimiento suave (respetando `prefers-reduced-motion`), ilustraciones y emojis siempre con texto al lado. Guía en `docs/direccion-visual.md`. El rojo de marca (`marca`) solo en el logo y el sello.
-- **Modo oscuro**: a elección con el botón del pie (D-052); el sitio arranca en claro. Sale solo de `tokens.css` (`:root[data-tema="oscuro"]`). Texto violeta con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre violeta, WhatsApp o rubro, `blanco`. `e2e/oscuro.e2e.ts` lo controla.
+- **Modo oscuro**: a elección con el botón del pie (D-052); el sitio arranca en claro. Sale solo de `tokens.css` (`:root[data-tema="oscuro"]`). Texto terracota con `accion-texto`; sobre `sol`, `menta` o `coral`, `tinta`; sobre terracota, WhatsApp o rubro, `blanco`. `e2e/oscuro.e2e.ts` lo controla.
 - **Controles de 44 px** (`min-h-11` o las clases `.boton`, `.campo` y `.chip`): es una recomendación. Radios de 8 a 28 px; Manrope para el texto y Bricolage Grotesque para los titulares.
 - **Mobile-first**: probá cada pantalla a 360 px de ancho.
 - **JS mínimo**: solo islas chicas en `src/islands/`. El índice del buscador se carga con `import()` recién cuando la persona escribe.
@@ -34,7 +34,7 @@ Si las rompés, falla el CI. No las desactives ni agregues excepciones para que 
 - **Ángulo**: "directo a la pyme". Ver `REBRAND.md`.
 - **CTAs**: Escribile por WhatsApp · Ver ficha · Mostrame otras · Publicar mi pedido · Quiero mi ficha gratis. Se dice "pyme" para quien busca y "socio" para el gremio.
 - **Prohibido**: soluciones, calidad, innovación, pasión, a tu medida, líderes, comprometidos, verificado, garantizado, "lo más buscado".
-- **Titulares en Bricolage 800**: la parte que importa va en `<b>`, en violeta `accion` con subrayado amarillo `sol`. Usá `Encabezado.astro` (volanta → titular → filete → bajada), no títulos sueltos. `.titulo-seccion` queda para rótulos funcionales (Contacto, Lo que ofrece).
+- **Titulares en Bricolage 800**: la parte que importa va en `<b>`, en terracota `accion` con subrayado amarillo `sol`. Usá `Encabezado.astro` (volanta → titular → filete → bajada), no títulos sueltos. `.titulo-seccion` queda para rótulos funcionales (Contacto, Lo que ofrece).
 - **Tamaños de display**: `.titular`, `.h1`, `.h2`, `.bajada` (fluidos). Nada de `text-4xl md:text-5xl` a mano.
 - **Secciones**: se separan por cambio de superficie (tinta, blanco, papel, gris), no por líneas. Aire con `.seccion`.
 - **Rubros**: su color y su trama (`TileRubro`, `TramaRubro`) son la identidad visual. El texto va sobre el color plano, nunca sobre la trama.
