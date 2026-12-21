@@ -15,6 +15,7 @@ import Base from '../../layouts/Base.astro'
 import { PASOS } from '../../lib/alta/formulario/pasos'
 import { CIUDADES } from '../../data/ciudades'
 import { REDES } from '../../data/redes'
+import { LOGOS_IA } from '../../data/logos-ia'
 import { DIAS, PLANTILLAS } from '../../islands/formulario/horarios'
 import { TEXTO_ENVIO, TEXTO_PAGOS, TEXTO_VENDE_A } from '../../lib/ficha/textos'
 
@@ -116,6 +117,55 @@ const TAMANOS = [
             ¿No tenés logo? Mirá cómo conseguirlo
           </button>
           <button type="button" class="boton boton-principal mt-6 w-full" data-ir="1">Empezar</button>
+          <details data-ia class="tarjeta mt-4 px-4 py-1 open:pb-4">
+            <summary class="flex min-h-11 cursor-pointer items-center gap-2 py-2.5 font-bold text-accion-texto">
+              <Icono paths={ICONOS.lapiz} clase="shrink-0" tamano={20} />
+              Que te ayude tu IA a completar
+            </summary>
+            <ol class="mt-3 grid gap-4">
+              <li>
+                <p><strong>1.</strong> Copiá este pedido y pegalo en tu IA.</p>
+                <ul class="mt-2 flex flex-wrap gap-2" aria-label="Funciona con estas IA y otras">
+                  {
+                    LOGOS_IA.map((ia) => (
+                      <li class="inline-flex items-center gap-1.5 rounded-full bg-papel px-3 py-1 text-sm font-semibold">
+                        {ia.path && (
+                          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                            <path d={ia.path} />
+                          </svg>
+                        )}
+                        {ia.nombre}
+                      </li>
+                    ))
+                  }
+                  <li class="inline-flex items-center px-1 py-1 text-sm text-secundario">o la que uses</li>
+                </ul>
+                <button type="button" class="boton boton-secundario mt-2 w-full sm:w-auto" data-ia-copiar>
+                  <Icono paths={ICONOS.copiar} tamano={20} />
+                  Copiar el pedido
+                </button>
+                <p data-ia-copiado class="mt-1 text-sm text-secundario" role="status" aria-live="polite"></p>
+                <textarea data-ia-prompt class="campo mt-2 h-40 text-sm" readonly hidden aria-label="Pedido para tu IA"></textarea>
+              </li>
+              <li>
+                <p><strong>2.</strong> Respondé lo que te pregunte. Al final te da tus datos en un bloque.</p>
+              </li>
+              <li>
+                <label for="i-ia-respuesta"><strong>3.</strong> Pegá acá lo que te dio, o subí el archivo .txt.</label>
+                <textarea id="i-ia-respuesta" data-ia-respuesta class="campo mt-2 h-32 text-sm"></textarea>
+                <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+                  <button type="button" class="boton boton-principal" data-ia-cargar>Cargar mis datos</button>
+                  <label class="boton boton-secundario cursor-pointer">
+                    <Icono paths={ICONOS.carpeta} tamano={20} />
+                    Subir el .txt
+                    <input type="file" accept=".txt,.json,text/plain,application/json" class="sr-only" data-ia-archivo />
+                  </label>
+                </div>
+                <p data-ia-estado class="mt-2 font-semibold" role="status" aria-live="polite"></p>
+              </li>
+            </ol>
+            <p class="mt-3 text-sm text-secundario">Después revisás todo en el formulario. El logo, las fotos y tus datos de contacto los cargás vos.</p>
+          </details>
           <p class="mt-3 text-sm text-secundario">
             Lo que escribas se guarda solo en este navegador. Podés cerrar y seguir después.
             <!-- TODO(D-009): sumar "Las fichas completas salen antes en el buscador" cuando el buscador desempate por completitud. -->

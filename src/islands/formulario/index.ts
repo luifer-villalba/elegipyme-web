@@ -32,6 +32,7 @@ import { CLASE_ETIQUETA, CLASE_QUITAR, type Contexto } from './controles'
 import { iniciarDonde } from './donde'
 import { MSJ_SIN_LOGO, MSJ_SIN_VERIFICAR, pedirToken } from './enviar'
 import { iniciarFotos } from './fotos'
+import { iniciarIa } from './ia'
 import { cajaEnMemoria } from './imagenes'
 import { iniciarLogo } from './logo'
 import { dibujarPrivados, iniciarPrivados } from './privados'
@@ -605,6 +606,22 @@ export function iniciar(): void {
       mostrar('0')
     })
   }
+
+  // ---------- que te ayude tu IA a completar ----------
+  const cajaIa = uno('[data-ia]')
+  if (cajaIa)
+    iniciarIa(cajaIa, ({ ficha }) => {
+      // Si había una ficha a medio cargar sin elegir, se arranca de nuevo con lo de la IA.
+      if (reanudar && !reanudar.hidden) {
+        reanudar.hidden = true
+        borrarBorrador(almacen)
+        void caja.vaciar().catch(() => undefined)
+        b = borradorVacio()
+      }
+      b.ficha = { ...b.ficha, ...ficha }
+      guardarBorrador(almacen, b, new Date())
+      pintarCampos()
+    })
 
   // ---------- vista previa en el celular ----------
   const dialogo = document.querySelector<HTMLDialogElement>('[data-dialogo-vista]')

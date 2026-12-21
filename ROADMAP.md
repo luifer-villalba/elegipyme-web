@@ -138,6 +138,7 @@ Spec: `docs/superpowers/specs/2026-12-17-seo-y-agentes-ia-design.md`.
 - [x] EP-109 · Estilo A (inspirado en Too Good To Go) y sin emojis: fondo crema, titulares angostos, `.frase`, cintas, botones en píldora sin sombras, logos montados, tarjeta v2, inicio en 10 bloques y ficha en dos columnas con el contacto fijo (hecho el 2026-12-20, D-056 y D-057; en `dev`, sin revisión independiente por tarea)
 - [x] EP-110 · Entre Pymes: nombre, dominio entrepymes.com.py por defecto, logo de la ronda, favicon e íconos (hecho el 2026-12-20, D-058; en `dev`)
 - [ ] EP-111 · Conectar entrepymes.com.py (pasos del dueño en `docs/cloudflare-alta.md`)
+- [ ] EP-112 · "Que te ayude tu IA a completar" en el formulario (D-060): hecho en `dev` (b03806a) el 2026-12-21. Falta que el dueño cargue el JSON de una prueba real (MAMIRU) y pasarlo a main.
 
 ## Después
 
