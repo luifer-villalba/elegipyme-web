@@ -89,9 +89,9 @@ Pendientes de la revisión de la fase 0 (entran en los tickets de arriba):
 - ~~El formulario se arma en el navegador: si el servidor renderiza `name="ruc"`, `validate:build` frena (EP-010).~~ Hecho el 2026-12-17: los datos privados los dibuja la isla y `validate:build` frena si aparecen en el HTML.
 - ~~Horarios que pasan la medianoche (18:00 a 02:00) (EP-010).~~ Hecho el 2026-12-17: el esquema acepta que cierre antes de abrir (cierra al día siguiente) y la fila dice "(del día siguiente)".
 - ~~`redes[].clave` como lista cerrada de `REDES` (EP-014).~~ Hecho el 2026-12-17: la Function rechaza una red que no está en `REDES`.
-- El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017). `actualizada` la pone la Function.
-- Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).
-- Textos generales "pymes socias de Asomipymes" (inicio, rubros, buscar, pie): revisarlos cuando entren pymes no socias.
+- ~~El panel valida con `fichaSchema` antes de aprobar: una ficha rota frena todas las publicaciones (EP-017).~~ Hecho: el panel no aprueba una ficha que no pasa el esquema y dice qué campo (`tests/panel-acciones.test.ts`).
+- ~~Pruebas: regla de privacidad de `validate:build` con un `dist/` de prueba; D1 con datos que no son JSON (EP-020).~~ Hecho: `tests/validate-build-privados.test.ts` y `tests/ficha-cargar.test.ts`.
+- ~~Textos generales "pymes socias de Asomipymes" (inicio, rubros, buscar, pie): revisarlos cuando entren pymes no socias.~~ Hecho el 2026-12-21: los rubros cuentan cuántas son socias, como la volanta del inicio, y el pie dice "pymes de Paraguay".
 
 ## Fase 3 · Siembra silenciosa
 

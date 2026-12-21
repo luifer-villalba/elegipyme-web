@@ -9,6 +9,7 @@ import TramaRubro from '../../components/TramaRubro.astro'
 import { ICONOS } from '../../components/iconos'
 import Base from '../../layouts/Base.astro'
 import { type CiudadDelRubro, ciudadesConSocios, ciudadesDelRubro } from '../../lib/ciudades'
+import { volantaInicio } from '../../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
 import type { Socio } from '../../lib/ficha/vista'
 
@@ -34,9 +35,11 @@ const { rubro, porCiudad, socios } = Astro.props as {
   porCiudad: CiudadDelRubro[]
   socios: Socio[]
 }
+// "3 pymes socias de Asomipymes" solo si todas lo son; si no, cuántas lo son.
+const cuantas = volantaInicio({ pymes: socios.length, socias: socios.filter((s) => s.socia).length, ciudades: 0, rubros: 0 })
 ---
 
-<Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: ${socios.length === 1 ? '1 pyme socia' : `${socios.length} pymes socias`} de Asomipymes. Elegí una y escribile directo por WhatsApp.`}>
+<Base titulo={rubro.nombre} descripcion={`${rubro.nombre}: ${cuantas}. Elegí una y escribile directo por WhatsApp.`}>
   <header class="sobre-rubro relative overflow-hidden text-sobre-color" style={`background-color:${rubro.color}`}>
     <TramaRubro rubro={rubro} clase="absolute inset-y-0 right-0 hidden w-1/2 md:block" />
     <TramaRubro rubro={rubro} sufijo="movil" clase="absolute inset-x-0 top-0 h-10 md:hidden" />

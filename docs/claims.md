@@ -7,7 +7,7 @@ Para sumar un hecho, primero va acá con su fuente.
 
 | Hecho | Dónde se ve | Fuente |
 |---|---|---|
-| Los socios son empresas socias de Asomipymes | Sello, volanta del inicio, franja de hechos | La planilla de socios de Asomipymes |
+| Los socios son empresas socias de Asomipymes | Sello, volanta del inicio, rubros | La planilla de socios de Asomipymes |
 | Se le escribe a la pyme directo por WhatsApp, sin intermediarios | Hero, pasos, franja de hechos | El botón abre `wa.me/<número del socio>` |
 | No hace falta registrarse | Pasos, franja de hechos | El sitio no tiene cuentas |
 | El mensaje llega con "Hola, te encontré en Entre Pymes" | `/sumate` | `MENSAJE_WHATSAPP` en `src/config.ts` |
@@ -23,7 +23,7 @@ Para sumar un hecho, primero va acá con su fuente.
 | Quien es dueño de un negocio puede pedir un cambio o la baja de su ficha | Ficha ("¿Es tu negocio?"), `/pedir-cambio`, `/que-es` | Plan del 2026-12-19: el pedido llega al panel y la baja se hace con Rechazar |
 | La cédula o el RUC no se publican | `/sumate/cargar` | Viven en la tabla `privados` de D1; `validate:build` frena si aparecen en `dist/` |
 | Cargar la ficha lleva unos 10 minutos | `/sumate/cargar` | Spec de alta (2026-12-16), estimación del formulario de 6 pasos |
-| Es un directorio de pymes de Paraguay | `/que-es`, `llms.txt`, JSON-LD del sitio y de `/que-es` | D-044; el sitio solo publica pymes de Paraguay |
+| Es un directorio de pymes de Paraguay | `/que-es`, pie y franja de hechos, `llms.txt`, JSON-LD del sitio y de `/que-es` | D-044; el sitio solo publica pymes de Paraguay |
 | Cada ficha dice si la pyme es socia de Asomipymes | `/que-es`, `llms.txt`, JSON-LD de `/que-es` | El sello de la ficha (campo `socia` de la ficha pública) |
 
 ## A confirmar (no se publica)

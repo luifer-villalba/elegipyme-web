@@ -3,12 +3,16 @@ import Encabezado from '../../components/Encabezado.astro'
 import Migas from '../../components/Migas.astro'
 import TileRubro from '../../components/TileRubro.astro'
 import Base from '../../layouts/Base.astro'
+import { contarDirectorio, volantaInicio } from '../../lib/contador'
 import { rubrosConSocios, todosLosSocios } from '../../lib/datos'
 
-const rubros = rubrosConSocios(await todosLosSocios())
+const socios = await todosLosSocios()
+const rubros = rubrosConSocios(socios)
+// "200 pymes socias de Asomipymes" solo si todas lo son; si no, cuántas lo son.
+const cuantas = volantaInicio(contarDirectorio(socios))
 ---
 
-<Base titulo="Rubros" descripcion="Todos los rubros de las pymes socias de Asomipymes. Elegí uno y escribile directo a la que te sirve.">
+<Base titulo="Rubros" descripcion={`Todos los rubros de ${cuantas}. Elegí uno y escribile directo a la que te sirve.`}>
   <div class="contenedor seccion pb-0">
     <Migas migas={[{ texto: 'Inicio', href: '/' }, { texto: 'Rubros' }]} />
     <Encabezado nivel="h1" clase="mt-3" titulo="Todos" fuerte="los rubros." bajada="Elegí uno y mirá qué pymes lo hacen." />
