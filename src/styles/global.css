@@ -447,7 +447,7 @@
   .frase {
     font-family: var(--font-display);
     font-weight: 500;
-    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+    font-size: clamp(1.3rem, 1rem + 1.35vw, 2.25rem);
     line-height: 1.1;
     text-wrap: balance;
   }
@@ -504,7 +504,8 @@
       animation: cinta 40s linear infinite;
     }
     .cinta-gigante .cinta-pista {
-      animation-duration: 60s;
+      /* La pone Cinta.astro según el largo de los nombres. */
+      animation-duration: var(--cinta-duracion, 180s);
     }
   }
 

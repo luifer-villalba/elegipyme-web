@@ -16,12 +16,16 @@ const { items, tono = 'tinta', tamano = 'normal' } = Astro.props
 const mostrar = items.length >= 4
 const lista = items.map((i) => (typeof i === 'string' ? { texto: i, rubro: undefined } : i))
 const vueltas = [lista, lista]
+/** Segundos por letra en la cinta gigante: así corre igual de lento con nombres cortos o largos. */
+const SEGUNDOS_POR_LETRA = 0.7
+const letras = lista.reduce((n, i) => n + i.texto.length + 3, 0)
+const duracion = tamano === 'gigante' ? `--cinta-duracion: ${Math.round(letras * SEGUNDOS_POR_LETRA)}s` : undefined
 ---
 
 {
   mostrar && (
     <div class:list={['cinta', `cinta-${tono}`, tamano === 'gigante' && 'cinta-gigante']} aria-hidden="true">
-      <div class="cinta-pista">
+      <div class="cinta-pista" style={duracion}>
         {vueltas.map((tramo) => (
           <span class:list={['cinta-tramo', tamano === 'gigante' && 'titular']}>
             {tramo.map((item) => (
