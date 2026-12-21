@@ -208,3 +208,9 @@ El dueño delegó estas decisiones en el chat ("Tomá vos las decisiones", 20/12
 | # | Decisión | Por qué |
 |---|---|---|
 | D-059 | **Se publican las 11 notas del blog** (se les sacó `borrador: true`). **"Pymes" queda en azul** en el logo, como dice el plan de D-058. De la revisión del estilo A: los logos del hero cargan en diferido para que no se bajen en el celular, donde no se ven (M3); la tarjeta de una pyme sin ciudad dice "Envía a Asunción y Central", "Envía a {ciudad}" o "Envía a N ciudades" (M4); el logo de la tarjeta ya mide 68 px con el borde (M5, sin cambio); la crema queda en modo oscuro en la píldora de la cabecera, la volanta del hero y `boton-crema`, porque con tinta da buen contraste (M6, excepción anotada en `docs/direccion-visual.md`); se saca la portada de tipo "ficha", que ya no se usaba (M7); el índice del buscador (96 kB, 17 kB comprimido) y el inicio (121 kB, 24 kB comprimido) con 200 fichas quedan así y se vuelven a medir con 500 (M8). | Son las que el reporte del 20/12 dejaba esperando. Las notas ayudan a que el sitio aparezca en más búsquedas, y no tienen palabras prohibidas ni datos fuera de `docs/claims.md`. Lo demás es lo más simple que cumple la spec. |
+
+## 2026-12-21 · Que te ayude tu IA a completar
+
+| # | Decisión | Por qué |
+|---|---|---|
+| D-060 | **El formulario suma "Que te ayude tu IA a completar"**, plegado debajo de "Empezar": la pyme copia un pedido, lo pega en su IA, y pega o sube lo que le devolvió. Se cargan solo los campos públicos que pasan el esquema; lo privado, el logo y las fotos se cargan a mano. Van **los logos** de Gemini, Claude y Meta AI en un solo color (simple-icons, CC0); ChatGPT va con el nombre solo, porque OpenAI no deja usar el suyo ahí. | El dueño lo pidió ("me da pereza completar el formulario") y pidió los logos (21/12/2026). Es opcional: quien no usa IA sigue como siempre. |

@@ -125,6 +125,23 @@ test.describe('alta de una pyme a 360 px', () => {
     await sinDesborde(page)
   })
 
+  test('"Que te ayude tu IA": lo que pegás llena el formulario', async ({ page }) => {
+    await page.goto('/sumate/cargar')
+    await page.click('[data-ia] summary')
+    await page.fill(
+      '[data-ia-respuesta]',
+      'Acá va:\n```json\n{ "nombre": "Chipería de la IA", "rubro": "alimentos", "frase": "Chipa caliente todas las mañanas", "productos": ["Chipa", "Sopa"], "rubrosSecundarios": "x" }\n```'
+    )
+    await page.click('[data-ia-cargar]')
+    await expect(page.locator('[data-ia-estado]')).toContainText('cargamos 4 datos')
+    await expect(page.locator('[data-ia-estado]')).toContainText('No pudimos usar los otros rubros')
+    await sinDesborde(page)
+    await page.locator('[data-paso="0"] button[data-ir="1"]:not([data-guia-logo])').click()
+    await expect(page.locator('#i-nombre')).toHaveValue('Chipería de la IA')
+    await expect(page.locator('#i-frase')).toHaveValue('Chipa caliente todas las mañanas')
+    await expect(page.locator('[data-rubro="alimentos"]')).toHaveAttribute('aria-pressed', 'true')
+  })
+
   test('un borrador de antes, sin factura, vuelve con "Sí, doy factura" marcado', async ({ page }) => {
     const viejo = { version: 1, paso: 5, ficha: { nombre: 'Ferretería Vieja' }, pies: [], privado: {} }
     await page.addInitScript((b) => localStorage.setItem('elegipyme:borrador', b), JSON.stringify(viejo))
